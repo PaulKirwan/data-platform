@@ -3,18 +3,29 @@
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams in this directory are compiled views; never edit them by hand.
 
-## Generated views
+## Human-readable views
 
-| Zoom | Focus | Artifact |
-| :--- | :--- | :--- |
-| L1 | system + externals/persons | [`L1.mmd`](L1.mmd) |
-| L2 | all containers | [`L2.mmd`](L2.mmd) |
-| L3 | Spark Compute | [`L3-spark.mmd`](L3-spark.mmd) |
-| L3 | Data Pipelines | [`L3-pipelines.mmd`](L3-pipelines.mmd) |
-| L3 | Unity Catalog | [`L3-uc.mmd`](L3-uc.mmd) |
-| L3 | Semantic Layer | [`L3-semantic.mmd`](L3-semantic.mmd) |
-| L3 | Telemetry Collection | [`L3-telemetry.mmd`](L3-telemetry.mmd) |
-| L3 | Agent Runtime | [`L3-agents.mmd`](L3-agents.mmd) |
+Every view has a compiled Markdown page with the diagram embedded — start
+here for review:
+
+| View | Zoom | Focus | Page |
+| :--- | :--- | :--- | :--- |
+| System context | L1 | — | [`L1.md`](L1.md) |
+| Containers | L2 | — | [`L2.md`](L2.md) |
+| Spark Compute | L3 | `CNT-SPARK` | [`L3-spark.md`](L3-spark.md) |
+| Data Pipelines | L3 | `CNT-PIPELINES` | [`L3-pipelines.md`](L3-pipelines.md) |
+| Unity Catalog | L3 | `CNT-UC` | [`L3-uc.md`](L3-uc.md) |
+| Semantic Layer | L3 | `CNT-SEMANTIC` | [`L3-semantic.md`](L3-semantic.md) |
+| Telemetry Collection | L3 | `CNT-TELEMETRY` | [`L3-telemetry.md`](L3-telemetry.md) |
+| Agent Runtime | L3 | `CNT-AGENTS` | [`L3-agents.md`](L3-agents.md) |
+
+Each page embeds the Mermaid rendering and links back to the sidecar and the
+raw `.mmd` artifact.
+
+## Compiled artifacts
+
+Every view is compiled to four diagram formats: Mermaid (`.mmd`),
+Draw.io (`.drawio`), PlantUML C4 (`.puml`), and Structurizr (`.dsl`).
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 [`../planning/tickets.md`](../planning/tickets.md).
@@ -22,23 +33,34 @@ The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 ## Generate views
 
 ```bash
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 1 --out docs/architecture/L1.mmd
+# one target at a time
 python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 2 --out docs/architecture/L2.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-SPARK --out docs/architecture/L3-spark.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-PIPELINES --out docs/architecture/L3-pipelines.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-UC --out docs/architecture/L3-uc.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-SEMANTIC --out docs/architecture/L3-semantic.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-TELEMETRY --out docs/architecture/L3-telemetry.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-AGENTS --out docs/architecture/L3-agents.mmd
+python3 tools/d4_compile.py render --arch system.arch.yaml --target drawio --level 2 --out docs/architecture/L2.drawio
+python3 tools/d4_compile.py render --arch system.arch.yaml --target plantuml --level 2 --out docs/architecture/L2.puml
+python3 tools/d4_compile.py render --arch system.arch.yaml --target structurizr --level 2 --out docs/architecture/L2.dsl
+python3 tools/d4_compile.py render --arch system.arch.yaml --target markdown --level 2 --out docs/architecture/L2.md
+python3 tools/d4_compile.py render --arch system.arch.yaml --level 3 --focus SYS-DATA-PLATFORM.CNT-SPARK --target mermaid --out docs/architecture/L3-spark.mmd
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 ```
 
-Add Draw.io or PlantUML targets in the sidecar as needed.
+All targets are declared in the sidecar's `render_targets`; compile every
+declared target after any sidecar change.
 
-## Review
+## Validation
 
-Use the D4
-[diagram review checklist](https://github.com/PaulKirwan/d4-docs/blob/main/templates/documents/diagram-review-checklist-template.md)
-before merging diagram changes. Cross-boundary `EXT-*` flows require security
-review — the linter reports each declared cross-boundary flow as a `D4-L031`
-advisory on every run.
+```bash
+python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac
+```
+
+Cross-boundary `EXT-*` flows are reported as `D4-L031` advisories for security
+review on every run.
+
+Structurizr views can additionally be validated with the official CLI:
+
+```bash
+docker run --rm -v "$PWD:/workspace" -w /workspace \
+  structurizr/structurizr:2026.09.19 validate -w docs/architecture/L2.dsl
+```
+
+Known issue: `L1.dsl` currently fails CLI validation due to a duplicate
+person declaration in the adapter — tracked as agent-comms 008.

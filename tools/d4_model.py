@@ -26,7 +26,9 @@ DIAG_CODES = {
     "focus": "D4-E005",
     "target": "D4-E006",
     "io": "D4-E007",
+    "placeholder": "D4-E008",
     "lint_parse": "D4-L002",
+    "lint_placeholder": "D4-L008",
     "lint_schema": "D4-L003",
     "lint_dup": "D4-L001",
     "lint_endpoint": "D4-L004",
@@ -87,7 +89,7 @@ ID_PATTERNS = {
 
 SCHEMA_VERSION = "1.0"
 GENERATOR = "d4-compiler/1.0.0"
-SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml")
+SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown")
 
 # ----------------------------------------------------------------- YAML load
 
@@ -134,6 +136,20 @@ def load_sidecar_text(text: str, path: str) -> Dict[str, Any]:
     if not isinstance(data, dict):
         raise ModelError(Diag(code, "error", "sidecar must be a YAML mapping", path))
     return data
+
+
+PLACEHOLDER_RE = re.compile(r"\{\{[^}]*\}\}")
+
+
+def placeholder_count(value: Any) -> int:
+    """Count unfilled {{...}} placeholders in a parsed sidecar."""
+    if isinstance(value, str):
+        return len(PLACEHOLDER_RE.findall(value))
+    if isinstance(value, dict):
+        return sum(placeholder_count(v) for v in value.values())
+    if isinstance(value, list):
+        return sum(placeholder_count(v) for v in value)
+    return 0
 
 
 def load_sidecar_file(path: str) -> Dict[str, Any]:
@@ -294,8 +310,8 @@ def validate_model(model: Dict[str, Any], path: str,
         out_path = target.get("output", "")
         if fmt not in SUPPORTED_TARGETS:
             diags.append(Diag(c["target"], "error",
-                              f"render target {out_path!r}: format {fmt!r} is not supported in "
-                              "v1.0 (mermaid, drawio, plantuml)", path))
+                              f"render target {out_path!r}: format {fmt!r} is not supported "
+                              f"(supported: {', '.join(SUPPORTED_TARGETS)})", path))
         if out_path in seen_outputs:
             diags.append(Diag(c["target"], "error",
                               f"render target output {out_path!r} is declared twice", path))

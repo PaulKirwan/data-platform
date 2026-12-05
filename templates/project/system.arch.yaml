@@ -1,0 +1,64 @@
+schema_version: "1.0"
+
+system:
+  id: SYS-{{NAME}}
+  name: "{{Human-readable system name}}"
+  description: "{{One-sentence purpose}}"
+  owner: "{{team-name}}"
+  standards:
+    - "{{e.g. PCI-DSS v4.0}}"
+
+  # Compiled-view targets: mermaid | drawio | plantuml | structurizr | markdown
+  render_targets:
+    - format: "mermaid"
+      output: "docs/architecture/L1.mmd"
+      zoom_level: 1
+    - format: "mermaid"
+      output: "docs/architecture/L2.mmd"
+      zoom_level: 2
+    - format: "mermaid"
+      output: "docs/architecture/L3-{{cnt}}.mmd"
+      zoom_level: 3
+      focus: "SYS-{{NAME}}.CNT-{{CNT}}"
+    - format: "markdown"
+      output: "docs/architecture/L2.md"
+      zoom_level: 2
+
+  containers:
+    - id: SYS-{{NAME}}.CNT-{{CNT}}
+      name: "{{Container name}}"
+      type: "service"          # service | gateway | ui | database | queue | cache
+      tech_stack: ["{{language}}"]
+      owner: "{{team-name}}"
+      status: active
+      components:
+        - id: SYS-{{NAME}}.CNT-{{CNT}}.CMP-{{CMP}}
+          name: "{{Component name}}"
+          description: "{{What it does}}"
+          type: "module"       # service | module | job | library | gateway
+          tech_stack: ["{{language}}"]
+          plan_refs: []
+          code_refs:
+            - "src/{{path}}"
+          status: active
+
+  externals:
+    - id: EXT-{{EXTERNAL}}
+      name: "{{External system name}}"
+      type: "external_saas"    # external_saas | external_system
+      owner: "{{vendor / owning team}}"
+
+  persons:
+    - id: PER-{{ROLE}}
+      name: "{{Human-readable actor name}}"
+      type: "external_person"  # internal_person | external_person
+
+  relationships:
+    - id: REL-{{SRC}}-{{TGT}}-01
+      source: SYS-{{NAME}}.CNT-{{CNT}}.CMP-{{CMP}}
+      target: EXT-{{EXTERNAL}}
+      label: "{{Action verb phrase}}"
+      protocol: "{{HTTPS / JSON}}"
+      sync: true
+      data_classification: "restricted: {{PII, Financial}}"
+      status: active

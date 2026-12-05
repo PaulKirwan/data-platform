@@ -32,7 +32,7 @@
 | Draw.io | `drawio` | uncompressed `.drawio` |
 | PlantUML C4 | `plantuml` | `.puml` |
 
-Structurizr is **Planned — not implemented** in v1.0.
+Structurizr is supported in v1.0.
 
 ## Zoom levels
 
@@ -65,6 +65,5 @@ These commands run from a scaffolded project; the tools and schema are vendored.
 ## Never
 
 - Hand-edit generated diagrams or tickets.
-- Advertise Structurizr as supported.
 - Invent IDs, fields, statuses, or targets.
 - Put secrets in a sidecar.

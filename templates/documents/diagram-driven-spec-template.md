@@ -49,14 +49,14 @@ relationships:
 
 | Zoom Level | View | Artifact | Regenerated |
 | :--- | :--- | :--- | :--- |
-| L1 | System Context (no `CNT-*`/`CMP-*` IDs) | `docs/architecture-L1.{{mmd|drawio|puml}}` | [ ] |
-| L2 | Container View (no `CMP-*` IDs) | `docs/architecture-L2.{{mmd|drawio|puml}}` | [ ] |
-| L3 | Component View — `focus: {{CNT-ID}}` (required for L3) | `docs/architecture-L3-{{cnt}}.{{mmd|drawio|puml}}` | [ ] |
+| L1 | System Context (no `CNT-*`/`CMP-*` IDs) | `docs/architecture-L1.{{mmd|drawio|puml|dsl|md}}` | [ ] |
+| L2 | Container View (no `CMP-*` IDs) | `docs/architecture-L2.{{mmd|drawio|puml|dsl|md}}` | [ ] |
+| L3 | Component View — `focus: {{CNT-ID}}` (required for L3) | `docs/architecture-L3-{{cnt}}.{{mmd|drawio|puml|dsl|md}}` | [ ] |
 
 Every artifact begins with the v1.0 provenance header (§4.6):
 
 ```text
-d4-generated: model-sha256=<64-hex> sidecar-sha256=<64-hex> schema_version=1.0 level=<1|2|3> focus=<CNT-ID|-> target=<mermaid|drawio|plantuml> generator=d4-compiler/<semver>
+d4-generated: model-sha256=<64-hex> sidecar-sha256=<64-hex> schema_version=1.0 level=<1|2|3> focus=<CNT-ID|-> target=<mermaid|drawio|plantuml|structurizr|markdown> generator=d4-compiler/<semver>
 ```
 
 `model-sha256` (the hash of the filtered model for this target/level/focus) is

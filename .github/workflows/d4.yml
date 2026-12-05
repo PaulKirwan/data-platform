@@ -1,8 +1,9 @@
 name: d4
 
 on:
-  pull_request:
+  push:
     branches: [main]
+  pull_request:
 
 permissions:
   contents: read
@@ -14,20 +15,35 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
+          fetch-depth: 0  # boundary audit diffs against the base ref
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Install dependencies
-        run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5"
-      - name: Lint the model
+
+      - name: Install dependencies (pinned)
+        run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5" "pytest>=8,<10"
+
+      - name: Full gate (schema, compiler determinism, goldens, linter, fixtures, boundary audit)
+        run: python3 -m pytest tests/ -q
+
+      - name: Lint the positive reference example
         run: |
           python3 d4_linter.py \
-            --arch system.arch.yaml \
-            --src src \
-            --tests tests \
-            --iac iac \
+            --arch examples/payment/system.arch.yaml \
+            --src examples/payment/src \
+            --tests examples/payment/tests \
+            --iac examples/payment/iac \
+            --base-ref "${{ github.event.pull_request.base.sha || 'HEAD' }}" \
+            --json
+
+      - name: Boundary audit (fail on unapproved cross-boundary changes)
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 d4_linter.py \
+            --arch examples/payment/system.arch.yaml \
             --base-ref "${{ github.event.pull_request.base.sha }}" \
-            --fail-on-boundary --security-label security-reviewed
+            --fail-on-boundary --security-label security-reviewed --json
         env:
           D4_PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}

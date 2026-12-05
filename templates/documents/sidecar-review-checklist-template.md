@@ -34,7 +34,7 @@ compiled diagrams is `diagram-review-checklist-template.md`.
 
 ## Render Targets (§2.7)
 
-- [ ] `format` ∈ {mermaid, drawio, plantuml} — no Structurizr in v1.0
+- [ ] `format` ∈ {mermaid, drawio, plantuml, structurizr, markdown}
 - [ ] `output` paths relative to the sidecar's directory and unique within the sidecar
 - [ ] `zoom_level` present on every target; `focus` present on and only on `zoom_level: 3` targets, naming a `CNT-*` in this sidecar
 - [ ] All declared outputs regenerated in this PR (Drift Check recomputes `model-sha256`)

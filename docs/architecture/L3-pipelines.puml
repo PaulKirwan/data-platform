@@ -1,0 +1,44 @@
+' d4-generated: model-sha256=28d8e177e0fcc5f6fd464558e6692b5c3f7f60f21d08d9c77c478dd998ccea6d sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines") {
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer (planned)", "job; Apache Spark", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine (planned)", "job; Apache Spark", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
+}
+Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming (planned)", "queue; Apache Kafka", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; MinIO (S3-compatible), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines (planned)", "service; Apache Spark, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
+
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-PIPELINES-KAFKA-04] Re-emit telemetry to replay topics (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-05] Read observability tables for replay windows (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-PIPELINES-KAFKA-01] Consume event streams (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-01] Write Bronze and Silver data files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-01] Commit streaming micro-batches (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-PIPELINES-KAFKA-03] Consume telemetry streams (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-04] Write logs, metrics and traces files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-04] Commit observability tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")

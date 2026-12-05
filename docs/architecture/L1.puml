@@ -1,0 +1,37 @@
+' d4-generated: model-sha256=a611502f69ef03825d30d8f4ac5fa60c1c16c859f70b11a12eb1cc78143bc47a sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Container>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+System(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Platform")
+System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
+System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
+System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
+System_Ext(EXT_TLC, "[EXT-TLC] NYC TLC Open Data", "external_system", $tags="d4_ext")
+System_Ext(EXT_UPSTREAM, "[EXT-UPSTREAM] Upstream Data Sources", "external_system", $tags="d4_ext")
+Person(PER_ANALYST_2, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_ANALYST_2, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
+Person(PER_ENG_2, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Person(PER_ENG_2, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+
+Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
+Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-SEMANTIC-01, REL-BI-UC-01] 🔒 Fetch Ossie semantic models; Query governed tables (HTTPS / JSON; Iceberg REST / HTTPS)", "HTTPS / JSON", $tags="cross_boundary")
+Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
+Rel(EXT_UPSTREAM, SYS_DATA_PLATFORM, "[REL-UPSTREAM-INGEST-01] 🔒 Send domain events and files (HTTPS / JSON)", "HTTPS / JSON", $tags="async, cross_boundary")
+Rel(PER_ANALYST_2, SYS_DATA_PLATFORM, "[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)", "HTTPS / JSON")
+Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)", "CI/CD")
+Rel(PER_ENG_2, SYS_DATA_PLATFORM, "[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)", "Livy REST / HTTPS")
+Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")

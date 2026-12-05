@@ -52,8 +52,7 @@ Required rules:
 - `planned` and `deprecated` are exempt from code annotations.
 - Declare a `type` on every container/component/external/person.
 - Declare render targets; `focus` is required only for level 3.
-- v1.0 supports `mermaid`, `drawio`, and `plantuml`; Structurizr is not
-  supported.
+- v1.0 supports `mermaid`, `drawio`, `plantuml`, `structurizr`, and `markdown`.
 
 Validate the model before compiling.
 
@@ -135,8 +134,7 @@ For non-trivial work, update:
 ## Guardrails
 
 - Do not invent fields, statuses, ID formats, or render targets.
-- Do not claim Structurizr support.
-- Do not commit binary exports; commit `.mmd`, uncompressed `.drawio`, and `.puml`.
+- - Do not commit binary exports; commit `.mmd`, uncompressed `.drawio`, and `.puml`.
 - Do not put secrets or customer data in a sidecar.
 - Treat cross-boundary `EXT-*` flows as security review items.
 - If docs and tooling disagree, stop and fix the contract first.

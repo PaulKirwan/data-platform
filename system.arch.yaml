@@ -60,6 +60,126 @@ system:
       output: "docs/architecture/L3-agents.mmd"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
+    - format: "drawio"
+      output: "docs/architecture/L1.drawio"
+      zoom_level: 1
+    - format: "drawio"
+      output: "docs/architecture/L2.drawio"
+      zoom_level: 2
+    - format: "drawio"
+      output: "docs/architecture/L3-spark.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SPARK"
+    - format: "drawio"
+      output: "docs/architecture/L3-pipelines.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PIPELINES"
+    - format: "drawio"
+      output: "docs/architecture/L3-uc.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-UC"
+    - format: "drawio"
+      output: "docs/architecture/L3-semantic.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+    - format: "drawio"
+      output: "docs/architecture/L3-telemetry.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TELEMETRY"
+    - format: "drawio"
+      output: "docs/architecture/L3-agents.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
+    - format: "plantuml"
+      output: "docs/architecture/L1.puml"
+      zoom_level: 1
+    - format: "plantuml"
+      output: "docs/architecture/L2.puml"
+      zoom_level: 2
+    - format: "plantuml"
+      output: "docs/architecture/L3-spark.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SPARK"
+    - format: "plantuml"
+      output: "docs/architecture/L3-pipelines.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PIPELINES"
+    - format: "plantuml"
+      output: "docs/architecture/L3-uc.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-UC"
+    - format: "plantuml"
+      output: "docs/architecture/L3-semantic.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+    - format: "plantuml"
+      output: "docs/architecture/L3-telemetry.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TELEMETRY"
+    - format: "plantuml"
+      output: "docs/architecture/L3-agents.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
+    - format: "structurizr"
+      output: "docs/architecture/L1.dsl"
+      zoom_level: 1
+    - format: "structurizr"
+      output: "docs/architecture/L2.dsl"
+      zoom_level: 2
+    - format: "structurizr"
+      output: "docs/architecture/L3-spark.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SPARK"
+    - format: "structurizr"
+      output: "docs/architecture/L3-pipelines.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PIPELINES"
+    - format: "structurizr"
+      output: "docs/architecture/L3-uc.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-UC"
+    - format: "structurizr"
+      output: "docs/architecture/L3-semantic.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+    - format: "structurizr"
+      output: "docs/architecture/L3-telemetry.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TELEMETRY"
+    - format: "structurizr"
+      output: "docs/architecture/L3-agents.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
+    - format: "markdown"
+      output: "docs/architecture/L1.md"
+      zoom_level: 1
+    - format: "markdown"
+      output: "docs/architecture/L2.md"
+      zoom_level: 2
+    - format: "markdown"
+      output: "docs/architecture/L3-spark.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SPARK"
+    - format: "markdown"
+      output: "docs/architecture/L3-pipelines.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PIPELINES"
+    - format: "markdown"
+      output: "docs/architecture/L3-uc.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-UC"
+    - format: "markdown"
+      output: "docs/architecture/L3-semantic.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+    - format: "markdown"
+      output: "docs/architecture/L3-telemetry.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TELEMETRY"
+    - format: "markdown"
+      output: "docs/architecture/L3-agents.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE

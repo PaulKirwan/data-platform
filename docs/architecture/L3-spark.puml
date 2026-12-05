@@ -1,0 +1,37 @@
+' d4-generated: model-sha256=52f773382eca80b62aaaa678ac943265b214522dc5732a7f8772947970536be7 sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute") {
+  Component(SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server (planned)", "service; Spark Connect (gRPC)", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server (planned)", "service; Apache Livy", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime (planned)", "module; Apache Spark", $tags="d4_component")
+}
+Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime (planned)", "service; Python, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness (planned)", "service; Docker Compose, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics (planned)", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
+
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ENG-SPARK-02] Develop pipelines interactively (Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[REL-ENG-SPARK-01] Submit batch Spark jobs (Livy REST / HTTPS)", "Livy REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
+Rel(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

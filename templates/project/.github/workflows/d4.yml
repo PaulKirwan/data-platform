@@ -1,0 +1,33 @@
+name: d4
+
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5"
+      - name: Lint the model
+        run: |
+          python3 d4_linter.py \
+            --arch system.arch.yaml \
+            --src src \
+            --tests tests \
+            --iac iac \
+            --base-ref "${{ github.event.pull_request.base.sha }}" \
+            --fail-on-boundary --security-label security-reviewed
+        env:
+          D4_PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}

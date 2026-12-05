@@ -3,7 +3,7 @@
 **Related:** [Specification](../../docs/specification.md) · [Docs index](../../docs/README.md) · [Template index](README.md) · [Diagram-driven spec](diagram-driven-spec-template.md) · [Code annotations](code-annotation-boilerplate.md)
 
 Pre-merge checklist for reviewing **compiled** D4 diagrams (`.mmd`, `.drawio`,
-`.puml`), per `../specification.md` v1.0.0 §3–§4. Diagrams are build
+`.puml`, `.dsl`, `.md`), per `../specification.md` v1.0.0 §3–§4. Diagrams are build
 products — reviewers verify fidelity and style-contract compliance, never
 hand-edit the artifact.
 

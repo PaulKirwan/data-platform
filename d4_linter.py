@@ -10,6 +10,7 @@ and audits cross-boundary changes.
 Diagnostic codes beyond the contract tables (which are silent about diagram
 and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 
+- D4-L008 unfilled {{placeholder}} values in a scaffold (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -49,6 +50,7 @@ from d4_model import (  # noqa: E402
     check_schema_version,
     load_sidecar_file,
     load_sidecar_text,
+    placeholder_count,
     model_sha256,
     render_view,
     sidecar_sha256,
@@ -70,7 +72,9 @@ REL_ID_RE = re.compile(r"\[(REL-[A-Za-z0-9\-]+(?:\s*,\s*REL-[A-Za-z0-9\-]+)*)\]"
 HEADER_RE = re.compile(
     r"d4-generated:\s*model-sha256=([0-9a-f]{64})\s+sidecar-sha256=([0-9a-f]{64})\s+"
     r"schema_version=([0-9.]+)\s+level=([123])\s+focus=(\S+)\s+"
-    r"target=(mermaid|drawio|plantuml)\s+generator=d4-compiler/(\S+)")
+    r"target=(mermaid|drawio|plantuml|structurizr|markdown)\s+generator=d4-compiler/(\S+)")
+
+DOC_EXT = {".md", ".mdx", ".rst", ".txt", ".adoc", ".asciidoc"}
 
 BINARY_EXT = {".png", ".jpg", ".jpeg", ".gif", ".ico", ".pdf", ".zip", ".gz",
               ".tgz", ".whl", ".so", ".dylib", ".dll", ".exe", ".bin", ".class",
@@ -160,34 +164,49 @@ def read_text(path: str) -> Optional[str]:
         return None
 
 
-def scan_annotations(src_roots: List[str], iac_roots: List[str]) -> Set[str]:
-    """All node IDs annotated via @arch-id or IaC tags."""
-    found: Set[str] = set()
+def is_documentation(path: str) -> bool:
+    return os.path.splitext(path)[1].lower() in DOC_EXT
+
+
+def scan_annotations(src_roots: List[str], iac_roots: List[str]) -> Dict[str, str]:
+    """Node ID -> first source path annotated via @arch-id or IaC tags."""
+    found: Dict[str, str] = {}
+    iac_paths = set(walk_files(iac_roots))
     for path in walk_files(src_roots) + walk_files(iac_roots):
+        if is_documentation(path):
+            continue
         text = read_text(path)
         if text is None:
             continue
-        found.update(NODE_ANN_RE.findall(text))
-        if path in set(walk_files(iac_roots)):
-            found.update(IAC_NODE_RE.findall(text))
+        for eid in NODE_ANN_RE.findall(text):
+            found.setdefault(eid, path)
+        if path in iac_paths:
+            for eid in IAC_NODE_RE.findall(text):
+                found.setdefault(eid, path)
     return found
 
 
 def scan_rel_annotations(src_roots: List[str], test_roots: List[str],
-                        declared_rels: Set[str]) -> Set[str]:
-    """Relationship IDs annotated via @arch-rel or Test_REL_* names."""
-    found: Set[str] = set()
+                        declared_rels: Set[str]) -> Dict[str, str]:
+    """Relationship ID -> first source path annotated via @arch-rel or tests."""
+    found: Dict[str, str] = {}
     for path in walk_files(src_roots):
+        if is_documentation(path):
+            continue
         text = read_text(path)
         if text is None:
             continue
-        found.update(REL_ANN_RE.findall(text))
+        for rel_id in REL_ANN_RE.findall(text):
+            found.setdefault(rel_id, path)
     if test_roots:
-        blobs = [(p, read_text(p)) for p in walk_files(test_roots)]
+        blobs = [(p, read_text(p)) for p in walk_files(test_roots)
+                 if not is_documentation(p)]
         for rel_id in declared_rels:
             prefix = test_name_prefix(rel_id)
-            if any(text is not None and prefix in text for _, text in blobs):
-                found.add(rel_id)
+            for path, text in blobs:
+                if text is not None and prefix in text:
+                    found.setdefault(rel_id, path)
+                    break
     return found
 
 
@@ -295,7 +314,17 @@ def main(argv: Optional[List[str]] = None) -> int:
     if load_diags:
         return fatal_exit()
 
-    # 2. schema validation + schema_version policy
+    # 2. friendly placeholder pre-check — stop before cascading schema errors
+    for path, model in sidecars:
+        placeholders = placeholder_count(model)
+        if placeholders:
+            add(DIAG_CODES["lint_placeholder"], "error",
+                f"{path} still contains {placeholders} template placeholder(s); "
+                "replace {{...}} values before validation", path)
+    if any(d["severity"] == "error" for d in diagnostics):
+        return fatal_exit()
+
+    # 3. schema validation + schema_version policy
     schema_path = args.schema or DEFAULT_SCHEMA
     if not os.path.isabs(schema_path):
         candidate = os.path.join(REPO_ROOT, schema_path)
@@ -318,7 +347,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if any(d["severity"] == "error" for d in diagnostics):
         return fatal_exit()
 
-    # 3. global ID registry — duplicates across the run are fatal
+    # 4. global ID registry — duplicates across the run are fatal
     registry: Dict[str, str] = {}
     duplicate = False
     for path, model in sidecars:
@@ -333,7 +362,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if duplicate:
         return fatal_exit()
 
-    # 4-5. per-sidecar model checks with defaults applied
+    # 5-6. per-sidecar model checks with defaults applied
     for path, model in sidecars:
         apply_defaults(model)
         for d in validate_model(model, path, codes=LINT_CODES):
@@ -341,7 +370,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     if any(d["severity"] == "error" for d in diagnostics):
         return fatal_exit()
 
-    # 6. scan annotations
+    # 7. scan annotations
     declared_nodes = set(registry.keys())
     declared_rels: Set[str] = set()
     for _, model in sidecars:
@@ -351,7 +380,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     annotated_nodes = scan_annotations(args.src, args.iac)
     annotated_rels = scan_rel_annotations(args.src, args.tests, declared_rels)
 
-    # 7. orphan/ghost and status checks
+    # 8. orphan/ghost and status checks
     for path, model in sidecars:
         sys_model = model.get("system", {})
         for cnt in sys_model.get("containers", []) or []:
@@ -375,19 +404,20 @@ def main(argv: Optional[List[str]] = None) -> int:
             continue
         add(DIAG_CODES["lint_ghost_node"], "error",
             f"@arch-id {annotated_id!r} is not declared in any sidecar",
-            registry.get(annotated_id, ("",))[0], annotated_id)
+            annotated_nodes.get(annotated_id, registry.get(annotated_id, ("",))[0]),
+            annotated_id)
     for annotated_id in sorted(annotated_rels):
         if annotated_id not in declared_rels:
             add(DIAG_CODES["lint_ghost_rel"], "error",
                 f"@arch-rel {annotated_id!r} is not declared in any sidecar", "",
                 annotated_id)
 
-    # 8-9. diagram validation + provenance drift per declared render target
+    # 9-10. diagram validation + provenance drift per declared render target
     for path, model in sidecars:
         for target in model.get("system", {}).get("render_targets", []) or []:
             validate_target(model, target, path, add, args)
 
-    # 10. boundary audit
+    # 11. boundary audit
     boundary_audit(sidecars, args, add)
 
     # mtime fallback warnings (content hash is authoritative)
@@ -671,6 +701,15 @@ def finish(diagnostics: List[Dict[str, Any]], sidecars: List[str], args,
                 marker = "✗" if d["severity"] == "error" else "⚠"
                 loc = f" [{d['id']}]" if d.get("id") else ""
                 print(f"  {marker} {d['code']}{loc}: {d['message']}")
+        other = [d for d in diagnostics
+                 if d.get("path", "") not in set(sidecars)]
+        if other:
+            print("--- other findings")
+            for d in other:
+                marker = "✗" if d["severity"] == "error" else "⚠"
+                loc = f" [{d['id']}]" if d.get("id") else ""
+                source = f" ({d['path']})" if d.get("path") else ""
+                print(f"  {marker} {d['code']}{loc}{source}: {d['message']}")
         print(f"summary: {len(errors)} error(s), {len(warnings)} warning(s)")
         print("✅ All D4 checks passed!" if passed
               else "❌ D4 validation failed.")
