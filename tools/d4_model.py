@@ -29,6 +29,7 @@ DIAG_CODES = {
     "placeholder": "D4-E008",
     "lint_parse": "D4-L002",
     "lint_placeholder": "D4-L008",
+    "lint_dsl_dup": "D4-L009",
     "lint_schema": "D4-L003",
     "lint_dup": "D4-L001",
     "lint_endpoint": "D4-L004",
@@ -371,13 +372,16 @@ def _rendered_nodes(model: Dict[str, Any], level: int, focus: Optional[str]) -> 
                         rendered_exts.add(endpoint)
         for ext_id in sorted(rendered_exts):
             nodes.append(entities[ext_id])
+        rendered_persons = set()
         for rel, src, tgt in mapped:
             for endpoint in (rel["source"], rel["target"]):
                 ent = entities.get(endpoint, {})
                 if ent.get("kind") == "PER":
                     other = tgt if endpoint == rel["source"] else src
                     if other == sys_id or other in rendered_exts:
-                        nodes.append(ent)
+                        rendered_persons.add(endpoint)
+        for person_id in sorted(rendered_persons):
+            nodes.append(entities[person_id])
     elif level == 2:
         nodes.append(entities[sys_id])
         cnt_ids = sorted(c["id"] for c in sys_model.get("containers", []) or [])

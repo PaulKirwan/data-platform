@@ -11,6 +11,7 @@ Diagnostic codes beyond the contract tables (which are silent about diagram
 and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 
 - D4-L008 unfilled {{placeholder}} values in a scaffold (error)
+- D4-L009 duplicate declaration in a Structurizr DSL artifact (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -68,6 +69,11 @@ IAC_NODE_RE = re.compile(r"\b(?:ArchID|arch_id)\s*=\s*\"([A-Za-z0-9.\-]+)\"")
 
 NODE_ID_RE = re.compile(r"\[((?:SYS|EXT|PER)-[A-Za-z0-9.\-]+)\]")
 REL_ID_RE = re.compile(r"\[(REL-[A-Za-z0-9\-]+(?:\s*,\s*REL-[A-Za-z0-9\-]+)*)\]")
+
+DSL_DECL_RE = re.compile(
+    r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"
+    r"(?:softwareSystem|person|container|component|element)\b",
+    re.MULTILINE)
 
 HEADER_RE = re.compile(
     r"d4-generated:\s*model-sha256=([0-9a-f]{64})\s+sidecar-sha256=([0-9a-f]{64})\s+"
@@ -237,6 +243,18 @@ def artifact_text(path: str) -> str:
 def raw_text(path: str) -> str:
     with open(path, "r", encoding="utf-8", errors="replace") as fh:
         return fh.read()
+
+
+def duplicate_dsl_declarations(text: str) -> List[str]:
+    """Identifiers assigned more than once in a Structurizr DSL model block."""
+    seen: Set[str] = set()
+    duplicates: List[str] = []
+    for match in DSL_DECL_RE.finditer(text):
+        identifier = match.group(1)
+        if identifier in seen and identifier not in duplicates:
+            duplicates.append(identifier)
+        seen.add(identifier)
+    return sorted(duplicates)
 
 
 def extract_ids(text: str) -> Tuple[Set[str], Set[str]]:
@@ -521,6 +539,12 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
             f"missing or malformed provenance header in {out_path}", path)
         return
     check_header(header, model, level, focus, fmt, out_path, path, add, args)
+
+    if fmt == "structurizr":
+        for identifier in duplicate_dsl_declarations(text):
+            add(DIAG_CODES["lint_dsl_dup"], "error",
+                f"{out_path}: duplicate Structurizr identifier {identifier!r}",
+                artifact_path, identifier)
 
     found_nodes, found_rels = extract_ids(text)
     for missing in sorted(expected_nodes - found_nodes):

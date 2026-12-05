@@ -62,5 +62,5 @@ docker run --rm -v "$PWD:/workspace" -w /workspace \
   structurizr/structurizr:2026.09.19 validate -w docs/architecture/L2.dsl
 ```
 
-Known issue: `L1.dsl` currently fails CLI validation due to a duplicate
-person declaration in the adapter — tracked as agent-comms 008.
+All eight `.dsl` views validate with the official CLI; the linter's `D4-L009`
+duplicate-declaration precheck catches the common failure class without it.

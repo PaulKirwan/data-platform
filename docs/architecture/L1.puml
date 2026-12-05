@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=a611502f69ef03825d30d8f4ac5fa60c1c16c859f70b11a12eb1cc78143bc47a sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=5b098be745f4104605e7341e10b525a8b58aa3c33852480cdb20a477504edab5 sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -21,17 +21,15 @@ System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
 System_Ext(EXT_TLC, "[EXT-TLC] NYC TLC Open Data", "external_system", $tags="d4_ext")
 System_Ext(EXT_UPSTREAM, "[EXT-UPSTREAM] Upstream Data Sources", "external_system", $tags="d4_ext")
-Person(PER_ANALYST_2, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
-Person(PER_ANALYST_2, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
-Person(PER_ENG_2, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
-Person(PER_ENG_2, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-SEMANTIC-01, REL-BI-UC-01] 🔒 Fetch Ossie semantic models; Query governed tables (HTTPS / JSON; Iceberg REST / HTTPS)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(EXT_UPSTREAM, SYS_DATA_PLATFORM, "[REL-UPSTREAM-INGEST-01] 🔒 Send domain events and files (HTTPS / JSON)", "HTTPS / JSON", $tags="async, cross_boundary")
-Rel(PER_ANALYST_2, SYS_DATA_PLATFORM, "[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)", "HTTPS / JSON")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)", "HTTPS / JSON")
 Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)", "CI/CD")
-Rel(PER_ENG_2, SYS_DATA_PLATFORM, "[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)", "Livy REST / HTTPS")
+Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)", "Livy REST / HTTPS")
 Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")

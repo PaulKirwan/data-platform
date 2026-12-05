@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=5611d5732da75c81deaea3337a253aa87e8dfea1075215e5da23b1388bec5575 sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=719f1c05625ad5dbe65792620ab88ae2ac1d1a59a3a155f3b5e0967b9896d98b sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -16,11 +16,9 @@ flowchart TD
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   EXT_TLC["<code>[EXT-TLC]</code><br/><b>NYC TLC Open Data</b><br/><i>[External System]</i>"]:::external
   EXT_UPSTREAM["<code>[EXT-UPSTREAM]</code><br/><b>Upstream Data Sources</b><br/><i>[External System]</i>"]:::external
-  PER_ANALYST_2["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  PER_ANALYST_2["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  PER_ENG_2["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  PER_ENG_2["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-SEMANTIC-01, REL-BI-UC-01] 🔒 Fetch Ossie semantic models; Query governed tables (HTTPS / JSON; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM
@@ -29,8 +27,8 @@ flowchart TD
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_UPSTREAM -.->|"[REL-UPSTREAM-INGEST-01] 🔒 Send domain events and files (HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST_2 -->|"[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ANALYST -->|"[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)"| SYS_DATA_PLATFORM
-  PER_ENG_2 -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 7 stroke:#DC2626,stroke-width:2px,color:#DC2626
