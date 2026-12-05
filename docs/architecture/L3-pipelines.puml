@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=c6fdf4ea9174d09c1975bfaf2e96fe3a0df85082b0f52b9e9dec0cf443cb74eb sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=feef01a67e95ecd7770cf65ba54fc22a77a8acdcfd4d934c936bfeed2ef6cde4 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -25,11 +25,11 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPE
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
 }
-Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming (planned)", "queue; Apache Kafka", $tags="d4_queue")
-Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)", "Spark execution", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

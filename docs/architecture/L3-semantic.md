@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7946776c1387fc5edcd8b21c0d9f1c8af31f53710b4f0dd77731055223fb0d33 sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=c06aa54a56224c774d59cee354331a36301441b6da0ac9a40c789ce4658d08f8 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -42,7 +42,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
@@ -74,7 +74,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]` | Ossie Spec Validator | Component | job; Apache Ossie (YAML spec) | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
 
 ### Node notes
 

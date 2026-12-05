@@ -195,7 +195,8 @@ system:
       type: "database"
       tech_stack: ["pgsty/silo (MinIO fork, S3 API)", "Apache Iceberg"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/foundation-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-KAFKA
       name: "Event Streaming"
@@ -203,14 +204,16 @@ system:
       type: "queue"
       tech_stack: ["Apache Kafka"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/foundation-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
           name: "Kafka Brokers"
           description: "Broker cluster storing and serving event streams, including dead-letter, alert and replay topics."
           type: "service"
           tech_stack: ["Apache Kafka"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
           name: "Apicurio Registry"
           description: "Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md)."
@@ -224,14 +227,16 @@ system:
       type: "service"
       tech_stack: ["Unity Catalog OSS"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/foundation-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
           name: "Iceberg REST Catalog API"
           description: "Serves the Iceberg REST Catalog spec: namespace/table lifecycle, loads, commits, credential vending. All table access is authorized here."
           type: "gateway"
           tech_stack: ["Iceberg REST Catalog OpenAPI"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ
           name: "Governance and ACLs"
           description: "UC privilege model enforced on every catalog request (server.authorization=enable). Identities come from Dex OIDC (CNT-IDP), exchanged at /auth/tokens; every service runs as its own UC user with credentials from git-ignored env files (DEC-DP-014). UC OSS provides no audit-log facility; access auditing is limited to captured server logs, with a full audit facility as the upgrade path."
@@ -243,7 +248,8 @@ system:
           description: "PostgreSQL database holding catalog metadata (databases, tables, credentials bindings, grants). Data directory bind-mounted; backup/restore drilled by the chaos harness."
           type: "module"
           tech_stack: ["PostgreSQL"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/foundation-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SPARK
       name: "Spark Compute"
@@ -1140,7 +1146,8 @@ system:
       protocol: "PostgreSQL wire / SQL"
       sync: true
       data_classification: "internal: table metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/foundation-verification.md"]
 
     - id: REL-UC-IDP-01
       source: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
@@ -1158,7 +1165,8 @@ system:
       protocol: "S3 API"
       sync: true
       data_classification: "internal: table metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/foundation-verification.md"]
 
     # --- observability capture (platform dogfoods its own streaming) ---
     - id: REL-INGEST-TELEMETRY-01

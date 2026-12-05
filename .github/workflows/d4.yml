@@ -1,9 +1,8 @@
 name: d4
 
 on:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main]
 
 permissions:
   contents: read
@@ -15,37 +14,27 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          fetch-depth: 0  # boundary audit diffs against the base ref
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
+          fetch-depth: 0
+      - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-
-      - name: Install dependencies (pinned)
-        run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5" "pytest>=8,<10"
-
-      - name: Full deterministic gate
-        env:
-          D4_SKIP_STRUCTURIZR: "1"
-        run: ./scripts/check.sh
-
-      - name: Lint the positive reference example against the PR diff
+      - name: Install dependencies
+        run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5"
+      - name: Compile all declared views (drift check)
+        run: |
+          cp -r docs/architecture /tmp/arch-before
+          python3 scripts/compile-all.py --arch system.arch.yaml >/dev/null
+          python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
+          diff -r /tmp/arch-before docs/architecture
+      - name: Lint the model
         run: |
           python3 d4_linter.py \
-            --arch examples/payment/system.arch.yaml \
-            --src examples/payment/src \
-            --tests examples/payment/tests \
-            --iac examples/payment/iac \
-            --base-ref "${{ github.event.pull_request.base.sha || 'HEAD' }}" \
-            --json
-
-      - name: Boundary audit (fail on unapproved cross-boundary changes)
-        if: github.event_name == 'pull_request'
-        run: |
-          python3 d4_linter.py \
-            --arch examples/payment/system.arch.yaml \
+            --arch system.arch.yaml \
+            --src src \
+            --tests tests \
+            --iac iac \
+            --iac compose \
             --base-ref "${{ github.event.pull_request.base.sha }}" \
-            --fail-on-boundary --security-label security-reviewed --json
+            --fail-on-boundary --security-label security-reviewed
         env:
           D4_PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=a288fe3b12b7ea26e9a50985ef3962a8da09320cc19336e1eb49d1b33a4b4585 sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=2b74300ac19436422cc00a38db287bbbbb8cd7603981387844896e22a7e71127 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -27,7 +27,7 @@ Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Ru
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")

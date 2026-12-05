@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=bc7cef0a63d94392143f5ec553dbaee65ffa520e6f47c46c3c661bc0d70d2a90 sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=a8d720ed8ead373107d3fe9de2674c46e54b894f2dd48ce7faf4523ea440b3eb sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -22,8 +22,8 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards (planned)", "ui; Grafana", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway (planned)", "gateway; Python, FastAPI", $tags="d4_container")
-  ContainerQueue(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming (planned)", "queue; Apache Kafka", $tags="d4_queue")
-  ContainerDb(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+  ContainerQueue(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
+  ContainerDb(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
   Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics (planned)", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
@@ -32,7 +32,7 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App (planned)", "service; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
-  Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
+  Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 }
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")

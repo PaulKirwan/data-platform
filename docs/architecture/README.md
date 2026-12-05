@@ -54,7 +54,7 @@ declared target after any sidecar change.
 ## Validation
 
 ```bash
-python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac
+python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac --iac compose
 ```
 
 Cross-boundary `EXT-*` flows are reported as `D4-L031` advisories for security

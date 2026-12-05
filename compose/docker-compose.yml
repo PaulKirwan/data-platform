@@ -68,6 +68,7 @@ services:
       retries: 12
 
   unitycatalog:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-UC"
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI"
     image: unitycatalog/unitycatalog:latest
     depends_on:
@@ -96,6 +97,7 @@ services:
       - "127.0.0.1:8080:8080"
 
   kafka:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER"
     image: docker.io/apache/kafka:3.9.0
     environment:

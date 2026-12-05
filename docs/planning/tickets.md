@@ -66,28 +66,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-INGEST` to the implementation.
 - [ ] Add a test referencing the ID.
 
-## [SYS-DATA-PLATFORM.CNT-KAFKA] Implement Event Streaming
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KAFKA`
-**Description:** Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Implement Iceberg Lakehouse
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-LAKEHOUSE`
-**Description:** S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE` to the implementation.
-- [ ] Add a test referencing the ID.
-
 ## [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Implement Notebook Analytics
 **Type:** Epic
 **Status:** planned
@@ -158,7 +136,7 @@
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK`
-**Description:** Apache Spark standalone cluster (master and worker containers are the deployable units) exposing every open access path: cluster runtime, Livy REST job server, Spark Connect server, and a Thrift Server for JDBC clients.
+**Description:** Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -174,17 +152,6 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-TELEMETRY` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-UC] Implement Unity Catalog
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-UC`
-**Description:** OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-UC`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Implement Data Interrogation Tools
@@ -328,17 +295,6 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER] Implement Kafka Brokers
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER`
-**Description:** Broker cluster storing and serving event streams, including dead-letter, alert and replay topics.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY] Implement Apicurio Registry
@@ -554,7 +510,7 @@
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME`
-**Description:** Spark standalone master and workers executing all submitted workloads. Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
+**Description:** Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -592,28 +548,6 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Implement Catalog Metastore
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-DB`
-**Description:** PostgreSQL database holding catalog metadata (databases, tables, credentials bindings, grants). Data directory bind-mounted; backup/restore drilled by the chaos harness.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-DB`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-DB` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Implement Iceberg REST Catalog API
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI`
-**Description:** Serves the Iceberg REST Catalog spec: namespace/table lifecycle, loads, commits, credential vending. All table access is authorized here.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [REL-AGENT-SEMANTIC-01] Implement Fetch AI-ready semantic context
@@ -1816,18 +1750,6 @@
 - [ ] Add `@arch-rel: REL-UC-IDP-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_IDP_01_Behaviour`.
 
-## [REL-UC-LAKEHOUSE-01] Implement Manage metadata and vend storage credentials
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-UC-LAKEHOUSE-01`
-**Description:** Manage metadata and vend storage credentials from SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; synchronous; classification: internal: table metadata
-**Required annotation:** `@arch-rel: REL-UC-LAKEHOUSE-01`
-**Required test name:** `Test_REL_UC_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-UC-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_UC_LAKEHOUSE_01_Behaviour`.
-
 ## [REL-UC-TELEMETRY-01] Implement Export logs and metrics
 **Type:** Integration Task
 **Status:** planned
@@ -1851,16 +1773,4 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-UC-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_UC_01_Behaviour`.
-
-## [REL-UC-UC-02] Implement Persist catalog metadata
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-UC-UC-02`
-**Description:** Persist catalog metadata from SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI to SYS-DATA-PLATFORM.CNT-UC.CMP-DB; via PostgreSQL wire / SQL; synchronous; classification: internal: table metadata
-**Required annotation:** `@arch-rel: REL-UC-UC-02`
-**Required test name:** `Test_REL_UC_UC_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-UC-UC-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_UC_UC_02_Behaviour`.
 
