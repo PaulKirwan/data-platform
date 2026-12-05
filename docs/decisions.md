@@ -244,6 +244,15 @@ verifies recovery, with the platform's own telemetry providing the evidence.
 - **Negative / Accepted costs:** single laptop cannot model full multi-node HA.
 - **Follow-ups:** drill scenarios and recovery SLOs per component.
 
+### Amended 2026-12-05 (second-pass review)
+
+- The inventory now also includes the Dagster metadata store
+  (`DAGSTER_HOME` SQLite, bind-mounted at `data/orch/`) and the backup
+  destination itself (`data/backups/`, written by backup jobs with an
+  explicit retention policy).
+- UC's metastore decision (PostgreSQL, `data/ucdb/`) is part of this
+  inventory; governance phase 1 is revised by DEC-DP-014.
+
 ---
 
 ## DEC-DP-008 — Streaming semantics contract
@@ -361,6 +370,14 @@ metrics.
 - **Negative / Accepted costs:** kappa's "pure log" premise is approximated by Bronze.
 - **Follow-ups:** reconciliation metric definitions.
 
+### Amended 2026-12-05 (second-pass review)
+
+The Bronze→Kafka rebuild path is now modelled explicitly:
+`REL-INGEST-LAKEHOUSE-03` (seed loader reads Bronze) with the loader feeding
+the producer (`REL-INGEST-KAFKA-02`), and reconciliation metrics are written
+to a table (`REL-PIPELINES-UC-09`) so the comparison dashboard has a data
+source through the serving API.
+
 ---
 
 ## DEC-DP-011 — Governance scope: identity, secrets, TLS, audit
@@ -459,3 +476,78 @@ metastore path. Compose profiles keep the stack runnable on modest hardware.
 - **Positive:** build starts against a verified, pinned stack.
 - **Negative / Accepted costs:** some desired versions may be revised by the spike.
 - **Follow-ups:** run the spike; record results in docs/versions.md.
+
+---
+
+## DEC-DP-014 — Governance phase 1 revised: authorization enabled with Dex OIDC
+
+- **Date:** 2026-12-05
+- **Status:** accepted (supersedes the phase-1 scope of DEC-DP-011)
+- **Deciders:** data-platform-team (architect second-pass review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP`, `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`
+
+### Context
+
+UC OSS enforces privileges only when `server.authorization=enable`, which in
+turn requires an identity provider (users authenticate with the IdP and
+exchange tokens at `/auth/tokens`). There are no groups or service principals
+— every grant names an individual user. So an IdP is part of enabling
+enforcement, not an upgrade path. Separately, UC OSS documents no audit-log
+facility, so the earlier claim that UC "emits audit events onto the telemetry
+stream" had no producer.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Minimal OIDC provider (Dex) in phase 1; authorization enabled | governance claim is true; per-user grants possible | one more container in the core profile |
+| 2 | Keep authorization disabled in phase 1 | smaller stack | the governance claim would be false |
+
+### Decision
+
+1. Add `CNT-IDP` (Dex) to the core profile. UC exchanges and verifies OIDC
+   tokens (`REL-UC-IDP-01`); every service and person holds a distinct
+   identity (no service principals — per-service identities are UC users).
+2. Catalog authorization runs enabled end to end in phase 1. TLS remains an
+   upgrade path; tokens and client secrets live in git-ignored env files.
+3. Audit claim corrected: UC OSS has no audit-log facility. In the reference
+   phase, access auditing is limited to captured UC server logs riding the
+   telemetry stream (`REL-UC-TELEMETRY-01`); a full audit facility is the
+   upgrade path.
+4. `REL-AGENTS-IDP-01`: agents authenticate as a distinct read-only UC user.
+
+### Consequences
+
+- **Positive:** "privileges enforced on every request" is now true of the reference environment.
+- **Negative / Accepted costs:** no TLS and no audit facility in phase 1, stated honestly.
+- **Follow-ups:** Dex configuration; TLS spike.
+
+---
+
+## DEC-DP-015 — Per-table data-product contracts
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect second-pass review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR`
+
+### Context
+
+Tables bound by the semantic layer and consumed by agents had no per-table
+contract: owner, freshness/SLA, schema version and classification. Job SLAs
+(orchestrator) are not data-product SLAs.
+
+### Decision
+
+Every published table carries a data-product contract with four required
+fields: **owner**, **freshness SLA**, **schema version**, and **data
+classification**. Contracts live as declarative metadata alongside the Ossie
+models and are validated in CI by the Ossie Spec Validator (which already
+verifies bound tables). A table without a valid contract cannot be bound by
+the semantic layer.
+
+### Consequences
+
+- **Positive:** consumers (agents, BI, semantic layer) can trust table-level guarantees.
+- **Negative / Accepted costs:** contract authoring is mandatory per table.
+- **Follow-ups:** contract schema; freshness measurement.

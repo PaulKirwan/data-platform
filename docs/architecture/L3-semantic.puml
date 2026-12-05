@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=aba5bab6b225f7216bcf7514083efd6b95762dcb56236519edf96144e339d6a8 sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=dd09b111db67da15ec76ff9388b65f61c587d30f415b4fbd91225dec4cd0f59e sidecar-sha256=33bf47f369d1ae5004a6bfb470f34d7425f7806db2839efc0ffeecd73b2db3df schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -25,6 +25,8 @@ System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime (planned)", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENT-SEMANTIC-01] ðŸ”’ Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
@@ -32,6 +34,9 @@ Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-BI-SEMANTIC-01] ðŸ
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)", "Git")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)", "HTTPS / JSON")
 Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)", "File / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[REL-SEMANTIC-SEMANTIC-01] Read semantic model definitions (File)", "File")
+Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)", "JDBC / Spark Thrift")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, SYS_DATA_PLATFORM_CNT_UC, "[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[REL-SEMANTIC-VALIDATOR-01] Validate Ossie models in CI (File)", "File")
+Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR, SYS_DATA_PLATFORM_CNT_UC, "[REL-SEMANTIC-UC-02] Verify bound tables exist (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")

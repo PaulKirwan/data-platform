@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=bf3b4204d14d062488ea326330cb3b258327cafa5c400103e698e102d4bc2b57 sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=ecb689540f37aec3f6a059c22569ca59d38e09932143a0283285281d9a20662b sidecar-sha256=33bf47f369d1ae5004a6bfb470f34d7425f7806db2839efc0ffeecd73b2db3df schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Open Standards Data Platform — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -35,6 +35,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines (planned)</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SPARK sysBoundary
@@ -48,9 +49,13 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled jobs (Livy REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
   SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT -->|"[REL-SPARK-SPARK-02] Execute decoupled sessions on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY -->|"[REL-SPARK-SPARK-01] Submit submitted jobs to the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LAKEHOUSE-01] Read and write table data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH -->|"[REL-SPARK-SPARK-03] Execute JDBC queries on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
 ```
 

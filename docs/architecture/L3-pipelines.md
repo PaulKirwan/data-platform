@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=d9b0835b5ec1662d867706d61e38d7eb5ed5dfb5034e9672a625153b37e3a0c9 sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=d2f52098c99699a18b6b69fb0e7bde8b180230794f3f1f94498e166e4b221bb7 sidecar-sha256=33bf47f369d1ae5004a6bfb470f34d7425f7806db2839efc0ffeecd73b2db3df schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Open Standards Data Platform — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`
@@ -43,9 +43,12 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -.->|"[REL-PIPELINES-LAKEHOUSE-06] Compact, expire and clean up table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06] Read lambda and kappa outputs for comparison (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -->|"[REL-PIPELINES-UC-07] Commit maintenance metadata (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09] Read lambda and kappa outputs for comparison; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-KAFKA-04] Re-emit telemetry to isolated replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-LAKEHOUSE-05] Read observability tables for replay windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -->|"[REL-PIPELINES-UC-08] Resolve observability tables via catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -.->|"[REL-PIPELINES-LAKEHOUSE-07] Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -->|"[REL-PIPELINES-UC-05] Commit telemetry rollup tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-KAFKA-01] Consume event streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-LAKEHOUSE-01] Write Silver speed-view files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE

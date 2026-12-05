@@ -8,17 +8,20 @@ buildable.
 
 | Component | Provisional version | Notes / constraints |
 | :--- | :--- | :--- |
+| Apache Iceberg | 1.7.x runtime | the table format version must match the Spark 3.5 runtime and the UC catalog support matrix; pinned at spike |
+| Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
 | Apache Spark | 3.5.x | required by Livy 0.9.x pairing; runtime + Connect + Thrift Server |
 | Apache Livy | 0.9.0 | pairs with Spark 3.x; Spark 4 support only in master |
 | Unity Catalog OSS | 0.7.x | local setup uses PostgreSQL metastore; **credential vending against local MinIO has open upstream issue unitycatalog#844 — spike first** |
 | PostgreSQL | 16.x | UC catalog metastore; data on bind mount |
-| MinIO | latest RELEASE.yyyy-mm-dd tag | S3-compatible lakehouse storage |
+| MinIO | pin: exact `RELEASE.YYYY-MM-DDTHH-SS-SSZ` tag recorded at the spike | "latest" is a moving target — do not build against an unpinned tag |
 | Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
 | OpenTelemetry Collector | 0.1xx latest | redaction processor + persistent file buffer |
 | Grafana | 11.x | Infinity datasource plugin; webhook-to-Kafka alert bridge |
 | JupyterLab | 4.x | with Spark Connect client |
+| Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |
 
 ## Known integration risks (spike checklist)
