@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=52726a414bf513d43a8344700c945ab484ec9699f8346cd3ee9d14a8982e14f7 sidecar-sha256=3817d3e79a8e2f79ba986cbf1ba59a75fbf64377d852d911fca94bd0045c49a1 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=9a3358fa2a358032079ce613531f22fc17cd10211f6b8c881d4c97c2aa7f95e2 sidecar-sha256=d55c7e24ff0f9d2190213179113eb1599b0ab0f833302c6234a9972fea8d3e17 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -17,10 +17,16 @@ flowchart TD
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime (planned)</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness (planned)</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SPARK sysBoundary
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
   PER_ENG -->|"[REL-ENG-SPARK-02] Develop pipelines interactively (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
   PER_ENG -->|"[REL-ENG-SPARK-01] Submit batch Spark jobs (Livy REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

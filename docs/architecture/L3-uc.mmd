@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=8e361216f0a0afc145d6064585810c0c07a5f3ff6e1c3bbe3008f0bcd2c72d22 sidecar-sha256=3817d3e79a8e2f79ba986cbf1ba59a75fbf64377d852d911fca94bd0045c49a1 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=f513fd37bd349b3ba45312f560d383a3ced8f64f0b4adb5fdcaaca030fef72fc sidecar-sha256=d55c7e24ff0f9d2190213179113eb1599b0ab0f833302c6234a9972fea8d3e17 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -15,7 +15,10 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API (planned)</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness (planned)</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway (planned)</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse (planned)</b><br/><i>[Container: database; MinIO (S3-compatible), Apache Iceberg]</i>"]:::datastore
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines (planned)</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App (planned)</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
@@ -23,7 +26,10 @@ flowchart TD
   class SYS_DATA_PLATFORM_CNT_UC sysBoundary
   EXT_BI -->|"[REL-BI-UC-01] 🔒 Query governed tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01] Commit Bronze batch loads (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01] Harvest catalog metadata (UC APIs / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=c6db465917739df35d86cf57375d3d7bae5110671fbeae51e05925662a6b44b1 sidecar-sha256=3817d3e79a8e2f79ba986cbf1ba59a75fbf64377d852d911fca94bd0045c49a1 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=ba4a3fc5d99826ff0ecd291df8aaa982fb3b086b9e745e9efef4cfce29696743 sidecar-sha256=d55c7e24ff0f9d2190213179113eb1599b0ab0f833302c6234a9972fea8d3e17 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -13,18 +13,27 @@ flowchart TD
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]</code><br/><b>Kappa Pipeline (planned)</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY]</code><br/><b>Telemetry Replay Engine (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM]</code><br/><b>Lambda Speed Layer (planned)</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY]</code><br/><b>Telemetry Pipeline (planned)</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
   end
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming (planned)</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse (planned)</b><br/><i>[Container: database; MinIO (S3-compatible), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines (planned)</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_PIPELINES sysBoundary
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -.->|"[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -->|"[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-KAFKA-04] Re-emit telemetry to replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-LAKEHOUSE-05] Read observability tables for replay windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-KAFKA-01] Consume event streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-LAKEHOUSE-01] Write Bronze and Silver data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -->|"[REL-PIPELINES-UC-01] Commit streaming micro-batches (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-KAFKA-03] Consume telemetry streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-LAKEHOUSE-04] Write logs, metrics and traces files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -->|"[REL-PIPELINES-UC-04] Commit observability tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

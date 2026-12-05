@@ -9,15 +9,25 @@ system:
     Apache Iceberg tables over S3-compatible object storage, Unity Catalog OSS
     as the governed catalog exposing the Iceberg REST API, Apache Spark reached
     through both Livy (REST job submission) and Spark Connect (decoupled
-    gRPC sessions), an Apache Ossie semantic layer, and traditional
-    applications (batch, lambda and kappa streaming, event-driven
-    microservices, query serving, notebooks) built on top.
+    gRPC sessions), an Apache Ossie semantic layer, an ontology layer, and
+    traditional applications (batch, lambda and kappa streaming, event-driven
+    microservices, query serving, notebooks) built on top. The platform is
+    self-observing: OpenTelemetry telemetry is captured through the platform's
+    own event streaming into Iceberg observability tables, replayable through
+    the platform's own compute, and surfaced in Grafana. An agentic layer
+    interrogates the data and acts as a prototype monitoring system, connected
+    through the ontology to the semantic layer. All durable state lives on
+    bind-mounted host directories; every component runs with health checks and
+    replicas where the technology allows, and a chaos harness crashes parts of
+    the system to demonstrate recovery.
   owner: "data-platform-team"
   standards:
     - "Apache Iceberg table spec"
     - "Iceberg REST Catalog OpenAPI spec"
     - "Kafka wire protocol"
     - "Apache Ossie semantic spec (Open Semantic Interchange)"
+    - "OpenTelemetry OTLP spec"
+    - "Model Gateway OpenAI-compatible contract (local-ai-tools Workbench)"
 
   render_targets:
     - format: "mermaid"
@@ -42,11 +52,19 @@ system:
       output: "docs/architecture/L3-semantic.mmd"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+    - format: "mermaid"
+      output: "docs/architecture/L3-telemetry.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TELEMETRY"
+    - format: "mermaid"
+      output: "docs/architecture/L3-agents.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       name: "Iceberg Lakehouse"
-      description: "S3-compatible object store holding Apache Iceberg table data and metadata files."
+      description: "S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery."
       type: "database"
       tech_stack: ["MinIO (S3-compatible)", "Apache Iceberg"]
       owner: "data-platform-team"
@@ -54,7 +72,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-KAFKA
       name: "Event Streaming"
-      description: "Apache Kafka event bus carrying raw and processed domain events."
+      description: "Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts."
       type: "queue"
       tech_stack: ["Apache Kafka"]
       owner: "data-platform-team"
@@ -75,7 +93,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-UC
       name: "Unity Catalog"
-      description: "OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse."
+      description: "OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists on a bind-mounted host directory (data/uc/)."
       type: "service"
       tech_stack: ["Unity Catalog OSS"]
       owner: "data-platform-team"
@@ -123,7 +141,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-INGEST
       name: "Ingestion Gateway"
-      description: "Receives domain events and files from upstream systems and publishes them to Kafka."
+      description: "Receives domain events and files from upstream systems, seeds the platform from public open data, and publishes to Kafka."
       type: "gateway"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -133,6 +151,12 @@ system:
           name: "Event Producer"
           description: "Validates payloads against registered schemas and produces raw events to Kafka."
           type: "service"
+          tech_stack: ["Python", "Kafka Client"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+          name: "TLC Public Data Loader"
+          description: "Downloads NYC TLC trip datasets, batch-loads Bronze Iceberg tables, and streams replayed historical trips as a simulated live feed."
+          type: "job"
           tech_stack: ["Python", "Kafka Client"]
           status: planned
 
@@ -162,6 +186,18 @@ system:
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
+          name: "Telemetry Pipeline"
+          description: "Structured Streaming job consuming the platform's own telemetry envelopes and committing logs, metrics and traces into Iceberg observability tables."
+          type: "job"
+          tech_stack: ["Apache Spark Structured Streaming"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
+          name: "Telemetry Replay Engine"
+          description: "Reads observability tables for a chosen time window and re-emits the telemetry to replay topics, enabling deterministic reprocessing and time-travel debugging with platform-native components."
+          type: "job"
+          tech_stack: ["Apache Spark"]
+          status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-SERVING
       name: "Query Serving App"
@@ -173,7 +209,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
-          description: "Resolves governed tables through the catalog and serves queries over REST."
+          description: "Resolves governed tables through the catalog and serves both curated data products and observability queries (live and replayed telemetry) over REST for apps and Grafana."
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
           status: planned
@@ -229,6 +265,99 @@ system:
           tech_stack: ["JupyterLab"]
           status: planned
 
+    - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      name: "Telemetry Collection"
+      description: "OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data."
+      type: "gateway"
+      tech_stack: ["OpenTelemetry Collector"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
+          name: "OpenTelemetry Collector"
+          description: "Receives OTLP telemetry from all instrumented containers, batch-processes and exports envelopes to Kafka."
+          type: "gateway"
+          tech_stack: ["OpenTelemetry Collector", "OTLP/gRPC"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-GRAFANA
+      name: "Grafana Dashboards"
+      description: "Visualization and alerting surface for live system interaction and replayed telemetry views, fed by the platform's own query serving app."
+      type: "ui"
+      tech_stack: ["Grafana"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+          name: "Grafana Server"
+          description: "Dashboards over the Curated Data API for realtime interaction views, and alerting that publishes alert events back to the event bus."
+          type: "service"
+          tech_stack: ["Grafana"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-AGENTS
+      name: "Agent Runtime"
+      description: "Agentic layer that interrogates the platform's data and acts as a prototype monitoring system. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction, which fronts local llama.cpp servers and remote OpenAI-compatible providers behind one OpenAI-compatible contract."
+      type: "service"
+      tech_stack: ["Python", "Model Gateway Client"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
+          name: "Model Gateway Client"
+          description: "Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here."
+          type: "library"
+          tech_stack: ["Model Gateway OpenAPI contract"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
+          name: "Data Interrogation Tools"
+          description: "Agent tool surface: run Spark SQL over governed tables, resolve entities and lineage through the ontology, fetch metric definitions from the semantic layer."
+          type: "module"
+          tech_stack: ["Spark Connect Client"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
+          name: "Monitoring Agents"
+          description: "Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the event bus."
+          type: "service"
+          tech_stack: ["Python", "Kafka Client"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
+      name: "Semantic Ontology Layer"
+      description: "Machine-readable ontology connecting agents to the platform: entities (datasets, tables, pipelines, metrics, agents) and relations (lineage, ownership, dependency), harvested from the catalog, the Ossie models and this architecture sidecar itself."
+      type: "service"
+      tech_stack: ["Python"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
+          name: "Ontology Graph Store"
+          description: "Stores and serves ontology entities and relations for agent resolution queries."
+          type: "module"
+          tech_stack: ["Python"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
+          name: "Ontology Builder"
+          description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations, and publishes the ontology graph."
+          type: "job"
+          tech_stack: ["Python"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-CHAOS
+      name: "Chaos Harness"
+      description: "Reliability drill tooling: crashes and restarts platform components on demand or schedule and verifies recovery, exercising the health checks and replicas that give every component its high-availability story."
+      type: "service"
+      tech_stack: ["Docker Compose", "Python"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+          name: "Component Roller"
+          description: "Kills and restarts containers (Kafka brokers, catalog, Spark, storage, apps) and records recovery evidence."
+          type: "job"
+          tech_stack: ["Docker Compose CLI"]
+          status: planned
+
   externals:
     - id: EXT-UPSTREAM
       name: "Upstream Data Sources"
@@ -247,6 +376,19 @@ system:
       description: "External LLM applications fetching AI-ready semantic context from the Ossie layer."
       type: "external_system"
       owner: "external"
+
+    - id: EXT-TLC
+      name: "NYC TLC Open Data"
+      description: "New York City Taxi and Limousine Commission public trip datasets: the platform's common data domain, providing years of batch history and a replayable live-trip feed."
+      type: "external_system"
+      owner: "NYC Open Data"
+
+    - id: EXT-MODELGW
+      name: "Workbench Model Gateway"
+      description: "OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases."
+      type: "external_system"
+      owner: "local-ai-tools / team-workbench"
+      sla: "best effort (local workstation)"
 
   persons:
     - id: PER-ENG
@@ -476,5 +618,272 @@ system:
       target: SYS-DATA-PLATFORM.CNT-EVENTAPPS
       label: "Build and deploy event-driven services"
       protocol: "CI/CD"
+      sync: true
+      status: planned
+
+    # --- test data domain (NYC TLC open data) ---
+    - id: REL-TLC-INGEST-01
+      source: EXT-TLC
+      target: SYS-DATA-PLATFORM.CNT-INGEST
+      label: "Provide public trip datasets"
+      protocol: "HTTPS / Parquet"
+      sync: false
+      data_classification: "public: open data"
+      resilience: "Retry with exponential backoff; checksum-verify datasets"
+      status: planned
+
+    - id: REL-INGEST-KAFKA-02
+      source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Stream simulated live trips"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "public: open data replayed"
+      status: planned
+
+    - id: REL-INGEST-UC-01
+      source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Commit Bronze batch loads"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "public: open data"
+      status: planned
+
+    - id: REL-INGEST-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Write Bronze trip files"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "public: open data"
+      status: planned
+
+    # --- observability capture (platform dogfoods its own streaming) ---
+    - id: REL-INGEST-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-INGEST
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-PIPELINES-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-SERVING-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-SERVING
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-EVENTAPPS-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-EVENTAPPS
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-AGENTS-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-SPARK-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-SPARK
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-TELEMETRY-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Export telemetry envelopes"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: telemetry"
+      resilience: "Collector queue buffers on broker outage; drop-oldest under backpressure"
+      status: planned
+
+    # --- telemetry landing and replay ---
+    - id: REL-PIPELINES-KAFKA-03
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Consume telemetry streams"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-PIPELINES-UC-04
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Commit observability tables"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-PIPELINES-LAKEHOUSE-04
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Write logs, metrics and traces files"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-PIPELINES-LAKEHOUSE-05
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read observability tables for replay windows"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-PIPELINES-KAFKA-04
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Re-emit telemetry to replay topics"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    # --- visualization ---
+    - id: REL-GRAFANA-SERVING-01
+      source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+      label: "Query live and replayed telemetry"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-GRAFANA-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Publish alert events"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: alerts"
+      status: planned
+
+    # --- agentic layer ---
+    - id: REL-AGENTS-SPARK-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
+      label: "Interrogate tables via Spark SQL"
+      protocol: "Spark Connect / gRPC"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-AGENTS-SEMANTIC-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      label: "Fetch metric definitions"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "public: semantic definitions"
+      status: planned
+
+    - id: REL-AGENTS-ONTOLOGY-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
+      target: SYS-DATA-PLATFORM.CNT-ONTOLOGY
+      label: "Resolve entities and lineage"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "internal: ontology metadata"
+      status: planned
+
+    - id: REL-AGENTS-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Watch telemetry, publish findings and alerts"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: alerts"
+      status: planned
+
+    - id: REL-AGENTS-MODELGW-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
+      target: EXT-MODELGW
+      label: "Generate completions via OpenAI-compatible gateway"
+      protocol: "HTTPS / OpenAI-compatible JSON"
+      sync: true
+      data_classification: "internal: prompts and telemetry"
+      resilience: "Lease-aware busy handling and per-model fallback; contract-version check at startup"
+      status: planned
+
+    # --- ontology harvesting ---
+    - id: REL-ONTOLOGY-UC-01
+      source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Harvest catalog metadata"
+      protocol: "UC APIs / HTTPS"
+      sync: true
+      data_classification: "internal: ontology metadata"
+      status: planned
+
+    - id: REL-ONTOLOGY-SEMANTIC-01
+      source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      label: "Ingest Ossie semantic models"
+      protocol: "File / HTTPS"
+      sync: true
+      data_classification: "public: semantic definitions"
+      status: planned
+
+    # --- chaos drills ---
+    - id: REL-CHAOS-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Crash and restart for recovery drills"
+      protocol: "Docker Compose API"
+      sync: true
+      status: planned
+
+    - id: REL-CHAOS-UC-01
+      source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Crash and restart for recovery drills"
+      protocol: "Docker Compose API"
+      sync: true
+      status: planned
+
+    - id: REL-CHAOS-SPARK-01
+      source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      target: SYS-DATA-PLATFORM.CNT-SPARK
+      label: "Crash and restart for recovery drills"
+      protocol: "Docker Compose API"
+      sync: true
+      status: planned
+
+    - id: REL-CHAOS-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Crash and restart for recovery drills"
+      protocol: "Docker Compose API"
       sync: true
       status: planned

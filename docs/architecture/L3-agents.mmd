@@ -1,0 +1,32 @@
+%% d4-generated: model-sha256=c1cb27394fb75531a15060e12b2b74558a94a8f63a055b862f9840af00587f0b sidecar-sha256=d55c7e24ff0f9d2190213179113eb1599b0ab0f833302c6234a9972fea8d3e17 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  subgraph SYS_DATA_PLATFORM_CNT_AGENTS["[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime"]
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools (planned)</b><br/><i>[Component: module; Spark Connect Client]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]</code><br/><b>Model Gateway Client (planned)</b><br/><i>[Component: library; Model Gateway OpenAPI contract]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents (planned)</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
+  end
+  EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime (planned)</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming (planned)</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_AGENTS sysBoundary
+  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-ONTOLOGY-01] Resolve entities and lineage (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR -.->|"[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA

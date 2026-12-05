@@ -13,6 +13,8 @@ Diagrams in this directory are compiled views; never edit them by hand.
 | L3 | Data Pipelines | [`L3-pipelines.mmd`](L3-pipelines.mmd) |
 | L3 | Unity Catalog | [`L3-uc.mmd`](L3-uc.mmd) |
 | L3 | Semantic Layer | [`L3-semantic.mmd`](L3-semantic.mmd) |
+| L3 | Telemetry Collection | [`L3-telemetry.mmd`](L3-telemetry.mmd) |
+| L3 | Agent Runtime | [`L3-agents.mmd`](L3-agents.mmd) |
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 [`../planning/tickets.md`](../planning/tickets.md).
@@ -26,6 +28,8 @@ python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --le
 python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-PIPELINES --out docs/architecture/L3-pipelines.mmd
 python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-UC --out docs/architecture/L3-uc.mmd
 python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-SEMANTIC --out docs/architecture/L3-semantic.mmd
+python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-TELEMETRY --out docs/architecture/L3-telemetry.mmd
+python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-DATA-PLATFORM.CNT-AGENTS --out docs/architecture/L3-agents.mmd
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 ```
 
