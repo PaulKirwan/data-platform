@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ecb689540f37aec3f6a059c22569ca59d38e09932143a0283285281d9a20662b sidecar-sha256=b7994f508f5a5769cab7ea1d7cd947ec2fda8173c97dede3e527e0ae6905a9ff schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=d8eda6bde298991255caca46013aeb03993b20f0d25bd75d8fa276ea8611c209 sidecar-sha256=8f27a1e8d5c6c095a61a18fb7494f34d986df0b99871fa2548bd96e6b40b33cb schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -42,7 +42,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime (planned)</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness (planned)</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming (planned)</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
-  SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse (planned)</b><br/><i>[Container: database; MinIO (S3-compatible), Apache Iceberg]</i>"]:::datastore
+  SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse (planned)</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines (planned)</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
@@ -80,7 +80,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; MinIO (S3-compatible), Apache Iceberg | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | planned | — |

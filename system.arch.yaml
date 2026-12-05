@@ -193,7 +193,7 @@ system:
       name: "Iceberg Lakehouse"
       description: "S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills."
       type: "database"
-      tech_stack: ["MinIO (S3-compatible)", "Apache Iceberg"]
+      tech_stack: ["pgsty/silo (MinIO fork, S3 API)", "Apache Iceberg"]
       owner: "data-platform-team"
       status: planned
 

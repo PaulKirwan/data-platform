@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=e66a9251b762131f5743214c49e2c1e8784bcf27a859caeb0f77ca9ca8399184 sidecar-sha256=b7994f508f5a5769cab7ea1d7cd947ec2fda8173c97dede3e527e0ae6905a9ff schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=e66a9251b762131f5743214c49e2c1e8784bcf27a859caeb0f77ca9ca8399184 sidecar-sha256=8f27a1e8d5c6c095a61a18fb7494f34d986df0b99871fa2548bd96e6b40b33cb schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-AGENTS`

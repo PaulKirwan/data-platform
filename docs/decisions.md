@@ -565,3 +565,42 @@ the semantic layer.
 - **Positive:** consumers (agents, BI, semantic layer) can trust table-level guarantees.
 - **Negative / Accepted costs:** contract authoring is mandatory per table.
 - **Follow-ups:** contract schema; freshness measurement.
+
+---
+
+## DEC-DP-016 — Lakehouse object store runs the Silo MinIO fork
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (spike finding)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-LAKEHOUSE`
+
+### Context
+
+MinIO archived its community edition during 2026 (source-only from late
+2025, repository archived April 2026) and removed `minio/minio` and
+`minio/mc` from Docker Hub in September 2026; quay.io now refuses anonymous
+pulls and `dl.min.io` returns 410 for binaries. The first build spike hit
+this immediately: the documented image does not pull on any fresh machine.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | `pgsty/silo` (community MinIO fork) | per-version tags, anonymous pulls, same S3 API/env/`mc`/healthcheck/on-disk format; zero code change | depends on a small third-party fork; AGPL lineage |
+| 2 | `rustfs/rustfs` | Apache-2.0 own codebase | different project; client tooling absent |
+| 3 | Chainguard `cgr.dev/chainguard/minio` | maintained | `latest`-only, non-root user needs chown, digest changes |
+| 4 | Build MinIO from source at pinned tag | fully controlled | build maintenance burden |
+
+### Decision
+
+Run `pgsty/silo:RELEASE.2026-10-26T00-00-00Z` as the S3-compatible object
+store for the lakehouse, pinned. Sidecar `tech_stack` updated to
+"pgsty/silo (MinIO fork, S3 API)" so the model names the actual product.
+If Silo becomes unmaintained, RustFS is the fallback candidate.
+
+### Consequences
+
+- **Positive:** the spike (and every fresh machine) can pull the stack; S3 contract unchanged.
+- **Negative / Accepted costs:** fork dependency for the most durable component.
+- **Follow-ups:** re-evaluate if the upstream project ships again; record digest at spike completion.

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=22ee84171473f68c8cecbfea6fe6dede784c3139f278567a8c4d9d19d52077d2 sidecar-sha256=b7994f508f5a5769cab7ea1d7cd947ec2fda8173c97dede3e527e0ae6905a9ff schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=b8b3bac0b6ebf03a4db33934a29078ec58baa95187d43f3312e610d31a27e905 sidecar-sha256=8f27a1e8d5c6c095a61a18fb7494f34d986df0b99871fa2548bd96e6b40b33cb schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -24,7 +24,7 @@ Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Ru
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness (planned)", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway (planned)", "gateway; Python, FastAPI", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; MinIO (S3-compatible), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines (planned)", "service; Apache Spark, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer (planned)", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")

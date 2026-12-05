@@ -15,8 +15,8 @@ buildable.
 | Apache Spark | 3.5.x | required by Livy 0.9.x pairing; runtime + Connect + Thrift Server |
 | Apache Livy | 0.9.0 | pairs with Spark 3.x; Spark 4 support only in master |
 | Unity Catalog OSS | 0.7.x | local setup uses PostgreSQL metastore; **credential vending against local MinIO has open upstream issue unitycatalog#844 — spike first** |
-| PostgreSQL | 16.x | UC catalog metastore; data on bind mount |
-| MinIO | pin: exact `RELEASE.YYYY-MM-DDTHH-SS-SSZ` tag recorded at the spike | "latest" is a moving target — do not build against an unpinned tag |
+| PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
+| MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
 | Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.x | Infinity datasource plugin; webhook-to-Kafka alert bridge |
