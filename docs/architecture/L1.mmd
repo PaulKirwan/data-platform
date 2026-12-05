@@ -1,0 +1,30 @@
+%% d4-generated: model-sha256=2da0cb3f5a7898d5a0da09998543e0a8240d5800cac6d23fd6bf2107199842a3 sidecar-sha256=3817d3e79a8e2f79ba986cbf1ba59a75fbf64377d852d911fca94bd0045c49a1 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]:::sysBoundary
+  EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
+  EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  EXT_UPSTREAM["<code>[EXT-UPSTREAM]</code><br/><b>Upstream Data Sources</b><br/><i>[External System]</i>"]:::external
+  PER_ANALYST_2["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ANALYST_2["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ENG_2["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ENG_2["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_BI -->|"[REL-BI-SEMANTIC-01, REL-BI-UC-01] 🔒 Fetch Ossie semantic models; Query governed tables (HTTPS / JSON; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_UPSTREAM -.->|"[REL-UPSTREAM-INGEST-01] 🔒 Send domain events and files (HTTPS / JSON)"| SYS_DATA_PLATFORM
+  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  PER_ANALYST_2 -->|"[REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)"| SYS_DATA_PLATFORM
+  PER_ENG_2 -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM

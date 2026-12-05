@@ -1,0 +1,20 @@
+# D4 Sidecar Schema Changelog
+
+The sidecar schema is versioned independently of the specification via
+`schema_version` in each sidecar (`MAJOR.MINOR`, spec §2.10).
+
+## Policy
+
+- **`1.0` is frozen for the v1.0 release.** Any incompatible model change
+  (removing/renaming fields, changing enum values or ID grammar) bumps the
+  schema MAJOR and MUST ship a migration note in this directory
+  (`schema/migrations/<version>.md`).
+- A **major mismatch** MUST fail validation in the compiler and linter
+  (`schema_version` `2.x` vs `1.x`).
+- A **minor mismatch** SHOULD produce a warning and continue.
+
+## Versions
+
+| Version | Status | Notes |
+| :--- | :--- | :--- |
+| 1.0 | frozen (v1.0.0, 2026-12-05) | Initial schema: SYS/CNT/CMP/EXT/PER/REL entities, lifecycle status on CNT/CMP/REL only, `type` enums per §2.5, conditional `focus` rules for `zoom_level`, render-target formats `mermaid`/`drawio`/`plantuml` (Structurizr not accepted) |

@@ -1,0 +1,26 @@
+%% d4-generated: model-sha256=b9cc46468d5f42310e41df893df28740bdd8b076d96748704b632f8655070a84 sidecar-sha256=3817d3e79a8e2f79ba986cbf1ba59a75fbf64377d852d911fca94bd0045c49a1 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  subgraph SYS_DATA_PLATFORM_CNT_SEMANTIC["[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer"]
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models (planned)</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]</code><br/><b>Ossie Spec Validator (planned)</b><br/><i>[Component: job; Apache Ossie (YAML spec)]</i>"]:::component
+  end
+  EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
+  EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
+  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS -->|"[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC

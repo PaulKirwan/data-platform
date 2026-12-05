@@ -1,0 +1,480 @@
+schema_version: "1.0"
+
+system:
+  id: SYS-DATA-PLATFORM
+  name: "Open Standards Data Platform"
+  description: >-
+    Reference implementation of a modern data platform built entirely on open
+    source projects and open standards: Apache Kafka for event streaming,
+    Apache Iceberg tables over S3-compatible object storage, Unity Catalog OSS
+    as the governed catalog exposing the Iceberg REST API, Apache Spark reached
+    through both Livy (REST job submission) and Spark Connect (decoupled
+    gRPC sessions), an Apache Ossie semantic layer, and traditional
+    applications (batch, lambda and kappa streaming, event-driven
+    microservices, query serving, notebooks) built on top.
+  owner: "data-platform-team"
+  standards:
+    - "Apache Iceberg table spec"
+    - "Iceberg REST Catalog OpenAPI spec"
+    - "Kafka wire protocol"
+    - "Apache Ossie semantic spec (Open Semantic Interchange)"
+
+  render_targets:
+    - format: "mermaid"
+      output: "docs/architecture/L1.mmd"
+      zoom_level: 1
+    - format: "mermaid"
+      output: "docs/architecture/L2.mmd"
+      zoom_level: 2
+    - format: "mermaid"
+      output: "docs/architecture/L3-spark.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SPARK"
+    - format: "mermaid"
+      output: "docs/architecture/L3-pipelines.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PIPELINES"
+    - format: "mermaid"
+      output: "docs/architecture/L3-uc.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-UC"
+    - format: "mermaid"
+      output: "docs/architecture/L3-semantic.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SEMANTIC"
+
+  containers:
+    - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      name: "Iceberg Lakehouse"
+      description: "S3-compatible object store holding Apache Iceberg table data and metadata files."
+      type: "database"
+      tech_stack: ["MinIO (S3-compatible)", "Apache Iceberg"]
+      owner: "data-platform-team"
+      status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-KAFKA
+      name: "Event Streaming"
+      description: "Apache Kafka event bus carrying raw and processed domain events."
+      type: "queue"
+      tech_stack: ["Apache Kafka"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
+          name: "Kafka Brokers"
+          description: "Broker cluster storing and serving event streams."
+          type: "service"
+          tech_stack: ["Apache Kafka"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
+          name: "Schema Registry"
+          description: "Central registry for event schemas with compatibility checks."
+          type: "module"
+          tech_stack: ["Schema Registry"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-UC
+      name: "Unity Catalog"
+      description: "OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse."
+      type: "service"
+      tech_stack: ["Unity Catalog OSS"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+          name: "Iceberg REST Catalog API"
+          description: "Serves the Iceberg REST Catalog spec: namespace/table lifecycle, loads, commits, credential vending."
+          type: "gateway"
+          tech_stack: ["Iceberg REST Catalog OpenAPI"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ
+          name: "Governance and ACLs"
+          description: "Catalog-level identity, privileges, and audit for all table access."
+          type: "module"
+          tech_stack: ["Unity Catalog OSS"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-SPARK
+      name: "Spark Compute"
+      description: "Apache Spark runtime exposing every open access path: cluster runtime, Livy REST job server, Spark Connect server."
+      type: "service"
+      tech_stack: ["Apache Spark"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
+          name: "Spark Runtime"
+          description: "Spark cluster runtime executing submitted workloads."
+          type: "module"
+          tech_stack: ["Apache Spark"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
+          name: "Livy Server"
+          description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS."
+          type: "service"
+          tech_stack: ["Apache Livy"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
+          name: "Spark Connect Server"
+          description: "Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs."
+          type: "service"
+          tech_stack: ["Spark Connect (gRPC)"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-INGEST
+      name: "Ingestion Gateway"
+      description: "Receives domain events and files from upstream systems and publishes them to Kafka."
+      type: "gateway"
+      tech_stack: ["Python", "FastAPI"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
+          name: "Event Producer"
+          description: "Validates payloads against registered schemas and produces raw events to Kafka."
+          type: "service"
+          tech_stack: ["Python", "Kafka Client"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-PIPELINES
+      name: "Data Pipelines"
+      description: "Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa."
+      type: "service"
+      tech_stack: ["Apache Spark", "Python"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
+          name: "Lambda Batch Layer"
+          description: "Scheduled Spark batch jobs reading Bronze tables and building Silver/Gold layers; the lambda architecture authoritative view."
+          type: "job"
+          tech_stack: ["Apache Spark"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
+          name: "Lambda Speed Layer"
+          description: "Spark Structured Streaming jobs consuming Kafka and continuously merging into Iceberg tables."
+          type: "job"
+          tech_stack: ["Apache Spark Structured Streaming"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
+          name: "Kappa Pipeline"
+          description: "Streaming-only pipeline serving all views from the event log, for comparison with lambda."
+          type: "job"
+          tech_stack: ["Apache Spark Structured Streaming"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-SERVING
+      name: "Query Serving App"
+      description: "Traditional application exposing curated data products over REST to end users."
+      type: "service"
+      tech_stack: ["Python", "FastAPI"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+          name: "Curated Data API"
+          description: "Resolves governed tables through the catalog and serves queries over REST."
+          type: "service"
+          tech_stack: ["Python", "Iceberg REST Client"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-SEMANTIC
+      name: "Semantic Layer"
+      description: "Apache Ossie semantic models providing one governed definition of metrics and dimensions for BI tools and AI agents."
+      type: "service"
+      tech_stack: ["Apache Ossie (YAML spec)"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+          name: "Ossie Semantic Models"
+          description: "Declarative Ossie YAML datasets, metrics, dimensions and relationships bound to governed tables."
+          type: "module"
+          tech_stack: ["Apache Ossie (YAML spec)"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
+          name: "Ossie Spec Validator"
+          description: "CI job validating Ossie YAML against the Ossie spec and checking bound tables exist."
+          type: "job"
+          tech_stack: ["Apache Ossie (YAML spec)"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS
+      name: "Event-Driven Applications"
+      description: "Traditional microservices triggered by messages on the event bus and publishing their own processed events."
+      type: "service"
+      tech_stack: ["Python", "Kafka Client"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
+          name: "Event Consumer Services"
+          description: "Message-triggered microservices reacting to domain events."
+          type: "service"
+          tech_stack: ["Python", "Kafka Client"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
+      name: "Notebook Analytics"
+      description: "Interactive analytics workspace driving Spark through Spark Connect."
+      type: "ui"
+      tech_stack: ["JupyterLab", "Spark Connect Client"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
+          name: "Jupyter Workspace"
+          description: "JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted."
+          type: "service"
+          tech_stack: ["JupyterLab"]
+          status: planned
+
+  externals:
+    - id: EXT-UPSTREAM
+      name: "Upstream Data Sources"
+      description: "External systems and SaaS products producing the platform's raw domain events and files."
+      type: "external_system"
+      owner: "external"
+
+    - id: EXT-BI
+      name: "BI and Analytics Tools"
+      description: "External BI platforms consuming Ossie semantic models and querying governed tables."
+      type: "external_saas"
+      owner: "external"
+
+    - id: EXT-AGENT
+      name: "AI Agents"
+      description: "External LLM applications fetching AI-ready semantic context from the Ossie layer."
+      type: "external_system"
+      owner: "external"
+
+  persons:
+    - id: PER-ENG
+      name: "Data Engineer"
+      description: "Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect."
+      type: "internal_person"
+
+    - id: PER-ANALYST
+      name: "Data Analyst"
+      description: "Explores curated data in notebooks and consumes data products."
+      type: "internal_person"
+
+    - id: PER-DEV
+      name: "Application Developer"
+      description: "Builds traditional applications on the platform: event-driven services and query serving."
+      type: "internal_person"
+
+  relationships:
+    - id: REL-UPSTREAM-INGEST-01
+      source: EXT-UPSTREAM
+      target: SYS-DATA-PLATFORM.CNT-INGEST
+      label: "Send domain events and files"
+      protocol: "HTTPS / JSON"
+      sync: false
+      data_classification: "internal: raw customer events"
+      resilience: "Retry with exponential backoff; drop to dead-letter on repeated failure"
+      status: planned
+
+    - id: REL-INGEST-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Publish raw events"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: raw customer events"
+      status: planned
+
+    - id: REL-PIPELINES-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Consume event streams"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: raw customer events"
+      status: planned
+
+    - id: REL-PIPELINES-UC-01
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Commit streaming micro-batches"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-PIPELINES-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Write Bronze and Silver data files"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-PIPELINES-UC-02
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Commit batch table updates"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-PIPELINES-LAKEHOUSE-02
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read Bronze, write Silver and Gold files"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-PIPELINES-KAFKA-02
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Consume event streams (Kappa)"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: raw customer events"
+      status: planned
+
+    - id: REL-PIPELINES-UC-03
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Commit streaming-only table updates"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-PIPELINES-LAKEHOUSE-03
+      source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Write streaming-served table files"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-ENG-SPARK-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
+      label: "Submit batch Spark jobs"
+      protocol: "Livy REST / HTTPS"
+      sync: true
+      status: planned
+
+    - id: REL-ENG-SPARK-02
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
+      label: "Develop pipelines interactively"
+      protocol: "Spark Connect / gRPC"
+      sync: true
+      status: planned
+
+    - id: REL-ANALYST-SPARK-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
+      label: "Run ad-hoc SQL and analysis"
+      protocol: "Spark Connect / gRPC"
+      sync: true
+      status: planned
+
+    - id: REL-NOTEBOOKS-SPARK-01
+      source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
+      label: "Execute Spark sessions from notebooks"
+      protocol: "Spark Connect / gRPC"
+      sync: true
+      status: planned
+
+    - id: REL-ANALYST-SERVING-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-SERVING
+      label: "Consume curated data products"
+      protocol: "HTTPS / JSON"
+      sync: true
+      status: planned
+
+    - id: REL-SERVING-UC-01
+      source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Resolve and query governed tables"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-SERVING-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read table files with vended credentials"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-SEMANTIC-UC-01
+      source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Bind metrics to governed tables"
+      protocol: "Iceberg REST / UC APIs"
+      sync: true
+      data_classification: "public: semantic definitions"
+      status: planned
+
+    - id: REL-BI-SEMANTIC-01
+      source: EXT-BI
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      label: "Fetch Ossie semantic models"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "public: semantic definitions"
+      resilience: "Retry with exponential backoff; cached model fallback"
+      status: planned
+
+    - id: REL-AGENT-SEMANTIC-01
+      source: EXT-AGENT
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      label: "Fetch AI-ready semantic context"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "public: semantic definitions"
+      resilience: "Retry with exponential backoff; cached model fallback"
+      status: planned
+
+    - id: REL-BI-UC-01
+      source: EXT-BI
+      target: SYS-DATA-PLATFORM.CNT-UC
+      label: "Query governed tables"
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Retry with exponential backoff; read from last committed snapshot"
+      status: planned
+
+    - id: REL-EVENTAPPS-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
+      target: SYS-DATA-PLATFORM.CNT-KAFKA
+      label: "Consume events and publish processed results"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-UC-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-UC
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Manage metadata and vend storage credentials"
+      protocol: "S3 API"
+      sync: true
+      data_classification: "internal: table metadata"
+      status: planned
+
+    - id: REL-DEV-EVENTAPPS-01
+      source: PER-DEV
+      target: SYS-DATA-PLATFORM.CNT-EVENTAPPS
+      label: "Build and deploy event-driven services"
+      protocol: "CI/CD"
+      sync: true
+      status: planned

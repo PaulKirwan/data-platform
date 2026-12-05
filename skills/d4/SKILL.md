@@ -1,0 +1,142 @@
+---
+name: D4 Documentation
+description: Use when designing, documenting, or scaffolding a software system with D4; create or update .arch.yaml sidecars, compile diagrams and tickets, add traceability annotations, and run the linter.
+---
+
+# D4 Documentation Skill
+
+Use D4 whenever the user asks to design a system, document its architecture,
+create architecture diagrams, generate an implementation work breakdown, or keep
+diagrams/code/tickets in sync.
+
+D4 is documentation-as-code: the `.arch.yaml` sidecar is the source of truth;
+diagrams and tickets are deterministic compiled views. Never hand-edit generated
+artifacts.
+
+## Read first
+
+- [Quick reference](references/quick-reference.md)
+- [Minimal example](references/minimal-example.md)
+- [D4 specification](https://github.com/PaulKirwan/d4-docs/blob/main/docs/specification.md)
+- [Compiler contract](https://github.com/PaulKirwan/d4-docs/blob/main/docs/compiler.md)
+- [Linter contract](https://github.com/PaulKirwan/d4-docs/blob/main/docs/linter.md)
+- [Workflow templates](https://github.com/PaulKirwan/d4-docs/tree/main/templates/documents)
+
+If the project already has D4 docs, read its `system.arch.yaml` and
+`docs/architecture/` before proposing changes.
+
+## Workflow
+
+### 1. Inventory the system
+
+Identify:
+
+- the system boundary and name (`SYS-*`);
+- containers/deployable units (`SYS-*.CNT-*`);
+- components inside containers (`SYS-*.CNT-*.CMP-*`);
+- external systems (`EXT-*`);
+- people/actors (`PER-*`);
+- directed relationships (`REL-<SRC>-<TGT>-<NN>`).
+
+For a new project, start from `system.arch.yaml` scaffolded by
+`tools/d4_init.py` or copy `templates/documents/sidecar-starter-template.yaml`.
+
+### 2. Write or update the sidecar
+
+Required rules:
+
+- Use the ID taxonomy and dot-notation from the spec.
+- Component relationship abbreviations use the **containing container** name.
+- Containers/components/relationships carry `planned`, `active`, or
+  `deprecated`; `active` is the default.
+- `planned` and `deprecated` are exempt from code annotations.
+- Declare a `type` on every container/component/external/person.
+- Declare render targets; `focus` is required only for level 3.
+- v1.0 supports `mermaid`, `drawio`, and `plantuml`; Structurizr is not
+  supported.
+
+Validate the model before compiling.
+
+### 3. Compile diagrams
+
+From the project root:
+
+```bash
+python3 tools/d4_compile.py render \
+  --arch system.arch.yaml \
+  --target mermaid --level 2 \
+  --out docs/architecture/architecture-L2.mmd
+```
+
+Repeat for the required targets/levels. Each artifact must carry the provenance
+header with `model-sha256`; never edit it by hand.
+
+### 4. Generate the work breakdown
+
+```bash
+python3 tools/d4_compile.py tickets \
+  --arch system.arch.yaml \
+  --out docs/planning/tickets.md
+```
+
+Use the generated Epic/Story/Integration Task list to create real tickets, then
+write ticket IDs back into `plan_refs` in the sidecar.
+
+### 5. Add traceability annotations
+
+Code:
+
+```text
+@arch-id: SYS-NAME.CNT-NAME.CMP-NAME
+@arch-rel: REL-API-STRIPE-01
+```
+
+IaC:
+
+```hcl
+tags = { ArchID = "SYS-NAME.CNT-NAME" }
+```
+
+Tests:
+
+```text
+Test_REL_<SRC>_<TGT>_<NN>_<Behaviour>
+```
+
+Only `active` entities require annotations.
+
+### 6. Run the linter
+
+```bash
+python3 d4_linter.py \
+  --arch system.arch.yaml \
+  --src src \
+  --tests tests \
+  --iac iac
+```
+
+Fix diagnostics before declaring the work done:
+
+- `D4-L011`/`L012` — missing code/test annotation.
+- `D4-L013`/`L014` — ghost annotation not in the sidecar.
+- `D4-L021` — stale artifact; recompile.
+- `D4-L001` — duplicate ID across sidecars.
+- `D4-E005`/`L006` — level/focus mismatch.
+- `D4-L030` — cross-boundary change needs security review.
+
+### 7. Record the documentation
+
+For non-trivial work, update:
+
+- the spec/plan/tasks/evidence using `templates/documents/`;
+- the architecture README with the generated diagram links;
+- the decision log for architectural choices.
+
+## Guardrails
+
+- Do not invent fields, statuses, ID formats, or render targets.
+- Do not claim Structurizr support.
+- Do not commit binary exports; commit `.mmd`, uncompressed `.drawio`, and `.puml`.
+- Do not put secrets or customer data in a sidecar.
+- Treat cross-boundary `EXT-*` flows as security review items.
+- If docs and tooling disagree, stop and fix the contract first.
