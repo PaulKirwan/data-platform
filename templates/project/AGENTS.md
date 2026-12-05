@@ -12,7 +12,7 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, or `.puml` artifacts.
-- v1.0 supports Mermaid, Draw.io, PlantUML, Structurizr, and Markdown pages.
+- v1.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages, and architecture indexes.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
 - Run the compiler after sidecar changes and the linter before declaring work

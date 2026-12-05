@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=c27f94c4cab666e211355bca26e6b785824a49a692bb2230409a575bd8c28a7e sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=c3a02af051707a4b0ccc7e4cbf925f97c5113553c018ace7cc39b5a8d118d10c sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -17,20 +17,22 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime") {
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools (planned)", "module; Spark Connect Client", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness (planned)", "job; Python", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client (planned)", "library; Model Gateway OpenAPI contract", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents (planned)", "service; Python, Kafka Client", $tags="d4_component")
 }
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
-Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime (planned)", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming (planned)", "queue; Apache Kafka", $tags="d4_queue")
-Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer (planned)", "service; Apache Ossie (YAML spec)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer (planned)", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
 
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-AGENTS-ONTOLOGY-01] Resolve entities and lineage (HTTPS / JSON)", "HTTPS / JSON")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)", "HTTPS / JSON")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)", "HTTPS / JSON")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_UC, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)", "Kafka wire protocol", $tags="async")

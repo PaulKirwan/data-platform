@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=f073ca1764f6807573a7a87dc4aa2b4a316380968ce345283977f02242a79eb2 sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=0c208a259c42e8e06bccb31d1811ef62bc5cf96ea7e9ad705dfb3949bcdf695c sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -12,19 +12,23 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_SEMANTIC["[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer"]
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models (planned)</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]</code><br/><b>Semantic API (planned)</b><br/><i>[Component: service; Python, FastAPI, Ossie Converters]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]</code><br/><b>Ossie Spec Validator (planned)</b><br/><i>[Component: job; Apache Ossie (YAML spec)]</i>"]:::component
   end
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime (planned)</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
-  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS -->|"[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SEMANTIC-01] Read semantic model definitions (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR -->|"[REL-SEMANTIC-VALIDATOR-01] Validate Ossie models in CI (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS

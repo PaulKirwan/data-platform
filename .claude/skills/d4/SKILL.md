@@ -52,7 +52,7 @@ Required rules:
 - `planned` and `deprecated` are exempt from code annotations.
 - Declare a `type` on every container/component/external/person.
 - Declare render targets; `focus` is required only for level 3.
-- v1.0 supports `mermaid`, `drawio`, `plantuml`, `structurizr`, and `markdown`.
+- v1.0 supports `mermaid`, `drawio`, `plantuml`, `structurizr`, `markdown`, and `architecture-index`.
 
 Validate the model before compiling.
 

@@ -17,4 +17,4 @@ The sidecar schema is versioned independently of the specification via
 
 | Version | Status | Notes |
 | :--- | :--- | :--- |
-| 1.0 | frozen (v1.0.0, 2026-12-05) | Initial schema: SYS/CNT/CMP/EXT/PER/REL entities, lifecycle status on CNT/CMP/REL only, `type` enums per §2.5, conditional `focus` rules for `zoom_level`, render-target formats `mermaid`/`drawio`/`plantuml`/`structurizr`/`markdown` |
+| 1.0 | frozen (v1.0.0, 2026-12-05) | Initial schema: SYS/CNT/CMP/EXT/PER/REL entities, lifecycle status on CNT/CMP/REL only, `type` enums per §2.5, conditional `focus` rules for `zoom_level`, render-target formats `mermaid`/`drawio`/`plantuml`/`structurizr`/`markdown`/`architecture-index` |

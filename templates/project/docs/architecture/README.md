@@ -1,7 +1,14 @@
 # Architecture Documentation
 
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
-Diagrams in this directory are compiled views; never edit them by hand.
+Diagrams and the generated `index.md` landing page are compiled views; never
+edit them by hand.
+
+Compile the landing page after the sidecar is valid:
+
+```bash
+python3 tools/d4_compile.py render --arch system.arch.yaml --target architecture-index --level 1 --out docs/architecture/index.md
+```
 
 ## Generate views
 

@@ -1,0 +1,33 @@
+# Version Matrix — Open Standards Data Platform
+
+Pinned versions for the reference implementation. **Status: pending the
+pre-build integration spike (DEC-DP-013)** — treat every row as provisional
+until the spike has run. The spike must verify a UC + PostgreSQL + MinIO +
+Spark round-trip with vended credentials before any component is treated as
+buildable.
+
+| Component | Provisional version | Notes / constraints |
+| :--- | :--- | :--- |
+| Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
+| Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
+| Apache Spark | 3.5.x | required by Livy 0.9.x pairing; runtime + Connect + Thrift Server |
+| Apache Livy | 0.9.0 | pairs with Spark 3.x; Spark 4 support only in master |
+| Unity Catalog OSS | 0.7.x | local setup uses PostgreSQL metastore; **credential vending against local MinIO has open upstream issue unitycatalog#844 — spike first** |
+| PostgreSQL | 16.x | UC catalog metastore; data on bind mount |
+| MinIO | latest RELEASE.yyyy-mm-dd tag | S3-compatible lakehouse storage |
+| Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
+| OpenTelemetry Collector | 0.1xx latest | redaction processor + persistent file buffer |
+| Grafana | 11.x | Infinity datasource plugin; webhook-to-Kafka alert bridge |
+| JupyterLab | 4.x | with Spark Connect client |
+| Python | 3.11.x | apps, pipelines tooling, ontology, agents |
+
+## Known integration risks (spike checklist)
+
+1. UC ↔ PostgreSQL metastore round-trip (documented path, low risk).
+2. UC credential vending against MinIO (unitycatalog#844) — this is the
+   blocking risk; if unresolved, fall back to static S3 credentials for the
+   reference phase and keep vendored credentials as the upgrade path.
+3. Livy 0.9.0 ↔ Spark 3.5.x job submission with Iceberg/UC catalog config.
+4. Spark Thrift Server serving JDBC with the UC catalog configured.
+5. Structured Streaming checkpoint recovery from bind-mounted dirs after a
+   container crash (chaos drill dependency).

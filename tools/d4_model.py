@@ -30,6 +30,10 @@ DIAG_CODES = {
     "lint_parse": "D4-L002",
     "lint_placeholder": "D4-L008",
     "lint_dsl_dup": "D4-L009",
+    "lint_broken_link": "D4-L044",
+    "lint_index_missing": "D4-L045",
+    "lint_isolated": "D4-L046",
+    "lint_duplicate_in_artifact": "D4-L047",
     "lint_schema": "D4-L003",
     "lint_dup": "D4-L001",
     "lint_endpoint": "D4-L004",
@@ -90,7 +94,7 @@ ID_PATTERNS = {
 
 SCHEMA_VERSION = "1.0"
 GENERATOR = "d4-compiler/1.0.0"
-SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown")
+SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown", "architecture-index")
 
 # ----------------------------------------------------------------- YAML load
 
@@ -313,6 +317,10 @@ def validate_model(model: Dict[str, Any], path: str,
             diags.append(Diag(c["target"], "error",
                               f"render target {out_path!r}: format {fmt!r} is not supported "
                               f"(supported: {', '.join(SUPPORTED_TARGETS)})", path))
+        if fmt == "architecture-index" and level != 1:
+            diags.append(Diag(c["target"], "error",
+                              f"render target {out_path!r}: architecture-index requires "
+                              "zoom_level 1", path))
         if out_path in seen_outputs:
             diags.append(Diag(c["target"], "error",
                               f"render target output {out_path!r} is declared twice", path))
@@ -685,13 +693,25 @@ def ticket_items(model: Dict[str, Any]) -> List[Dict[str, str]]:
         status = entity.get("status", "active")
         title = entity["name"] if kind != "REL" else entity["label"]
         type_name = {"CNT": "Epic", "CMP": "Story", "REL": "Integration Task"}[kind]
+        description = entity.get("description", "")
+        if kind == "REL" and not description:
+            parts = [f"{entity.get('label', '')} from {entity.get('source', '')} "
+                     f"to {entity.get('target', '')}"]
+            if entity.get("protocol"):
+                parts.append(f"via {entity['protocol']}")
+            parts.append("synchronous" if entity.get("sync", True) else "asynchronous")
+            if entity.get("data_classification"):
+                parts.append(f"classification: {entity['data_classification']}")
+            if entity.get("resilience"):
+                parts.append(f"resilience: {entity['resilience']}")
+            description = "; ".join(parts)
         body = {
             "id": eid,
             "kind": kind,
             "type": type_name,
             "status": status,
             "title": f"[{eid}] Implement {title}",
-            "description": entity.get("description", ""),
+            "description": description,
             "standards": entity.get("standards", []),
             "test_name": (
                 "Test_" + eid.replace("-", "_") + "_Behaviour" if kind == "REL" else None

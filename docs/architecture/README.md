@@ -3,6 +3,9 @@
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams in this directory are compiled views; never edit them by hand.
 
+Start with the generated landing page: [`index.md`](index.md) — it embeds the
+L1 system-context view and links every declared view.
+
 ## Human-readable views
 
 Every view has a compiled Markdown page with the diagram embedded — start
@@ -10,6 +13,7 @@ here for review:
 
 | View | Zoom | Focus | Page |
 | :--- | :--- | :--- | :--- |
+| Landing page | — | — | [`index.md`](index.md) |
 | System context | L1 | — | [`L1.md`](L1.md) |
 | Containers | L2 | — | [`L2.md`](L2.md) |
 | Spark Compute | L3 | `CNT-SPARK` | [`L3-spark.md`](L3-spark.md) |

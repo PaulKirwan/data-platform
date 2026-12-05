@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=c409768e9b8f0d4c9889a7c04216d09f1293449d83960b90e57882cfda1a207c sidecar-sha256=ef2900dbec00a0c261a5df3751af3be7c78a6d89bdb30994f7d77dc40bd0c083 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=5944eb9208e1f7e4532a2dff57f3ea9c943bc258ef80655b2b0dc6903f455dfd sidecar-sha256=974d059583f05bcae91d6c9a95280cdcc7a893ea15515d58fede563986a23d06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -17,23 +17,29 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog") {
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs (planned)", "module; Unity Catalog OSS", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore (planned)", "module; PostgreSQL", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API (planned)", "gateway; Iceberg REST Catalog OpenAPI", $tags="d4_component")
 }
-System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime (planned)", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness (planned)", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway (planned)", "gateway; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse (planned)", "database; MinIO (S3-compatible), Apache Iceberg", $tags="d4_db")
-Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines (planned)", "service; Apache Spark, Python", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer (planned)", "service; Apache Ossie (YAML spec)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer (planned)", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App (planned)", "service; Python, FastAPI", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog (planned)", "service; Unity Catalog OSS", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
 
-Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_UC, "[REL-BI-UC-01] 🔒 Query governed tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS", $tags="cross_boundary")
-Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_UC, "[REL-CHAOS-UC-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
-Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC, "[REL-INGEST-UC-01] Commit Bronze batch loads (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_UC, "[REL-ONTOLOGY-UC-01] Harvest catalog metadata (UC APIs / HTTPS)", "UC APIs / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC, "[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
-Rel(SYS_DATA_PLATFORM_CNT_SERVING, SYS_DATA_PLATFORM_CNT_UC, "[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_UC, "[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)", "Docker Compose API")
+Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-INGEST-UC-01] Commit Bronze batch loads (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-ONTOLOGY-UC-01] Harvest catalog metadata (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda and kappa outputs for comparison (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
+Rel(SYS_DATA_PLATFORM_CNT_SERVING, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)", "S3 API")
+Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-UC-TELEMETRY-01] Export logs, metrics and audit events (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[REL-UC-UC-01] Enforce privileges on every request (In-process)", "In-process")
+Rel(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[REL-UC-UC-02] Persist catalog metadata (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")

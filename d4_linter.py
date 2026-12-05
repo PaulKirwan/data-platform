@@ -12,6 +12,10 @@ and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 
 - D4-L008 unfilled {{placeholder}} values in a scaffold (error)
 - D4-L009 duplicate declaration in a Structurizr DSL artifact (error)
+- D4-L044 broken local link in a Markdown artifact (error)
+- D4-L045 architecture index missing a declared target (error)
+- D4-L046 container/component with no incident relationships (warning)
+- D4-L047 duplicate node ID occurrence in an artifact (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -69,6 +73,7 @@ IAC_NODE_RE = re.compile(r"\b(?:ArchID|arch_id)\s*=\s*\"([A-Za-z0-9.\-]+)\"")
 
 NODE_ID_RE = re.compile(r"\[((?:SYS|EXT|PER)-[A-Za-z0-9.\-]+)\]")
 REL_ID_RE = re.compile(r"\[(REL-[A-Za-z0-9\-]+(?:\s*,\s*REL-[A-Za-z0-9\-]+)*)\]")
+MARKDOWN_LINK_RE = re.compile(r"\[[^\]]*\]\(([^)]+)\)")
 
 DSL_DECL_RE = re.compile(
     r"^\s*([A-Za-z_][A-Za-z0-9_]*)\s*=\s*"
@@ -78,7 +83,7 @@ DSL_DECL_RE = re.compile(
 HEADER_RE = re.compile(
     r"d4-generated:\s*model-sha256=([0-9a-f]{64})\s+sidecar-sha256=([0-9a-f]{64})\s+"
     r"schema_version=([0-9.]+)\s+level=([123])\s+focus=(\S+)\s+"
-    r"target=(mermaid|drawio|plantuml|structurizr|markdown)\s+generator=d4-compiler/(\S+)")
+    r"target=(mermaid|drawio|plantuml|structurizr|markdown|architecture-index)\s+generator=d4-compiler/(\S+)")
 
 DOC_EXT = {".md", ".mdx", ".rst", ".txt", ".adoc", ".asciidoc"}
 
@@ -380,7 +385,25 @@ def main(argv: Optional[List[str]] = None) -> int:
     if duplicate:
         return fatal_exit()
 
-    # 5-6. per-sidecar model checks with defaults applied
+    # 5. structural warning: nodes with no incident relationships
+    for path, model in sidecars:
+        sys_model = model.get("system", {})
+        touched: Set[str] = set()
+        for rel in sys_model.get("relationships", []) or []:
+            touched.add(rel.get("source", ""))
+            touched.add(rel.get("target", ""))
+        for cnt in sys_model.get("containers", []) or []:
+            if cnt["id"] not in touched:
+                add(DIAG_CODES["lint_isolated"], "warning",
+                    f"container {cnt['id']} has no incident relationships",
+                    path, cnt["id"])
+            for cmp_ in cnt.get("components", []) or []:
+                if cmp_["id"] not in touched:
+                    add(DIAG_CODES["lint_isolated"], "warning",
+                        f"component {cmp_['id']} has no incident relationships",
+                        path, cmp_["id"])
+
+    # 6. per-sidecar model checks with defaults applied
     for path, model in sidecars:
         apply_defaults(model)
         for d in validate_model(model, path, codes=LINT_CODES):
@@ -545,6 +568,44 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
             add(DIAG_CODES["lint_dsl_dup"], "error",
                 f"{out_path}: duplicate Structurizr identifier {identifier!r}",
                 artifact_path, identifier)
+
+    if fmt in ("markdown", "architecture-index"):
+        link_targets = set()
+        for raw_link in MARKDOWN_LINK_RE.findall(text):
+            target = raw_link.strip()
+            if target.startswith(("http://", "https://", "#", "mailto:")):
+                continue
+            target_path = target.split("#", 1)[0].strip("<>")
+            if not target_path:
+                continue
+            link_targets.add(target_path)
+            resolved = os.path.normpath(os.path.join(
+                os.path.dirname(os.path.abspath(artifact_path)), target_path))
+            if not os.path.exists(resolved):
+                add(DIAG_CODES["lint_broken_link"], "error",
+                    f"{out_path}: broken local link {target!r}", artifact_path)
+        if fmt == "architecture-index":
+            artifact_dir = os.path.dirname(os.path.abspath(artifact_path))
+            for other in model["system"].get("render_targets", []) or []:
+                if other.get("format") == "architecture-index" or not other.get("output"):
+                    continue
+                other_abs = os.path.normpath(os.path.join(
+                    os.path.dirname(os.path.abspath(path)), other["output"]))
+                relative = os.path.relpath(other_abs, start=artifact_dir)
+                if relative not in link_targets:
+                    add(DIAG_CODES["lint_index_missing"], "error",
+                        f"{out_path}: architecture index does not link to {other['output']}",
+                        artifact_path)
+
+    if fmt not in ("markdown", "architecture-index"):
+        occurrences: Dict[str, int] = {}
+        for node_id in NODE_ID_RE.findall(text):
+            occurrences[node_id] = occurrences.get(node_id, 0) + 1
+        for node_id, count in sorted(occurrences.items()):
+            if count > 1:
+                add(DIAG_CODES["lint_duplicate_in_artifact"], "error",
+                    f"{out_path}: node ID {node_id} appears {count} times",
+                    artifact_path, node_id)
 
     found_nodes, found_rels = extract_ids(text)
     for missing in sorted(expected_nodes - found_nodes):

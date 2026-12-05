@@ -216,7 +216,7 @@ lambda and kappa pipelines.
 ## DEC-DP-007 — High availability demonstrated by a chaos harness
 
 - **Date:** 2026-12-05
-- **Status:** accepted
+- **Status:** superseded by DEC-DP-009
 - **Deciders:** data-platform-team
 - **Traceability:** `SYS-DATA-PLATFORM.CNT-CHAOS`
 
@@ -243,3 +243,219 @@ verifies recovery, with the platform's own telemetry providing the evidence.
 - **Positive:** recovery claims are demonstrated, not asserted.
 - **Negative / Accepted costs:** single laptop cannot model full multi-node HA.
 - **Follow-ups:** drill scenarios and recovery SLOs per component.
+
+---
+
+## DEC-DP-008 — Streaming semantics contract
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ`, `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY`
+
+### Context
+
+The design asserted no delivery semantics: no DLQ consumer, no quarantine
+path, no idempotency keys, no event-time policy, and replayed telemetry was
+indistinguishable from live telemetry. Without shared semantics the
+lambda/kappa comparison is meaningless.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | At-least-once + idempotent consumers keyed on a deterministic composite trip key | robust, simple, standard | consumers must dedupe |
+| 2 | Exactly-once end to end | strongest guarantee | impractical across Kafka/Spark/Iceberg on a laptop |
+
+### Decision
+
+1. Delivery: at-least-once everywhere; every consumer dedupes on a
+   deterministic composite trip key (vendor, pickup datetime, pickup location
+   id) since TLC records have no unique ID.
+2. Event time is preserved as TLC event time; the simulated ingest clock
+   drives processing time; streaming jobs use event-time watermarks with
+   explicit late-data policy.
+3. A dead-letter topic with the DLQ consumer and quarantine tables closes the
+   failure loop; DQ rules attach metadata to quarantined events.
+4. Replayed telemetry is isolated on replay topics and stamped
+   `replay_id`/`is_replay`; the telemetry pipeline consumes the live topic
+   only.
+5. Structured Streaming checkpoints live on bind-mounted host directories
+   (`data/checkpoints/`).
+
+### Consequences
+
+- **Positive:** the comparison and the monitoring claims rest on defined semantics.
+- **Negative / Accepted costs:** composite keys are a convention, not a physical key.
+- **Follow-ups:** schema definitions for trip events and telemetry.
+
+---
+
+## DEC-DP-009 — Durable state inventory, backup/restore drills, and honest HA wording
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-CHAOS`, `SYS-DATA-PLATFORM.CNT-UC.CMP-DB`
+
+### Context
+
+The previous claims overstated the platform: "all durable state on bind
+mounts" omitted the UC metastore (PostgreSQL), Grafana state, registry
+storage, streaming checkpoints, notebooks and the ontology store; "replicas
+where the technology allows" implied load-balanced HA that a single-host
+Compose stack does not provide.
+
+### Decision
+
+1. Durable-state inventory (all bind-mounted): `data/lakehouse/` (MinIO),
+   `data/kafka/` (partition logs), `data/ucdb/` (UC PostgreSQL metastore),
+   `data/checkpoints/` (Spark Structured Streaming), `data/notebooks/`,
+   Grafana state (SQLite), Apicurio Registry storage, ontology SQLite store.
+2. The chaos harness scope includes disk loss and backup/restore for every
+   store above, not just process restarts.
+3. HA wording corrected: single host; health checks everywhere; recovery is
+   process-level plus data durability. No load balancer is modelled.
+4. UC runs with a PostgreSQL metastore (documented setup), replacing the
+   earlier "bind-mounted metadata" shortcut.
+5. Compose is organized in profiles: core / observability / agents.
+
+### Consequences
+
+- **Positive:** claims match the reference environment; catalog state is first-class.
+- **Negative / Accepted costs:** true multi-node HA is out of scope for the laptop.
+- **Follow-ups:** per-component recovery SLOs recorded as drill evidence.
+
+---
+
+## DEC-DP-010 — Controlled lambda/kappa comparison and log retention
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE`, `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA`
+
+### Context
+
+Kappa's premise needs a replayable log, and Kafka on a laptop cannot retain
+years of TLC history. The lambda and kappa pipelines also targeted the same
+tables with no separation, and the "for comparison" purpose had no defined
+metrics.
+
+### Decision
+
+1. Log strategy: **hybrid**. Kafka retention is finite (per-topic policies);
+   the Bronze Iceberg tables are the durable replay log for the domain. The
+   seed loader can rebuild any event window from Bronze into Kafka.
+2. Lambda and kappa commit to separate schemas (`lambda.*` vs `kappa.*`) so
+   they cannot conflict.
+3. The Reconciliation Job compares the two views (row counts, checksums,
+   freshness, latency) and publishes comparison metrics.
+4. Success criteria for the comparison are the reconciliation metrics on a
+   Grafana dashboard: correctness (checksum match), end-to-end latency per
+   path, and operator cost (jobs run, data processed).
+
+### Consequences
+
+- **Positive:** the comparison is controlled and measurable; kappa rebuilds from Bronze.
+- **Negative / Accepted costs:** kappa's "pure log" premise is approximated by Bronze.
+- **Follow-ups:** reconciliation metric definitions.
+
+---
+
+## DEC-DP-011 — Governance scope: identity, secrets, TLS, audit
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`, `SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER`
+
+### Context
+
+The governance claim ("identity, privileges, audit for all table access")
+had no identity provider, secret store, certificates or audit sink, while UC
+runs with authorization disabled by default locally.
+
+### Decision
+
+Phased governance:
+
+1. **Reference phase (build):** UC users and privileges via the UC privilege
+   model; per-service static credentials held in git-ignored env files;
+   compose-network isolation; catalog audit events exported onto the
+   telemetry stream (the audit sink is the governed observability tables).
+2. **Upgrade phase (future):** OIDC provider (Dex or Keycloak), TLS with an
+   internal CA, credential rotation.
+
+The alert/finding loop is closed in the reference phase: event-driven apps
+consume alert topics and route notifications.
+
+### Consequences
+
+- **Positive:** governance claims are scoped honestly; audit exists from day one.
+- **Negative / Accepted costs:** static credentials and no TLS in phase 1.
+- **Follow-ups:** OIDC/TLS spike.
+
+---
+
+## DEC-DP-012 — Telemetry trust and agent guardrails
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR`, `SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL`
+
+### Context
+
+Observability was circular (telemetry rides Kafka/Spark, so recovery
+evidence dies with the platform), lossy (drop-oldest under backpressure),
+unredacted, and agent tooling was unguarded and unevaluated.
+
+### Decision
+
+1. The collector uses a persistent file-backed buffer and retries until
+   durable; drop-oldest is removed from the resilience policy.
+2. An external dead-man's switch (host-level cron outside the platform)
+   alerts when the telemetry pipeline itself stops.
+3. A redaction processor scrubs credentials/secrets at the collector; the
+   egress policy for the Model Gateway keeps sensitive prompts on local
+   models and allows only non-sensitive prompts to reach remote providers.
+4. The telemetry schema is defined before build (moved out of follow-ups).
+5. Agent guardrails: read-only principal, per-query row/time/cost limits,
+   allow-listed tools, action audit onto the telemetry stream.
+6. The Agent Evaluation Harness scores monitoring findings against recorded
+   incidents so the prototype monitoring system is verifiable.
+
+### Consequences
+
+- **Positive:** evidence survives platform outages; agents are constrained and measurable.
+- **Negative / Accepted costs:** the dead-man's switch is outside the platform boundary.
+- **Follow-ups:** telemetry schema spec; evaluation harness metric definitions.
+
+---
+
+## DEC-DP-013 — Version pinning and the pre-build integration spike
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (architect review)
+- **Traceability:** `docs/versions.md`
+
+### Context
+
+The full stack is ~20 containers on one laptop, and compatibility has known
+rough edges: Livy 0.9.0 pairs with Spark 3.x; UC's credential vending
+against local MinIO has an open upstream issue (unitycatalog#844).
+
+### Decision
+
+Maintain `docs/versions.md` as the pinned version matrix. Before any
+component is treated as buildable, run the integration spike: UC + PostgreSQL
++ MinIO + Spark round-trip with vended credentials, plus the UC + Postgres
+metastore path. Compose profiles keep the stack runnable on modest hardware.
+
+### Consequences
+
+- **Positive:** build starts against a verified, pinned stack.
+- **Negative / Accepted costs:** some desired versions may be revised by the spike.
+- **Follow-ups:** run the spike; record results in docs/versions.md.

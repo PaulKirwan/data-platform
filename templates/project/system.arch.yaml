@@ -8,7 +8,7 @@ system:
   standards:
     - "{{e.g. PCI-DSS v4.0}}"
 
-  # Compiled-view targets: mermaid | drawio | plantuml | structurizr | markdown
+  # Compiled-view targets: mermaid | drawio | plantuml | structurizr | markdown | architecture-index
   render_targets:
     - format: "mermaid"
       output: "docs/architecture/L1.mmd"
@@ -23,6 +23,9 @@ system:
     - format: "markdown"
       output: "docs/architecture/L2.md"
       zoom_level: 2
+    - format: "architecture-index"
+      output: "docs/architecture/index.md"
+      zoom_level: 1
 
   containers:
     - id: SYS-{{NAME}}.CNT-{{CNT}}
