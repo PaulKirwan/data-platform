@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=d8eda6bde298991255caca46013aeb03993b20f0d25bd75d8fa276ea8611c209 sidecar-sha256=8f27a1e8d5c6c095a61a18fb7494f34d986df0b99871fa2548bd96e6b40b33cb schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=ab9f03e89d008bbf30d728f678e1789204d98f6594bf8e6a9b6dd7f9651aa416 sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -85,7 +85,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]` | Spark Connect Server | Component | service; Spark Connect (gRPC) | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]` | Livy Server | Component | service; Apache Livy | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME]` | Spark Runtime | Component | module; Apache Spark | planned | — |
@@ -106,10 +106,10 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark standalone cluster (master and worker containers are the deployable units) exposing every open access path: cluster runtime, Livy REST job server, Spark Connect server, and a Thrift Server for JDBC clients. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server** — Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs.
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server** — Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x).
-- **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime** — Spark standalone master and workers executing all submitted workloads. Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
+- **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime** — Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server** — JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog.
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team

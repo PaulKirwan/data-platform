@@ -24,11 +24,23 @@ services:
     environment:
       MINIO_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
       MINIO_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      # Virtual-host bucket addressing: the UC server's AWS SDK puts the bucket
+      # in the host (lakehouse.lakehouse) even for path-style-style endpoints;
+      # MINIO_DOMAIN makes Silo route that Host back to the real bucket.
+      MINIO_DOMAIN: lakehouse
+      MINIO_BROWSER_REDIRECT_URL: http://127.0.0.1:9001
     volumes:
       - ./data/lakehouse:/data
     ports:
       - "127.0.0.1:9000:9000"
       - "127.0.0.1:9001:9001"
+    # The AWS SDK inside the UC server resolves the S3 endpoint with
+    # virtual-host bucket addressing (bucket.endpoint -> lakehouse.lakehouse)
+    # even though requests are path-style; the alias keeps that name resolvable.
+    networks:
+      default:
+        aliases:
+          - "lakehouse.lakehouse"
     healthcheck:
       test: ["CMD", "mc", "ready", "local"]
       interval: 5s
@@ -85,48 +97,14 @@ services:
       LAKEHOUSE_BUCKET: ${LAKEHOUSE_BUCKET}
       AWS_REGION: ${AWS_REGION}
       AWS_ENDPOINT_URL_S3: http://lakehouse:9000
-    # The image's coursier cache ships the PostgreSQL driver but the image's
-    # target/classpath is read-only and does not include it; mount a host-side
-    # copy (uc-conf/classpath, generated from the image + driver entry).
-    # Config is rendered here from .env (the image has no envsubst); keep
-    # spike .env values alphanumeric/sed- and heredoc-safe.
+      AWS_ENDPOINT_URL: http://lakehouse:9000
+    # Startup logic (conf render, extension compile, classpath) lives in
+    # uc-entrypoint.sh, mounted into the container.
     working_dir: /home/unitycatalog
-    command: |
-      sh -c "
-      cat > etc/conf/hibernate.properties <<HIBCFG
-      hibernate.connection.driver_class=org.postgresql.Driver
-      hibernate.connection.url=jdbc:postgresql://$${UCDB_HOST}:5432/$${UCDB_NAME}
-      hibernate.connection.username=$${UCDB_USER}
-      hibernate.connection.password=$${UCDB_PASSWORD}
-      hibernate.hikari.maximumPoolSize=20
-      hibernate.hikari.minimumIdle=2
-      hibernate.hbm2ddl.auto=update
-      hibernate.show_sql=false
-      hibernate.archive.autodetection=class
-      hibernate.use_sql_comments=true
-      org.hibernate.SQL=INFO
-      org.hibernate.type.descriptor.sql.BasicBinder=TRACE
-      HIBCFG
-      cat > etc/conf/server.properties <<SRVCFG
-      server.env=dev
-      server.authorization=disable
-      server.managed-table.enabled=true
-      server.iceberg-table.enabled=true
-      server.cookie-timeout=P5D
-      server.access-token-timeout=PT24H
-      aws.masterRoleArn=
-      aws.accessKey=$${LAKEHOUSE_ROOT_USER}
-      aws.secretKey=$${LAKEHOUSE_ROOT_PASSWORD}
-      aws.region=$${AWS_REGION}
-      s3.bucketPath.0=s3://$${LAKEHOUSE_BUCKET}/
-      s3.region.0=$${AWS_REGION}
-      s3.awsRoleArn.0=
-      s3.accessKey.0=$${LAKEHOUSE_ROOT_USER}
-      s3.secretKey.0=$${LAKEHOUSE_ROOT_PASSWORD}
-      s3.sessionToken.0=
-      SRVCFG
-      exec ./bin/start-uc-server"
+    entrypoint: ["/bin/sh", "/opt/uc-entrypoint.sh"]
     volumes:
       - ./uc-conf/classpath:/home/unitycatalog/target/classpath:ro
+      - ./uc-extensions:/opt/ucext:ro
+      - ./uc-entrypoint.sh:/opt/uc-entrypoint.sh:ro
     ports:
       - "127.0.0.1:8080:8080"

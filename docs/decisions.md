@@ -604,3 +604,49 @@ If Silo becomes unmaintained, RustFS is the fallback candidate.
 - **Positive:** the spike (and every fresh machine) can pull the stack; S3 contract unchanged.
 - **Negative / Accepted costs:** fork dependency for the most durable component.
 - **Follow-ups:** re-evaluate if the upstream project ships again; record digest at spike completion.
+
+---
+
+## DEC-DP-017 — Dual-generation Spark access paths
+
+- **Date:** 2026-12-05
+- **Status:** accepted
+- **Deciders:** data-platform-team (spike stage 2 evidence)
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK`, `docs/spikes/dec-dp-013-stage2.md`
+
+### Context
+
+The spike proved that UC 0.7.0's Iceberg REST surface (managed tables,
+credential vending) requires an iceberg 1.11 client, which pairs with
+**Spark 4.x only**. Livy 0.9.0 pairs with **Spark 3.x only**. The platform
+wants both open access paths (Livy REST job submission and Spark Connect) and
+catalog-managed Iceberg tables.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Dual-generation Spark: Spark 4.1 runtime for Connect + REST catalog; Spark 3.5 for Livy | keeps every explored access path; matches upstream support matrices exactly | two Spark versions to operate on one laptop |
+| 2 | Single Spark 4.1, drop Livy or use a Livy master build | one runtime | Livy 0.9.0 unsupported on Spark 4; master builds are not pins |
+| 3 | Single Spark 3.5, external tables only | one runtime | loses catalog-managed Iceberg tables — the core governance story |
+
+### Decision
+
+Run **both generations, isolated per access path**:
+
+- **Spark 4.1.4 runtime** — Spark Connect server, Iceberg REST catalog
+  clients (iceberg 1.11), catalog-managed tables, notebook analytics.
+- **Spark 3.5.10 runtime** — Livy 0.9.0 job submission (batch/legacy job
+  paths), paired with iceberg 1.7.1 clients against the same catalog using
+  external tables or static credentials where the REST surface requires it.
+
+The sidecar's `CNT-SPARK` carries both as one container with per-component
+runtimes; the compose profiles keep them separable.
+
+### Consequences
+
+- **Positive:** all open access paths stay genuine and supported; the version
+  matrix records exactly which client pairs with which surface.
+- **Negative / Accepted costs:** two Spark distributions on one laptop; jobs
+  must target the correct generation.
+- **Follow-ups:** stage 3 (Livy round-trip); Thrift Server JDBC check.

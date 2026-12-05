@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=208ec6d0419dbd3adb0bda53f586143537245291c1d955dd72e699117d6fc2a8 sidecar-sha256=8f27a1e8d5c6c095a61a18fb7494f34d986df0b99871fa2548bd96e6b40b33cb schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=c031763739248b265adbd6785064e2282506d58ebc8b613e152dddfcda6fca3a sidecar-sha256=0b38da19640352c5fa4e11a64ec8ca08f6747e5f1d85cd608d0fb53084ff6945 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -27,7 +27,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines (planned)</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App (planned)</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog (planned)</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_TELEMETRY sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

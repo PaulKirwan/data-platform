@@ -247,15 +247,15 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-SPARK
       name: "Spark Compute"
-      description: "Apache Spark standalone cluster (master and worker containers are the deployable units) exposing every open access path: cluster runtime, Livy REST job server, Spark Connect server, and a Thrift Server for JDBC clients."
+      description: "Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog."
       type: "service"
-      tech_stack: ["Apache Spark"]
+      tech_stack: ["Apache Spark 4.1", "Apache Spark 3.5 (Livy path)"]
       owner: "data-platform-team"
       status: planned
       components:
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
           name: "Spark Runtime"
-          description: "Spark standalone master and workers executing all submitted workloads. Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/)."
+          description: "Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/)."
           type: "module"
           tech_stack: ["Apache Spark"]
           status: planned

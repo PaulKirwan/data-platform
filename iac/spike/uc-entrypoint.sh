@@ -1,0 +1,52 @@
+#!/bin/sh
+# Spike entrypoint for the Unity Catalog container.
+# - renders PostgreSQL + S3 configuration from environment
+# - compiles the spike credential generator and adds it to the classpath
+# - starts the UC server (same classpath the image uses, plus extensions)
+set -e
+cd /home/unitycatalog
+
+cat > etc/conf/hibernate.properties <<HIBCFG
+hibernate.connection.driver_class=org.postgresql.Driver
+hibernate.connection.url=jdbc:postgresql://${UCDB_HOST}:5432/${UCDB_NAME}
+hibernate.connection.username=${UCDB_USER}
+hibernate.connection.password=${UCDB_PASSWORD}
+hibernate.hikari.maximumPoolSize=20
+hibernate.hikari.minimumIdle=2
+hibernate.hbm2ddl.auto=update
+hibernate.show_sql=false
+hibernate.archive.autodetection=class
+hibernate.use_sql_comments=true
+org.hibernate.SQL=INFO
+org.hibernate.type.descriptor.sql.BasicBinder=TRACE
+HIBCFG
+
+cat > etc/conf/server.properties <<SRVCFG
+server.env=dev
+server.authorization=disable
+server.managed-table.enabled=true
+server.iceberg-table.enabled=true
+server.cookie-timeout=P5D
+server.access-token-timeout=PT24H
+aws.masterRoleArn=
+aws.accessKey=${LAKEHOUSE_ROOT_USER}
+aws.secretKey=${LAKEHOUSE_ROOT_PASSWORD}
+aws.region=${AWS_REGION}
+s3.bucketPath.0=s3://${LAKEHOUSE_BUCKET}
+s3.region.0=${AWS_REGION}
+s3.awsRoleArn.0=not-used
+s3.accessKey.0=${LAKEHOUSE_ROOT_USER}
+s3.secretKey.0=${LAKEHOUSE_ROOT_PASSWORD}
+s3.sessionToken.0=not-used
+s3.credentialGenerator.0=io.unitycatalog.server.service.credential.aws.MinIOStaticCredentialGenerator
+SRVCFG
+
+# NOTE: UC's readPropertiesFromFile drops empty property values, so the
+# per-bucket s3.* loop requires non-empty dummies for unused fields
+# (awsRoleArn/sessionToken) or the whole per-bucket config stays empty.
+
+mkdir -p /tmp/ucext
+javac -cp "$(cat server/target/classpath)" -d /tmp/ucext \
+  /opt/ucext/io/unitycatalog/server/service/credential/aws/MinIOStaticCredentialGenerator.java
+
+exec java -cp "$(cat server/target/classpath):/tmp/ucext" io.unitycatalog.server.UnityCatalogServer

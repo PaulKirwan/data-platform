@@ -8,12 +8,12 @@ buildable.
 
 | Component | Provisional version | Notes / constraints |
 | :--- | :--- | :--- |
-| Apache Iceberg | 1.7.x runtime | the table format version must match the Spark 3.5 runtime and the UC catalog support matrix; pinned at spike |
+| Apache Iceberg | **1.11.0** (client for the UC REST surface) / 1.7.1 (Spark 3.5/Livy path) | client version is dictated by UC 0.7.0's REST surface — see `docs/spikes/dec-dp-013-stage2.md`; the 1.7.1 pairing cannot refresh vended credentials |
 | Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
-| Apache Spark | 3.5.x | required by Livy 0.9.x pairing; runtime + Connect + Thrift Server |
-| Apache Livy | 0.9.0 | pairs with Spark 3.x; Spark 4 support only in master |
+| Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
+| Apache Livy | 0.9.0 | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017) |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
 | PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
