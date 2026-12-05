@@ -1,0 +1,134 @@
+# Data Platform — core foundation (DEC-DP-003/009/017)
+#
+# Brings up the storage-catalog-streaming spine with every spike finding
+# baked in. Run verification with: bash compose/verify-foundation.sh
+#
+# ArchID comments carry D4 traceability (see system.arch.yaml).
+# Durable state binds to the repo-top-level ./data/ tree (DEC-DP-002/009).
+
+name: data-platform
+
+services:
+  lakehouse:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LAKEHOUSE"
+    image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    command: server /data --console-address ":9001"
+    environment:
+      MINIO_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      MINIO_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      # Virtual-host bucket addressing for the UC server's SDK (DEC-DP-017).
+      MINIO_DOMAIN: ${LAKEHOUSE_HOST}
+    volumes:
+      - ../data/lakehouse:/data
+    ports:
+      - "127.0.0.1:9000:9000"
+      - "127.0.0.1:9001:9001"
+    networks:
+      default:
+        aliases:
+          - "${LAKEHOUSE_HOST}.${LAKEHOUSE_HOST}"
+    healthcheck:
+      test: ["CMD", "mc", "ready", "local"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  lakehouse-init:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LAKEHOUSE"
+    image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
+    depends_on:
+      lakehouse:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      mc alias set local http://${LAKEHOUSE_HOST}:9000 $${LAKEHOUSE_ROOT_USER} $${LAKEHOUSE_ROOT_PASSWORD} &&
+      mc mb --ignore-existing local/${LAKEHOUSE_BUCKET} &&
+      echo 'bucket ready'"
+    environment:
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      LAKEHOUSE_BUCKET: ${LAKEHOUSE_BUCKET}
+      LAKEHOUSE_HOST: ${LAKEHOUSE_HOST}
+
+  ucdb:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-DB"
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${UCDB_USER}
+      POSTGRES_PASSWORD: ${UCDB_PASSWORD}
+      POSTGRES_DB: ${UCDB_NAME}
+    volumes:
+      - ../data/ucdb:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${UCDB_USER} -d ${UCDB_NAME}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  unitycatalog:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI"
+    image: unitycatalog/unitycatalog:latest
+    depends_on:
+      ucdb:
+        condition: service_healthy
+      lakehouse-init:
+        condition: service_completed_successfully
+    environment:
+      UCDB_HOST: ${UCDB_HOST}
+      UCDB_USER: ${UCDB_USER}
+      UCDB_PASSWORD: ${UCDB_PASSWORD}
+      UCDB_NAME: ${UCDB_NAME}
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      LAKEHOUSE_BUCKET: ${LAKEHOUSE_BUCKET}
+      AWS_REGION: ${AWS_REGION}
+      AWS_ENDPOINT_URL_S3: http://${LAKEHOUSE_HOST}:9000
+      AWS_ENDPOINT_URL: http://${LAKEHOUSE_HOST}:9000
+    working_dir: /home/unitycatalog
+    entrypoint: ["/bin/sh", "/opt/uc-entrypoint.sh"]
+    volumes:
+      - ./uc/classpath:/home/unitycatalog/target/classpath:ro
+      - ./uc/extensions:/opt/ucext:ro
+      - ./uc/entrypoint.sh:/opt/uc-entrypoint.sh:ro
+    ports:
+      - "127.0.0.1:8080:8080"
+
+  kafka:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER"
+    image: docker.io/apache/kafka:3.9.0
+    environment:
+      KAFKA_NODE_ID: 1
+      KAFKA_PROCESS_ROLES: broker,controller
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
+      KAFKA_TRANSACTION_STATE_LOG_MIN_ISR: 1
+      KAFKA_LOG_DIRS: /var/lib/kafka/data
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "false"
+    volumes:
+      - ../data/kafka:/var/lib/kafka/data
+    ports:
+      - "127.0.0.1:9092:9092"
+    healthcheck:
+      test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
+      interval: 10s
+      timeout: 10s
+      retries: 12
+
+  kafka-init:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER"
+    image: docker.io/apache/kafka:3.9.0
+    depends_on:
+      kafka:
+        condition: service_healthy
+    entrypoint: >
+      /bin/sh -c "
+      for t in trips.raw trips.dlq alerts telemetry.live.logs telemetry.live.metrics telemetry.live.traces telemetry.live.audit; do
+        /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic \"$$t\" --partitions 1 --replication-factor 1;
+      done; echo 'topics ready'"

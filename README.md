@@ -45,5 +45,15 @@ python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/
 python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac
 ```
 
+## Running the platform foundation
+
+```bash
+cd compose && cp .env.example .env && bash verify-foundation.sh
+```
+
+See [`compose/README.md`](compose/README.md). The DEC-DP-013 pre-build gate is
+satisfied: spike stages 1–3 plus the foundation verification all pass —
+[`docs/spikes/`](docs/spikes/).
+
 Agent instructions live in [`AGENTS.md`](AGENTS.md); feedback between this
 project and the d4-docs maintainer travels via `~/repos/agent-comms/`.
