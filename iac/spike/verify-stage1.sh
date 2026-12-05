@@ -5,6 +5,7 @@
 set -uo pipefail
 
 cd "$(dirname "$0")"
+set -a; source ./.env; set +a
 BASE="${UC_BASE:-http://127.0.0.1:8080/api/2.1/unity-catalog}"
 NS="spike_ns_$(date +%s)"
 TABLE="${NS}.spike_table"
@@ -19,7 +20,7 @@ if curl -fsS "${BASE}/catalogs" >/dev/null 2>&1; then ok "GET /catalogs"; else b
 
 step "Create catalog / schema / table via REST (metastore round-trip)"
 CAT=$(curl -fsS -X POST "${BASE}/catalogs" -H 'Content-Type: application/json' \
-  -d "{\"name\": \"$NS\", \"comment\": \"spike\"}" 2>&1)
+  -d "{\"name\": \"$NS\", \"comment\": \"spike\", \"storage_root\": \"s3://${LAKEHOUSE_BUCKET}/spike/$NS\"}" 2>&1)
 echo "$CAT" | grep -q '"name"' && ok "create catalog $NS" || bad "create catalog: $CAT"
 
 SCH=$(curl -fsS -X POST "${BASE}/schemas" -H 'Content-Type: application/json' \
@@ -31,16 +32,19 @@ TBL=$(curl -fsS -X POST "${BASE}/tables" -H 'Content-Type: application/json' -d 
   "name": "spike_table",
   "catalog_name": "$NS",
   "schema_name": "spike_schema",
-  "table_type": "MANAGED",
-  "data_source_format": "DELTA",
+  "table_type": "EXTERNAL",
+  "data_source_format": "PARQUET",
+  "storage_location": "s3://${LAKEHOUSE_BUCKET}/spike/$NS/external/spike_table",
   "columns": [
-    {"name": "vendor_id", "type_text": "int", "type_name": "INT", "nullable": false},
-    {"name": "pickup_ts", "type_text": "timestamp", "type_name": "TIMESTAMP", "nullable": false}
+    {"name": "vendor_id", "type_text": "int", "type_name": "INT", "position": 0,
+     "type_json": "{\"name\":\"vendor_id\",\"type\":\"integer\",\"nullable\":false,\"metadata\":{}}", "nullable": false},
+    {"name": "pickup_ts", "type_text": "timestamp", "type_name": "TIMESTAMP", "position": 1,
+     "type_json": "{\"name\":\"pickup_ts\",\"type\":\"timestamp\",\"nullable\":false,\"metadata\":{}}", "nullable": false}
   ]
 }
 EOF
 )
-echo "$TBL" | grep -q '"name"' && ok "create table $TABLE" || bad "create table: $TBL"
+echo "$TBL" | grep -q '"name"' && ok "create external table $TABLE" || bad "create table: $TBL"
 
 step "Metadata survives a UC restart (PostgreSQL persistence)"
 docker compose -f docker-compose.yml --project-directory . restart unitycatalog >/dev/null 2>&1
@@ -53,19 +57,21 @@ if curl -fsS "${BASE}/catalogs" 2>/dev/null | grep -q "$NS"; then
 else
   bad "catalog $NS missing after restart"
 fi
-if curl -fsS "${BASE}/tables/$NS/spike_schema/spike_table" 2>/dev/null | grep -q '"name"'; then
-  ok "table $TABLE present after restart"
+if curl -fsS "${BASE}/tables/${NS}.spike_schema.spike_table" 2>/dev/null | grep -q '"name"'; then
+  ok "table ${NS}.spike_schema.spike_table present after restart"
 else
   bad "table missing after restart"
 fi
 
 step "Object storage reachable (S3 API)"
 if docker run --rm --network spike_default --env-file .env docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z \
-  sh -c 'mc alias set chk http://lakehouse:9000 "$LAKEHOUSE_ROOT_USER" "$LAKEHOUSE_ROOT_PASSWORD" >/dev/null 2>&1 && mc ls local/lakehouse >/dev/null 2>&1 && echo BUCKET-OK' \
+  sh -c 'mc alias set chk http://lakehouse:9000 "$LAKEHOUSE_ROOT_USER" "$LAKEHOUSE_ROOT_PASSWORD" >/dev/null 2>&1 &&
+         echo spike-marker | mc pipe "chk/lakehouse/.spike/stage1-marker" >/dev/null 2>&1 &&
+         mc stat "chk/lakehouse/.spike/stage1-marker" >/dev/null 2>&1 && echo BUCKET-OK' \
   2>&1 | grep -q BUCKET-OK; then
-  ok "bucket lakehouse listed via S3 API"
+  ok "S3 write+read round-trip on bucket lakehouse"
 else
-  bad "bucket check failed"
+  bad "S3 round-trip check failed"
 fi
 
 echo

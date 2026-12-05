@@ -14,7 +14,7 @@ buildable.
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
 | Apache Spark | 3.5.x | required by Livy 0.9.x pairing; runtime + Connect + Thrift Server |
 | Apache Livy | 0.9.0 | pairs with Spark 3.x; Spark 4 support only in master |
-| Unity Catalog OSS | 0.7.x | local setup uses PostgreSQL metastore; **credential vending against local MinIO has open upstream issue unitycatalog#844 — spike first** |
+| Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
 | PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
 | Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
@@ -26,11 +26,10 @@ buildable.
 
 ## Known integration risks (spike checklist)
 
-1. UC ↔ PostgreSQL metastore round-trip (documented path, low risk).
-2. UC credential vending against MinIO (unitycatalog#844) — this is the
-   blocking risk; if unresolved, fall back to static S3 credentials for the
-   reference phase and keep vendored credentials as the upgrade path.
+Stage 1 result: **PASS** — evidence in `docs/spikes/dec-dp-013-stage1.md`.
+
+1. ~~UC ↔ PostgreSQL metastore round-trip~~ — **verified** (persists across restarts).
+2. UC credential vending against MinIO/Silo (unitycatalog#844) — delta staging routes 404 in the 0.7.0 image, so stage 2 exercises this through the real Spark client; fallback is external tables + static credentials.
 3. Livy 0.9.0 ↔ Spark 3.5.x job submission with Iceberg/UC catalog config.
 4. Spark Thrift Server serving JDBC with the UC catalog configured.
-5. Structured Streaming checkpoint recovery from bind-mounted dirs after a
-   container crash (chaos drill dependency).
+5. Structured Streaming checkpoint recovery from bind-mounted dirs after a container crash (chaos drill dependency).
