@@ -6,3 +6,5 @@ __pycache__/
 .env
 iac/spike/data/
 data/
+iac/spike/livy/
+iac/spike/jars/

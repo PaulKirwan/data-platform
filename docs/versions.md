@@ -13,7 +13,7 @@ buildable.
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
 | Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
-| Apache Livy | 0.9.0 | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017) |
+| Apache Livy | 0.9.0 (`apache-livy-0.9.0-incubating_2.11-bin`, Apache archive) | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017); binary is source-of-truth from archive.apache.org |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
 | PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
@@ -26,10 +26,13 @@ buildable.
 
 ## Known integration risks (spike checklist)
 
-Stage 1 result: **PASS** — evidence in `docs/spikes/dec-dp-013-stage1.md`.
+- Stage 1 **PASS** — `docs/spikes/dec-dp-013-stage1.md` (metastore persistence, REST, S3).
+- Stage 2 **PASS** — `docs/spikes/dec-dp-013-stage2.md` (managed Iceberg tables, credential vending on Spark 4.1/iceberg 1.11).
+- Stage 3 **PASS** — `docs/spikes/dec-dp-013-stage3.md` (Livy 0.9/Spark 3.5 batch round-trip, Thrift JDBC).
+- **DEC-DP-013 pre-build gate: satisfied.**
 
 1. ~~UC ↔ PostgreSQL metastore round-trip~~ — **verified** (persists across restarts).
-2. UC credential vending against MinIO/Silo (unitycatalog#844) — delta staging routes 404 in the 0.7.0 image, so stage 2 exercises this through the real Spark client; fallback is external tables + static credentials.
-3. Livy 0.9.0 ↔ Spark 3.5.x job submission with Iceberg/UC catalog config.
-4. Spark Thrift Server serving JDBC with the UC catalog configured.
+2. ~~UC credential vending against MinIO-class stores~~ — **verified** via the Iceberg REST surface on Spark 4.1/iceberg 1.11; the Spark 3.5/iceberg 1.7.1 pairing cannot refresh vended credentials (DEC-DP-017 dual-generation split).
+3. ~~Livy 0.9.0 ↔ Spark 3.5.x job submission~~ — **verified** (batch round-trip; local-path whitelist and volume-writability notes in stage 3).
+4. Spark Thrift Server serving JDBC with the UC catalog configured — JDBC serving verified; UC-catalog registration lands with the compose foundation.
 5. Structured Streaming checkpoint recovery from bind-mounted dirs after a container crash (chaos drill dependency).
