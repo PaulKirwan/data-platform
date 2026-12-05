@@ -257,14 +257,16 @@ system:
       type: "service"
       tech_stack: ["Apache Spark 4.1", "Apache Spark 3.5 (Livy path)"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
           name: "Spark Runtime"
           description: "Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/)."
           type: "module"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
           name: "Livy Server"
           description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
@@ -305,20 +307,23 @@ system:
       type: "gateway"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
           description: "Produces raw trip events to Kafka after validating payloads against Apicurio-registered schemas."
           type: "service"
           tech_stack: ["Python", "Kafka Client", "Apache Avro"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
           name: "TLC Public Data Loader"
           description: "Downloads NYC TLC trip datasets, batch-loads Bronze Iceberg tables via PyIceberg, and streams replayed historical trips as a simulated live feed: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing, and can rebuild any event window from Bronze back onto Kafka (the hybrid replay path, DEC-DP-010)."
           type: "job"
           tech_stack: ["Python", "PyIceberg", "Kafka Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
@@ -332,14 +337,16 @@ system:
       type: "service"
       tech_stack: ["Apache Spark", "Python"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
           name: "Lambda Batch Layer"
           description: "Scheduled Spark batch jobs (Dagster-managed) reading Bronze tables and building the authoritative Silver/Gold views under the lambda schema; the lambda architecture authoritative view."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
           name: "Lambda Speed Layer"
           description: "Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view)."
@@ -351,7 +358,8 @@ system:
           description: "Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
           name: "Telemetry Pipeline"
           description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
@@ -389,14 +397,16 @@ system:
       type: "service"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
           description: "Resolves governed tables through the catalog and serves both curated data products and observability queries (live and replayed telemetry, including rollups) over REST for apps and Grafana's Infinity datasource."
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SEMANTIC
       name: "Semantic Layer"
@@ -404,26 +414,30 @@ system:
       type: "service"
       tech_stack: ["Apache Ossie (YAML spec)", "Python"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
           name: "Ossie Semantic Models"
           description: "Declarative Ossie YAML datasets, metrics, dimensions and relationships bound to governed tables; validated in CI."
           type: "module"
           tech_stack: ["Apache Ossie (YAML spec)"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
           name: "Semantic API"
           description: "Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL to the Spark Thrift Server."
           type: "service"
           tech_stack: ["Python", "FastAPI", "Ossie Converters"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
           name: "Ossie Spec Validator"
           description: "CI job validating Ossie YAML against the Ossie spec, checking bound tables exist in the catalog, and validating per-table data-product contracts (DEC-DP-015)."
           type: "job"
           tech_stack: ["Apache Ossie (YAML spec)"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
@@ -431,7 +445,8 @@ system:
       type: "service"
       tech_stack: ["Python", "SQLite"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
           name: "Ontology Graph Store"
@@ -444,7 +459,8 @@ system:
           description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator."
           type: "job"
           tech_stack: ["Python"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS
       name: "Event-Driven Applications"
@@ -488,14 +504,16 @@ system:
       type: "gateway"
       tech_stack: ["OpenTelemetry Collector"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
           name: "OpenTelemetry Collector"
           description: "Receives OTLP telemetry from all instrumented containers, applies the redaction processor, buffers to a persistent file-backed queue (no data loss by design), and exports envelopes to Kafka. Telemetry schema is defined before build per DEC-DP-003/012."
           type: "gateway"
           tech_stack: ["OpenTelemetry Collector", "OTLP/gRPC"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
@@ -524,7 +542,8 @@ system:
       type: "service"
       tech_stack: ["Python", "Model Gateway Client"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
           name: "Model Gateway Client"
@@ -543,13 +562,15 @@ system:
           description: "Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
           name: "Agent Evaluation Harness"
           description: "Scores monitoring-agent findings against recorded incidents and telemetry to measure false positives/negatives, making the prototype monitoring system verifiable."
           type: "job"
           tech_stack: ["Python"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-CHAOS
       name: "Chaos Harness"
@@ -557,14 +578,16 @@ system:
       type: "service"
       tech_stack: ["Docker Compose", "Python"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
           name: "Component Roller"
           description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry."
           type: "job"
           tech_stack: ["Docker Compose CLI"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
@@ -644,7 +667,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-INGEST-REGISTRY-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
@@ -739,7 +763,8 @@ system:
       description: "Every pipeline workload (lambda, kappa, telemetry, rollups, reconciliation, maintenance) runs on the Spark runtime."
       protocol: "Spark execution"
       sync: false
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -775,7 +800,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
@@ -784,7 +810,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -793,7 +820,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-UC-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -803,7 +831,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -812,7 +841,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -937,7 +967,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SPARK-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
@@ -947,7 +978,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SPARK-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
@@ -956,7 +988,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SPARK-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
@@ -1088,7 +1121,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SERVING-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
@@ -1097,7 +1131,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-BI-SPARK-01
       source: EXT-BI
@@ -1313,7 +1348,8 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       resilience: "Persistent file-backed buffer with retry until durable; no drop-oldest by design"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     # --- visualization ---
     - id: REL-GRAFANA-SERVING-01
@@ -1363,7 +1399,8 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       data_classification: "public: semantic definitions"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-AGENTS-ONTOLOGY-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
@@ -1381,7 +1418,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-AGENTS-UC-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
@@ -1439,7 +1477,8 @@ system:
       protocol: "Iceberg REST / UC APIs"
       sync: true
       data_classification: "internal: ontology metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-ONTOLOGY-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
@@ -1448,7 +1487,8 @@ system:
       protocol: "File / HTTPS"
       sync: true
       data_classification: "public: semantic definitions"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-ONTOLOGY-GRAPH-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
@@ -1457,7 +1497,8 @@ system:
       protocol: "SQLite"
       sync: true
       data_classification: "internal: ontology metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SEMANTIC-UC-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -1466,7 +1507,8 @@ system:
       protocol: "Iceberg REST / UC APIs"
       sync: true
       data_classification: "public: semantic definitions"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SEMANTIC-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -1492,7 +1534,8 @@ system:
       label: "Read semantic model definitions"
       protocol: "File"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SEMANTIC-VALIDATOR-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
@@ -1500,7 +1543,8 @@ system:
       label: "Validate Ossie models in CI"
       protocol: "File"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     # --- event apps close the alert loop ---
     - id: REL-EVENTAPPS-KAFKA-01
@@ -1538,7 +1582,8 @@ system:
       label: "Crash, lose disks and restore for recovery drills"
       protocol: "Docker Compose API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-CHAOS-UC-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -1547,7 +1592,8 @@ system:
       description: "Includes the PostgreSQL metastore backup/restore drill."
       protocol: "Docker Compose API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-CHAOS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER

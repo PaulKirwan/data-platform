@@ -42,7 +42,7 @@ A chaos harness crashes components and disks to demonstrate recovery.
 python3 scripts/compile-all.py --arch system.arch.yaml
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 # validate before declaring work done
-python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac --iac compose
+python3 d4_linter.py --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose
 ```
 
 ## Running the platform foundation

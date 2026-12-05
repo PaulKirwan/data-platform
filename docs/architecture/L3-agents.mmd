@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=11d6d2f7095865b449438203da718374ac2a2f26553bc5ee66ecf8142cf163d1 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=3a68780f9968e91581fc3b95f63e03282f180aa03f11027919ca727218344c53 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -12,17 +12,17 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_AGENTS["[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime"]
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools (planned)</b><br/><i>[Component: module; Spark Connect Client]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness (planned)</b><br/><i>[Component: job; Python]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness</b><br/><i>[Component: job; Python]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]</code><br/><b>Model Gateway Client (planned)</b><br/><i>[Component: library; Model Gateway OpenAPI contract]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents (planned)</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_AGENTS sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP

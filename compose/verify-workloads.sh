@@ -1,0 +1,136 @@
+#!/usr/bin/env bash
+# Workload verification — the application layer end to end.
+# Requires the foundation stacked up (compose/verify-foundation.sh first) and
+# the fetched Spark jars (iac/spike/README.md).
+#
+# Covers: TLC seed loader (batch + stream), Bronze batch load, Kappa streaming,
+# serving API reads, semantic API + validator, ontology build, agents monitor,
+# OTel collector -> Kafka, and the chaos drill.
+set -uo pipefail
+cd "$(dirname "$0")"
+ROOT="$(cd .. && pwd)"
+set -a; source ./.env; set +a
+
+PASS=0; FAIL=0
+ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
+bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
+step(){ echo "== $1"; }
+
+JARS="$ROOT/iac/spike/jars"
+SPARK="apache/spark:4.1.4-python3"
+SPARK_JARS="/opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,/opt/jars/iceberg-aws-bundle-1.11.0.jar,/opt/jars/spark-sql-kafka-0-10_2.13-4.1.4.jar,/opt/jars/spark-token-provider-kafka-0-10_2.13-4.1.4.jar,/opt/jars/commons-pool2-2.12.1.jar,/opt/jars/kafka-clients-3.9.0.jar"
+APPS="data-platform/apps:latest"
+
+mkdir -p ../data/staging ../data/checkpoints
+chmod 777 ../data/staging ../data/checkpoints 2>/dev/null || true
+
+# Ensure the platform catalog + schemas exist.
+curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs \
+  -H 'Content-Type: application/json' \
+  -d "{\"name\":\"platform\",\"storage_root\":\"s3://${LAKEHOUSE_BUCKET}/platform\"}" >/dev/null 2>&1 || true
+curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs/platform/schemas \
+  -H 'Content-Type: application/json' -d '{"name":"bronze"}' >/dev/null 2>&1 || true
+curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs/platform/schemas \
+  -H 'Content-Type: application/json' -d '{"name":"kappa"}' >/dev/null 2>&1 || true
+
+step "seed loader (batch parquet)"
+docker build -q -t data-platform/ingest:latest "$ROOT/apps/ingest" >/dev/null 2>&1
+if docker run --rm --network data-platform_default -v "$ROOT/data/staging:/data" \
+  data-platform/ingest:latest --mode batch --count 500 2>&1 | grep -E "BATCH-OK" >/dev/null; then
+  ok "batch parquet written"
+else
+  bad "batch parquet failed"
+fi
+
+step "bronze batch load (Spark 4.1 -> UC -> Silo)"
+if docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -v "$ROOT/data/staging:/opt/data:ro" -e UC_CATALOG=platform \
+  "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" --jars "$SPARK_JARS" \
+  /opt/pipelines/bronze_load.py 2>&1 | grep -E "BRONZE-OK rows=[1-9]" >/dev/null; then
+  ok "bronze.trips loaded"
+else
+  bad "bronze load failed"
+fi
+
+step "kappa streaming (Kafka -> Iceberg, vended creds)"
+docker rm -f verify-producer >/dev/null 2>&1
+docker run -d --name verify-producer --network data-platform_default \
+  data-platform/ingest:latest --mode stream --count 150 --rate 10 >/dev/null 2>&1
+sleep 2
+if docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -v "$ROOT/data/checkpoints:/opt/checkpoints" \
+  -e UC_CATALOG=platform -e RUN_SECONDS=70 -e TRIGGER_SECONDS=10 \
+  "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" --jars "$SPARK_JARS" \
+  /opt/pipelines/kappa_stream.py 2>&1 | grep -E "KAPPA-OK rows=[1-9]" >/dev/null; then
+  ok "kappa.trips streamed rows"
+else
+  bad "kappa stream failed"
+fi
+docker rm -f verify-producer >/dev/null 2>&1
+
+step "serving API (PyIceberg -> UC REST)"
+docker rm -f verify-serving >/dev/null 2>&1
+docker run -d --name verify-serving --network data-platform_default -p 127.0.0.1:8002:8002 \
+  -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e ICEBERG_URI=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg \
+  -e UC_CATALOG=platform -e TRIPS_TABLE=kappa.trips \
+  -e S3_ENDPOINT=http://lakehouse:9000 \
+  -e LAKEHOUSE_ROOT_USER -e LAKEHOUSE_ROOT_PASSWORD -e AWS_REGION \
+  "$APPS" uvicorn apps.serving.api:app --host 0.0.0.0 --port 8002 >/dev/null 2>&1
+sleep 5
+if curl -fsS http://127.0.0.1:8002/trips/summary 2>/dev/null | grep -qE '"rows": ?[1-9]'; then
+  ok "serving summary returns rows + metrics"
+else
+  bad "serving summary failed"
+fi
+
+step "semantic API + validator (Ossie)"
+docker rm -f verify-semantic >/dev/null 2>&1
+docker run -d --name verify-semantic --network data-platform_default -p 127.0.0.1:8001:8000 \
+  -v "$ROOT/apps:/app/apps:ro" -w /app -e MODELS_DIR=/app/apps/semantic/models \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  "$APPS" uvicorn apps.semantic.api:app --host 0.0.0.0 --port 8000 >/dev/null 2>&1
+sleep 4
+curl -fsS http://127.0.0.1:8001/metrics/revenue 2>/dev/null | grep -E "executable_sql" >/dev/null \
+  && ok "metric endpoint serves executable SQL" || bad "metric endpoint failed"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  "$APPS" python apps/semantic/validate.py 2>&1 | grep -E "VALIDATOR-OK" >/dev/null \
+  && ok "validator passes (bound tables exist)" || bad "validator failed"
+
+step "ontology builder"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e ONTOLOGY_DB=/tmp/ontology.db "$APPS" python apps/ontology/build.py 2>&1 | grep -E "ONTOLOGY-OK" >/dev/null \
+  && ok "ontology graph built" || bad "ontology build failed"
+
+step "agents monitor (findings + alerts + evaluation)"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e SEMANTIC_URL=http://verify-semantic:8000 -e KAFKA_BOOTSTRAP=kafka:9092 \
+  "$APPS" python apps/agents/monitor.py 2>&1 | grep -E "AGENT-OK" >/dev/null \
+  && ok "monitor ran and published alerts" || bad "monitor failed"
+
+step "OTel collector -> Kafka"
+docker rm -f verify-otel >/dev/null 2>&1
+docker run -d --name verify-otel --network data-platform_default -p 127.0.0.1:4318:4318 \
+  -v "$ROOT/otel/collector-config.yaml:/etc/otel/config.yaml:ro" \
+  otel/opentelemetry-collector-contrib:0.120.0 --config=/etc/otel/config.yaml >/dev/null 2>&1
+sleep 6
+curl -fsS -X POST http://127.0.0.1:4318/v1/logs -H 'Content-Type: application/json' \
+  -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"verify"}}]},"scopeLogs":[{"logRecords":[{"timeUnixNano":"'$(date +%s)000000000'","severityText":"INFO","body":{"stringValue":"otel-verify-marker"}}]}]}]}' >/dev/null 2>&1
+sleep 4
+docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic telemetry.live.logs --from-beginning --timeout-ms 8000 2>/dev/null" | grep -E "otel-verify-marker" >/dev/null \
+  && ok "collector exported to telemetry.live.logs" || bad "collector export failed"
+
+step "chaos drill"
+bash "$ROOT/chaos/drill.sh" 2>&1 | grep -E "chaos: 6 passed, 0 failed" >/dev/null \
+  && ok "chaos drill 6/6" || bad "chaos drill failed"
+
+docker rm -f verify-serving verify-semantic verify-otel >/dev/null 2>&1
+echo
+echo "workloads: $PASS passed, $FAIL failed"
+[ "$FAIL" -eq 0 ]

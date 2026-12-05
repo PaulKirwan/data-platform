@@ -1,0 +1,59 @@
+version: "0.3.0.dev0"
+name: trips_analytics
+description: NYC TLC trip analytics for the data platform reference implementation
+ai_context:
+  instructions: >-
+    Use for trip volume, revenue and distance analysis over the governed
+    bronze.trips and kappa.trips tables. trip_key is the deterministic
+    composite key; pickup_datetime is event time in America/New_York.
+
+datasets:
+  - name: trips
+    source: platform.kappa.trips
+    description: Kappa streaming trips (deduplicated by trip_key upstream).
+    fields:
+      - name: pickup_datetime
+        expression:
+          sql: pickup_datetime
+        dimension:
+          is_time: true
+      - name: pickup_location_id
+        expression:
+          sql: pickup_location_id
+        dimension: {}
+      - name: vendor_id
+        expression:
+          sql: vendor_id
+        dimension: {}
+    metrics:
+      - name: trip_count
+        expression:
+          sql: COUNT(*)
+        datatype: Integer
+      - name: revenue
+        expression:
+          sql: SUM(fare_amount)
+        datatype: Decimal
+      - name: avg_distance
+        expression:
+          sql: AVG(trip_distance)
+        datatype: Decimal
+
+  - name: trips_batch
+    source: platform.bronze.trips
+    description: Bronze batch layer (authoritative lambda view).
+    fields:
+      - name: pickup_datetime
+        expression:
+          sql: pickup_datetime
+        dimension:
+          is_time: true
+      - name: fare_amount
+        expression:
+          sql: fare_amount
+        dimension: {}
+    metrics:
+      - name: bronze_trip_count
+        expression:
+          sql: COUNT(*)
+        datatype: Integer

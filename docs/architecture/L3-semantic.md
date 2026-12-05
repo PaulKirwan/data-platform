@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=c06aa54a56224c774d59cee354331a36301441b6da0ac9a40c789ce4658d08f8 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=67212ae521376f24b15593ab29b6864fffb795c3998daefd17fd4e4c75ac2a15 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -31,17 +31,17 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_SEMANTIC["[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer"]
-    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models (planned)</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]</code><br/><b>Semantic API (planned)</b><br/><i>[Component: service; Python, FastAPI, Ossie Converters]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]</code><br/><b>Ossie Spec Validator (planned)</b><br/><i>[Component: job; Apache Ossie (YAML spec)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]</code><br/><b>Semantic API</b><br/><i>[Component: service; Python, FastAPI, Ossie Converters]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]</code><br/><b>Ossie Spec Validator</b><br/><i>[Component: job; Apache Ossie (YAML spec)]</i>"]:::component
   end
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime (planned)</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
@@ -66,14 +66,14 @@ flowchart TD
 | `[EXT-AGENT]` | AI Agents | External | external_system | — | — |
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]` | Ossie Semantic Models | Component | module; Apache Ossie (YAML spec) | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]` | Semantic API | Component | service; Python, FastAPI, Ossie Converters | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]` | Ossie Spec Validator | Component | job; Apache Ossie (YAML spec) | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]` | Ossie Semantic Models | Component | module; Apache Ossie (YAML spec) | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]` | Semantic API | Component | service; Python, FastAPI, Ossie Converters | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR]` | Ossie Spec Validator | Component | job; Apache Ossie (YAML spec) | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
+| `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
 
 ### Node notes
@@ -98,13 +98,13 @@ flowchart TD
 | `[REL-AGENT-SEMANTIC-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch AI-ready semantic context | HTTPS / JSON | sync | planned |
 | `[REL-BI-SEMANTIC-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch Ossie semantic models | HTTPS / JSON | sync | planned |
 | `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | planned |
-| `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch metric definitions | HTTPS / JSON | sync | planned |
-| `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Ingest Ossie semantic models | File / HTTPS | sync | planned |
+| `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch metric definitions | HTTPS / JSON | sync | active |
+| `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Ingest Ossie semantic models | File / HTTPS | sync | active |
 | `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
-| `[REL-SEMANTIC-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Read semantic model definitions | File | sync | planned |
+| `[REL-SEMANTIC-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Read semantic model definitions | File | sync | active |
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL | JDBC / Spark Thrift | sync | planned |
-| `[REL-SEMANTIC-UC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables | Iceberg REST / UC APIs | sync | planned |
-| `[REL-SEMANTIC-VALIDATOR-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Validate Ossie models in CI | File | sync | planned |
+| `[REL-SEMANTIC-UC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables | Iceberg REST / UC APIs | sync | active |
+| `[REL-SEMANTIC-VALIDATOR-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Validate Ossie models in CI | File | sync | active |
 | `[REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Verify bound tables exist | Iceberg REST / HTTPS | sync | planned |
 
 ## Boundary crossings

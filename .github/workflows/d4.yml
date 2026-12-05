@@ -30,7 +30,7 @@ jobs:
         run: |
           python3 d4_linter.py \
             --arch system.arch.yaml \
-            --src src \
+            --src src --src apps \
             --tests tests \
             --iac iac \
             --iac compose \

@@ -1,0 +1,33 @@
+# OpenTelemetry Collector — platform telemetry capture (CNT-TELEMETRY).
+# Receives OTLP (gRPC 4317 / HTTP 4318) from instrumented containers, applies
+# redaction, buffers, and exports envelopes to Kafka (docs/telemetry-schema.md).
+receivers:
+  otlp:
+    protocols:
+      grpc:
+        endpoint: 0.0.0.0:4317
+      http:
+        endpoint: 0.0.0.0:4318
+
+processors:
+  batch: {}
+  # DEC-DP-012: scrub credential-shaped attributes before landing.
+  attributes/redact:
+    actions:
+      - key: http.request.header.authorization
+        action: delete
+      - key: db.statement
+        action: delete
+
+exporters:
+  kafka:
+    brokers: ["kafka:9092"]
+    topic: telemetry.live.logs
+    encoding: otlp_json
+
+service:
+  pipelines:
+    logs:
+      receivers: [otlp]
+      processors: [attributes/redact, batch]
+      exporters: [kafka]

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=feef01a67e95ecd7770cf65ba54fc22a77a8acdcfd4d934c936bfeed2ef6cde4 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=28928babd982fed42589cdeb56c0b1ca7ae482b2a7cbc9796e8d4ece574867e2 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,8 +16,8 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines") {
-  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer (planned)", "job; Apache Spark", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline (planned)", "job; Apache Spark Structured Streaming", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer", "job; Apache Spark", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline", "job; Apache Spark Structured Streaming", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance (planned)", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job (planned)", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine (planned)", "job; Apache Spark", $tags="d4_component")
@@ -27,8 +27,8 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPE
 }
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
-Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)", "Spark execution", $tags="async")

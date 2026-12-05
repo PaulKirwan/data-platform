@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=83cc5df1731adebff1e5bd59ee04448dd6e7ad47bd58e19946421e16e5880605 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=a544cd5fffc186ca32cc3da855881f3cca105bad35385fc13ec14e197b3127e3 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-AGENTS`
@@ -32,17 +32,17 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_AGENTS["[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime"]
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools (planned)</b><br/><i>[Component: module; Spark Connect Client]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness (planned)</b><br/><i>[Component: job; Python]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness</b><br/><i>[Component: job; Python]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]</code><br/><b>Model Gateway Client (planned)</b><br/><i>[Component: library; Model Gateway OpenAPI contract]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents (planned)</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer (planned)</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer (planned)</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute (planned)</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection (planned)</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_AGENTS sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
@@ -62,17 +62,17 @@ flowchart TD
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-MODELGW]` | Workbench Model Gateway | External | external_system | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]` | Data Interrogation Tools | Component | module; Spark Connect Client | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]` | Agent Evaluation Harness | Component | job; Python | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]` | Agent Evaluation Harness | Component | job; Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]` | Model Gateway Client | Component | library; Model Gateway OpenAPI contract | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]` | Monitoring Agents | Component | service; Python, Kafka Client | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]` | Monitoring Agents | Component | service; Python, Kafka Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
+| `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
 
 ### Node notes
@@ -98,12 +98,12 @@ flowchart TD
 | `[REL-AGENTS-IDP-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Obtain read-only service identity | OIDC / HTTPS | sync | planned |
 | `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | planned |
 | `[REL-AGENTS-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Resolve entities and ownership | HTTPS / JSON | sync | planned |
-| `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch metric definitions | HTTPS / JSON | sync | planned |
+| `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch metric definitions | HTTPS / JSON | sync | active |
 | `[REL-AGENTS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Interrogate tables via Spark SQL | Spark Connect / gRPC | sync | planned |
 | `[REL-AGENTS-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume findings stream | Kafka wire protocol | async | planned |
 | `[REL-AGENTS-UC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Read findings and telemetry for evaluation | Iceberg REST / HTTPS | sync | planned |
 | `[REL-AGENTS-MODELGW-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client | [EXT-MODELGW] Workbench Model Gateway | Generate completions via OpenAI-compatible gateway | HTTPS / OpenAI-compatible JSON | sync | planned |
-| `[REL-AGENTS-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Watch telemetry, publish findings and alerts | Kafka wire protocol | async | planned |
+| `[REL-AGENTS-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Watch telemetry, publish findings and alerts | Kafka wire protocol | async | active |
 
 ## Boundary crossings
 

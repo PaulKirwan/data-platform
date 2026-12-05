@@ -134,3 +134,67 @@ services:
       for t in trips.raw trips.dlq alerts telemetry.live.logs telemetry.live.metrics telemetry.live.traces telemetry.live.audit; do
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic \"$$t\" --partitions 1 --replication-factor 1;
       done; echo 'topics ready'"
+
+  # --- application workloads (profiles) -------------------------------------
+
+  ingest:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
+    profiles: ["jobs"]
+    build: { context: ../apps/ingest }
+    depends_on:
+      kafka:
+        condition: service_healthy
+    volumes:
+      - ../data/staging:/data
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+
+  semantic-api:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.semantic.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+    environment:
+      MODELS_DIR: /app/apps/semantic/models
+      UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
+    ports:
+      - "127.0.0.1:8001:8000"
+
+  serving:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.serving.api:app", "--host", "0.0.0.0", "--port", "8002"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+    environment:
+      UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
+      ICEBERG_URI: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      UC_CATALOG: unity
+      TRIPS_TABLE: kappa.trips
+      S3_ENDPOINT: http://lakehouse:9000
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      AWS_REGION: ${AWS_REGION}
+    depends_on:
+      unitycatalog:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8002:8002"
+
+  otel-collector:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR"
+    profiles: ["observability"]
+    image: otel/opentelemetry-collector-contrib:0.120.0
+    command: ["--config=/etc/otel/config.yaml"]
+    volumes:
+      - ../otel/collector-config.yaml:/etc/otel/config.yaml:ro
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:4318:4318"

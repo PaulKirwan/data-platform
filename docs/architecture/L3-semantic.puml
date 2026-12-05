@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=2b74300ac19436422cc00a38db287bbbbb8cd7603981387844896e22a7e71127 sidecar-sha256=a4d76543451db99c2c6971cfa2da386724fa9343914ccfd591336b1ba92171ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=1ae57739671452057754616ed983e1cc84f3749f23aa3bc8e41b64ad51aa3ceb sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,17 +16,17 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer") {
-  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models (planned)", "module; Apache Ossie (YAML spec)", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API (planned)", "service; Python, FastAPI, Ossie Converters", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator (planned)", "job; Apache Ossie (YAML spec)", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models", "module; Apache Ossie (YAML spec)", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API", "service; Python, FastAPI, Ossie Converters", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR, "[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator", "job; Apache Ossie (YAML spec)", $tags="d4_component")
 }
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime (planned)", "service; Python, Model Gateway Client", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer (planned)", "service; Python, SQLite", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute (planned)", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection (planned)", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
