@@ -393,11 +393,14 @@ def main(argv: Optional[List[str]] = None) -> int:
             touched.add(rel.get("source", ""))
             touched.add(rel.get("target", ""))
         for cnt in sys_model.get("containers", []) or []:
-            if cnt["id"] not in touched:
+            components = cnt.get("components", []) or []
+            container_touched = cnt["id"] in touched
+            component_touched = any(c["id"] in touched for c in components)
+            if not container_touched and not component_touched:
                 add(DIAG_CODES["lint_isolated"], "warning",
-                    f"container {cnt['id']} has no incident relationships",
-                    path, cnt["id"])
-            for cmp_ in cnt.get("components", []) or []:
+                    f"container {cnt['id']} has no incident relationships "
+                    "and no wired components", path, cnt["id"])
+            for cmp_ in components:
                 if cmp_["id"] not in touched:
                     add(DIAG_CODES["lint_isolated"], "warning",
                         f"component {cmp_['id']} has no incident relationships",

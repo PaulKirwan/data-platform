@@ -15,6 +15,7 @@ import argparse
 import json
 import os
 import sys
+from collections import Counter
 import xml.sax.saxutils as saxutils
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -701,6 +702,139 @@ def render_structurizr(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
 # ------------------------------------------------------ adapter markdown page
 
 
+def md_cell(value: Any) -> str:
+    return " ".join(str(value).split()).replace("|", "\\|")
+
+
+def md_node_kind(entity: Dict[str, Any]) -> str:
+    return {"SYS": "System", "CNT": "Container", "CMP": "Component",
+            "EXT": "External", "PER": "Person"}.get(entity.get("kind", ""), "?")
+
+
+def md_node_type(entity: Dict[str, Any]) -> str:
+    kind = entity.get("kind")
+    if kind == "SYS":
+        return "—"
+    if kind in ("EXT", "PER"):
+        return entity.get("type", "—")
+    tech = entity.get("tech_stack") or []
+    base = entity.get("type", "")
+    return f"{base}; {', '.join(tech)}" if tech else base
+
+
+def md_node_status(entity: Dict[str, Any]) -> str:
+    if entity.get("kind") not in ("CNT", "CMP"):
+        return "—"
+    return entity.get("status", "active")
+
+
+def md_node_ref(entity: Dict[str, Any]) -> str:
+    name = entity.get("name", "")
+    return f"[{entity['id']}] {name}" if name else f"[{entity['id']}]"
+
+
+def markdown_review_sections(nodes: List[Dict[str, Any]],
+                             edges: List[Dict[str, Any]],
+                             sys_node: Dict[str, Any], level: int,
+                             focus: Optional[str]) -> List[str]:
+    names = {n["id"]: n.get("name", "") for n in nodes}
+    counts = Counter(n["kind"] for n in nodes)
+    kind_order = [("SYS", "system"), ("CNT", "container"), ("CMP", "component"),
+                  ("EXT", "external"), ("PER", "person")]
+    count_text = ", ".join(f"{counts[k]} {label}{'' if counts[k] == 1 else 's'}"
+                           for k, label in kind_order if counts[k])
+    boundary = [e for e in edges if e["cross_boundary"]]
+
+    if level == 1:
+        scope = (f"This system-context view treats **{sys_node.get('name', '')}** as a "
+                 "black box. It shows the external systems and people that interact "
+                 "with it, with internal flows rolled up to system-level relationships.")
+    elif level == 2:
+        scope = (f"This container view shows the deployable/runtime units inside "
+                 f"**{sys_node.get('name', '')}**, plus the external systems and people "
+                 "they connect to. Component-level detail is intentionally hidden.")
+    else:
+        focus_name = names.get(focus, focus or "")
+        scope = (f"This component view focuses on **{focus_name}**. It shows the "
+                 "container's components, collapsed sibling containers, and direct "
+                 "external/person dependencies.")
+
+    lines = [
+        "## Overview",
+        "",
+        scope,
+        "",
+        f"- **System:** "
+        + (md_node_ref(sys_node) if level < 3 else md_cell(sys_node.get('name', ''))),
+        f"- **View:** L{level} — "
+        + {1: "System Context", 2: "Container View", 3: "Component View"}[level],
+        f"- **Nodes:** {len(nodes)}" + (f" — {count_text}" if count_text else ""),
+        f"- **Relationships:** {len(edges)}; **boundary crossings:** {len(boundary)}",
+        "",
+        "## Diagram",
+        "",
+    ]
+    return lines
+
+
+def markdown_node_sections(nodes: List[Dict[str, Any]],
+                           edges: List[Dict[str, Any]]) -> List[str]:
+    names = {n["id"]: n.get("name", "") for n in nodes}
+    lines = [
+        "## Nodes",
+        "",
+        "| ID | Name | Kind | Type / technology | Status | Standards |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- |",
+    ]
+    for node in nodes:
+        standards = ", ".join(node.get("standards") or []) or "—"
+        lines.append(
+            f"| `{md_cell('[' + node['id'] + ']')}` | {md_cell(node.get('name', ''))} "
+            f"| {md_node_kind(node)} | {md_cell(md_node_type(node))} "
+            f"| {md_node_status(node)} | {md_cell(standards)} |"
+        )
+    notes = [n for n in nodes if n.get("description") or n.get("owner")]
+    if notes:
+        lines.extend(["", "### Node notes", ""])
+        for node in notes:
+            bits = []
+            if node.get("description"):
+                bits.append(md_cell(node["description"]))
+            if node.get("owner"):
+                bits.append(f"Owner: {md_cell(node['owner'])}")
+            lines.append(f"- **{md_node_ref(node)}** — " + " ".join(bits))
+    lines.extend([
+        "",
+        "## Relationships",
+        "",
+        "| Relationship IDs | From | To | Action | Protocol | Sync | Status |",
+        "| :--- | :--- | :--- | :--- | :--- | :--- | :--- |",
+    ])
+    for edge in edges:
+        rels = ", ".join(edge["rel_ids"])
+        source = f"[{edge['source']}] {names.get(edge['source'], '')}".strip()
+        target = f"[{edge['target']}] {names.get(edge['target'], '')}".strip()
+        action = "; ".join(edge["labels"])
+        protocol = "; ".join(edge["protocols"]) or "—"
+        lines.append(
+            f"| `[{md_cell(rels)}]` | {md_cell(source)} | {md_cell(target)} "
+            f"| {md_cell(action)} | {md_cell(protocol)} "
+            f"| {'sync' if edge['sync'] else 'async'} | {edge['status']} |"
+        )
+    crossings = [e for e in edges if e["cross_boundary"]]
+    if crossings:
+        lines.extend(["", "## Boundary crossings", "",
+                      "These relationships cross the system boundary and require "
+                      "security review.", ""])
+        for edge in crossings:
+            rels = ", ".join(edge["rel_ids"])
+            lines.append(
+                f"- **[{md_cell(rels)}]** {md_cell(edge['source'])} → "
+                f"{md_cell(edge['target'])} — {md_cell('; '.join(edge['labels']))}"
+            )
+    return lines
+
+
 def render_markdown(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
                     model: Dict[str, Any], level: int, focus: Optional[str],
                     arch_path: str, out_path: str) -> str:
@@ -740,7 +874,12 @@ def render_markdown(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
 
     view_name = {1: "System Context", 2: "Container View", 3: "Component View"}[level]
     title_id = sys_node["id"] if level < 3 else focus
-    title = f"[{title_id}] {sys_node.get('name', '')} — L{level} {view_name}"
+    title_name = sys_node.get("name", "")
+    if level == 3:
+        focus_node = next((n for n in nodes if n["id"] == focus), None)
+        if focus_node:
+            title_name = focus_node.get("name", "")
+    title = f"[{title_id}] {title_name} — L{level} {view_name}"
     lines = [
         f"<!-- {header} -->",
         f"# {title}",
@@ -754,11 +893,15 @@ def render_markdown(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         "",
         "> Generated by D4. Do not edit this page; edit the sidecar and recompile.",
         "",
+    ]
+    lines.extend(markdown_review_sections(nodes, edges, sys_node, level, focus))
+    lines.extend([
         "```mermaid",
         mermaid_body.rstrip("\n"),
         "```",
         "",
-    ]
+    ])
+    lines.extend(markdown_node_sections(nodes, edges))
     return "\n".join(lines) + "\n"
 
 
