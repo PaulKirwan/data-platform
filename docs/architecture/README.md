@@ -32,7 +32,8 @@ Every view is compiled to four diagram formats: Mermaid (`.mmd`),
 Draw.io (`.drawio`), PlantUML C4 (`.puml`), and Structurizr (`.dsl`).
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
-[`../planning/tickets.md`](../planning/tickets.md).
+[`../planning/tickets.md`](../planning/tickets.md). The telemetry flow
+contract is [`../telemetry-schema.md`](../telemetry-schema.md).
 
 ## Generate views
 

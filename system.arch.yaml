@@ -213,7 +213,7 @@ system:
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
           name: "Apicurio Registry"
-          description: "Schema registry (Apicurio, Apache-2.0) enforcing event schema compatibility for all producers and consumers."
+          description: "Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md)."
           type: "module"
           tech_stack: ["Apicurio Registry", "Apache Avro"]
           status: planned
@@ -348,7 +348,7 @@ system:
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
           name: "Telemetry Pipeline"
-          description: "Structured Streaming job consuming the telemetry topic and committing logs, metrics and traces into Iceberg observability tables. Consumes only the live telemetry topic; replay topics are isolated by naming convention and every replayed record carries a replay_id marker."
+          description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: planned
@@ -456,7 +456,7 @@ system:
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY
           name: "Notification Sink"
-          description: "Routes platform alerts and agent findings to notification channels (webhook or file)."
+          description: "Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path."
           type: "service"
           tech_stack: ["Python"]
           status: planned
@@ -508,7 +508,7 @@ system:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
           description: "Receives Grafana alert webhooks and publishes them onto the Kafka alert topics."
-          type: "module"
+          type: "service"
           tech_stack: ["Python"]
           status: planned
 
@@ -562,7 +562,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
-      description: "Dex OIDC provider issuing identities for services and people. It is the prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path."
+      description: "Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path."
       type: "service"
       tech_stack: ["Dex"]
       owner: "data-platform-team"
@@ -570,7 +570,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
           name: "OIDC Provider"
-          description: "Issues and verifies OIDC identity tokens; every service and person holds a distinct identity so UC grants can be per-user."
+          description: "Issues and verifies OIDC identity tokens. In phase 1 every service holds a distinct identity so UC grants are per service user; persons act through front-door service identities until end-user context propagation lands."
           type: "service"
           tech_stack: ["Dex", "OpenID Connect"]
           status: planned
@@ -812,7 +812,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Consume telemetry streams"
-      description: "Live telemetry topic only; replay topics are isolated and marked."
+      description: "Live topics only (telemetry.live.*); replay topics are isolated and marked."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
@@ -1318,6 +1318,15 @@ system:
       data_classification: "internal: telemetry"
       status: planned
 
+    - id: REL-GRAFANA-GRAFANA-01
+      source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      target: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
+      label: "Fire alert webhooks at the bridge"
+      protocol: "HTTPS / webhook"
+      sync: true
+      data_classification: "internal: alerts"
+      status: planned
+
     - id: REL-GRAFANA-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
@@ -1388,11 +1397,20 @@ system:
 
     - id: REL-AGENTS-IDP-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS
-      target: SYS-DATA-PLATFORM.CNT-IDP
+      target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
       label: "Obtain read-only service identity"
       description: "Agents authenticate as a distinct read-only UC user via OIDC (DEC-DP-014)."
       protocol: "OIDC / HTTPS"
       sync: true
+      status: planned
+
+    - id: REL-IDP-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-IDP
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs and metrics"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
       status: planned
 
     - id: REL-AGENTS-MODELGW-01

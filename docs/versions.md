@@ -18,7 +18,7 @@ buildable.
 | PostgreSQL | 16.x | UC catalog metastore; data on bind mount |
 | MinIO | pin: exact `RELEASE.YYYY-MM-DDTHH-SS-SSZ` tag recorded at the spike | "latest" is a moving target — do not build against an unpinned tag |
 | Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
-| OpenTelemetry Collector | 0.1xx latest | redaction processor + persistent file buffer |
+| OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.x | Infinity datasource plugin; webhook-to-Kafka alert bridge |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |

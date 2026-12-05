@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=7e79b342b553fd7c21b5a1739c6171674cc084835eb46bd2047daf65d2dd5848 sidecar-sha256=33bf47f369d1ae5004a6bfb470f34d7425f7806db2839efc0ffeecd73b2db3df schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=a3afaa0026ceb4f20e39a2338fd9729913c9b966515701d5a05f05554e1583f3 sidecar-sha256=b7994f508f5a5769cab7ea1d7cd947ec2fda8173c97dede3e527e0ae6905a9ff schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -74,6 +74,7 @@ Rel(SYS_DATA_PLATFORM_CNT_EVENTAPPS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-EVEN
 Rel(SYS_DATA_PLATFORM_CNT_GRAFANA, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-GRAFANA-KAFKA-01] Publish alert events (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_GRAFANA, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-GRAFANA-SERVING-01] Query live and replayed telemetry (HTTPS / JSON)", "HTTPS / JSON")
 Rel(SYS_DATA_PLATFORM_CNT_GRAFANA, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-GRAFANA-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_IDP, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-IDP-TELEMETRY-01] Export OTLP logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTPS)", "Apicurio REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03] Publish raw trip events; Consume dead-letter topic (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files; Write quarantine tables; Read Bronze to rebuild event windows (S3 API)", "S3 API", $tags="async")

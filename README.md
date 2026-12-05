@@ -32,6 +32,7 @@ A chaos harness crashes components and disks to demonstrate recovery.
 | [`docs/architecture/`](docs/architecture/README.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown |
 | [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…013) |
+| [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
 ## Working with the D4 tooling

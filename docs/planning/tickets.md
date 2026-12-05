@@ -48,7 +48,7 @@
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP`
-**Description:** Dex OIDC provider issuing identities for services and people. It is the prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
+**Description:** Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-IDP`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -257,7 +257,7 @@
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY`
-**Description:** Routes platform alerts and agent findings to notification channels (webhook or file).
+**Description:** Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -290,7 +290,7 @@
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC`
-**Description:** Issues and verifies OIDC identity tokens; every service and person holds a distinct identity so UC grants can be per-user.
+**Description:** Issues and verifies OIDC identity tokens. In phase 1 every service holds a distinct identity so UC grants are per service user; persons act through front-door service identities until end-user context propagation lands.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -345,7 +345,7 @@
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY`
-**Description:** Schema registry (Apicurio, Apache-2.0) enforcing event schema compatibility for all producers and consumers.
+**Description:** Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md).
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -477,7 +477,7 @@
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY`
-**Description:** Structured Streaming job consuming the telemetry topic and committing logs, metrics and traces into Iceberg observability tables. Consumes only the live telemetry topic; replay topics are isolated by naming convention and every replayed record carries a replay_id marker.
+**Description:** Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
@@ -1000,6 +1000,18 @@
 - [ ] Add `@arch-rel: REL-EVENTAPPS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour`.
 
+## [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-GRAFANA-GRAFANA-01`
+**Description:** Fire alert webhooks at the bridge from SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS to SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE; via HTTPS / webhook; synchronous; classification: internal: alerts
+**Required annotation:** `@arch-rel: REL-GRAFANA-GRAFANA-01`
+**Required test name:** `Test_REL_GRAFANA_GRAFANA_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-GRAFANA-GRAFANA-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
+
 ## [REL-GRAFANA-KAFKA-01] Implement Publish alert events
 **Type:** Integration Task
 **Status:** planned
@@ -1035,6 +1047,18 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-GRAFANA-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_TELEMETRY_01_Behaviour`.
+
+## [REL-IDP-TELEMETRY-01] Implement Export OTLP logs and metrics
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-IDP-TELEMETRY-01`
+**Description:** Export OTLP logs and metrics from SYS-DATA-PLATFORM.CNT-IDP to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
+**Required annotation:** `@arch-rel: REL-IDP-TELEMETRY-01`
+**Required test name:** `Test_REL_IDP_TELEMETRY_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-IDP-TELEMETRY-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_IDP_TELEMETRY_01_Behaviour`.
 
 ## [REL-INGEST-KAFKA-01] Implement Publish raw trip events
 **Type:** Integration Task
@@ -1328,7 +1352,7 @@
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-PIPELINES-KAFKA-03`
-**Description:** Live telemetry topic only; replay topics are isolated and marked.
+**Description:** Live topics only (telemetry.live.*); replay topics are isolated and marked.
 **Required annotation:** `@arch-rel: REL-PIPELINES-KAFKA-03`
 **Required test name:** `Test_REL_PIPELINES_KAFKA_03_Behaviour`
 **Acceptance criteria:**

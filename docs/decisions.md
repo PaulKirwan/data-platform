@@ -383,9 +383,15 @@ source through the serving API.
 ## DEC-DP-011 — Governance scope: identity, secrets, TLS, audit
 
 - **Date:** 2026-12-05
-- **Status:** accepted
+- **Status:** superseded (phase-1 scope) by DEC-DP-014
 - **Deciders:** data-platform-team (architect review)
 - **Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`, `SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER`
+
+> Superseded note: the audit claim below was corrected by DEC-DP-014 — UC OSS
+> has no audit-log facility, so access auditing in the reference phase is
+> limited to captured server logs. The identity phase-1 scope was also
+> revised: an OIDC provider is now part of phase 1. Historical text retained
+> unmodified per the log's append-only rule.
 
 ### Context
 
@@ -521,6 +527,14 @@ stream" had no producer.
 - **Positive:** "privileges enforced on every request" is now true of the reference environment.
 - **Negative / Accepted costs:** no TLS and no audit facility in phase 1, stated honestly.
 - **Follow-ups:** Dex configuration; TLS spike.
+
+### Amended 2026-12-05 (closeout review)
+
+Identity scope clarified: **phase 1 is per-service identities**. Persons
+reach governed data through front-door service identities (Jupyter, Spark
+Connect, Thrift Server); UC sees the service user, not the person. Per-person
+end-user context propagation (token forwarding / impersonation) is the
+upgrade path, required before per-person grants and audit are achievable.
 
 ---
 
