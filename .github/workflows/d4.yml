@@ -25,10 +25,12 @@ jobs:
       - name: Install dependencies (pinned)
         run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5" "pytest>=8,<10"
 
-      - name: Full gate (schema, compiler determinism, goldens, linter, fixtures, boundary audit)
-        run: python3 -m pytest tests/ -q
+      - name: Full deterministic gate
+        env:
+          D4_SKIP_STRUCTURIZR: "1"
+        run: ./scripts/check.sh
 
-      - name: Lint the positive reference example
+      - name: Lint the positive reference example against the PR diff
         run: |
           python3 d4_linter.py \
             --arch examples/payment/system.arch.yaml \

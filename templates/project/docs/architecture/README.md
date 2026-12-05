@@ -4,25 +4,23 @@ The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams and the generated `index.md` landing page are compiled views; never
 edit them by hand.
 
-Compile the landing page after the sidecar is valid:
+Compile every declared target with one deterministic command:
 
 ```bash
-python3 tools/d4_compile.py render --arch system.arch.yaml --target architecture-index --level 1 --out docs/architecture/index.md
+python3 scripts/compile-all.py --arch system.arch.yaml
 ```
 
-## Generate views
+This also generates the landing page `index.md` and every Mermaid, Draw.io,
+PlantUML, Structurizr, and Markdown target declared in the sidecar.
+
+For a single view:
 
 ```bash
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 1 --out docs/architecture/L1.mmd
 python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 2 --out docs/architecture/L2.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 3 --focus SYS-NAME.CNT-NAME --out docs/architecture/L3-NAME.mmd
-
-# Human-readable page for reviewers
-python3 tools/d4_compile.py render --arch system.arch.yaml --target markdown --level 2 --out docs/architecture/L2.md
 ```
 
 Add Draw.io, PlantUML, Structurizr, or more Markdown targets in the sidecar as
-needed. The generated `.md` page renders its embedded Mermaid view on GitHub,
+needed. The generated `.md` pages render their embedded Mermaid views on GitHub,
 GitLab, and mkdocs/mkdocs-material.
 
 ## Review

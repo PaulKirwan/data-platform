@@ -31,15 +31,15 @@ A chaos harness crashes components and disks to demonstrate recovery.
 | [`docs/architecture/index.md`](docs/architecture/index.md) | Generated architecture landing page |
 | [`docs/architecture/`](docs/architecture/README.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown |
-| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…013) |
+| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…015) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
 ## Working with the D4 tooling
 
 ```bash
-# after changing system.arch.yaml: recompile all declared targets
-python3 tools/d4_compile.py render --arch system.arch.yaml --target architecture-index --level 1 --out docs/architecture/index.md
+# after changing system.arch.yaml: compile every declared target
+python3 scripts/compile-all.py --arch system.arch.yaml
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 # validate before declaring work done
 python3 d4_linter.py --arch system.arch.yaml --src src --tests tests --iac iac
