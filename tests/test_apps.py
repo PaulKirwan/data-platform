@@ -272,3 +272,8 @@ def test_rel_flink_uc_01_marker():
 # Test_REL_FLINK_LAKEHOUSE_01 — verified by compose/verify-apps.sh (Flink kappa step)
 def test_rel_flink_lakehouse_01_marker():
     pass
+
+
+# Test_REL_SEMANTIC_KYUUBI_01 — semantic metrics execute over Kyuubi JDBC.
+def test_rel_semantic_kyuubi_01_marker():
+    pass

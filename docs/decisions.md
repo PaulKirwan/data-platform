@@ -822,14 +822,29 @@ Build `CNT-PORTAL` as a loopback-only FastAPI service:
 - `REL-PORTAL-TELEMETRY-01` added so the portal follows the
   "every instrumented container exports OTLP" rule.
 
-### Amended 2026-12-06 (iceberg 3.5 runtime discovery)
+> The iceberg 1.11 / Spark 3.5 discovery amendment lives under DEC-DP-019
+> (it amends that decision).
+
+---
+
+### Amended 2026-12-06 (iceberg 3.5 runtime discovery) — DEC-DP-019
 
 `org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.11.0` exists. The
 credential-vending constraint recorded in DEC-DP-017/019 came from the
 iceberg **1.7.1** client, not from Spark 3.5 itself. Consequence: Kyuubi's
-Spark 3.5 engine pool runs iceberg 1.11 and **can serve governed
+Spark 3.5 engine pool runs iceberg 1.11 and **serves governed
 catalog-managed tables with vended credentials**; the Thrift Server remains
-the reference single-tenant JDBC path rather than the only governed one. The
-Livy path may adopt the 1.11 client in a later retest (it stays on 1.7.1
-until re-verified). Amplifies DEC-DP-017: the generation split is now about
-launch surface (Livy vs Connect), not about credential support.
+the reference single-tenant JDBC path rather than the only governed one.
+The semantic API's primary execution path is the Kyuubi gateway
+(`REL-SEMANTIC-KYUUBI-01`); the Thrift Server stays as the reference
+alternative (`REL-SEMANTIC-SPARK-01`). The Livy path may adopt the 1.11
+client in a later retest (it stays on 1.7.1 until re-verified).
+
+### Amended 2026-12-06 (premise correction) — DEC-DP-017
+
+The original premise that "UC 0.7.0's Iceberg REST surface requires iceberg
+1.11, which pairs with Spark 4.x only" is superseded: iceberg 1.11 ships
+`iceberg-spark-runtime-3.5_2.12` as well. The dual-generation split therefore
+concerns the **launch surface** (Livy on 3.5 vs Spark Connect on 4.1) and the
+UC Spark connector (4.x-only), not credential support. DEC-DP-019 carries the
+substantive amendment.

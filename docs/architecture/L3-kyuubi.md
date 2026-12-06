@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=3bc588302b7fd631f0ebbdd26c8ddfc33dfded95b40e6dd65fcc2902ae1118d6 sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=ef224d03d96150f326f679da80d14edcc210ceb21c4fd481399fd59596580db0 sidecar-sha256=fc6fda338da92a3bf2c612580b7f11e1d735630a42cdbfce74af677b267a78ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -13,8 +13,8 @@ This component view focuses on **SQL Gateway**. It shows the container's compone
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 7 — 4 containers, 2 components, 1 external
-- **Relationships:** 5; **boundary crossings:** 1
+- **Nodes:** 8 — 5 containers, 2 components, 1 external
+- **Relationships:** 6; **boundary crossings:** 1
 
 ## Diagram
 
@@ -36,6 +36,7 @@ flowchart TD
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_KYUUBI sysBoundary
@@ -45,6 +46,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-KYUUBI-01] Manage pooled engines (In-process / YARN-style pool)"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-KYUUBI-01] Execute metric queries via JDBC (JDBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
 ```
 
 ## Nodes
@@ -56,6 +58,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]` | Shared Engine Pool | Component | module; Apache Spark SQL | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]` | Kyuubi Server | Component | service; Apache Kyuubi | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 
@@ -66,8 +69,9 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool** — Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving.
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server** — Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines.
+- **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 
 ## Relationships
 
@@ -78,6 +82,7 @@ flowchart TD
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
 | `[REL-KYUUBI-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool | Manage pooled engines | In-process / YARN-style pool | sync | active |
 | `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | active |
+| `[REL-SEMANTIC-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Execute metric queries via JDBC | JDBC / Kyuubi Thrift | sync | active |
 
 ## Boundary crossings
 

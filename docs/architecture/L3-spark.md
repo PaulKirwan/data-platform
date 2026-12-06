@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7b49edb516dbb5f984f8df056995ed49bc5bf1b8a94eb15e0415bdc55bff0db9 sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=7b49edb516dbb5f984f8df056995ed49bc5bf1b8a94eb15e0415bdc55bff0db9 sidecar-sha256=fc6fda338da92a3bf2c612580b7f11e1d735630a42cdbfce74af677b267a78ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -62,7 +62,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled jobs (Livy REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (reference path) (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
   SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT -->|"[REL-SPARK-SPARK-02] Execute decoupled sessions on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY -->|"[REL-SPARK-SPARK-01] Submit submitted jobs to the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
@@ -115,7 +115,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server** — Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x).
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime** — Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server** — JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog.
-- **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
 
 ## Relationships
@@ -132,7 +132,7 @@ flowchart TD
 | `[REL-NOTEBOOKS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Execute Spark sessions from notebooks | Spark Connect / gRPC | sync | active |
 | `[REL-ORCH-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | Submit scheduled jobs | Livy REST / HTTPS | sync | planned |
 | `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
-| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Execute metric expressions via Spark SQL | JDBC / Spark Thrift | sync | planned |
+| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | planned |
 | `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-SPARK-SPARK-02]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute decoupled sessions on the cluster | Spark internal RPC | sync | active |
 | `[REL-SPARK-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Submit submitted jobs to the cluster | Spark internal RPC | sync | active |

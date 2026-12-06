@@ -34,3 +34,12 @@
 
 `compose/verify-apps.sh` includes the exports + Kyuubi steps; `chaos/drill.sh`
 covers the lakehouse and Spark Connect drills.
+
+## Semantic execution over Kyuubi (review 020 follow-up)
+
+`POST /metrics/{name}/query` submits the Ossie metric SQL over JDBC to
+Kyuubi (`REL-SEMANTIC-KYUUBI-01`), mapping the REST catalog name `platform`
+to the Kyuubi catalog `unity` and pinning a real session database (`kappa`,
+since the catalog has no `default` schema). Verified:
+`revenue` → 34537.25, `trip_count` → 749. The 4.1 Thrift Server remains the
+reference single-tenant alternative (`REL-SEMANTIC-SPARK-01`, planned).

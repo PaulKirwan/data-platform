@@ -510,7 +510,7 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
           name: "Gold Export Publisher"
-          description: "Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase."
+          description: "Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract. This set is the external/static-credential BI surface; Kyuubi also serves managed tables directly (DEC-DP-019)."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
@@ -558,7 +558,7 @@ system:
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
           name: "Semantic API"
-          description: "Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL to the Spark Thrift Server."
+          description: "Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL over JDBC to the Kyuubi gateway (governed, multi-tenant); the 4.1 Thrift Server remains the reference single-tenant execution path."
           type: "service"
           tech_stack: ["Python", "FastAPI", "Ossie Converters"]
           status: active
@@ -638,7 +638,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
       name: "Telemetry Collection"
-      description: "OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012."
+      description: "OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012."
       type: "gateway"
       tech_stack: ["OpenTelemetry Collector"]
       owner: "data-platform-team"
@@ -1629,7 +1629,7 @@ system:
       source: EXT-BI
       target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       label: "Query governed tables over JDBC/ODBC"
-      description: "Reference phase: multi-tenant JDBC over the external BI export tables (exports.*) with static credentials. Governed managed-table JDBC stays on the 4.1 Thrift Server (DEC-DP-019) until the Spark 4 engine lands, at which point Kyuubi becomes the governed path."
+      description: "Reference phase: governed multi-tenant JDBC over catalog-managed tables with vended credentials (Spark 3.5 + iceberg 1.11) and over the external BI export tables (exports.*) with static credentials. The 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019)."
       protocol: "JDBC/ODBC / Kyuubi Thrift"
       sync: true
       data_classification: "internal: derived data"
@@ -1996,11 +1996,22 @@ system:
       status: active
       plan_refs: ["docs/spikes/workload-verification.md"]
 
+    - id: REL-SEMANTIC-KYUUBI-01
+      source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
+      target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      label: "Execute metric queries via JDBC"
+      description: "Primary execution path: the semantic API submits Ossie metric SQL over JDBC to the governed Kyuubi gateway (DEC-DP-019)."
+      protocol: "JDBC / Kyuubi Thrift"
+      sync: true
+      data_classification: "internal: derived data"
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+
     - id: REL-SEMANTIC-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
-      label: "Execute metric expressions via Spark SQL"
-      description: "Ossie converters translate model formats; execution needs a real query engine over Iceberg."
+      label: "Execute metric expressions via Spark SQL (reference path)"
+      description: "Alternative execution via the 4.1 Thrift Server for single-tenant reference deployments; the primary path is REL-SEMANTIC-KYUUBI-01."
       protocol: "JDBC / Spark Thrift"
       sync: true
       data_classification: "internal: derived data"

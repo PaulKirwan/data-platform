@@ -34,7 +34,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 - **DEC-DP-013 pre-build gate: satisfied.**
 
 1. ~~UC ↔ PostgreSQL metastore round-trip~~ — **verified** (persists across restarts).
-2. ~~UC credential vending against MinIO-class stores~~ — **verified** via the Iceberg REST surface on Spark 4.1/iceberg 1.11; the Spark 3.5/iceberg 1.7.1 pairing cannot refresh vended credentials (DEC-DP-017 dual-generation split).
+2. ~~UC credential vending against MinIO-class stores~~ — **verified** via the Iceberg REST surface on Spark 4.1 **and** Spark 3.5 with iceberg 1.11 (JDBC via Kyuubi over managed tables). The earlier 1.7.1-client limitation is historical; DEC-DP-019 amendment.
 3. ~~Livy 0.9.0 ↔ Spark 3.5.x job submission~~ — **verified** (batch round-trip; local-path whitelist and volume-writability notes in stage 3).
 4. Spark Thrift Server serving JDBC with the UC catalog configured — JDBC serving verified; UC-catalog registration lands with the compose foundation.
 5. Structured Streaming checkpoint recovery from bind-mounted dirs after a container crash (chaos drill dependency).

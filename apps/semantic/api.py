@@ -19,6 +19,8 @@ from fastapi import FastAPI, HTTPException
 
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", "/models"))
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
+KYUUBI_HOST = os.environ.get("KYUUBI_HOST", "kyuubi")
+KYUUBI_PORT = int(os.environ.get("KYUUBI_PORT", "10009"))
 
 app = FastAPI(title="Ossie Semantic API")
 
@@ -63,6 +65,41 @@ def datasets() -> dict:
                 }
             )
     return {"datasets": out}
+
+
+def execute_sql(sql: str) -> dict:
+    from pyhive import hive
+
+    # Ossie sources are catalog-qualified for the UC REST surface (platform.*);
+    # the Kyuubi Spark session names the same catalog `unity` (DEC-DP-019).
+    exec_sql = sql.replace("platform.", "unity.")
+    connection = hive.Connection(
+        host=KYUUBI_HOST,
+        port=KYUUBI_PORT,
+        username="anonymous",
+        auth="NONE",
+        # The platform catalog has no `default` schema; pin a real one so the
+        # engine session opens cleanly (queries stay fully qualified).
+        database=os.environ.get("KYUUBI_DATABASE", "kappa"),
+    )
+    try:
+        cursor = connection.cursor()
+        cursor.execute(exec_sql)
+        rows = cursor.fetchall()
+        columns = [c[0] for c in cursor.description] if cursor.description else []
+    finally:
+        connection.close()
+    return {"sql": exec_sql, "columns": columns, "rows": [list(r) for r in rows]}
+
+
+@app.post("/metrics/{name}/query")
+def query_metric(name: str) -> dict:
+    definition = metric(name)
+    try:
+        result = execute_sql(definition["executable_sql"])
+    except Exception as exc:  # noqa: BLE001 - surface engine failures explicitly
+        raise HTTPException(status_code=503, detail=f"execution failed: {exc}") from exc
+    return {"metric": name, **result}
 
 
 @app.get("/metrics/{name}")

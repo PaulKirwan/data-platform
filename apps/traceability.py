@@ -118,3 +118,5 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-FLINK-KAFKA-01
 # @arch-rel: REL-FLINK-UC-01
 # @arch-rel: REL-FLINK-LAKEHOUSE-01
+
+# @arch-rel: REL-SEMANTIC-KYUUBI-01

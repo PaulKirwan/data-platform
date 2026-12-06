@@ -595,12 +595,12 @@
 - [ ] Add a contract/integration test named `Test_REL_PORTAL_ORCH_01_Behaviour`.
 - [ ] Replace `D4-T-F3C55407` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
+## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL (reference path)
 **Ticket ID:** `D4-T-BF542EC1`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SEMANTIC-SPARK-01`
-**Description:** Ossie converters translate model formats; execution needs a real query engine over Iceberg.
+**Description:** Alternative execution via the 4.1 Thrift Server for single-tenant reference deployments; the primary path is REL-SEMANTIC-KYUUBI-01.
 **Required annotation:** `@arch-rel: REL-SEMANTIC-SPARK-01`
 **Required test name:** `Test_REL_SEMANTIC_SPARK_01_Behaviour`
 **Acceptance criteria:**
