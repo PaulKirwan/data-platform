@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=444169bd5211760156b06d7028acc77ca039e5a19a547fd48d8280426f1d866f sidecar-sha256=822f1c4a0d1b6d7a3c86ccd969f801ade5717edeb2ea9060cdd78fc7e2799bf6 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=444169bd5211760156b06d7028acc77ca039e5a19a547fd48d8280426f1d866f sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`

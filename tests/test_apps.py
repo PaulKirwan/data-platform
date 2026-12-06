@@ -157,3 +157,13 @@ def test_rel_agents_modelgw_01_marker():
 # Test_REL_DEV_EVENTAPPS_01 — active edge verified by compose/verify-apps.sh
 def test_rel_dev_eventapps_01_marker():
     pass
+
+
+# Test_REL_METRICS_SERVING_01 — metrics store scrapes the serving API.
+def test_rel_metrics_serving_01_marker():
+    pass
+
+
+# Test_REL_GRAFANA_METRICS_01 — dashboards query the metrics store.
+def test_rel_grafana_metrics_01_marker():
+    pass

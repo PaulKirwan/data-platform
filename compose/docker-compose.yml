@@ -262,7 +262,8 @@ services:
       - "127.0.0.1:8888:8888"
 
   prometheus:
-    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB"
     profiles: ["apps"]
     image: prom/prometheus:v2.54.1
     command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]

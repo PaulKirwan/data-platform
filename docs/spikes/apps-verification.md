@@ -25,6 +25,8 @@
 | Ontology graph store | `apps/ontology/api.py` over the built graph | entities served |
 | Agent data tools | `apps/agents/tools.py` (catalog+metrics+ontology+serving) | TOOLS-OK |
 | Model Gateway client | `llm_client.py` against the OpenAI-compatible contract | LLMCLIENT-OK (stub gateway) |
+| Metrics Store | Prometheus 2.54.1 scraping serving `/metrics` (10s) | target up; `trips_rows=749` |
+| Grafana (final) | core Prometheus datasource, plugin-free panels | Grafana query API returns `trips_rows=749` |
 
 ## Deferred with rationale (DEC-DP-018)
 
@@ -37,6 +39,15 @@
 - **Dagster orchestration** (`CNT-ORCH`): scheduling currently runs through
   the verification/workload scripts; Dagster is the adopted runtime for the
   next phase (heavyweight image + job definitions).
+
+## Grafana datasource decision
+
+The Infinity plugin failed to render in the browser twice (v4.1.8 shipped no
+frontend module for Grafana 11.3; the pinned v3.4.1 queried fine server-side
+but panels stayed empty client-side). Dashboards now use the **core
+Prometheus datasource** backed by a Prometheus container scraping the serving
+API's `/metrics` — no plugin frontend dependencies. Modeled as `CNT-METRICS`
+with `REL-METRICS-SERVING-01` and `REL-GRAFANA-METRICS-01` (commit `89da831`).
 
 ## Integration notes
 

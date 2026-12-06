@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=7a596fd832b7ed7c9647c8ad20e77723b60dd4c467015e608ec573cd17c4b8dc sidecar-sha256=822f1c4a0d1b6d7a3c86ccd969f801ade5717edeb2ea9060cdd78fc7e2799bf6 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=2ccffea0dac40cef25af6b59edd5dd26d6e42412d5e69eca2dd031027a8e1152 sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -24,7 +24,7 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway", "gateway; Python, FastAPI", $tags="d4_container")
   ContainerQueue(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
   ContainerDb(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
-  ContainerDb(SYS_DATA_PLATFORM_CNT_METRICS, "[SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store (planned)", "database; Prometheus", $tags="d4_db")
+  ContainerDb(SYS_DATA_PLATFORM_CNT_METRICS, "[SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store", "database; Prometheus", $tags="d4_db")
   Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")

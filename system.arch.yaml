@@ -561,14 +561,16 @@ system:
       type: "database"
       tech_stack: ["Prometheus"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
           name: "Time-series Database"
           description: "Scrapes and stores the platform's gauge metrics with 10s resolution."
           type: "service"
           tech_stack: ["Prometheus"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
@@ -1458,7 +1460,8 @@ system:
       protocol: "HTTP / Prometheus text"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-GRAFANA-METRICS-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
@@ -1467,7 +1470,8 @@ system:
       protocol: "Prometheus HTTP API"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01

@@ -57,7 +57,8 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
 ### Using the UIs
 
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
-  "Trips — live curated view" dashboard over the serving API)
+  "Trips — live curated view" dashboard; core Prometheus datasource backed
+  by the Metrics Store scraping the serving API `/metrics`)
 - Jupyter: http://127.0.0.1:8888 (token `platform`; `notebooks/demo.ipynb`
   queries the catalog through Spark Connect)
 - Silo console: http://127.0.0.1:9001

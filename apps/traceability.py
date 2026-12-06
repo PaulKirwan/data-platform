@@ -74,3 +74,9 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
 # @arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
 # @arch-id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
+
+# Metrics store (Prometheus) — plugin-free dashboards.
+# @arch-id: SYS-DATA-PLATFORM.CNT-METRICS
+# @arch-id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
+# @arch-rel: REL-METRICS-SERVING-01
+# @arch-rel: REL-GRAFANA-METRICS-01
