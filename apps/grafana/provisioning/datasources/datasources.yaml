@@ -1,6 +1,7 @@
 apiVersion: 1
 datasources:
   - name: CuratedData
+    uid: CuratedData
     type: yesoreyeram-infinity-datasource
     access: proxy
     url: http://serving:8002
