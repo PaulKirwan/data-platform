@@ -31,7 +31,7 @@
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
-**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. In the reference phase the engine pool runs the Spark 3.5 generation, so this path serves external and static-credential tables; the Spark Thrift Server on the 4.1 generation remains the governed JDBC path for catalog-managed tables with vended credentials until Kyuubi supports the Spark 4 engine (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
+**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.

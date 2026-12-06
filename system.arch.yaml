@@ -258,7 +258,7 @@ system:
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       name: "Iceberg Lakehouse"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills."
+      description: "S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills."
       type: "database"
       tech_stack: ["pgsty/silo (MinIO fork, S3 API)", "Apache Iceberg"]
       owner: "data-platform-team"
@@ -267,7 +267,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-KAFKA
       name: "Event Streaming"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka."
+      description: "Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka."
       type: "queue"
       tech_stack: ["Apache Kafka"]
       owner: "data-platform-team"
@@ -276,21 +276,21 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
           name: "Kafka Brokers"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Broker cluster storing and serving event streams, including dead-letter, alert and replay topics."
+          description: "Broker cluster storing and serving event streams, including dead-letter, alert and replay topics."
           type: "service"
           tech_stack: ["Apache Kafka"]
           status: active
           plan_refs: ["docs/spikes/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
           name: "Apicurio Registry"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md)."
+          description: "Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md)."
           type: "module"
           tech_stack: ["Apicurio Registry", "Apache Avro"]
           status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-UC
       name: "Unity Catalog"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it."
+      description: "OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it."
       type: "service"
       tech_stack: ["Unity Catalog OSS"]
       owner: "data-platform-team"
@@ -299,20 +299,20 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
           name: "Iceberg REST Catalog API"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Serves the Iceberg REST Catalog spec: namespace/table lifecycle, loads, commits, credential vending. Table access resolves here; catalog authorization is disabled in the reference phase and enabled with the IdP phase (DEC-DP-014, deferred by DEC-DP-018)."
+          description: "Serves the Iceberg REST Catalog spec: namespace/table lifecycle, loads, commits, credential vending. Table access resolves here; catalog authorization is disabled in the reference phase and enabled with the IdP phase (DEC-DP-014, deferred by DEC-DP-018)."
           type: "gateway"
           tech_stack: ["Iceberg REST Catalog OpenAPI"]
           status: active
           plan_refs: ["docs/spikes/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ
           name: "Governance and ACLs"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."UC privilege model enforced on every catalog request (server.authorization=enable). Identities come from Dex OIDC (CNT-IDP), exchanged at /auth/tokens; every service runs as its own UC user with credentials from git-ignored env files (DEC-DP-014). UC OSS provides no audit-log facility; access auditing is limited to captured server logs, with a full audit facility as the upgrade path."
+          description: "UC privilege model enforced on every catalog request (server.authorization=enable). Identities come from Dex OIDC (CNT-IDP), exchanged at /auth/tokens; every service runs as its own UC user with credentials from git-ignored env files (DEC-DP-014). UC OSS provides no audit-log facility; access auditing is limited to captured server logs, with a full audit facility as the upgrade path."
           type: "module"
           tech_stack: ["Unity Catalog OSS"]
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-DB
           name: "Catalog Metastore"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."PostgreSQL database holding catalog metadata (databases, tables, credentials bindings, grants). Data directory bind-mounted; backup/restore drilled by the chaos harness."
+          description: "PostgreSQL database holding catalog metadata (databases, tables, credentials bindings, grants). Data directory bind-mounted; backup/restore drilled by the chaos harness."
           type: "module"
           tech_stack: ["PostgreSQL"]
           status: active
@@ -320,7 +320,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-SPARK
       name: "Spark Compute"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog."
+      description: "Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog."
       type: "service"
       tech_stack: ["Apache Spark 4.1", "Apache Spark 3.5 (Livy path)"]
       owner: "data-platform-team"
@@ -329,28 +329,28 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
           name: "Spark Runtime"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/)."
+          description: "Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/)."
           type: "module"
           tech_stack: ["Apache Spark"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
           name: "Livy Server"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
+          description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
           type: "service"
           tech_stack: ["Apache Livy"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
           name: "Spark Connect Server"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs."
+          description: "Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs."
           type: "service"
           tech_stack: ["Spark Connect (gRPC)"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
           name: "Spark Thrift Server"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog."
+          description: "JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog."
           type: "service"
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
           status: active
@@ -358,7 +358,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-KYUUBI
       name: "SQL Gateway"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. In the reference phase the engine pool runs the Spark 3.5 generation, so this path serves external and static-credential tables; the Spark Thrift Server on the 4.1 generation remains the governed JDBC path for catalog-managed tables with vended credentials until Kyuubi supports the Spark 4 engine (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."
+      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."
       type: "gateway"
       tech_stack: ["Apache Kyuubi"]
       owner: "data-platform-team"
@@ -366,20 +366,20 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
           name: "Kyuubi Server"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines."
+          description: "Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines."
           type: "service"
           tech_stack: ["Apache Kyuubi"]
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
           name: "Shared Engine Pool"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving."
+          description: "Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving."
           type: "module"
           tech_stack: ["Apache Spark SQL"]
           status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-FLINK
       name: "Stream Processing (Flink)"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface."
+      description: "Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface."
       type: "service"
       tech_stack: ["Apache Flink"]
       owner: "data-platform-team"
@@ -387,20 +387,20 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
           name: "Flink Cluster"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state."
+          description: "JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state."
           type: "service"
           tech_stack: ["Apache Flink"]
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
           name: "Flink Kappa Job"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019)."
+          description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019)."
           type: "job"
           tech_stack: ["Apache Flink SQL"]
           status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
+      description: "Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
       type: "service"
       tech_stack: ["Dagster"]
       owner: "data-platform-team"
@@ -408,14 +408,14 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
           name: "Job Scheduler"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Defines schedules, dependencies, retries and SLAs for every Spark job; triggers Livy submissions and rebuilds."
+          description: "Defines schedules, dependencies, retries and SLAs for every Spark job; triggers Livy submissions and rebuilds."
           type: "service"
           tech_stack: ["Dagster"]
           status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-INGEST
       name: "Ingestion Gateway"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008)."
+      description: "Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008)."
       type: "gateway"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -424,21 +424,21 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Produces raw trip events to Kafka. Schema validation against Apicurio is the deferred enforcement path (DEC-DP-018); the registry contract is not yet enforced."
+          description: "Produces raw trip events to Kafka. Schema validation against Apicurio is the deferred enforcement path (DEC-DP-018); the registry contract is not yet enforced."
           type: "service"
           tech_stack: ["Python", "Kafka Client", "Apache Avro"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
           name: "TLC Public Data Loader"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Downloads NYC TLC trip datasets, batch-loads Bronze Iceberg tables via PyIceberg, and streams replayed historical trips as a simulated live feed: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing, and can rebuild any event window from Bronze back onto Kafka (the hybrid replay path, DEC-DP-010)."
+          description: "Downloads NYC TLC trip datasets, batch-loads Bronze Iceberg tables via PyIceberg, and streams replayed historical trips as a simulated live feed: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing, and can rebuild any event window from Bronze back onto Kafka (the hybrid replay path, DEC-DP-010)."
           type: "job"
           tech_stack: ["Python", "PyIceberg", "Kafka Client"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
+          description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
@@ -446,7 +446,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PIPELINES
       name: "Data Pipelines"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008."
+      description: "Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008."
       type: "service"
       tech_stack: ["Apache Spark", "Python"]
       owner: "data-platform-team"
@@ -455,62 +455,62 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
           name: "Lambda Batch Layer"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Spark batch jobs reading Bronze tables and building the authoritative Silver/Gold views under the lambda schema; scheduled by the platform scripts today, with Dagster becoming the schedule owner in the next phase (DEC-DP-018)."
+          description: "Spark batch jobs reading Bronze tables and building the authoritative Silver/Gold views under the lambda schema; scheduled by the platform scripts today, with Dagster becoming the schedule owner in the next phase (DEC-DP-018)."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
           name: "Lambda Speed Layer"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view)."
+          description: "Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
           name: "Kappa Pipeline"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs)."
+          description: "Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
           name: "Telemetry Pipeline"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
+          description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
           name: "Telemetry Replay Engine"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Reads observability tables for a chosen time window and re-emits telemetry to isolated replay topics, stamping every record with replay_id/is_replay so downstream consumers can exclude or attribute replays deterministically."
+          description: "Reads observability tables for a chosen time window and re-emits telemetry to isolated replay topics, stamping every record with replay_id/is_replay so downstream consumers can exclude or attribute replays deterministically."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
           name: "Telemetry Rollups"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scheduled pre-aggregation of telemetry into rollup tables so Grafana dashboards read small aggregates instead of scanning raw Iceberg at refresh cadence."
+          description: "Scheduled pre-aggregation of telemetry into rollup tables so Grafana dashboards read small aggregates instead of scanning raw Iceberg at refresh cadence."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
           name: "Reconciliation Job"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Compares lambda, kappa and kappa_flink outputs table by table (row counts, checksums, freshness, latency) and writes the three-way comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010/019)."
+          description: "Compares lambda, kappa and kappa_flink outputs table by table (row counts, checksums, freshness, latency) and writes the three-way comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010/019)."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
           name: "Gold Export Publisher"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase."
+          description: "Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: planned
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
           name: "Iceberg Maintenance"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies."
+          description: "Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
@@ -518,7 +518,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-SERVING
       name: "Query Serving App"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Traditional application exposing curated data products and observability queries over REST to end users and Grafana."
+      description: "Traditional application exposing curated data products and observability queries over REST to end users and Grafana."
       type: "service"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -527,7 +527,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Resolves governed tables through the catalog and serves curated data products and observability queries (live and replayed telemetry, including rollups) over REST, plus Prometheus-format /metrics for the Metrics Store."
+          description: "Resolves governed tables through the catalog and serves curated data products and observability queries (live and replayed telemetry, including rollups) over REST, plus Prometheus-format /metrics for the Metrics Store."
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
           status: active
@@ -535,7 +535,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-SEMANTIC
       name: "Semantic Layer"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency)."
+      description: "Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency)."
       type: "service"
       tech_stack: ["Apache Ossie (YAML spec)", "Python"]
       owner: "data-platform-team"
@@ -544,21 +544,21 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
           name: "Ossie Semantic Models"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Declarative Ossie YAML datasets, metrics, dimensions and relationships bound to governed tables; validated in CI."
+          description: "Declarative Ossie YAML datasets, metrics, dimensions and relationships bound to governed tables; validated in CI."
           type: "module"
           tech_stack: ["Apache Ossie (YAML spec)"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
           name: "Semantic API"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL to the Spark Thrift Server."
+          description: "Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL to the Spark Thrift Server."
           type: "service"
           tech_stack: ["Python", "FastAPI", "Ossie Converters"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
           name: "Ossie Spec Validator"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."CI job validating Ossie YAML against the Ossie spec, checking bound tables exist in the catalog, and validating per-table data-product contracts (DEC-DP-015)."
+          description: "CI job validating Ossie YAML against the Ossie spec, checking bound tables exist in the catalog, and validating per-table data-product contracts (DEC-DP-015)."
           type: "job"
           tech_stack: ["Apache Ossie (YAML spec)"]
           status: active
@@ -566,7 +566,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path)."
+      description: "Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path)."
       type: "service"
       tech_stack: ["Python", "SQLite"]
       owner: "data-platform-team"
@@ -575,14 +575,14 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
           name: "Ontology Graph Store"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."SQLite-backed store serving ontology entities and relations for agent resolution queries."
+          description: "SQLite-backed store serving ontology entities and relations for agent resolution queries."
           type: "module"
           tech_stack: ["Python", "SQLite"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
           name: "Ontology Builder"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator."
+          description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator."
           type: "job"
           tech_stack: ["Python"]
           status: active
@@ -590,7 +590,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS
       name: "Event-Driven Applications"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks."
+      description: "Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks."
       type: "service"
       tech_stack: ["Python", "Kafka Client"]
       owner: "data-platform-team"
@@ -599,14 +599,14 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
           name: "Event Consumer Services"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Message-triggered microservices reacting to trip events and processed results; also consume the alert topics and hand notifications to the sink."
+          description: "Message-triggered microservices reacting to trip events and processed results; also consume the alert topics and hand notifications to the sink."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY
           name: "Notification Sink"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path."
+          description: "Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path."
           type: "service"
           tech_stack: ["Python"]
           status: active
@@ -614,7 +614,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
       name: "Notebook Analytics"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Interactive analytics workspace driving Spark through Spark Connect."
+      description: "Interactive analytics workspace driving Spark through Spark Connect."
       type: "ui"
       tech_stack: ["JupyterLab", "Spark Connect Client"]
       owner: "data-platform-team"
@@ -623,7 +623,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
           name: "Jupyter Workspace"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted; notebooks persist on a bind-mounted host directory (data/notebooks/)."
+          description: "JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted; notebooks persist on a bind-mounted host directory (data/notebooks/)."
           type: "service"
           tech_stack: ["JupyterLab"]
           status: active
@@ -631,7 +631,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
       name: "Telemetry Collection"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012."
+      description: "OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012."
       type: "gateway"
       tech_stack: ["OpenTelemetry Collector"]
       owner: "data-platform-team"
@@ -640,7 +640,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
           name: "OpenTelemetry Collector"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Receives OTLP telemetry from all instrumented containers, applies the redaction processor, buffers to a persistent file-backed queue (no data loss by design), and exports envelopes to Kafka. Telemetry schema is defined before build per DEC-DP-003/012."
+          description: "Receives OTLP telemetry from all instrumented containers, applies the redaction processor, buffers to a persistent file-backed queue (no data loss by design), and exports envelopes to Kafka. Telemetry schema is defined before build per DEC-DP-003/012."
           type: "gateway"
           tech_stack: ["OpenTelemetry Collector", "OTLP/gRPC"]
           status: active
@@ -648,7 +648,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Visualization and alerting surface. Metrics panels use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API). Telemetry, rollup and reconciliation views use the pinned Infinity 3.4.1 datasource over the serving API. Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Also hosts the lambda/kappa/flink comparison dashboard and a disk-capacity alert."
+      description: "Visualization and alerting surface. Metrics panels use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API). Telemetry, rollup and reconciliation views use the pinned Infinity 3.4.1 datasource over the serving API. Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Also hosts the lambda/kappa/flink comparison dashboard and a disk-capacity alert."
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
@@ -657,14 +657,14 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Dashboards with two datasources: core Prometheus (plugin-free metrics panels over serving-API metrics scraped by the Metrics Store) and the pinned Infinity 3.4.1 datasource for telemetry, rollup and reconciliation tables served by the same API. Alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
+          description: "Dashboards with two datasources: core Prometheus (plugin-free metrics panels over serving-API metrics scraped by the Metrics Store) and the pinned Infinity 3.4.1 datasource for telemetry, rollup and reconciliation tables served by the same API. Alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Receives Grafana alert webhooks and publishes them onto the Kafka alert topics."
+          description: "Receives Grafana alert webhooks and publishes them onto the Kafka alert topics."
           type: "service"
           tech_stack: ["Python"]
           status: active
@@ -672,7 +672,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-METRICS
       name: "Metrics Store"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Prometheus time-series store scraping the serving API's /metrics (serving-derived gauges only; Spark/Kafka/catalog metrics stay on the telemetry path) and answering the metrics panels of Grafana. Selected as the core Grafana datasource so metric dashboards have no plugin frontend dependency. Exports its own OTLP telemetry and persists to the bind-mounted data/prometheus store (DEC-DP-009)."
+      description: "Prometheus time-series store scraping the serving API's /metrics (serving-derived gauges only; Spark/Kafka/catalog metrics stay on the telemetry path) and answering the metrics panels of Grafana. Selected as the core Grafana datasource so metric dashboards have no plugin frontend dependency. Exports its own OTLP telemetry and persists to the bind-mounted data/prometheus store (DEC-DP-009)."
       type: "database"
       tech_stack: ["Prometheus"]
       owner: "data-platform-team"
@@ -681,7 +681,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
           name: "Time-series Database"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scrapes and stores the platform's gauge metrics with 10s resolution."
+          description: "Scrapes and stores the platform's gauge metrics with 10s resolution."
           type: "service"
           tech_stack: ["Prometheus"]
           status: active
@@ -689,7 +689,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
+      description: "Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -698,28 +698,28 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
           name: "Landing Page"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
+          description: "Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
           plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
           name: "Configuration Registry"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling."
+          description: "Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
           plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
           name: "Control Plane"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands."
+          description: "Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands."
           type: "service"
           tech_stack: ["Python"]
           status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
+      description: "Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
       type: "service"
       tech_stack: ["Python", "Model Gateway Client"]
       owner: "data-platform-team"
@@ -728,28 +728,28 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
           name: "Model Gateway Client"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here; the egress policy in DEC-DP-012 restricts what may reach remote providers."
+          description: "Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here; the egress policy in DEC-DP-012 restricts what may reach remote providers."
           type: "library"
           tech_stack: ["Model Gateway OpenAPI contract"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
           name: "Data Interrogation Tools"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream."
+          description: "Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream."
           type: "module"
           tech_stack: ["Spark Connect Client"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
           name: "Monitoring Agents"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics."
+          description: "Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
           name: "Agent Evaluation Harness"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scores monitoring-agent findings against recorded incidents and telemetry to measure false positives/negatives, making the prototype monitoring system verifiable."
+          description: "Scores monitoring-agent findings against recorded incidents and telemetry to measure false positives/negatives, making the prototype monitoring system verifiable."
           type: "job"
           tech_stack: ["Python"]
           status: active
@@ -757,7 +757,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-CHAOS
       name: "Chaos Harness"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009."
+      description: "Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009."
       type: "service"
       tech_stack: ["Docker Compose", "Python"]
       owner: "data-platform-team"
@@ -766,7 +766,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
           name: "Component Roller"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry."
+          description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry."
           type: "job"
           tech_stack: ["Docker Compose CLI"]
           status: active
@@ -774,7 +774,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path."
+      description: "Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path."
       type: "service"
       tech_stack: ["Dex"]
       owner: "data-platform-team"
@@ -782,7 +782,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
           name: "OIDC Provider"
-          description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Issues and verifies OIDC identity tokens. In phase 1 every service holds a distinct identity so UC grants are per service user; persons act through front-door service identities until end-user context propagation lands."
+          description: "Issues and verifies OIDC identity tokens. In phase 1 every service holds a distinct identity so UC grants are per service user; persons act through front-door service identities until end-user context propagation lands."
           type: "service"
           tech_stack: ["Dex", "OpenID Connect"]
           status: planned
@@ -790,25 +790,25 @@ system:
   externals:
     - id: EXT-TLC
       name: "NYC TLC Open Data"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing years of batch history and a replayable live-trip feed. Trip event schemas are the domain contract for every pipeline and app."
+      description: "New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing years of batch history and a replayable live-trip feed. Trip event schemas are the domain contract for every pipeline and app."
       type: "external_system"
       owner: "NYC Open Data"
 
     - id: EXT-BI
       name: "BI and Analytics Tools"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server."
+      description: "External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server."
       type: "external_saas"
       owner: "external"
 
     - id: EXT-AGENT
       name: "AI Agents"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."External LLM applications fetching AI-ready semantic context from the semantic API."
+      description: "External LLM applications fetching AI-ready semantic context from the semantic API."
       type: "external_system"
       owner: "external"
 
     - id: EXT-MODELGW
       name: "Workbench Model Gateway"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases."
+      description: "OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases."
       type: "external_system"
       owner: "local-ai-tools / team-workbench"
       sla: "best effort (local workstation)"
@@ -816,17 +816,17 @@ system:
   persons:
     - id: PER-ENG
       name: "Data Engineer"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect."
+      description: "Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect."
       type: "internal_person"
 
     - id: PER-ANALYST
       name: "Data Analyst"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Explores curated data in notebooks and consumes data products."
+      description: "Explores curated data in notebooks and consumes data products."
       type: "internal_person"
 
     - id: PER-DEV
       name: "Application Developer"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Builds traditional applications on the platform: event-driven services and query serving."
+      description: "Builds traditional applications on the platform: event-driven services and query serving."
       type: "internal_person"
 
   relationships:
@@ -835,7 +835,7 @@ system:
       source: EXT-TLC
       target: SYS-DATA-PLATFORM.CNT-INGEST
       label: "Provide public trip datasets"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The single upstream source: TLC parquet batch history and the replayed live-trip feed defined in DEC-DP-006."
+      description: "The single upstream source: TLC parquet batch history and the replayed live-trip feed defined in DEC-DP-006."
       protocol: "HTTPS / Parquet"
       sync: false
       data_classification: "public: open data"
@@ -846,7 +846,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Publish raw trip events"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."At-least-once produce; delivery semantics per DEC-DP-008."
+      description: "At-least-once produce; delivery semantics per DEC-DP-008."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
@@ -857,7 +857,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
       label: "Validate against registered schemas"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Trip event schemas are the domain contract; incompatible payloads go to the dead-letter topic."
+      description: "Trip event schemas are the domain contract; incompatible payloads go to the dead-letter topic."
       protocol: "Apicurio REST / HTTPS"
       sync: true
       status: planned
@@ -866,7 +866,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
       label: "Resolve trip schemas"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The seed loader validates replayed trips against the same registry before feeding the producer."
+      description: "The seed loader validates replayed trips against the same registry before feeding the producer."
       protocol: "Apicurio REST / HTTPS"
       sync: true
       status: planned
@@ -875,7 +875,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       label: "Feed replayed trips to the producer"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The producer is the single publication path into Kafka; the seed loader is its input."
+      description: "The producer is the single publication path into Kafka; the seed loader is its input."
       protocol: "In-process / queue"
       sync: false
       data_classification: "public: open data replayed"
@@ -903,7 +903,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Consume dead-letter topic"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Closes the dead-letter loop promised in the ingest resilience policy."
+      description: "Closes the dead-letter loop promised in the ingest resilience policy."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: quarantine"
@@ -914,7 +914,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       label: "Write quarantine tables"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Malformed events with DQ rule metadata for triage and reprocessing."
+      description: "Malformed events with DQ rule metadata for triage and reprocessing."
       protocol: "S3 API"
       sync: false
       data_classification: "internal: quarantine"
@@ -935,7 +935,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       label: "Read Bronze to rebuild event windows"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader re-streams any window onto Kafka."
+      description: "The hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader re-streams any window onto Kafka."
       protocol: "S3 API"
       sync: false
       data_classification: "public: open data"
@@ -946,7 +946,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
       label: "Execute batch, streaming and maintenance jobs"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Every pipeline workload (lambda, kappa, telemetry, rollups, reconciliation, maintenance) runs on the Spark runtime."
+      description: "Every pipeline workload (lambda, kappa, telemetry, rollups, reconciliation, maintenance) runs on the Spark runtime."
       protocol: "Spark execution"
       sync: false
       status: active
@@ -1016,7 +1016,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Commit streaming-only table updates"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Commits to the separate kappa schema per DEC-DP-010."
+      description: "Commits to the separate kappa schema per DEC-DP-010."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
@@ -1037,7 +1037,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Consume telemetry streams"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Live topics only (telemetry.live.*); replay topics are isolated and marked."
+      description: "Live topics only (telemetry.live.*); replay topics are isolated and marked."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
@@ -1078,7 +1078,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Re-emit telemetry to isolated replay topics"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Every replayed record carries replay_id/is_replay; consumers attribute or exclude replays."
+      description: "Every replayed record carries replay_id/is_replay; consumers attribute or exclude replays."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
@@ -1089,7 +1089,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Commit telemetry rollup tables"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Pre-aggregates that keep dashboards off raw Iceberg scans."
+      description: "Pre-aggregates that keep dashboards off raw Iceberg scans."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
@@ -1120,7 +1120,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Publish comparison metrics table"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Gives the Grafana comparison dashboard a data source via the serving API."
+      description: "Gives the Grafana comparison dashboard a data source via the serving API."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
@@ -1131,7 +1131,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Register external export tables"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Creates exports.* external tables (storage_location under the platform export prefix) with DEC-DP-015 contracts."
+      description: "Creates exports.* external tables (storage_location under the platform export prefix) with DEC-DP-015 contracts."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
@@ -1150,7 +1150,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Commit maintenance metadata"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Snapshot expiry, compaction and manifest rewrites commit through the catalog."
+      description: "Snapshot expiry, compaction and manifest rewrites commit through the catalog."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
@@ -1161,7 +1161,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Resolve observability tables via catalog"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Replay reads through the catalog, not by path."
+      description: "Replay reads through the catalog, not by path."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
@@ -1172,7 +1172,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       label: "Compact, expire and clean up table files"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scheduled Iceberg maintenance keeping the laptop disk healthy."
+      description: "Scheduled Iceberg maintenance keeping the laptop disk healthy."
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
@@ -1194,7 +1194,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       label: "Read and write table data files"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Storage credentials are vended by the catalog."
+      description: "Storage credentials are vended by the catalog."
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
@@ -1243,7 +1243,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
       label: "Submit scheduled jobs"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Batch layer, rollups, reconciliation, maintenance and replay windows with retries and SLAs."
+      description: "Batch layer, rollups, reconciliation, maintenance and replay windows with retries and SLAs."
       protocol: "Livy REST / HTTPS"
       sync: true
       status: planned
@@ -1368,7 +1368,7 @@ system:
       source: EXT-BI
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
       label: "Query governed tables over JDBC"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."BI tools speak SQL; the Iceberg REST catalog API is table lifecycle, not a query API."
+      description: "BI tools speak SQL; the Iceberg REST catalog API is table lifecycle, not a query API."
       protocol: "JDBC / Spark Thrift"
       sync: true
       data_classification: "internal: derived data"
@@ -1420,7 +1420,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
       label: "Exchange and verify identity tokens"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."UC authenticates users against the OIDC provider as the prerequisite for enabling authorization (DEC-DP-014)."
+      description: "UC authenticates users against the OIDC provider as the prerequisite for enabling authorization (DEC-DP-014)."
       protocol: "OIDC / HTTPS"
       sync: true
       status: planned
@@ -1503,7 +1503,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-UC
       target: SYS-DATA-PLATFORM.CNT-TELEMETRY
       label: "Export logs and metrics"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."UC server logs (the access-audit source in the reference phase, DEC-DP-014) and metrics ride the telemetry stream."
+      description: "UC server logs (the access-audit source in the reference phase, DEC-DP-014) and metrics ride the telemetry stream."
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
@@ -1588,7 +1588,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
       target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
       label: "Query live and replayed telemetry"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Via the pinned Infinity 3.4.1 datasource for telemetry, rollup and reconciliation views; metrics panels use the core Prometheus datasource instead."
+      description: "Via the pinned Infinity 3.4.1 datasource for telemetry, rollup and reconciliation views; metrics panels use the core Prometheus datasource instead."
       protocol: "HTTPS / JSON"
       sync: true
       data_classification: "internal: telemetry"
@@ -1608,7 +1608,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Publish alert events"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Grafana alerting fires webhooks; the bridge publishes them onto the alert topics."
+      description: "Grafana alerting fires webhooks; the bridge publishes them onto the alert topics."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
@@ -1620,7 +1620,7 @@ system:
       source: EXT-BI
       target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       label: "Query governed tables over JDBC/ODBC"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Reference phase: multi-tenant JDBC over the external BI export tables (exports.*) with static credentials. Governed managed-table JDBC stays on the 4.1 Thrift Server (DEC-DP-019) until the Spark 4 engine lands, at which point Kyuubi becomes the governed path."
+      description: "Reference phase: multi-tenant JDBC over the external BI export tables (exports.*) with static credentials. Governed managed-table JDBC stays on the 4.1 Thrift Server (DEC-DP-019) until the Spark 4 engine lands, at which point Kyuubi becomes the governed path."
       protocol: "JDBC/ODBC / Kyuubi Thrift"
       sync: true
       data_classification: "internal: derived data"
@@ -1631,7 +1631,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
       label: "Manage pooled engines"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The server launches, shares and recycles Spark SQL engines from the pool."
+      description: "The server launches, shares and recycles Spark SQL engines from the pool."
       protocol: "In-process / YARN-style pool"
       sync: true
       status: planned
@@ -1640,7 +1640,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
       label: "Launch and pool Spark SQL engines"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Kyuubi submits 3.5-generation engine applications to the Spark runtime and proxies SQL sessions to them; the external exports.* tables are its served set, while catalog-managed tables stay on the 4.1 Thrift Server (DEC-DP-019)."
+      description: "Kyuubi submits 3.5-generation engine applications to the Spark runtime and proxies SQL sessions to them; the external exports.* tables are its served set, while catalog-managed tables stay on the 4.1 Thrift Server (DEC-DP-019)."
       protocol: "spark-submit / internal RPC"
       sync: true
       status: planned
@@ -1649,7 +1649,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
       label: "Front Flink SQL engines (experimental)"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Optional unified SQL surface over Flink engines; upstream support is experimental, tracked as an exploration item."
+      description: "Optional unified SQL surface over Flink engines; upstream support is experimental, tracked as an exploration item."
       protocol: "Flink SQL Gateway / REST"
       sync: true
       status: planned
@@ -1667,7 +1667,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Commit tables via Iceberg REST"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Flink's Iceberg connector commits to the kappa_flink schema through the catalog."
+      description: "Flink's Iceberg connector commits to the kappa_flink schema through the catalog."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
@@ -1705,7 +1705,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
       target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
       label: "Scrape platform metrics"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Pull-based scrape of the serving API's /metrics endpoint every 10 seconds."
+      description: "Pull-based scrape of the serving API's /metrics endpoint every 10 seconds."
       protocol: "HTTP / Prometheus text"
       sync: true
       data_classification: "internal: telemetry"
@@ -1826,7 +1826,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
       target: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
       label: "Trigger scheduled jobs (future control plane)"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Control-plane action, enabled after the IdP/RBAC phase."
+      description: "Control-plane action, enabled after the IdP/RBAC phase."
       protocol: "HTTPS / orchestrator API"
       sync: true
       status: planned
@@ -1835,7 +1835,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
       target: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       label: "Run recovery drills (future control plane)"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Control-plane action, enabled after the IdP/RBAC phase."
+      description: "Control-plane action, enabled after the IdP/RBAC phase."
       protocol: "HTTPS / chaos API"
       sync: true
       status: planned
@@ -1855,7 +1855,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
       label: "Interrogate tables via Spark SQL"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012)."
+      description: "Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012)."
       protocol: "Spark Connect / gRPC"
       sync: true
       data_classification: "internal: derived data"
@@ -1895,7 +1895,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
       label: "Read findings and telemetry for evaluation"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Scores agent findings against recorded incidents; the prototype monitoring system is verifiable."
+      description: "Scores agent findings against recorded incidents; the prototype monitoring system is verifiable."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
@@ -1905,7 +1905,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Consume findings stream"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."The harness evaluates the findings the monitor actually publishes."
+      description: "The harness evaluates the findings the monitor actually publishes."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
@@ -1915,7 +1915,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-AGENTS
       target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
       label: "Obtain read-only service identity"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Agents authenticate as a distinct read-only UC user via OIDC (DEC-DP-014)."
+      description: "Agents authenticate as a distinct read-only UC user via OIDC (DEC-DP-014)."
       protocol: "OIDC / HTTPS"
       sync: true
       status: planned
@@ -1985,7 +1985,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
       label: "Execute metric expressions via Spark SQL"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Ossie converters translate model formats; execution needs a real query engine over Iceberg."
+      description: "Ossie converters translate model formats; execution needs a real query engine over Iceberg."
       protocol: "JDBC / Spark Thrift"
       sync: true
       data_classification: "internal: derived data"
@@ -2032,7 +2032,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
       label: "Consume alert topics and route notifications"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Closes the monitoring feedback loop: alerts and agent findings reach a sink."
+      description: "Closes the monitoring feedback loop: alerts and agent findings reach a sink."
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
@@ -2063,7 +2063,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       target: SYS-DATA-PLATFORM.CNT-UC
       label: "Crash, back up and restore catalog state"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Includes the PostgreSQL metastore backup/restore drill."
+      description: "Includes the PostgreSQL metastore backup/restore drill."
       protocol: "Docker Compose API"
       sync: true
       status: active
@@ -2073,7 +2073,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       target: SYS-DATA-PLATFORM.CNT-SPARK
       label: "Crash and restart for recovery drills"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Also verifies checkpoint recovery of streaming jobs."
+      description: "Also verifies checkpoint recovery of streaming jobs."
       protocol: "Docker Compose API"
       sync: true
       status: planned
@@ -2090,7 +2090,7 @@ system:
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       target: SYS-DATA-PLATFORM.CNT-ORCH
       label: "Crash and restart for recovery drills"
-      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery."Verifies the scheduler recovers and resumes its SLAs."
+      description: "Verifies the scheduler recovers and resumes its SLAs."
       protocol: "Docker Compose API"
       sync: true
       status: planned
