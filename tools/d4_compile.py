@@ -976,7 +976,8 @@ def render_architecture_index(model: Dict[str, Any], arch_path: str,
 def render_tickets(model: Dict[str, Any]) -> str:
     lines: List[str] = ["# D4 Work Breakdown", ""]
     for item in ticket_items(model):
-        lines.append(f"## {item['title']}")
+        lines.append(f"## {item['ticket_id']} — {item['title']}")
+        lines.append(f"**Ticket ID:** `{item['ticket_id']}`")
         lines.append(f"**Type:** {item['type']}")
         lines.append(f"**Status:** {item['status']}")
         lines.append(f"**Traceability:** `{item['id']}`")
@@ -996,6 +997,7 @@ def render_tickets(model: Dict[str, Any]) -> str:
             lines.append(f"- [ ] Add a contract/integration test named `{item['test_name']}`.")
         else:
             lines.append("- [ ] Add a test referencing the ID.")
+        lines.append(f"- [ ] Replace `{item['ticket_id']}` with the tracker ticket ID in `plan_refs` when filed.")
         lines.append("")
     return "\n".join(lines) + "\n"
 

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=2bf20f41580a5c8d53e903f7a51f3d749f60af30687497acd97d2529be250bfb sidecar-sha256=04b80530df1b7bc1d7adafe33e60de3939fdd1ab8068392d0c7dab83bdad5e06 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=d447b91ffbcb01db060bb7ebcdd8b6857ec53ace86648e4183aeb2d686f9c67a sidecar-sha256=7dae5360c96cf932c44898884ffacee702958420029a906d455a7d9aee8f4b5d schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -96,6 +96,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
@@ -108,7 +109,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-01, REL-PIPELINES-LAKEHOUSE-02, REL-PIPELINES-LAKEHOUSE-03, REL-PIPELINES-LAKEHOUSE-04, REL-PIPELINES-LAKEHOUSE-05, REL-PIPELINES-LAKEHOUSE-06, REL-PIPELINES-LAKEHOUSE-07] Write Silver speed-view files; Read Bronze, write Silver and Gold files; Write streaming-served table files; Write logs, metrics and traces files; Read observability tables for replay windows; Compact, expire and clean up table files; Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-08, REL-PIPELINES-UC-09] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda and kappa outputs for comparison; Commit maintenance metadata; Resolve observability tables via catalog; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-08, REL-PIPELINES-UC-09] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Resolve observability tables via catalog; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

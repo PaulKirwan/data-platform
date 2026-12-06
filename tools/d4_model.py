@@ -705,8 +705,10 @@ def ticket_items(model: Dict[str, Any]) -> List[Dict[str, str]]:
             if entity.get("resilience"):
                 parts.append(f"resilience: {entity['resilience']}")
             description = "; ".join(parts)
+        ticket_id = "D4-T-" + hashlib.sha256(eid.encode("utf-8")).hexdigest()[:8].upper()
         body = {
             "id": eid,
+            "ticket_id": ticket_id,
             "kind": kind,
             "type": type_name,
             "status": status,

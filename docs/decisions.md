@@ -106,6 +106,15 @@ windows; Grafana visualizes live and replayed views through the Curated Data API
 - **Negative / Accepted costs:** realtime dashboards have streaming latency; acceptable for a model implementation.
 - **Follow-ups:** telemetry schema (OTel → Iceberg) design.
 
+### Amended 2026-12-06 (third-pass review)
+
+The Metrics Store (Prometheus, DEC-DP-019) is adopted as the **plugin-free
+metrics path**: it scrapes serving-derived gauges and feeds Grafana metric
+panels. Rejected option 2 is therefore partially adopted — but only for
+aggregate serving metrics. The governed telemetry record, replay and
+log/trace/rollup views remain on the Iceberg path (OTel → Kafka → Iceberg →
+serving → Infinity), so the DEC-DP-003 decision stands for the event path.
+
 ---
 
 ## DEC-DP-004 — LLM access via the local-ai-tools Workbench Model Gateway
@@ -252,6 +261,8 @@ verifies recovery, with the platform's own telemetry providing the evidence.
   explicit retention policy).
 - UC's metastore decision (PostgreSQL, `data/ucdb/`) is part of this
   inventory; governance phase 1 is revised by DEC-DP-014.
+- **Amended 2026-12-06:** the Prometheus Metrics Store adds a durable store,
+  `data/prometheus/` (TSDB blocks), covered by the same backup/restore drills.
 
 ---
 
@@ -378,6 +389,11 @@ the producer (`REL-INGEST-KAFKA-02`), and reconciliation metrics are written
 to a table (`REL-PIPELINES-UC-09`) so the comparison dashboard has a data
 source through the serving API.
 
+**Amended 2026-12-06:** the comparison becomes **three-way** — lambda batch,
+Spark kappa and Flink kappa (`kappa_flink`, DEC-DP-019). The reconciliation
+job reads all three (NULL metrics for engines not yet deployed) and the
+dashboard shows the three-way ratios.
+
 ---
 
 ## DEC-DP-011 — Governance scope: identity, secrets, TLS, audit
@@ -488,7 +504,7 @@ metastore path. Compose profiles keep the stack runnable on modest hardware.
 ## DEC-DP-014 — Governance phase 1 revised: authorization enabled with Dex OIDC
 
 - **Date:** 2026-12-05
-- **Status:** accepted (supersedes the phase-1 scope of DEC-DP-011)
+- **Status:** superseded (phase-1 authorization enablement) by DEC-DP-018 (supersedes the phase-1 scope of DEC-DP-011)
 - **Deciders:** data-platform-team (architect second-pass review)
 - **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP`, `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`
 
@@ -687,3 +703,48 @@ OIDC enablement with token provisioning, then Dagster adoption.
 - **Negative / Accepted costs:** authorization is still disabled at the UC
   server (documented limitation until the IdP phase).
 - **Follow-ups:** the three tickets remain open with this decision linked.
+
+
+---
+
+## DEC-DP-019 — Kyuubi, Flink and the Metrics Store placement
+
+- **Date:** 2026-12-06
+- **Status:** accepted
+- **Deciders:** data-platform-team (third-pass review)
+- **Traceability:** `CNT-KYUUBI`, `CNT-FLINK`, `CNT-METRICS`
+
+### Context
+
+Three additions needed explicit placement and consequences: a production SQL
+gateway (Kyuubi), a second stream engine (Flink), and a parallel metrics
+store (Prometheus). The Spark/Iceberg version matrix (DEC-DP-017) makes the
+Kyuubi engine generation a functional constraint, not just a version note.
+
+### Decision
+
+1. **Kyuubi** runs the Spark 3.5 engine generation in the reference phase:
+   multi-tenant JDBC/REST over external and static-credential tables. The
+   **governed JDBC path for catalog-managed tables with vended credentials
+   remains the Spark 4.1 Thrift Server** until Kyuubi supports the Spark 4
+   engine. Kyuubi HA via ZooKeeper is the production topology; the laptop
+   stack runs single-instance.
+2. **Flink** is the alternative stream engine for the kappa comparison,
+   writing `kappa_flink.*` through the Iceberg REST catalog. The
+   reconciliation job becomes three-way (lambda, kappa, kappa_flink), with
+   NULL metrics for engines not yet deployed (DEC-DP-010 amendment).
+3. **Metrics Store (Prometheus)** is the plugin-free metrics path for
+   serving-derived gauges; it exports its own OTLP telemetry and persists to
+   `data/prometheus/`. The governed telemetry record remains Iceberg
+   (DEC-DP-003 amendment).
+
+### Consequences
+
+- **Positive:** every serving path states which generation and credential
+  model it supports; the comparison covers three engines; dashboards have a
+  plugin-free fallback for metrics.
+- **Negative / Accepted costs:** Kyuubi cannot serve managed tables until the
+  Spark 4 engine lands; Flink and Kyuubi remain planned until pinned and
+  spiked.
+- **Follow-ups:** Kyuubi 1.9.x / Flink 2.1.x spikes; ZooKeeper only if HA
+  is exercised.

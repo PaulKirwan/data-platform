@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=2f86254fadbda51cd5656b92e83c75214b7643991f317a4fa4ebd297db0883ab sidecar-sha256=04b80530df1b7bc1d7adafe33e60de3939fdd1ab8068392d0c7dab83bdad5e06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=2f86254fadbda51cd5656b92e83c75214b7643991f317a4fa4ebd297db0883ab sidecar-sha256=7dae5360c96cf932c44898884ffacee702958420029a906d455a7d9aee8f4b5d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -35,7 +35,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -.->|"[REL-PIPELINES-LAKEHOUSE-06] Compact, expire and clean up table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -->|"[REL-PIPELINES-UC-07] Commit maintenance metadata (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09] Read lambda and kappa outputs for comparison; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09] Read lambda, kappa and kappa_flink outputs for comparison; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-KAFKA-04] Re-emit telemetry to isolated replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-LAKEHOUSE-05] Read observability tables for replay windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -->|"[REL-PIPELINES-UC-08] Resolve observability tables via catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

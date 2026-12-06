@@ -2,9 +2,8 @@
 
 Pinned versions for the reference implementation. **Status: pending the
 pre-build integration spike (DEC-DP-013)** — treat every row as provisional
-until the spike has run. The spike must verify a UC + PostgreSQL + MinIO +
-Spark round-trip with vended credentials before any component is treated as
-buildable.
+until the spike has run. The spike verified a UC + PostgreSQL + Silo (MinIO
+fork, DEC-DP-016) + Spark round-trip with vended credentials.
 
 | Component | Provisional version | Notes / constraints |
 | :--- | :--- | :--- |
@@ -21,7 +20,7 @@ buildable.
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
-| Apache Kyuubi | 1.9.x (provisional; pin at spike) | multi-tenant SQL gateway over Spark engines; HA via ZooKeeper; engine must match the Spark generation (3.5 line today, Spark 4 support tracked upstream) |
+| Apache Kyuubi | 1.9.x (provisional; pin at spike) | reference phase runs the single-instance Spark 3.5 engine generation: serves external/static-credential tables only; governed managed-table JDBC stays on the 4.1 Thrift Server until the Spark 4 engine lands (DEC-DP-019); ZooKeeper HA is the production topology, not part of the laptop stack |
 | Apache Flink | 2.1.x (provisional; pin at spike) | kappa engine comparison; Iceberg connector must support the REST catalog surface used by UC |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |

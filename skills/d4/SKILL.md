@@ -78,8 +78,9 @@ python3 tools/d4_compile.py tickets \
   --out docs/planning/tickets.md
 ```
 
-Use the generated Epic/Story/Integration Task list to create real tickets, then
-write ticket IDs back into `plan_refs` in the sidecar.
+Use the generated Epic/Story/Integration Task list to create real tickets. Each
+ticket carries a stable local `D4-T-<8 hex>` ID; write tracker IDs (or the local
+IDs until filed) back into `plan_refs` in the sidecar.
 
 ### 5. Add traceability annotations
 

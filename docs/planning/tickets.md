@@ -1,6 +1,7 @@
 # D4 Work Breakdown
 
-## [SYS-DATA-PLATFORM.CNT-FLINK] Implement Stream Processing (Flink)
+## D4-T-64259F32 — [SYS-DATA-PLATFORM.CNT-FLINK] Implement Stream Processing (Flink)
+**Ticket ID:** `D4-T-64259F32`
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK`
@@ -10,8 +11,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-64259F32` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
+## D4-T-C80A295D — [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
+**Ticket ID:** `D4-T-C80A295D`
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP`
@@ -21,19 +24,23 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-C80A295D` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-KYUUBI] Implement SQL Gateway
+## D4-T-21194E35 — [SYS-DATA-PLATFORM.CNT-KYUUBI] Implement SQL Gateway
+**Ticket ID:** `D4-T-21194E35`
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
-**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway fronting Spark SQL engines with engine pooling and ZooKeeper-based HA. The production serving path for BI and applications; the Spark Thrift Server remains the lightweight single-tenant reference. Engine versions must match the Spark generation (3.5 line today; Spark 4 engine support tracked upstream).
+**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. In the reference phase the engine pool runs the Spark 3.5 generation, so this path serves external and static-credential tables; the Spark Thrift Server on the 4.1 generation remains the governed JDBC path for catalog-managed tables with vended credentials until Kyuubi supports the Spark 4 engine (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-21194E35` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
+## D4-T-43A102A0 — [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
+**Ticket ID:** `D4-T-43A102A0`
 **Type:** Epic
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH`
@@ -43,19 +50,23 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-43A102A0` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Implement Flink Kappa Job
+## D4-T-5E3A8596 — [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Implement Flink Kappa Job
+**Ticket ID:** `D4-T-5E3A8596`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
-**Description:** Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results can be reconciled side by side.
+**Description:** Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019).
 **Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-5E3A8596` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Implement Flink Cluster
+## D4-T-2753C3A1 — [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Implement Flink Cluster
+**Ticket ID:** `D4-T-2753C3A1`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME`
@@ -65,8 +76,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-2753C3A1` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
+## D4-T-B83B13F0 — [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
+**Ticket ID:** `D4-T-B83B13F0`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC`
@@ -76,8 +89,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-B83B13F0` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY] Implement Apicurio Registry
+## D4-T-E38FE218 — [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY] Implement Apicurio Registry
+**Ticket ID:** `D4-T-E38FE218`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY`
@@ -87,8 +102,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-E38FE218` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Implement Shared Engine Pool
+## D4-T-C9959D7E — [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Implement Shared Engine Pool
+**Ticket ID:** `D4-T-C9959D7E`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL`
@@ -98,8 +115,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-C9959D7E` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Implement Kyuubi Server
+## D4-T-CD834A74 — [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Implement Kyuubi Server
+**Ticket ID:** `D4-T-CD834A74`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER`
@@ -109,8 +128,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-CD834A74` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
+## D4-T-262CDDA0 — [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
+**Ticket ID:** `D4-T-262CDDA0`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`
@@ -120,8 +141,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-262CDDA0` with the tracker ticket ID in `plan_refs` when filed.
 
-## [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
+## D4-T-F833CF49 — [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
+**Ticket ID:** `D4-T-F833CF49`
 **Type:** Story
 **Status:** planned
 **Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`
@@ -131,8 +154,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ` to the implementation.
 - [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-F833CF49` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENT-SEMANTIC-01] Implement Fetch AI-ready semantic context
+## D4-T-64384CAB — [REL-AGENT-SEMANTIC-01] Implement Fetch AI-ready semantic context
+**Ticket ID:** `D4-T-64384CAB`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENT-SEMANTIC-01`
@@ -143,8 +168,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENT-SEMANTIC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENT_SEMANTIC_01_Behaviour`.
+- [ ] Replace `D4-T-64384CAB` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENTS-IDP-01] Implement Obtain read-only service identity
+## D4-T-79302981 — [REL-AGENTS-IDP-01] Implement Obtain read-only service identity
+**Ticket ID:** `D4-T-79302981`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-IDP-01`
@@ -155,8 +182,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-IDP-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_IDP_01_Behaviour`.
+- [ ] Replace `D4-T-79302981` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENTS-KAFKA-02] Implement Consume findings stream
+## D4-T-99703624 — [REL-AGENTS-KAFKA-02] Implement Consume findings stream
+**Ticket ID:** `D4-T-99703624`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-KAFKA-02`
@@ -167,8 +196,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-KAFKA-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_KAFKA_02_Behaviour`.
+- [ ] Replace `D4-T-99703624` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENTS-SPARK-01] Implement Interrogate tables via Spark SQL
+## D4-T-E3A4F781 — [REL-AGENTS-SPARK-01] Implement Interrogate tables via Spark SQL
+**Ticket ID:** `D4-T-E3A4F781`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-SPARK-01`
@@ -179,8 +210,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_SPARK_01_Behaviour`.
+- [ ] Replace `D4-T-E3A4F781` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENTS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces and agent action audit
+## D4-T-6DDBBEC9 — [REL-AGENTS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces and agent action audit
+**Ticket ID:** `D4-T-6DDBBEC9`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-TELEMETRY-01`
@@ -191,8 +224,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-6DDBBEC9` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-AGENTS-UC-01] Implement Read findings and telemetry for evaluation
+## D4-T-C0FDCE9C — [REL-AGENTS-UC-01] Implement Read findings and telemetry for evaluation
+**Ticket ID:** `D4-T-C0FDCE9C`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-UC-01`
@@ -203,8 +238,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_UC_01_Behaviour`.
+- [ ] Replace `D4-T-C0FDCE9C` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-BI-KYUUBI-01] Implement Query governed tables over JDBC/ODBC
+## D4-T-EA158618 — [REL-BI-KYUUBI-01] Implement Query governed tables over JDBC/ODBC
+**Ticket ID:** `D4-T-EA158618`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-BI-KYUUBI-01`
@@ -215,8 +252,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-BI-KYUUBI-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_BI_KYUUBI_01_Behaviour`.
+- [ ] Replace `D4-T-EA158618` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-CHAOS-LAKEHOUSE-01] Implement Crash, lose disks and restore for recovery drills
+## D4-T-A4B71B5F — [REL-CHAOS-LAKEHOUSE-01] Implement Crash, lose disks and restore for recovery drills
+**Ticket ID:** `D4-T-A4B71B5F`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-CHAOS-LAKEHOUSE-01`
@@ -227,8 +266,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-CHAOS-LAKEHOUSE-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_LAKEHOUSE_01_Behaviour`.
+- [ ] Replace `D4-T-A4B71B5F` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-CHAOS-ORCH-01] Implement Crash and restart for recovery drills
+## D4-T-4327FF48 — [REL-CHAOS-ORCH-01] Implement Crash and restart for recovery drills
+**Ticket ID:** `D4-T-4327FF48`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-CHAOS-ORCH-01`
@@ -239,8 +280,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-CHAOS-ORCH-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_ORCH_01_Behaviour`.
+- [ ] Replace `D4-T-4327FF48` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-CHAOS-SPARK-01] Implement Crash and restart for recovery drills
+## D4-T-3252C5BE — [REL-CHAOS-SPARK-01] Implement Crash and restart for recovery drills
+**Ticket ID:** `D4-T-3252C5BE`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-CHAOS-SPARK-01`
@@ -251,8 +294,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-CHAOS-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_SPARK_01_Behaviour`.
+- [ ] Replace `D4-T-3252C5BE` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-CHAOS-TELEMETRY-01] Implement Export OTLP drill evidence
+## D4-T-677BEC33 — [REL-CHAOS-TELEMETRY-01] Implement Export OTLP drill evidence
+**Ticket ID:** `D4-T-677BEC33`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-CHAOS-TELEMETRY-01`
@@ -263,8 +308,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-CHAOS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-677BEC33` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
+## D4-T-D5B8014F — [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
+**Ticket ID:** `D4-T-D5B8014F`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-DEV-SEMANTIC-01`
@@ -275,8 +322,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-DEV-SEMANTIC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_DEV_SEMANTIC_01_Behaviour`.
+- [ ] Replace `D4-T-D5B8014F` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ENG-CHAOS-01] Implement Trigger recovery drills
+## D4-T-6200F3AC — [REL-ENG-CHAOS-01] Implement Trigger recovery drills
+**Ticket ID:** `D4-T-6200F3AC`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ENG-CHAOS-01`
@@ -287,8 +336,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ENG-CHAOS-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ENG_CHAOS_01_Behaviour`.
+- [ ] Replace `D4-T-6200F3AC` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations
+## D4-T-D1D9491A — [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations
+**Ticket ID:** `D4-T-D1D9491A`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ENG-ONTOLOGY-01`
@@ -299,8 +350,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ENG-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ENG_ONTOLOGY_01_Behaviour`.
+- [ ] Replace `D4-T-D1D9491A` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-EVENTAPPS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-42AC191D — [REL-EVENTAPPS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-42AC191D`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-EVENTAPPS-TELEMETRY-01`
@@ -311,8 +364,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-EVENTAPPS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-42AC191D` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-FLINK-KAFKA-01] Implement Consume event streams (Flink kappa)
+## D4-T-EFC1E859 — [REL-FLINK-KAFKA-01] Implement Consume event streams (Flink kappa)
+**Ticket ID:** `D4-T-EFC1E859`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-FLINK-KAFKA-01`
@@ -323,8 +378,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-FLINK-KAFKA-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_FLINK_KAFKA_01_Behaviour`.
+- [ ] Replace `D4-T-EFC1E859` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-FLINK-LAKEHOUSE-01] Implement Write table files and checkpoints
+## D4-T-7DCDCBCF — [REL-FLINK-LAKEHOUSE-01] Implement Write table files and checkpoints
+**Ticket ID:** `D4-T-7DCDCBCF`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-FLINK-LAKEHOUSE-01`
@@ -335,8 +392,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-FLINK-LAKEHOUSE-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_FLINK_LAKEHOUSE_01_Behaviour`.
+- [ ] Replace `D4-T-7DCDCBCF` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-FLINK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-9D2CD440 — [REL-FLINK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-9D2CD440`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-FLINK-TELEMETRY-01`
@@ -347,8 +406,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-FLINK-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_FLINK_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-9D2CD440` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-FLINK-UC-01] Implement Commit tables via Iceberg REST
+## D4-T-98CF5F7C — [REL-FLINK-UC-01] Implement Commit tables via Iceberg REST
+**Ticket ID:** `D4-T-98CF5F7C`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-FLINK-UC-01`
@@ -359,8 +420,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-FLINK-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_FLINK_UC_01_Behaviour`.
+- [ ] Replace `D4-T-98CF5F7C` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
+## D4-T-4C1E5962 — [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
+**Ticket ID:** `D4-T-4C1E5962`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-GRAFANA-GRAFANA-01`
@@ -371,8 +434,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-GRAFANA-GRAFANA-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
+- [ ] Replace `D4-T-4C1E5962` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-GRAFANA-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-D2D9AE99 — [REL-GRAFANA-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-D2D9AE99`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-GRAFANA-TELEMETRY-01`
@@ -383,8 +448,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-GRAFANA-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-D2D9AE99` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-IDP-TELEMETRY-01] Implement Export OTLP logs and metrics
+## D4-T-7512EAAF — [REL-IDP-TELEMETRY-01] Implement Export OTLP logs and metrics
+**Ticket ID:** `D4-T-7512EAAF`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-IDP-TELEMETRY-01`
@@ -395,8 +462,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-IDP-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_IDP_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-7512EAAF` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-KAFKA-02] Implement Feed replayed trips to the producer
+## D4-T-C80D59E2 — [REL-INGEST-KAFKA-02] Implement Feed replayed trips to the producer
+**Ticket ID:** `D4-T-C80D59E2`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-KAFKA-02`
@@ -407,8 +476,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-KAFKA-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_KAFKA_02_Behaviour`.
+- [ ] Replace `D4-T-C80D59E2` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-LAKEHOUSE-01] Implement Write Bronze trip files
+## D4-T-3E0751B6 — [REL-INGEST-LAKEHOUSE-01] Implement Write Bronze trip files
+**Ticket ID:** `D4-T-3E0751B6`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-LAKEHOUSE-01`
@@ -419,8 +490,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_01_Behaviour`.
+- [ ] Replace `D4-T-3E0751B6` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows
+## D4-T-B2D53F06 — [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows
+**Ticket ID:** `D4-T-B2D53F06`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-LAKEHOUSE-03`
@@ -431,8 +504,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-03` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`.
+- [ ] Replace `D4-T-B2D53F06` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-REGISTRY-01] Implement Validate against registered schemas
+## D4-T-13194EEC — [REL-INGEST-REGISTRY-01] Implement Validate against registered schemas
+**Ticket ID:** `D4-T-13194EEC`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-REGISTRY-01`
@@ -443,8 +518,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-REGISTRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_REGISTRY_01_Behaviour`.
+- [ ] Replace `D4-T-13194EEC` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-REGISTRY-02] Implement Resolve trip schemas
+## D4-T-5CAEECFB — [REL-INGEST-REGISTRY-02] Implement Resolve trip schemas
+**Ticket ID:** `D4-T-5CAEECFB`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-REGISTRY-02`
@@ -455,8 +532,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-REGISTRY-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_REGISTRY_02_Behaviour`.
+- [ ] Replace `D4-T-5CAEECFB` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-7BC95DEB — [REL-INGEST-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-7BC95DEB`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-TELEMETRY-01`
@@ -467,8 +546,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-7BC95DEB` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-INGEST-UC-01] Implement Commit Bronze batch loads
+## D4-T-00F2A99C — [REL-INGEST-UC-01] Implement Commit Bronze batch loads
+**Ticket ID:** `D4-T-00F2A99C`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-UC-01`
@@ -479,8 +560,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_UC_01_Behaviour`.
+- [ ] Replace `D4-T-00F2A99C` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-KAFKA-TELEMETRY-01] Implement Export broker logs and metrics
+## D4-T-605C9C45 — [REL-KAFKA-TELEMETRY-01] Implement Export broker logs and metrics
+**Ticket ID:** `D4-T-605C9C45`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KAFKA-TELEMETRY-01`
@@ -491,8 +574,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KAFKA-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KAFKA_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-605C9C45` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-KYUUBI-FLINK-01] Implement Front Flink SQL engines (experimental)
+## D4-T-161E4392 — [REL-KYUUBI-FLINK-01] Implement Front Flink SQL engines (experimental)
+**Ticket ID:** `D4-T-161E4392`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KYUUBI-FLINK-01`
@@ -503,8 +588,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KYUUBI-FLINK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
+- [ ] Replace `D4-T-161E4392` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-KYUUBI-KYUUBI-01] Implement Manage pooled engines
+## D4-T-4B24469E — [REL-KYUUBI-KYUUBI-01] Implement Manage pooled engines
+**Ticket ID:** `D4-T-4B24469E`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KYUUBI-KYUUBI-01`
@@ -515,8 +602,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KYUUBI-KYUUBI-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_KYUUBI_01_Behaviour`.
+- [ ] Replace `D4-T-4B24469E` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-KYUUBI-SPARK-01] Implement Launch and pool Spark SQL engines
+## D4-T-B2C88A21 — [REL-KYUUBI-SPARK-01] Implement Launch and pool Spark SQL engines
+**Ticket ID:** `D4-T-B2C88A21`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KYUUBI-SPARK-01`
@@ -527,8 +616,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KYUUBI-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_SPARK_01_Behaviour`.
+- [ ] Replace `D4-T-B2C88A21` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-KYUUBI-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-DBDB94D1 — [REL-KYUUBI-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-DBDB94D1`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KYUUBI-TELEMETRY-01`
@@ -539,8 +630,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KYUUBI-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-DBDB94D1` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-LAKEHOUSE-TELEMETRY-01] Implement Export object-store logs and metrics
+## D4-T-CDFD4F8C — [REL-LAKEHOUSE-TELEMETRY-01] Implement Export object-store logs and metrics
+**Ticket ID:** `D4-T-CDFD4F8C`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-LAKEHOUSE-TELEMETRY-01`
@@ -551,8 +644,24 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-LAKEHOUSE-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-CDFD4F8C` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-NOTEBOOKS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-61ACF7C6 — [REL-METRICS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-61ACF7C6`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-METRICS-TELEMETRY-01`
+**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-METRICS to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
+**Required annotation:** `@arch-rel: REL-METRICS-TELEMETRY-01`
+**Required test name:** `Test_REL_METRICS_TELEMETRY_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-METRICS-TELEMETRY-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_METRICS_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-61ACF7C6` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-D67DFB77 — [REL-NOTEBOOKS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-D67DFB77`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-NOTEBOOKS-TELEMETRY-01`
@@ -563,8 +672,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-NOTEBOOKS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_NOTEBOOKS_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-D67DFB77` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ONTOLOGY-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-86F4D607 — [REL-ONTOLOGY-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-86F4D607`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ONTOLOGY-TELEMETRY-01`
@@ -575,8 +686,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ONTOLOGY-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ONTOLOGY_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-86F4D607` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ORCH-ONTOLOGY-01] Implement Trigger ontology rebuilds
+## D4-T-6DCAD1CD — [REL-ORCH-ONTOLOGY-01] Implement Trigger ontology rebuilds
+**Ticket ID:** `D4-T-6DCAD1CD`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ORCH-ONTOLOGY-01`
@@ -587,8 +700,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ORCH-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_ONTOLOGY_01_Behaviour`.
+- [ ] Replace `D4-T-6DCAD1CD` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ORCH-SPARK-01] Implement Submit scheduled jobs
+## D4-T-858B9386 — [REL-ORCH-SPARK-01] Implement Submit scheduled jobs
+**Ticket ID:** `D4-T-858B9386`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ORCH-SPARK-01`
@@ -599,8 +714,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ORCH-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_SPARK_01_Behaviour`.
+- [ ] Replace `D4-T-858B9386` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-ORCH-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-29E7ADA5 — [REL-ORCH-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-29E7ADA5`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ORCH-TELEMETRY-01`
@@ -611,8 +728,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ORCH-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-29E7ADA5` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-8B705D7D — [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-8B705D7D`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-PIPELINES-TELEMETRY-01`
@@ -623,8 +742,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-PIPELINES-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-8B705D7D` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
+## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
+**Ticket ID:** `D4-T-BF542EC1`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SEMANTIC-SPARK-01`
@@ -635,8 +756,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SEMANTIC-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_SPARK_01_Behaviour`.
+- [ ] Replace `D4-T-BF542EC1` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-SEMANTIC-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-CAE6AEF0 — [REL-SEMANTIC-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-CAE6AEF0`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SEMANTIC-TELEMETRY-01`
@@ -647,8 +770,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SEMANTIC-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-CAE6AEF0` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-SEMANTIC-UC-02] Implement Verify bound tables exist
+## D4-T-171824E1 — [REL-SEMANTIC-UC-02] Implement Verify bound tables exist
+**Ticket ID:** `D4-T-171824E1`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SEMANTIC-UC-02`
@@ -659,8 +784,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SEMANTIC-UC-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_UC_02_Behaviour`.
+- [ ] Replace `D4-T-171824E1` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-SERVING-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-65D99F05 — [REL-SERVING-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-65D99F05`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SERVING-TELEMETRY-01`
@@ -671,8 +798,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SERVING-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SERVING_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-65D99F05` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-SPARK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+## D4-T-245EBE05 — [REL-SPARK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Ticket ID:** `D4-T-245EBE05`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-SPARK-TELEMETRY-01`
@@ -683,8 +812,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SPARK-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SPARK_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-245EBE05` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-TLC-INGEST-01] Implement Provide public trip datasets
+## D4-T-ABA26BD9 — [REL-TLC-INGEST-01] Implement Provide public trip datasets
+**Ticket ID:** `D4-T-ABA26BD9`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-TLC-INGEST-01`
@@ -695,8 +826,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-TLC-INGEST-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_TLC_INGEST_01_Behaviour`.
+- [ ] Replace `D4-T-ABA26BD9` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-UC-IDP-01] Implement Exchange and verify identity tokens
+## D4-T-70C19FB6 — [REL-UC-IDP-01] Implement Exchange and verify identity tokens
+**Ticket ID:** `D4-T-70C19FB6`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-UC-IDP-01`
@@ -707,8 +840,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-UC-IDP-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_IDP_01_Behaviour`.
+- [ ] Replace `D4-T-70C19FB6` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-UC-TELEMETRY-01] Implement Export logs and metrics
+## D4-T-6A6FA75D — [REL-UC-TELEMETRY-01] Implement Export logs and metrics
+**Ticket ID:** `D4-T-6A6FA75D`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-UC-TELEMETRY-01`
@@ -719,8 +854,10 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-UC-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_TELEMETRY_01_Behaviour`.
+- [ ] Replace `D4-T-6A6FA75D` with the tracker ticket ID in `plan_refs` when filed.
 
-## [REL-UC-UC-01] Implement Enforce privileges on every request
+## D4-T-9C54EE3A — [REL-UC-UC-01] Implement Enforce privileges on every request
+**Ticket ID:** `D4-T-9C54EE3A`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-UC-UC-01`
@@ -731,4 +868,5 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-UC-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_UC_01_Behaviour`.
+- [ ] Replace `D4-T-9C54EE3A` with the tracker ticket ID in `plan_refs` when filed.
 
