@@ -20,7 +20,7 @@
 | Spark Thrift Server | compose `spark-sts` | beeline 42 |
 | Spark Connect | compose `spark-connect` (4.1, UC catalog) | notebook session |
 | Jupyter | `apps/notebooks` + executed demo notebook | NOTEBOOK-OK |
-| Grafana | compose `grafana` + Infinity datasource + provisioned dashboard | dashboard search |
+| Grafana | compose `grafana` + core Prometheus datasource + provisioned trips / bi-temporal dashboards | dashboard search |
 | Alert bridge | `apps/grafana/bridge.py` → Kafka `alerts` | DiskFull found |
 | Ontology graph store | `apps/ontology/api.py` over the built graph | entities served |
 | Agent data tools | `apps/agents/tools.py` (catalog+metrics+ontology+serving) | TOOLS-OK |

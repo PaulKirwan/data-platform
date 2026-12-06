@@ -121,13 +121,53 @@ done
   || bad "notebook execution failed"
 
 
-step "grafana dashboards (Infinity datasource over serving API)"
+step "grafana dashboards (core Prometheus over serving metrics)"
 $COMPOSE up -d semantic-api serving grafana alert-bridge ontology-api >/dev/null 2>&1
 for _ in $(seq 1 90); do curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && break; sleep 2; done
 curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && ok "Grafana healthy" || bad "Grafana not healthy"
 for _ in $(seq 1 45); do curl -fsS "http://127.0.0.1:13000/api/search?query=Trips" 2>/dev/null | grep -E "Trips" >/dev/null && break; sleep 2; done
 curl -fsS "http://127.0.0.1:13000/api/search?query=Trips" 2>/dev/null | grep -E "Trips" >/dev/null \
   && ok "dashboards provisioned" || bad "dashboard not provisioned"
+
+step "bi-temporal serving view"
+for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:8002/health >/dev/null 2>&1 && break; sleep 2; done
+SNAP_JSON=$(curl -fsS http://127.0.0.1:8002/bitemporal/snapshots 2>/dev/null)
+SNAP_COUNT=$(printf '%s' "$SNAP_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["count"])' 2>/dev/null)
+[ -n "$SNAP_COUNT" ] && [ "$SNAP_COUNT" -gt 1 ] 2>/dev/null \
+  && ok "Iceberg snapshot history exposed ($SNAP_COUNT commits)" || bad "snapshot history failed"
+BT_JSON=$(curl -fsS --get \
+  --data-urlencode "valid_from=2024-05-01T00:00:00Z" \
+  --data-urlencode "valid_to=2024-05-03T00:00:00Z" \
+  http://127.0.0.1:8002/bitemporal/summary 2>/dev/null)
+BT_ROWS=$(printf '%s' "$BT_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["rows"])' 2>/dev/null)
+[ -n "$BT_ROWS" ] && [ "$BT_ROWS" -gt 0 ] 2>/dev/null \
+  && ok "valid-time query returns rows ($BT_ROWS)" || bad "valid-time query failed"
+FIRST_TS=$(printf '%s' "$SNAP_JSON" | python3 -c 'import json,sys; print(json.load(sys.stdin)["snapshots"][0]["timestamp"])' 2>/dev/null)
+OLD_ROWS=$(curl -fsS --get --data-urlencode "as_of=$FIRST_TS" \
+  http://127.0.0.1:8002/bitemporal/summary 2>/dev/null \
+  | python3 -c 'import json,sys; print(json.load(sys.stdin)["rows"])' 2>/dev/null)
+[ -n "$OLD_ROWS" ] && [ "$OLD_ROWS" -lt "$BT_ROWS" ] 2>/dev/null \
+  && ok "transaction-time as-of returns the historical state ($OLD_ROWS rows)" \
+  || bad "as-of query failed ($OLD_ROWS)"
+METRICS_TEXT=$(curl -fsS http://127.0.0.1:8002/metrics 2>/dev/null)
+printf '%s' "$METRICS_TEXT" | grep -E "^bitemporal_current_rows [0-9]" >/dev/null \
+  && printf '%s' "$METRICS_TEXT" | grep -E "^bitemporal_snapshot_total_records\{" >/dev/null \
+  && ok "bi-temporal Prometheus metrics exposed" || bad "bi-temporal metrics missing"
+for _ in $(seq 1 30); do
+  PROM_ROWS=$(curl -fsS --get --data-urlencode 'query=bitemporal_current_rows' \
+    http://127.0.0.1:9090/api/v1/query 2>/dev/null \
+    | python3 -c 'import json,sys; r=json.load(sys.stdin)["data"]["result"]; print(r[0]["value"][1] if r else "")' 2>/dev/null)
+  [ -n "$PROM_ROWS" ] && break
+  sleep 2
+done
+[ -n "$PROM_ROWS" ] && ok "Prometheus scrapes bi-temporal metrics ($PROM_ROWS rows)" \
+  || bad "Prometheus has no bi-temporal metrics"
+for _ in $(seq 1 30); do
+  curl -fsS "http://127.0.0.1:13000/api/search?query=bi-temporal" 2>/dev/null | grep -E "bi-temporal" >/dev/null && break
+  sleep 2
+done
+curl -fsS "http://127.0.0.1:13000/api/search?query=bi-temporal" 2>/dev/null | grep -E "bi-temporal" >/dev/null \
+  && ok "bi-temporal dashboard provisioned" || bad "bi-temporal dashboard missing"
 
 step "alert bridge -> Kafka alerts"
 for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8003/health >/dev/null 2>&1 && break; sleep 2; done

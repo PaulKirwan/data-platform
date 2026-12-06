@@ -287,3 +287,8 @@ def test_rel_portal_gallery_01_marker():
 # Test_REL_NOTEBOOKS_EXAMPLES_01 — example notebooks verify with compose/verify-apps.sh
 def test_rel_notebooks_examples_01_marker():
     pass
+
+
+# Test_REL_BITEMPORAL_LAKEHOUSE_01 — bitemporal API verifies with compose/verify-apps.sh
+def test_rel_bitemporal_lakehouse_01_marker():
+    pass

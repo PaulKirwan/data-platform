@@ -14,6 +14,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 @arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
 @arch-id: SYS-DATA-PLATFORM.CNT-SERVING
 @arch-id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+@arch-id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL
 @arch-id: SYS-DATA-PLATFORM.CNT-SEMANTIC
 @arch-id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
 @arch-id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -38,6 +39,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 @arch-rel: REL-SPARK-LAKEHOUSE-01
 @arch-rel: REL-SPARK-KAFKA-01
 @arch-rel: REL-SERVING-UC-01
+@arch-rel: REL-BITEMPORAL-LAKEHOUSE-01
 @arch-rel: REL-SERVING-LAKEHOUSE-01
 @arch-rel: REL-SEMANTIC-UC-01
 @arch-rel: REL-SEMANTIC-SEMANTIC-01

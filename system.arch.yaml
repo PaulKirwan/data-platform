@@ -525,7 +525,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-SERVING
       name: "Query Serving App"
-      description: "Traditional application exposing curated data products and observability queries over REST to end users and Grafana."
+      description: "Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana."
       type: "service"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -534,11 +534,18 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
-          description: "Resolves governed tables through the catalog and serves curated data products and observability queries (live and replayed telemetry, including rollups) over REST, plus Prometheus-format /metrics for the Metrics Store."
+          description: "Resolves governed tables through the catalog and serves curated data products and observability queries (live and replayed telemetry, including rollups) over REST, plus Prometheus-format /metrics for the Metrics Store. Also exposes /bitemporal/snapshots and /bitemporal/summary for valid-time/transaction-time queries."
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL
+          name: "Bi-temporal Query Surface"
+          description: "Separates valid time (pickup_datetime, when a trip occurred) from transaction time (Iceberg snapshot timestamps, when the platform recorded it). /bitemporal/snapshots lists the commit history; /bitemporal/summary scans a chosen snapshot as of a transaction timestamp and filters pickup_datetime to a valid-time window. Prometheus metrics expose the snapshot history and current valid-time distribution for the plugin-free Grafana dashboard."
+          type: "service"
+          tech_stack: ["Python", "FastAPI", "PyIceberg"]
+          status: active
+          plan_refs: ["docs/spikes/bitemporal.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SEMANTIC
       name: "Semantic Layer"
@@ -662,7 +669,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
-      description: "Visualization and alerting surface. Metrics panels use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API). Telemetry, rollup and reconciliation views use the pinned Infinity 3.4.1 datasource over the serving API. Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Also hosts the lambda/kappa/flink comparison dashboard and a disk-capacity alert."
+      description: "Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge."
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
@@ -671,7 +678,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
-          description: "Dashboards with two datasources: core Prometheus (plugin-free metrics panels over serving-API metrics scraped by the Metrics Store) and the pinned Infinity 3.4.1 datasource for telemetry, rollup and reconciliation tables served by the same API. Alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
+          description: "Provisioned dashboards use the core Prometheus datasource (plugin-free): the live curated trips view and the bi-temporal view (snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by the provisioned dashboards because of the Grafana 11.3 frontend issue; the serving API still exposes JSON endpoints for future datasources. Alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
@@ -1386,6 +1393,17 @@ system:
       data_classification: "internal: derived data"
       status: active
       plan_refs: ["docs/spikes/workload-verification.md"]
+
+    - id: REL-BITEMPORAL-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read Iceberg snapshots and data files"
+      description: "Resolves the commit history through the Iceberg REST catalog and scans the selected snapshot's data files through the S3-compatible store, so transaction-time queries read exactly the state known at the requested timestamp."
+      protocol: "PyIceberg / S3"
+      sync: true
+      data_classification: "internal: derived data"
+      status: active
+      plan_refs: ["docs/spikes/bitemporal.md"]
 
     - id: REL-BI-SPARK-01
       source: EXT-BI

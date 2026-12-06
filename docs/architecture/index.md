@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=3c5f43b649d03fab76c7c5b188107aad659a960675ddd897c4bf2a41d7fecddd sidecar-sha256=a86167f7e106cd7f2ee92c744207de934ef0974b8dce3d9a0b5745ee06614801 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=3c5f43b649d03fab76c7c5b188107aad659a960675ddd897c4bf2a41d7fecddd sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)

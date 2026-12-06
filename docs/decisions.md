@@ -889,3 +889,65 @@ The original premise that "UC 0.7.0's Iceberg REST surface requires iceberg
 concerns the **launch surface** (Livy on 3.5 vs Spark Connect on 4.1) and the
 UC Spark connector (4.x-only), not credential support. DEC-DP-019 carries the
 substantive amendment.
+
+---
+
+## DEC-DP-021 — Bi-temporal serving view: valid time vs transaction time
+
+- **Date:** 2026-12-06
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `CNT-SERVING.CMP-BITEMPORAL`, `CNT-GRAFANA.CMP-DASHBOARDS`
+
+### Context
+
+Iceberg is append-only at the metadata level: every micro-batch creates a
+snapshot, so the platform has two independent time axes. **Valid time** is
+when the trip happened (`pickup_datetime`); **transaction time** is when the
+platform committed the row (the Iceberg snapshot timestamp). Analysts need to
+ask both "what trips were valid in this window?" and "what did the table know
+at that moment?".
+
+Grafana 11.3 has only the core Prometheus datasource wired into provisioned
+dashboards. The Infinity 3.4.1 datasource queried fine server-side but its
+panels stayed empty client-side (docs/spikes/apps-verification.md), so a
+JSON-panel-only design is not reliable.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Infinity panels over a new bi-temporal JSON API | full as-of interaction | known Grafana 11.3 frontend failure; dashboards render empty |
+| 2 | Prometheus-only: snapshot-history and valid-time metrics + plugin-free panels | reliable, no plugin frontend, reuses the existing datasource | dashboard shows the two axes side by side rather than a fully interactive matrix |
+| 3 | Precompute every snapshot × event-date cell as Prometheus series | fully interactive | scan cost at every scrape and high label cardinality; overkill for the reference |
+
+### Decision
+
+1. Add `CMP-BITEMPORAL` to the serving API:
+   - `GET /bitemporal/snapshots` — Iceberg commit history with snapshot id,
+     timestamp, operation, added/total records and files.
+   - `GET /bitemporal/summary?valid_from=&valid_to=&as_of=` — choose the
+     latest snapshot at or before `as_of`, scan exactly that snapshot, then
+     filter `pickup_datetime` to the valid-time window and return rows,
+     revenue, distance and event-time bounds.
+2. Extend `/metrics` with `bitemporal_*` gauges: current rows/revenue/distance,
+   per-snapshot total and added records, and current valid-time rows/revenue
+   per event date.
+3. Provision a **plugin-free** Grafana dashboard (`platform-bitemporal`) with
+   the transaction-time snapshot history table, a transaction-time bar chart,
+   a valid-time bar chart, and current-state stats. Point users at the JSON
+   endpoint for arbitrary as-of intersection queries.
+4. Keep Infinity installed but unused by provisioned dashboards until its
+   frontend works with this Grafana version.
+
+### Consequences
+
+- **Positive:** both time axes are visible without a plugin dependency; the
+  API supports arbitrary as-of queries for notebooks and agents; snapshot
+  history comes from Iceberg metadata rather than a parallel audit table.
+- **Negative / Accepted costs:** the dashboard does not offer a point-and-click
+  as-of control; valid-time distribution is for the current snapshot only.
+  The scrape path does one extra current-snapshot scan (already needed for
+  `trips_*`) and reads snapshot metadata.
+- **Follow-ups:** add a working JSON datasource or a small static UI for
+  as-of controls; materialize snapshot × event-date cells if the history grows.

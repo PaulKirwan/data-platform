@@ -37,6 +37,9 @@ STATIC = Path(__file__).resolve().parent / "static"
 
 LINKS = {
     "Grafana dashboards": os.environ.get("GRAFANA_URL", "http://127.0.0.1:13000"),
+    "Bi-temporal view": os.environ.get(
+        "BITEMPORAL_URL", "http://127.0.0.1:13000/d/platform-bitemporal"
+    ),
     "Jupyter notebooks": os.environ.get("JUPYTER_URL", "http://127.0.0.1:8888"),
     "Object-store console": os.environ.get("SILO_URL", "http://127.0.0.1:9001"),
     "Curated Data API docs": os.environ.get("SERVING_URL", "http://127.0.0.1:8002/docs"),
