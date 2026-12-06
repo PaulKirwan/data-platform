@@ -213,6 +213,24 @@ done
 [ "$PORTAL_UP" = 1 ] && ok "portal API reachable" || bad "portal API unreachable"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
 [ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
+LANDING_HTML=$(curl -fsS http://127.0.0.1:8005/ 2>/dev/null)
+GALLERY_JSON=$(curl -fsS http://127.0.0.1:8005/api/gallery 2>/dev/null)
+GALLERY_N=$(printf '%s' "$GALLERY_JSON" | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("tiles", [])))' 2>/dev/null)
+CONTAINERS_N=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["containers"])' 2>/dev/null)
+[ -n "$GALLERY_N" ] && [ "$GALLERY_N" = "$CONTAINERS_N" ] \
+  && ok "gallery has one tile per container ($GALLERY_N)" || bad "gallery tiles ($GALLERY_N) != containers ($CONTAINERS_N)"
+printf '%s' "$GALLERY_JSON" | python3 -c '
+import json, sys
+tiles = json.load(sys.stdin).get("tiles", [])
+assert tiles and all(t.get("summary") and t.get("description") and t.get("icon_url") for t in tiles)
+' 2>/dev/null && ok "every tile carries an icon and role summary" || bad "gallery tile content incomplete"
+TILE_HTML_N=$(printf '%s' "$LANDING_HTML" | grep -o '<button class="tile' | wc -l)
+[ "$TILE_HTML_N" = "$GALLERY_N" ] && ok "landing renders a flip tile per container" || bad "landing tile count ($TILE_HTML_N)"
+printf '%s' "$LANDING_HTML" | grep -E 'rotateY\(180deg\)' >/dev/null \
+  && printf '%s' "$LANDING_HTML" | grep -E 'prefers-reduced-motion' >/dev/null \
+  && ok "flip animation + reduced-motion fallback present" || bad "flip CSS missing"
+MISSING_ICONS=$(printf '%s' "$GALLERY_JSON" | python3 -c 'import json,sys; [print(t["icon_url"]) for t in json.load(sys.stdin)["tiles"]]' 2>/dev/null | sort -u | while read -r url; do curl -fsS -o /dev/null "http://127.0.0.1:8005$url" || echo "$url"; done)
+[ -z "$MISSING_ICONS" ] && ok "all gallery icons served" || bad "missing icons: $MISSING_ICONS"
 CONFIG_JSON=$(curl -fsS http://127.0.0.1:8005/api/config 2>/dev/null)
 printf '%s' "$CONFIG_JSON" | python3 -c '
 import json, re, sys

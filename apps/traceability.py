@@ -84,6 +84,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # Platform Portal — landing page + configuration registry.
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
 # @arch-rel: REL-ENG-PORTAL-01
 # @arch-rel: REL-ANALYST-PORTAL-01
@@ -96,6 +97,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-PORTAL-SEMANTIC-01
 # @arch-rel: REL-PORTAL-ONTOLOGY-01
 
+# @arch-rel: REL-PORTAL-GALLERY-01
 # @arch-rel: REL-PORTAL-TELEMETRY-01
 
 # Kyuubi SQL gateway + Gold exports (DEC-DP-019).

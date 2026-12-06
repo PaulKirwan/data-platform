@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=46bfda1ff31e323fe4c0e20c2b99284e950993b1a6f64276eb98112e6bb4a09d sidecar-sha256=fc6fda338da92a3bf2c612580b7f11e1d735630a42cdbfce74af677b267a78ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=c9d0bcde6d8714f06053cb850cb20eb4638ebf0246b706297d425e6827cf0069 sidecar-sha256=c2ba7128ae213900c3ea4ba92956535c24fee31bdc1cfe9d8ef9ed4c78e68072 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -13,6 +13,7 @@ flowchart TD
   subgraph SYS_DATA_PLATFORM_CNT_PORTAL["[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal"]
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane (planned)</b><br/><i>[Component: service; Python]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY]</code><br/><b>Component Gallery</b><br/><i>[Component: service; Python, FastAPI, CSS 3D transforms]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -39,5 +40,6 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GALLERY-01] Render component tiles (in-process (HTML/CSS))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING

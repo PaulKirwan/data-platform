@@ -277,3 +277,8 @@ def test_rel_flink_lakehouse_01_marker():
 # Test_REL_SEMANTIC_KYUUBI_01 — semantic metrics execute over Kyuubi JDBC.
 def test_rel_semantic_kyuubi_01_marker():
     pass
+
+
+# Test_REL_PORTAL_GALLERY_01 — gallery tiles verify with compose/verify-apps.sh
+def test_rel_portal_gallery_01_marker():
+    pass

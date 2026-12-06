@@ -1,17 +1,21 @@
 """Platform Portal (CNT-PORTAL).
 
 Unified landing page and read-only configuration registry:
-  * GET /            system overview from the D4 sidecar + navigation cards
-  * GET /api/overview JSON overview (counts, statuses, links)
-  * GET /api/config   per-container compose config (env KEYS only, values
-                      redacted), sidecar metadata and the version matrix
-  * GET /api/versions parsed version matrix
+  * GET /               system overview, component gallery (flip tiles) and
+                        navigation cards
+  * GET /api/overview   JSON overview (counts, statuses, links)
+  * GET /api/gallery    JSON gallery tiles (name, technology, icon, role)
+  * GET /api/config     per-container compose config (env KEYS only, values
+                        redacted), sidecar metadata and the version matrix
+  * GET /api/versions   parsed version matrix
+  * GET /static/icons/  vendored technology icons used by the gallery
 
 Loopback-only. The control plane (CMP-CONTROL) is designed but not enabled:
 actions stay read-only until the IdP/RBAC phase (DEC-DP-018/020).
 
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
+ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
 """
 from __future__ import annotations
@@ -24,10 +28,12 @@ from pathlib import Path
 import yaml
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
+from fastapi.staticfiles import StaticFiles
 
 ARCH = Path(os.environ.get("ARCH_FILE", "/config/system.arch.yaml"))
 COMPOSE = Path(os.environ.get("COMPOSE_FILE", "/config/docker-compose.yml"))
 VERSIONS = Path(os.environ.get("VERSIONS_FILE", "/config/versions.md"))
+STATIC = Path(__file__).resolve().parent / "static"
 
 LINKS = {
     "Grafana dashboards": os.environ.get("GRAFANA_URL", "http://127.0.0.1:13000"),
@@ -42,7 +48,57 @@ LINKS = {
     ),
 }
 
+# One icon per container. Unknown technologies fall through to keyword rules
+# and finally to the platform glyph, so a new container never renders broken.
+ICON_BY_ID = {
+    "SYS-DATA-PLATFORM.CNT-LAKEHOUSE": "iceberg",
+    "SYS-DATA-PLATFORM.CNT-KAFKA": "apachekafka",
+    "SYS-DATA-PLATFORM.CNT-UC": "unitycatalog",
+    "SYS-DATA-PLATFORM.CNT-SPARK": "apachespark",
+    "SYS-DATA-PLATFORM.CNT-KYUUBI": "kyuubi",
+    "SYS-DATA-PLATFORM.CNT-FLINK": "apacheflink",
+    "SYS-DATA-PLATFORM.CNT-ORCH": "dagster",
+    "SYS-DATA-PLATFORM.CNT-INGEST": "fastapi",
+    "SYS-DATA-PLATFORM.CNT-PIPELINES": "apachespark",
+    "SYS-DATA-PLATFORM.CNT-SERVING": "fastapi",
+    "SYS-DATA-PLATFORM.CNT-SEMANTIC": "ossie",
+    "SYS-DATA-PLATFORM.CNT-ONTOLOGY": "sqlite",
+    "SYS-DATA-PLATFORM.CNT-EVENTAPPS": "apachekafka",
+    "SYS-DATA-PLATFORM.CNT-NOTEBOOKS": "jupyter",
+    "SYS-DATA-PLATFORM.CNT-TELEMETRY": "opentelemetry",
+    "SYS-DATA-PLATFORM.CNT-GRAFANA": "grafana",
+    "SYS-DATA-PLATFORM.CNT-METRICS": "prometheus",
+    "SYS-DATA-PLATFORM.CNT-PORTAL": "portal",
+    "SYS-DATA-PLATFORM.CNT-AGENTS": "agents",
+    "SYS-DATA-PLATFORM.CNT-CHAOS": "docker",
+    "SYS-DATA-PLATFORM.CNT-IDP": "openid",
+}
+
+ICON_RULES = (
+    ("kafka", "apachekafka"),
+    ("flink", "apacheflink"),
+    ("spark", "apachespark"),
+    ("iceberg", "iceberg"),
+    ("kyuubi", "kyuubi"),
+    ("unity catalog", "unitycatalog"),
+    ("dagster", "dagster"),
+    ("grafana", "grafana"),
+    ("prometheus", "prometheus"),
+    ("opentelemetry", "opentelemetry"),
+    ("jupyter", "jupyter"),
+    ("sqlite", "sqlite"),
+    ("minio", "minio"),
+    ("silo", "minio"),
+    ("fastapi", "fastapi"),
+    ("docker", "docker"),
+    ("openid", "openid"),
+    ("dex", "openid"),
+    ("ossie", "ossie"),
+    ("python", "python"),
+)
+
 app = FastAPI(title="Platform Portal")
+app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
 def load_arch() -> dict:
@@ -55,8 +111,6 @@ def load_compose() -> dict:
 
 def compose_arch_ids() -> dict[str, str]:
     """Map compose service name -> container ArchID parsed from comments."""
-    import re
-
     mapping: dict[str, str] = {}
     current = None
     for line in COMPOSE.read_text().splitlines():
@@ -100,6 +154,49 @@ def redact_env_keys(keys: list[str]) -> dict:
         "secret_key_count": len(secrets),
         "secret_keys": ["<redacted:secret>"] * len(secrets),
     }
+
+
+def icon_for(container: dict) -> str:
+    """Resolve a technology icon slug for a container, with safe fallback."""
+    slug = ICON_BY_ID.get(container.get("id", ""))
+    if not slug:
+        blob = " ".join(
+            [container.get("name", ""), *container.get("tech_stack", [])]
+        ).lower()
+        slug = next((candidate for needle, candidate in ICON_RULES if needle in blob), "platform")
+    return slug if (STATIC / "icons" / f"{slug}.svg").is_file() else "platform"
+
+
+def summarize(text: str, limit: int = 42) -> str:
+    """Short role overview for a flip tile; full text stays in the API."""
+    text = " ".join(text.split())
+    sentences = re.split(r"(?<=[.!?])\s+", text)
+    summary = " ".join(sentences[:2])
+    words = summary.split()
+    if len(words) > limit:
+        summary = " ".join(words[:limit]).rstrip(",;:") + "…"
+    return summary
+
+
+def gallery() -> list[dict]:
+    tiles = []
+    for container in load_arch().get("containers", []):
+        slug = icon_for(container)
+        description = " ".join((container.get("description") or "").split())
+        tiles.append(
+            {
+                "id": container["id"],
+                "name": container["name"],
+                "description": description,
+                "summary": summarize(description),
+                "tech_stack": container.get("tech_stack", []),
+                "type": container.get("type"),
+                "status": container.get("status", "active"),
+                "icon": slug,
+                "icon_url": f"/static/icons/{slug}.svg",
+            }
+        )
+    return tiles
 
 
 def overview() -> dict:
@@ -148,9 +245,95 @@ def config_registry() -> dict:
     return {"services": out, "versions": parse_versions()}
 
 
+def tile_html(tile: dict) -> str:
+    tech = " · ".join(tile["tech_stack"]) or "Platform component"
+    planned = tile["status"] != "active"
+    badge = '<span class="badge">planned</span>' if planned else ""
+    return f"""
+<button class="tile{' is-planned' if planned else ''}" type="button" aria-pressed="false"
+        aria-label="{escape(tile['name'])} — show technology and role" title="{escape(tile['description'])}"
+        data-tile="{escape(tile['id'])}">
+  <span class="tile-inner">
+    <span class="tile-face tile-front">
+      {badge}
+      <span class="icon-wrap"><img class="tech-icon" src="{escape(tile['icon_url'])}" alt="" width="42" height="42" loading="lazy"></span>
+      <span class="tile-name">{escape(tile['name'])}</span>
+      <span class="tile-tech">{escape(tech)}</span>
+      <span class="tile-hint">Click to flip</span>
+    </span>
+    <span class="tile-face tile-back">
+      <span class="eyebrow">Technology</span>
+      <span class="back-tech">{escape(tech)}</span>
+      <span class="eyebrow">Role in the stack</span>
+      <span class="tile-role">{escape(tile['summary'])}</span>
+    </span>
+  </span>
+</button>"""
+
+
+STYLE = """
+:root { color-scheme: dark; }
+* { box-sizing: border-box; }
+body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
+main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 56px; }
+h1 { margin: 0 0 4px; font-size: 28px; }
+h2 { font-size: 18px; margin: 36px 0 4px; }
+.about { max-width: 80ch; margin: 0 0 8px; }
+.about p { line-height: 1.7; color: #cbd5e1; font-size: 15px; margin: 0 0 10px; }
+.stats { display: flex; flex-wrap: wrap; gap: 24px; color: #94a3b8; margin: 16px 0 8px; }
+.stats div { min-width: 84px; }
+.stats b { color: #f8fafc; font-size: 20px; display: block; line-height: 1.1; }
+.stats span { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: .07em; margin-top: 3px; }
+.tag { font-size: 12px; color: #94a3b8; margin: 4px 0 18px; }
+a.plain { color: #38bdf8; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 12px; margin: 18px 0 8px; }
+.card { display: block; background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 14px 16px; color: #e2e8f0; text-decoration: none; }
+.card:hover { border-color: #38bdf8; }
+.card span { display: block; color: #94a3b8; font-size: 12px; margin-top: 4px; overflow-wrap: anywhere; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; margin: 18px 0 8px; }
+.tile { height: 260px; padding: 0; border: 0; background: none; perspective: 1200px; cursor: pointer; font: inherit; color: inherit; text-align: left; }
+.tile-inner { position: relative; display: block; width: 100%; height: 100%; transform-style: preserve-3d; transition: transform .65s cubic-bezier(.2, .75, .25, 1); }
+.tile[aria-pressed="true"] .tile-inner { transform: rotateY(180deg); }
+.tile-face { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px; border: 1px solid #334155; border-radius: 16px; background: linear-gradient(150deg, #1e293b 0%, #162033 100%); backface-visibility: hidden; -webkit-backface-visibility: hidden; box-shadow: 0 8px 24px rgba(2, 6, 23, .35); }
+.tile:hover .tile-face { border-color: #38bdf8; }
+.tile:focus-visible { outline: none; }
+.tile:focus-visible .tile-face { box-shadow: 0 0 0 2px #0f172a, 0 0 0 4px #38bdf8; }
+.tile-front { justify-content: center; }
+.tile-front .tile-hint { position: absolute; left: 18px; bottom: 14px; margin-top: 0; }
+.tile-back { transform: rotateY(180deg); overflow-y: auto; }
+.icon-wrap { display: grid; place-items: center; width: 60px; height: 60px; border-radius: 15px; background: #e2e8f0; margin-bottom: 6px; flex: none; }
+.tech-icon { width: 42px; height: 42px; object-fit: contain; }
+.tile-name { font-size: 16px; font-weight: 650; line-height: 1.25; }
+.tile-tech { font-size: 12px; color: #7dd3fc; line-height: 1.4; }
+.tile-hint { margin-top: auto; font-size: 10px; color: #64748b; letter-spacing: .06em; text-transform: uppercase; }
+.eyebrow { font-size: 10px; text-transform: uppercase; letter-spacing: .1em; color: #94a3b8; margin-top: 6px; }
+.back-tech { font-size: 13px; color: #7dd3fc; line-height: 1.4; }
+.tile-role { font-size: 11.5px; line-height: 1.55; color: #cbd5e1; overflow-wrap: anywhere; }
+.badge { position: absolute; top: 12px; right: 12px; font-size: 10px; text-transform: uppercase; letter-spacing: .08em; color: #fbbf24; border: 1px solid #78350f; background: #451a03; padding: 2px 6px; border-radius: 999px; }
+.is-planned .tile-face { border-style: dashed; }
+.is-planned .icon-wrap { opacity: .8; }
+@media (prefers-reduced-motion: reduce) { .tile-inner { transition: none; } }
+@media (max-width: 600px) { main { padding: 24px 16px 40px; } .tile { height: 280px; } }
+"""
+
+SCRIPT = """
+document.querySelectorAll('.tile').forEach(function (tile) {
+  tile.addEventListener('click', function () {
+    var flipped = tile.getAttribute('aria-pressed') === 'true';
+    tile.setAttribute('aria-pressed', String(!flipped));
+  });
+});
+"""
+
+
 @app.get("/api/overview")
 def api_overview() -> dict:
     return overview()
+
+
+@app.get("/api/gallery")
+def api_gallery() -> dict:
+    return {"tiles": gallery()}
 
 
 @app.get("/api/config")
@@ -166,15 +349,12 @@ def api_versions() -> dict:
 @app.get("/", response_class=HTMLResponse)
 def landing() -> str:
     o = overview()
+    tiles = gallery()
     cards = "\n".join(
         f'<a class="card" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)}<span>{escape(url)}</span></a>'
         for label, url in o["links"].items()
     )
-    containers = "\n".join(
-        f"<tr><td>{escape(c['name'])}</td><td>{escape(c.get('status', 'active'))}</td>"
-        f"<td>{escape(', '.join(c.get('tech_stack', [])))}</td></tr>"
-        for c in load_arch().get("containers", [])
-    )
+    tiles_html = "\n".join(tile_html(t) for t in tiles)
     desc = " ".join(o["description"].split())
     sentences = re.split(r"(?<=[.!?])\s+", desc)
     paragraphs = [
@@ -183,27 +363,25 @@ def landing() -> str:
     about = "\n".join(f"<p>{escape(x)}</p>" for x in paragraphs)
     standards = ", ".join(escape(s) for s in o["standards"])
     return f"""<!doctype html>
-<html><head><meta charset="utf-8"><title>{escape(o['name'])}</title>
-<style>
-body{{font-family:ui-sans-serif,system-ui,sans-serif;margin:0;background:#0f172a;color:#e2e8f0}}
-main{{max-width:1100px;margin:0 auto;padding:40px 24px}}
-h1{{margin:0 0 4px;font-size:28px}} p.sub{{color:#94a3b8;margin:0 0 24px}}
-.grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:24px 0}}
-.card{{display:block;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 16px;color:#e2e8f0;text-decoration:none}}
-.card:hover{{border-color:#38bdf8}} .card span{{display:block;color:#94a3b8;font-size:12px;margin-top:4px}}
-.about{{max-width:80ch;margin:0 0 8px}} .about p{{line-height:1.7;color:#cbd5e1;font-size:15px;margin:0 0 10px}}
-.stats{{display:flex;gap:24px;color:#94a3b8;margin:16px 0 8px}} .stats b{{color:#f8fafc;font-size:20px;display:block}}
-table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}}
-td,th{{text-align:left;padding:6px 8px;border-bottom:1px solid #1e293b}} th{{color:#94a3b8;font-weight:500}}
-.tag{{font-size:12px;color:#94a3b8}} a.plain{{color:#38bdf8}}
-</style></head><body><main>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{escape(o['name'])}</title>
+<style>{STYLE}</style></head><body><main>
 <h1>{escape(o['name'])}</h1><div class="about">{about}</div>
 <div class="stats">
-<div><b>{o['containers']}</b>containers</div><div><b>{o['components']}</b>components</div>
-<div><b>{o['relationships']}</b>relationships</div><div><b>{len(o['standards'])}</b>standards</div>
+<div><b>{o['containers']}</b><span>containers</span></div><div><b>{o['components']}</b><span>components</span></div>
+<div><b>{o['relationships']}</b><span>relationships</span></div><div><b>{len(o['standards'])}</b><span>standards</span></div>
 </div>
-<p class="tag">Standards: {standards} · <a class="plain" href="/api/config">Configuration registry (JSON)</a> · <a class="plain" href="/api/overview">Overview (JSON)</a></p>
+<p class="tag">Standards: {standards} · <a class="plain" href="/api/config">Configuration registry (JSON)</a> · <a class="plain" href="/api/gallery">Gallery (JSON)</a> · <a class="plain" href="/api/overview">Overview (JSON)</a></p>
+<h2>Component gallery</h2>
+<p class="tag">One tile per platform container. Click a tile (or focus it and press Enter) to spin it and read the technology and its role in the stack.</p>
+<div class="gallery">{tiles_html}</div>
+<h2>Jump to</h2>
 <div class="grid">{cards}</div>
-<h2 style="font-size:18px;margin-top:32px">Containers</h2>
-<table><tr><th>Name</th><th>Status</th><th>Technology</th></tr>{containers}</table>
+<script>{SCRIPT}</script>
 </main></body></html>"""
+
+
+if __name__ == "__main__":
+    import uvicorn
+
+    uvicorn.run(app, host="127.0.0.1", port=8005)

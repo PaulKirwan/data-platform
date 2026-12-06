@@ -9,7 +9,11 @@
 | :--- | :--- |
 | Landing page renders the system overview (name, description, counts, standards) | ✓ |
 | Navigation cards: Grafana, Jupyter, Silo console, Serving/Semantic/Ontology API docs, Livy, UC REST | ✓ |
-| Container table with live status from the sidecar | ✓ |
+| Component gallery: one flip tile per container (21), name + technology icon | ✓ |
+| Click / keyboard activation spins a tile to the technology + role overview | ✓ |
+| Reduced-motion mode disables the spin; tiles are real buttons with `aria-pressed` | ✓ |
+| 21 vendored icons served from `/static/icons` (no runtime CDN) | ✓ |
+| `/api/gallery` JSON (name, technology, icon, summary, full description) | ✓ |
 | `/api/config`: 19 compose services with image, profiles, ports, env **keys only** | ✓ |
 | Secret redaction: no `.env` values present in any response | ✓ |
 | `/api/versions`: 18 rows parsed from the pinned matrix | ✓ |
@@ -18,6 +22,18 @@
 
 ## Design notes
 
+- **Component gallery (`CMP-GALLERY`)**: tiles are generated from the D4
+  sidecar, so name, technology stack, status, icon and role cannot drift from
+  the architecture. The front shows the name and technology icon; clicking
+  (or focusing and pressing Enter/Space) rotates the tile 180° to the
+  technology and a concise role summary. The full description stays in the
+  sidecar and `/api/gallery`, and is available as the tile's hover title.
+- **Icons are vendored** under `apps/portal/static/icons/` (Simple Icons
+  CC0 brand marks plus custom glyphs) so the portal works offline. Mapping is
+  by container ID with a keyword fallback and a platform glyph, so a new
+  container never renders a broken icon.
+- **Role summaries** are sentence-bounded to 42 words for the tile back; the
+  full text is never lost (API + sidecar).
 - Read-only by construction: no Docker socket, no write endpoints. The
   control plane (`CMP-CONTROL`) remains planned and gated by the IdP/RBAC
   phase (DEC-DP-018/020).

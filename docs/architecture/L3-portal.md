@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=2e8d07dde42933517279f95dc56461439c3e6317000ad627cc83085d642a2078 sidecar-sha256=fc6fda338da92a3bf2c612580b7f11e1d735630a42cdbfce74af677b267a78ee schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=39c4a88a2f374051d5fdcd8f1dcd0c715f734266b35078d285debaf74d7a3b70 sidecar-sha256=c2ba7128ae213900c3ea4ba92956535c24fee31bdc1cfe9d8ef9ed4c78e68072 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL`
@@ -13,8 +13,8 @@ This component view focuses on **Platform Portal**. It shows the container's com
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 16 — 10 containers, 3 components, 3 persons
-- **Relationships:** 13; **boundary crossings:** 0
+- **Nodes:** 17 — 10 containers, 4 components, 3 persons
+- **Relationships:** 14; **boundary crossings:** 0
 
 ## Diagram
 
@@ -33,6 +33,7 @@ flowchart TD
   subgraph SYS_DATA_PLATFORM_CNT_PORTAL["[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal"]
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane (planned)</b><br/><i>[Component: service; Python]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY]</code><br/><b>Component Gallery</b><br/><i>[Component: service; Python, FastAPI, CSS 3D transforms]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -59,6 +60,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GALLERY-01] Render component tiles (in-process (HTML/CSS))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
 ```
@@ -79,6 +81,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]` | Configuration Registry | Component | service; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]` | Control Plane | Component | service; Python | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY]` | Component Gallery | Component | service; Python, FastAPI, CSS 3D transforms | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]` | Landing Page | Component | service; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
@@ -95,10 +98,11 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace driving Spark through Spark Connect. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry** — Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling.
 - **[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane** — Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands.
-- **[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page** — Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs.
+- **[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY] Component Gallery** — Landing-page gallery of flip tiles, one per platform container: the front shows the component name and its technology icon; clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture.
+- **[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page** — Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs.
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products and observability queries over REST to end users and Grafana. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
@@ -118,5 +122,6 @@ flowchart TD
 | `[REL-PORTAL-NOTEBOOKS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Link to notebooks | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Link to ontology API docs | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-PORTAL-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry | Link to the configuration registry | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-GALLERY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY] Component Gallery | Render component tiles | in-process (HTML/CSS) | sync | active |
 | `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Link to semantic API docs | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Link to curated-data API docs | HTTPS (navigation) | sync | active |

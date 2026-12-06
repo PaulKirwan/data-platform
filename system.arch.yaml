@@ -696,7 +696,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
-      description: "Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
+      description: "Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -705,9 +705,16 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
           name: "Landing Page"
-          description: "Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
+          description: "Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
+          status: active
+          plan_refs: ["docs/spikes/portal.md"]
+        - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
+          name: "Component Gallery"
+          description: "Landing-page gallery of flip tiles, one per platform container: the front shows the component name and its technology icon; clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture."
+          type: "service"
+          tech_stack: ["Python", "FastAPI", "CSS 3D transforms"]
           status: active
           plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
@@ -1780,6 +1787,17 @@ system:
       label: "Link to the configuration registry"
       protocol: "HTTPS (navigation)"
       sync: true
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
+
+    - id: REL-PORTAL-GALLERY-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
+      label: "Render component tiles"
+      description: "The landing page embeds the gallery; each tile's front and back content is generated from the D4 sidecar, so the gallery cannot drift from the architecture."
+      protocol: "in-process (HTML/CSS)"
+      sync: true
+      data_classification: "public: architecture metadata"
       status: active
       plan_refs: ["docs/spikes/portal.md"]
 

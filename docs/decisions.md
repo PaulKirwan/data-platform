@@ -788,10 +788,13 @@ a future control plane.
 
 Build `CNT-PORTAL` as a loopback-only FastAPI service:
 
-1. **Landing page** (`CMP-OVERVIEW`): system overview generated from
-   `system.arch.yaml` (name, description, container/component/relationship
-   counts, status breakdown) plus navigation cards to Grafana, Jupyter, the
-   Silo console and the serving/semantic/ontology API docs.
+1. **Landing page** (`CMP-OVERVIEW` + `CMP-GALLERY`): system overview
+   generated from `system.arch.yaml` (name, description,
+   container/component/relationship counts, status breakdown), a component
+   gallery of flip tiles, and navigation cards to Grafana, Jupyter, the Silo
+   console and the serving/semantic/ontology API docs. Each tile shows a
+   container's name and technology icon; activating it spins the tile to
+   reveal the technology and the component's role in the stack.
 2. **Configuration registry** (`CMP-CONFIG`): read-only per-container view
    merging compose services (image, profiles, ports, environment **keys
    only** — values redacted), sidecar metadata and the version matrix;
@@ -821,6 +824,17 @@ Build `CNT-PORTAL` as a loopback-only FastAPI service:
   `unitycatalog:8080`; only the host mapping and portal link change.
 - `REL-PORTAL-TELEMETRY-01` added so the portal follows the
   "every instrumented container exports OTLP" rule.
+
+### Amended 2026-12-06 (component gallery)
+
+The landing page gains `CMP-GALLERY`: one flip tile per platform container
+(generated from the sidecar, so it cannot drift), front showing the name and
+technology icon, back showing the technology overview and the component's
+role in the stack. Tiles are real buttons (keyboard-activatable, `aria-pressed`
+reflects the flipped state) and the spin is disabled under
+`prefers-reduced-motion`. `/api/gallery` exposes the same data as JSON.
+Icons are vendored (technology marks plus a few custom glyphs), so the portal
+does not depend on a CDN.
 
 > The iceberg 1.11 / Spark 3.5 discovery amendment lives under DEC-DP-019
 > (it amends that decision).
