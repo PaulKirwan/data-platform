@@ -7,7 +7,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 
 | Component | Provisional version | Notes / constraints |
 | :--- | :--- | :--- |
-| Apache Iceberg | **1.11.0** (client for the UC REST surface) / 1.7.1 (Spark 3.5/Livy path) | client version is dictated by UC 0.7.0's REST surface — see `docs/spikes/dec-dp-013-stage2.md`; the 1.7.1 pairing cannot refresh vended credentials |
+| Apache Iceberg | **1.11.0** for all UC REST clients (`iceberg-spark-runtime-3.5_2.12` and `4.1_2.13` both exist) / 1.7.1 only where unverified (Livy path until retest) | the earlier "3.5 cannot refresh vended credentials" limitation was the 1.7.1 client, not Spark 3.5 — see DEC-DP-019 amendment |
 | Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
@@ -20,7 +20,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
-| Apache Kyuubi | 1.9.x (provisional; pin at spike) | reference phase runs the single-instance Spark 3.5 engine generation: serves external/static-credential tables only; governed managed-table JDBC stays on the 4.1 Thrift Server until the Spark 4 engine lands (DEC-DP-019); ZooKeeper HA is the production topology, not part of the laptop stack |
+| Apache Kyuubi | **1.9.0** (`apache-kyuubi-1.9.0-bin.tgz`, Apache archive) | Spark 3.5 engine pool with iceberg **1.11** clients: serves governed catalog-managed tables with vended credentials and external exports; single-instance reference, ZooKeeper HA is the production topology (DEC-DP-019 amendments) |
 | Apache Flink | 2.1.x (provisional; pin at spike) | kappa engine comparison; Iceberg connector must support the REST catalog surface used by UC |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |

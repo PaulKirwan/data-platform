@@ -821,3 +821,15 @@ Build `CNT-PORTAL` as a loopback-only FastAPI service:
   `unitycatalog:8080`; only the host mapping and portal link change.
 - `REL-PORTAL-TELEMETRY-01` added so the portal follows the
   "every instrumented container exports OTLP" rule.
+
+### Amended 2026-12-06 (iceberg 3.5 runtime discovery)
+
+`org.apache.iceberg:iceberg-spark-runtime-3.5_2.12:1.11.0` exists. The
+credential-vending constraint recorded in DEC-DP-017/019 came from the
+iceberg **1.7.1** client, not from Spark 3.5 itself. Consequence: Kyuubi's
+Spark 3.5 engine pool runs iceberg 1.11 and **can serve governed
+catalog-managed tables with vended credentials**; the Thrift Server remains
+the reference single-tenant JDBC path rather than the only governed one. The
+Livy path may adopt the 1.11 client in a later retest (it stays on 1.7.1
+until re-verified). Amplifies DEC-DP-017: the generation split is now about
+launch surface (Livy vs Connect), not about credential support.
