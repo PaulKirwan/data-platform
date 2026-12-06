@@ -27,7 +27,8 @@
             }
           ],
           "format": "table",
-          "parser": "backend"
+          "parser": "backend",
+          "instant": true
         }
       ],
       "gridPos": {
@@ -35,6 +36,35 @@
         "y": 0,
         "w": 8,
         "h": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
       }
     },
     {
@@ -60,7 +90,8 @@
             }
           ],
           "format": "table",
-          "parser": "backend"
+          "parser": "backend",
+          "instant": true
         }
       ],
       "gridPos": {
@@ -68,6 +99,35 @@
         "y": 0,
         "w": 8,
         "h": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
       }
     },
     {
@@ -93,7 +153,8 @@
             }
           ],
           "format": "table",
-          "parser": "backend"
+          "parser": "backend",
+          "instant": true
         }
       ],
       "gridPos": {
@@ -101,7 +162,86 @@
         "y": 0,
         "w": 8,
         "h": 6
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "orientation": "auto",
+        "textMode": "auto",
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      },
+      "fieldConfig": {
+        "defaults": {
+          "mappings": [],
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      }
+    },
+    {
+      "id": 4,
+      "title": "Raw summary (serving API)",
+      "type": "table",
+      "datasource": {
+        "type": "yesoreyeram-infinity-datasource",
+        "uid": "CuratedData"
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "url": "http://serving:8002/trips/summary",
+          "root_selector": "",
+          "format": "table",
+          "parser": "backend",
+          "instant": true,
+          "columns": [
+            {
+              "selector": "table",
+              "text": "table",
+              "type": "string"
+            },
+            {
+              "selector": "rows",
+              "text": "rows",
+              "type": "number"
+            },
+            {
+              "selector": "revenue",
+              "text": "revenue",
+              "type": "number"
+            },
+            {
+              "selector": "avg_distance",
+              "text": "avg_distance",
+              "type": "number"
+            }
+          ]
+        }
+      ],
+      "gridPos": {
+        "x": 0,
+        "y": 6,
+        "w": 24,
+        "h": 6
       }
     }
-  ]
+  ],
+  "version": 4
 }
