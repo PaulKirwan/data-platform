@@ -343,7 +343,8 @@ services:
       - ../apps:/app/apps:ro
       # Directory mounts (not single-file) so atomic sidecar replacements are
       # picked up without recreating the container. compose/.env is masked:
-      # the registry must never see secret values or key names.
+      # the registry must never see secret values or key names. The app opens
+      # only ARCH/COMPOSE/VERSIONS (+ static icons); see DEC-DP-020 mount scope.
       - ../:/repo:ro
       - /dev/null:/repo/compose/.env:ro
     environment:

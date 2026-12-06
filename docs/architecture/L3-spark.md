@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7b49edb516dbb5f984f8df056995ed49bc5bf1b8a94eb15e0415bdc55bff0db9 sidecar-sha256=c2ba7128ae213900c3ea4ba92956535c24fee31bdc1cfe9d8ef9ed4c78e68072 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=7b49edb516dbb5f984f8df056995ed49bc5bf1b8a94eb15e0415bdc55bff0db9 sidecar-sha256=25870469aa4c75f7acc047ccf4db80ef53312f4179621654b89be9150c87ab98 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`

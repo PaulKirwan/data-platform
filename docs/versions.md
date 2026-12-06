@@ -21,7 +21,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
 | Apache Kyuubi | **1.9.0** (`apache-kyuubi-1.9.0-bin.tgz`, Apache archive) | Spark 3.5 engine pool with iceberg **1.11** clients: serves governed catalog-managed tables with vended credentials and external exports; single-instance reference, ZooKeeper HA is the production topology (DEC-DP-019 amendments) |
-| Apache Flink | 2.1.x (provisional; pin at spike) | kappa engine comparison; Iceberg connector must support the REST catalog surface used by UC |
+| Apache Flink | **1.20.5** (`flink:1.20.5-scala_2.12-java17`) | session cluster; `iceberg-flink-runtime` **1.11.0** + `flink-sql-connector-kafka` **3.4.0-1.20**; runtime marks Hadoop provided, so shade `hadoop-client-api`/`hadoop-client-runtime` **3.3.6** into `/opt/flink/lib`; AWS SDK from `iceberg-aws-bundle` **1.11.0**. Reference job runs bounded batch for deterministic reconciliation (DEC-DP-019). |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |

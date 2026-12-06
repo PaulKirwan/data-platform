@@ -382,7 +382,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-FLINK
       name: "Stream Processing (Flink)"
-      description: "Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface."
+      description: "Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture."
       type: "service"
       tech_stack: ["Apache Flink"]
       owner: "data-platform-team"
@@ -391,14 +391,14 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
           name: "Flink Cluster"
-          description: "JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state."
+          description: "JobManager and TaskManagers executing Flink jobs. Checkpointing and exactly-once state are configured for the streaming production posture; the reference kappa job runs bounded batch mode for deterministic reconciliation."
           type: "service"
           tech_stack: ["Apache Flink"]
           status: active
           plan_refs: ["docs/spikes/flink.md"]
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
           name: "Flink Kappa Job"
-          description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019)."
+          description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019). The reference deployment runs bounded batch mode for a deterministic comparison; continuous streaming with checkpoints is the production posture. Malformed JSON is dropped via json.ignore-parse-errors; engine DQ semantics differ from Spark (see DEC-DP-010)."
           type: "job"
           tech_stack: ["Apache Flink SQL"]
           status: active

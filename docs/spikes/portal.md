@@ -37,6 +37,10 @@
 - Read-only by construction: no Docker socket, no write endpoints. The
   control plane (`CMP-CONTROL`) remains planned and gated by the IdP/RBAC
   phase (DEC-DP-018/020).
+- **Mount scope:** the repo is mounted read-only for live sidecar updates;
+  `compose/.env` is masked and the app opens only the three configured input
+  files plus its icon directory. The residual surface (any future secret file
+  in the repo) is recorded in DEC-DP-020's mount-scope amendment.
 - Configuration stays in sync: the portal reads `system.arch.yaml`,
   `compose/docker-compose.yml` and `docs/versions.md` from **directory**
   mounts (`/repo`), not single-file mounts. A single-file bind mount pins the

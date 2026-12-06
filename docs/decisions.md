@@ -394,6 +394,13 @@ Spark kappa and Flink kappa (`kappa_flink`, DEC-DP-019). The reconciliation
 job reads all three (NULL metrics for engines not yet deployed) and the
 dashboard shows the three-way ratios.
 
+**Amended 2026-12-06 (engine DQ semantics):** the ratios are not a
+like-for-like correctness score. Spark's JSON reader silently nulls malformed
+fields; Flink fails hard unless `json.ignore-parse-errors` is enabled, which
+drops the record. Neither kappa read quarantines malformed events — the DLQ
+covers the ingest producer path. `docs/spikes/flink.md` records the detail;
+dashboards should read the ratios with this caveat.
+
 ---
 
 ## DEC-DP-011 — Governance scope: identity, secrets, TLS, audit
@@ -743,11 +750,12 @@ Kyuubi engine generation a functional constraint, not just a version note.
 - **Positive:** every serving path states which generation and credential
   model it supports; the comparison covers three engines; dashboards have a
   plugin-free fallback for metrics.
-- **Negative / Accepted costs:** Kyuubi cannot serve managed tables until the
-  Spark 4 engine lands; Flink and Kyuubi remain planned until pinned and
-  spiked.
-- **Follow-ups:** Kyuubi 1.9.x / Flink 2.1.x spikes; ZooKeeper only if HA
-  is exercised.
+- **Negative / Accepted costs:** the original Kyuubi client could not refresh
+  vended credentials; the iceberg 1.11 amendment below supersedes that.
+  Flink and Kyuubi were planned until pinned and spiked; both are active
+  (1.20.5 / 1.9.0).
+- **Follow-ups:** Kyuubi 1.9.0 / Flink 1.20.5 spikes (closed); ZooKeeper
+  only if HA is exercised.
 
 ### Amended 2026-12-06 (Kyuubi edge scope)
 
@@ -757,7 +765,15 @@ Publisher (`CMP-EXPORTS`) and registered through the catalog with static
 credentials. Every export carries a DEC-DP-015 data-product contract, so the
 Kyuubi path is contract-governed even though its tables are external.
 Catalog-managed tables remain on the Spark 4.1 Thrift Server; Kyuubi becomes
-the governed JDBC path when the Spark 4 engine lands.
+the governed JDBC path when the Spark 4 engine lands. (The iceberg 1.11
+amendment below supersedes that credential constraint.)
+
+### Amended 2026-12-06 (Flink reference mode)
+
+The reference Flink job runs **bounded batch** (`scan.bounded.mode=latest-offset`
+with `execution.runtime-mode=batch`) so the three-way reconciliation is
+deterministic. Checkpointing and continuous streaming remain the production
+posture; the `CNT-FLINK` and `CMP-KAPPA-JOB` descriptions state both.
 
 ---
 
@@ -835,6 +851,17 @@ reflects the flipped state) and the spin is disabled under
 `prefers-reduced-motion`. `/api/gallery` exposes the same data as JSON.
 Icons are vendored (technology marks plus a few custom glyphs), so the portal
 does not depend on a CDN.
+
+### Amended 2026-12-06 (mount scope)
+
+The portal mounts the repository read-only at `/repo` so atomic sidecar
+replacements are visible without recreating the container; `compose/.env` is
+masked with `/dev/null`. Runtime reads are limited to `ARCH_FILE`,
+`COMPOSE_FILE` and `VERSIONS_FILE`, plus `apps/portal/static` for icons;
+there is no arbitrary file-read endpoint. Residual surface: any future
+secret-bearing file in the repository would be readable by the portal process
+(loopback-only, single operator). Secrets must stay in `compose/.env`; if a
+second secret store appears, narrow the mount or add a staging volume.
 
 > The iceberg 1.11 / Spark 3.5 discovery amendment lives under DEC-DP-019
 > (it amends that decision).
