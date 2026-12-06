@@ -1545,6 +1545,15 @@ system:
       resilience: "Retry with exponential backoff; session re-established on engine failure"
       status: planned
 
+    - id: REL-KYUUBI-KYUUBI-01
+      source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
+      label: "Manage pooled engines"
+      description: "The server launches, shares and recycles Spark SQL engines from the pool."
+      protocol: "In-process / YARN-style pool"
+      sync: true
+      status: planned
+
     - id: REL-KYUUBI-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME

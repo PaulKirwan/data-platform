@@ -504,6 +504,18 @@
 - [ ] Add `@arch-rel: REL-KYUUBI-FLINK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
 
+## [REL-KYUUBI-KYUUBI-01] Implement Manage pooled engines
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-KYUUBI-KYUUBI-01`
+**Description:** The server launches, shares and recycles Spark SQL engines from the pool.
+**Required annotation:** `@arch-rel: REL-KYUUBI-KYUUBI-01`
+**Required test name:** `Test_REL_KYUUBI_KYUUBI_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-KYUUBI-KYUUBI-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_KYUUBI_KYUUBI_01_Behaviour`.
+
 ## [REL-KYUUBI-SPARK-01] Implement Launch and pool Spark SQL engines
 **Type:** Integration Task
 **Status:** planned

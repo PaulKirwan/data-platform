@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=daa31e0afe651a0451f75e7d26b61ba880a3a8dab6c2a10af21cfae456fae2c2 sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=88f12ec0a56d809d3c14accb2650da671158cf724e14ab84b0774ad011ce24dc sidecar-sha256=04b80530df1b7bc1d7adafe33e60de3939fdd1ab8068392d0c7dab83bdad5e06 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -27,4 +27,5 @@ Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Te
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_FLINK, "[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)", "Flink SQL Gateway / REST")
+Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL, "[REL-KYUUBI-KYUUBI-01] Manage pooled engines (In-process / YARN-style pool)", "In-process / YARN-style pool")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)", "spark-submit / internal RPC")
