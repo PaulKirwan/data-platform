@@ -412,7 +412,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
-          description: "Resolves governed tables through the catalog and serves both curated data products and observability queries (live and replayed telemetry, including rollups) over REST for apps and Grafana's Infinity datasource."
+          description: "Resolves governed tables through the catalog and serves curated data products and observability queries (live and replayed telemetry, including rollups) over REST, plus Prometheus-format /metrics for the Metrics Store."
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
           status: active
@@ -533,7 +533,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
-      description: "Visualization and alerting surface for live system interaction and replayed telemetry views, fed by the platform's own query serving app via the Infinity datasource plugin. Also hosts a lambda-vs-kappa comparison dashboard fed by the reconciliation metrics, and a disk-capacity alert."
+      description: "Visualization and alerting surface for live system interaction and replayed telemetry views, fed by the platform's own serving API through the core Prometheus datasource (metrics scraped by the Metrics Store). Also hosts a lambda-vs-kappa comparison dashboard fed by the reconciliation metrics, and a disk-capacity alert."
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
@@ -542,7 +542,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
-          description: "Dashboards over the Curated Data API (Infinity/JSON API plugin) for realtime interaction views and reconciliation metrics; alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
+          description: "Dashboards over platform metrics (core Prometheus datasource backed by the Metrics Store) for realtime interaction views and reconciliation metrics; alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
@@ -554,6 +554,21 @@ system:
           tech_stack: ["Python"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-METRICS
+      name: "Metrics Store"
+      description: "Prometheus time-series store scraping platform metrics endpoints (the serving API's /metrics) and answering dashboard queries. Used as Grafana's core datasource so dashboards do not depend on plugin frontend bundles."
+      type: "database"
+      tech_stack: ["Prometheus"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
+          name: "Time-series Database"
+          description: "Scrapes and stores the platform's gauge metrics with 10s resolution."
+          type: "service"
+          tech_stack: ["Prometheus"]
+          status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
@@ -1433,6 +1448,26 @@ system:
       data_classification: "internal: alerts"
       status: active
       plan_refs: ["docs/spikes/apps-verification.md"]
+
+    # --- metrics store (observability) ---
+    - id: REL-METRICS-SERVING-01
+      source: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
+      target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+      label: "Scrape platform metrics"
+      description: "Pull-based scrape of the serving API's /metrics endpoint every 10 seconds."
+      protocol: "HTTP / Prometheus text"
+      sync: true
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-GRAFANA-METRICS-01
+      source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      target: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
+      label: "Query platform metrics"
+      protocol: "Prometheus HTTP API"
+      sync: true
+      data_classification: "internal: telemetry"
+      status: planned
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01

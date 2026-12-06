@@ -3,40 +3,24 @@
   "title": "Trips \u2014 live curated view",
   "schemaVersion": 39,
   "refresh": "10s",
+  "version": 5,
   "panels": [
     {
       "id": 1,
       "title": "Rows in kappa.trips",
       "type": "stat",
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
+        "type": "prometheus",
         "uid": "CuratedData"
       },
       "targets": [
         {
           "refId": "A",
-          "type": "json",
-          "source": "url",
-          "url": "http://serving:8002/trips/summary",
-          "root_selector": "",
-          "columns": [
-            {
-              "selector": "rows",
-              "text": "rows",
-              "type": "number"
-            }
-          ],
-          "format": "table",
-          "parser": "backend",
-          "instant": true
+          "expr": "trips_rows",
+          "instant": true,
+          "range": false
         }
       ],
-      "gridPos": {
-        "x": 0,
-        "y": 0,
-        "w": 8,
-        "h": 6
-      },
       "options": {
         "reduceOptions": {
           "calcs": [
@@ -65,6 +49,12 @@
           }
         },
         "overrides": []
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 8,
+        "h": 6
       }
     },
     {
@@ -72,34 +62,17 @@
       "title": "Revenue",
       "type": "stat",
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
+        "type": "prometheus",
         "uid": "CuratedData"
       },
       "targets": [
         {
           "refId": "A",
-          "type": "json",
-          "source": "url",
-          "url": "http://serving:8002/trips/summary",
-          "root_selector": "",
-          "columns": [
-            {
-              "selector": "revenue",
-              "text": "revenue",
-              "type": "number"
-            }
-          ],
-          "format": "table",
-          "parser": "backend",
-          "instant": true
+          "expr": "trips_revenue",
+          "instant": true,
+          "range": false
         }
       ],
-      "gridPos": {
-        "x": 8,
-        "y": 0,
-        "w": 8,
-        "h": 6
-      },
       "options": {
         "reduceOptions": {
           "calcs": [
@@ -128,6 +101,12 @@
           }
         },
         "overrides": []
+      },
+      "gridPos": {
+        "x": 8,
+        "y": 0,
+        "w": 8,
+        "h": 6
       }
     },
     {
@@ -135,34 +114,17 @@
       "title": "Avg distance",
       "type": "stat",
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
+        "type": "prometheus",
         "uid": "CuratedData"
       },
       "targets": [
         {
           "refId": "A",
-          "type": "json",
-          "source": "url",
-          "url": "http://serving:8002/trips/summary",
-          "root_selector": "",
-          "columns": [
-            {
-              "selector": "avg_distance",
-              "text": "avg_distance",
-              "type": "number"
-            }
-          ],
-          "format": "table",
-          "parser": "backend",
-          "instant": true
+          "expr": "trips_avg_distance",
+          "instant": true,
+          "range": false
         }
       ],
-      "gridPos": {
-        "x": 16,
-        "y": 0,
-        "w": 8,
-        "h": 6
-      },
       "options": {
         "reduceOptions": {
           "calcs": [
@@ -191,48 +153,29 @@
           }
         },
         "overrides": []
+      },
+      "gridPos": {
+        "x": 16,
+        "y": 0,
+        "w": 8,
+        "h": 6
       }
     },
     {
       "id": 4,
-      "title": "Raw summary (serving API)",
+      "title": "Raw metrics (serving /metrics)",
       "type": "table",
       "datasource": {
-        "type": "yesoreyeram-infinity-datasource",
+        "type": "prometheus",
         "uid": "CuratedData"
       },
       "targets": [
         {
           "refId": "A",
-          "type": "json",
-          "source": "url",
-          "url": "http://serving:8002/trips/summary",
-          "root_selector": "",
-          "format": "table",
-          "parser": "backend",
+          "expr": "{__name__=~\"trips_.*\"}",
           "instant": true,
-          "columns": [
-            {
-              "selector": "table",
-              "text": "table",
-              "type": "string"
-            },
-            {
-              "selector": "rows",
-              "text": "rows",
-              "type": "number"
-            },
-            {
-              "selector": "revenue",
-              "text": "revenue",
-              "type": "number"
-            },
-            {
-              "selector": "avg_distance",
-              "text": "avg_distance",
-              "type": "number"
-            }
-          ]
+          "range": false,
+          "format": "table"
         }
       ],
       "gridPos": {
@@ -242,6 +185,5 @@
         "h": 6
       }
     }
-  ],
-  "version": 4
+  ]
 }

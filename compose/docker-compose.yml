@@ -261,12 +261,25 @@ services:
     ports:
       - "127.0.0.1:8888:8888"
 
+  prometheus:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
+    profiles: ["apps"]
+    image: prom/prometheus:v2.54.1
+    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    volumes:
+      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../data/prometheus:/prometheus
+    depends_on:
+      serving:
+        condition: service_started
+    ports:
+      - "127.0.0.1:9090:9090"
+
   grafana:
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS"
     profiles: ["apps"]
     image: grafana/grafana:11.3.0
     environment:
-      GF_INSTALL_PLUGINS: "yesoreyeram-infinity-datasource 3.4.1"
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-grafana}

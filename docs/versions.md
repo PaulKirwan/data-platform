@@ -19,7 +19,8 @@ buildable.
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
 | Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
-| Grafana | 11.x | Infinity datasource plugin; webhook-to-Kafka alert bridge |
+| Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
+| Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |

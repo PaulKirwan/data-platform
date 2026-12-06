@@ -14,6 +14,7 @@ from datetime import datetime, timezone
 
 import requests
 from fastapi import FastAPI, HTTPException
+from fastapi.responses import PlainTextResponse
 
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 ICEBERG_URI = os.environ.get(
@@ -68,6 +69,22 @@ def tables() -> dict:
             ).json().get("tables", [])
             out.extend(found)
     return {"tables": out}
+
+
+@app.get("/metrics", response_class=PlainTextResponse)
+def metrics() -> str:
+    summary = trips_summary()
+    return (
+        "# HELP trips_rows Rows in the curated trips table\n"
+        "# TYPE trips_rows gauge\n"
+        f"trips_rows {summary['rows']}\n"
+        "# HELP trips_revenue Total fare revenue\n"
+        "# TYPE trips_revenue gauge\n"
+        f"trips_revenue {summary['revenue']}\n"
+        "# HELP trips_avg_distance Average trip distance\n"
+        "# TYPE trips_avg_distance gauge\n"
+        f"trips_avg_distance {summary['avg_distance']}\n"
+    )
 
 
 @app.get("/trips/summary")

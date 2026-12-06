@@ -11,6 +11,17 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP` to the implementation.
 - [ ] Add a test referencing the ID.
 
+## [SYS-DATA-PLATFORM.CNT-METRICS] Implement Metrics Store
+**Type:** Epic
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-METRICS`
+**Description:** Prometheus time-series store scraping platform metrics endpoints (the serving API's /metrics) and answering dashboard queries. Used as Grafana's core datasource so dashboards do not depend on plugin frontend bundles.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-METRICS`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-METRICS` to the implementation.
+- [ ] Add a test referencing the ID.
+
 ## [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
 **Type:** Epic
 **Status:** planned
@@ -42,6 +53,17 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY` to the implementation.
+- [ ] Add a test referencing the ID.
+
+## [SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB] Implement Time-series Database
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB`
+**Description:** Scrapes and stores the platform's gauge metrics with 10s resolution.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
@@ -246,6 +268,18 @@
 - [ ] Add `@arch-rel: REL-GRAFANA-GRAFANA-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
 
+## [REL-GRAFANA-METRICS-01] Implement Query platform metrics
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-GRAFANA-METRICS-01`
+**Description:** Query platform metrics from SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS to SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB; via Prometheus HTTP API; synchronous; classification: internal: telemetry
+**Required annotation:** `@arch-rel: REL-GRAFANA-METRICS-01`
+**Required test name:** `Test_REL_GRAFANA_METRICS_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-GRAFANA-METRICS-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_GRAFANA_METRICS_01_Behaviour`.
+
 ## [REL-GRAFANA-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
 **Status:** planned
@@ -377,6 +411,18 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-LAKEHOUSE-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour`.
+
+## [REL-METRICS-SERVING-01] Implement Scrape platform metrics
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-METRICS-SERVING-01`
+**Description:** Pull-based scrape of the serving API's /metrics endpoint every 10 seconds.
+**Required annotation:** `@arch-rel: REL-METRICS-SERVING-01`
+**Required test name:** `Test_REL_METRICS_SERVING_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-METRICS-SERVING-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_METRICS_SERVING_01_Behaviour`.
 
 ## [REL-NOTEBOOKS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
