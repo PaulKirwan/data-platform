@@ -748,3 +748,13 @@ Kyuubi engine generation a functional constraint, not just a version note.
   spiked.
 - **Follow-ups:** Kyuubi 1.9.x / Flink 2.1.x spikes; ZooKeeper only if HA
   is exercised.
+
+### Amended 2026-12-06 (Kyuubi edge scope)
+
+Kyuubi's **served-table set is defined**: the reference phase serves the
+external BI export tables under `exports.*`, published by the Gold Export
+Publisher (`CMP-EXPORTS`) and registered through the catalog with static
+credentials. Every export carries a DEC-DP-015 data-product contract, so the
+Kyuubi path is contract-governed even though its tables are external.
+Catalog-managed tables remain on the Spark 4.1 Thrift Server; Kyuubi becomes
+the governed JDBC path when the Spark 4 engine lands.

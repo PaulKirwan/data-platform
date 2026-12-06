@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=444169bd5211760156b06d7028acc77ca039e5a19a547fd48d8280426f1d866f sidecar-sha256=7dae5360c96cf932c44898884ffacee702958420029a906d455a7d9aee8f4b5d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=0b66787e9d79af0c2a1b6b2c516db5f0324919f138c6eadd27f683d82f30a36a sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`
@@ -13,8 +13,8 @@ This component view focuses on **Data Pipelines**. It shows the container's comp
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 14 — 6 containers, 8 components
-- **Relationships:** 21; **boundary crossings:** 0
+- **Nodes:** 15 — 6 containers, 9 components
+- **Relationships:** 23; **boundary crossings:** 0
 
 ## Diagram
 
@@ -32,6 +32,7 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]</code><br/><b>Gold Export Publisher (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]</code><br/><b>Kappa Pipeline</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]</code><br/><b>Iceberg Maintenance</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]</code><br/><b>Reconciliation Job</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
@@ -50,6 +51,8 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -.->|"[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -->|"[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -.->|"[REL-PIPELINES-LAKEHOUSE-08] Write export files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -->|"[REL-PIPELINES-UC-10] Register external export tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
@@ -77,6 +80,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]` | Lambda Batch Layer | Component | job; Apache Spark | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]` | Gold Export Publisher | Component | job; Apache Spark | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]` | Kappa Pipeline | Component | job; Apache Spark Structured Streaming | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]` | Iceberg Maintenance | Component | job; Apache Spark | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]` | Reconciliation Job | Component | job; Apache Spark | active | — |
@@ -94,6 +98,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer** — Spark batch jobs reading Bronze tables and building the authoritative Silver/Gold views under the lambda schema; scheduled by the platform scripts today, with Dagster becoming the schedule owner in the next phase (DEC-DP-018).
+- **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher** — Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase.
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline** — Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs).
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance** — Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies.
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job** — Compares lambda, kappa and kappa_flink outputs table by table (row counts, checksums, freshness, latency) and writes the three-way comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010/019).
@@ -113,6 +118,8 @@ flowchart TD
 | `[REL-PIPELINES-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-PIPELINES-LAKEHOUSE-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Bronze, write Silver and Gold files | S3 API | async | active |
 | `[REL-PIPELINES-UC-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit batch table updates | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-LAKEHOUSE-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write export files | S3 API | async | planned |
+| `[REL-PIPELINES-UC-10]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Register external export tables | Iceberg REST / HTTPS | sync | planned |
 | `[REL-PIPELINES-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Kappa) | Kafka wire protocol | async | active |
 | `[REL-PIPELINES-LAKEHOUSE-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write streaming-served table files | S3 API | async | active |
 | `[REL-PIPELINES-UC-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming-only table updates | Iceberg REST / HTTPS | sync | active |

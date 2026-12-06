@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=680df59497262e7819f92afc06473b7b5f3ec5133100c90a55385e169ef2b85a sidecar-sha256=7dae5360c96cf932c44898884ffacee702958420029a906d455a7d9aee8f4b5d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=49d905bd4a05b6dffab7f541a605defb0fce11e45e701a3211f47b2da88ea96b sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -17,6 +17,7 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines") {
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer", "job; Apache Spark", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher (planned)", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline", "job; Apache Spark Structured Streaming", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job", "job; Apache Spark", $tags="d4_component")
@@ -35,6 +36,8 @@ Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-PIPELINE
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)", "S3 API", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-08] Write export files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-10] Register external export tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)", "S3 API", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")

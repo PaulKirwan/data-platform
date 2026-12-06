@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=2f86254fadbda51cd5656b92e83c75214b7643991f317a4fa4ebd297db0883ab sidecar-sha256=7dae5360c96cf932c44898884ffacee702958420029a906d455a7d9aee8f4b5d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=9bf9477f91566c04062c67da4f6d138fc1e746c02a29ac0e19afcd7e1fe4b7fe sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -12,6 +12,7 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]</code><br/><b>Gold Export Publisher (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]</code><br/><b>Kappa Pipeline</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]</code><br/><b>Iceberg Maintenance</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]</code><br/><b>Reconciliation Job</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
@@ -30,6 +31,8 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -.->|"[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -->|"[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -.->|"[REL-PIPELINES-LAKEHOUSE-08] Write export files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -->|"[REL-PIPELINES-UC-10] Register external export tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

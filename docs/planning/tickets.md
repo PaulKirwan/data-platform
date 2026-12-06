@@ -143,6 +143,19 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-262CDDA0` with the tracker ticket ID in `plan_refs` when filed.
 
+## D4-T-83C6734F — [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Implement Gold Export Publisher
+**Ticket ID:** `D4-T-83C6734F`
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS`
+**Description:** Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS` to the implementation.
+- [ ] Add a test referencing the ID.
+- [ ] Replace `D4-T-83C6734F` with the tracker ticket ID in `plan_refs` when filed.
+
 ## D4-T-F833CF49 — [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
 **Ticket ID:** `D4-T-F833CF49`
 **Type:** Story
@@ -245,7 +258,7 @@
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-BI-KYUUBI-01`
-**Description:** Multi-tenant BI access with engine pooling; replaces direct Thrift Server connections in production topologies.
+**Description:** Reference phase: multi-tenant JDBC over the external BI export tables (exports.*) with static credentials. Governed managed-table JDBC stays on the 4.1 Thrift Server (DEC-DP-019) until the Spark 4 engine lands, at which point Kyuubi becomes the governed path.
 **Required annotation:** `@arch-rel: REL-BI-KYUUBI-01`
 **Required test name:** `Test_REL_BI_KYUUBI_01_Behaviour`
 **Acceptance criteria:**
@@ -609,7 +622,7 @@
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-KYUUBI-SPARK-01`
-**Description:** Kyuubi submits engine applications to the Spark runtime and proxies SQL sessions to them.
+**Description:** Kyuubi submits 3.5-generation engine applications to the Spark runtime and proxies SQL sessions to them; the external exports.* tables are its served set, while catalog-managed tables stay on the 4.1 Thrift Server (DEC-DP-019).
 **Required annotation:** `@arch-rel: REL-KYUUBI-SPARK-01`
 **Required test name:** `Test_REL_KYUUBI_SPARK_01_Behaviour`
 **Acceptance criteria:**
@@ -730,6 +743,20 @@
 - [ ] Add a contract/integration test named `Test_REL_ORCH_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-29E7ADA5` with the tracker ticket ID in `plan_refs` when filed.
 
+## D4-T-5C5B184E — [REL-PIPELINES-LAKEHOUSE-08] Implement Write export files
+**Ticket ID:** `D4-T-5C5B184E`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-PIPELINES-LAKEHOUSE-08`
+**Description:** Write export files from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: derived data
+**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-08`
+**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_08_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-08` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_08_Behaviour`.
+- [ ] Replace `D4-T-5C5B184E` with the tracker ticket ID in `plan_refs` when filed.
+
 ## D4-T-8B705D7D — [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-8B705D7D`
 **Type:** Integration Task
@@ -743,6 +770,20 @@
 - [ ] Add `@arch-rel: REL-PIPELINES-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-8B705D7D` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-2326681C — [REL-PIPELINES-UC-10] Implement Register external export tables
+**Ticket ID:** `D4-T-2326681C`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-PIPELINES-UC-10`
+**Description:** Creates exports.* external tables (storage_location under the platform export prefix) with DEC-DP-015 contracts.
+**Required annotation:** `@arch-rel: REL-PIPELINES-UC-10`
+**Required test name:** `Test_REL_PIPELINES_UC_10_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-PIPELINES-UC-10` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_10_Behaviour`.
+- [ ] Replace `D4-T-2326681C` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
 **Ticket ID:** `D4-T-BF542EC1`
