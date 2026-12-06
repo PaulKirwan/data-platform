@@ -1,5 +1,16 @@
 # D4 Work Breakdown
 
+## [SYS-DATA-PLATFORM.CNT-FLINK] Implement Stream Processing (Flink)
+**Type:** Epic
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK`
+**Description:** Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK` to the implementation.
+- [ ] Add a test referencing the ID.
+
 ## [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
 **Type:** Epic
 **Status:** planned
@@ -11,6 +22,17 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP` to the implementation.
 - [ ] Add a test referencing the ID.
 
+## [SYS-DATA-PLATFORM.CNT-KYUUBI] Implement SQL Gateway
+**Type:** Epic
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
+**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway fronting Spark SQL engines with engine pooling and ZooKeeper-based HA. The production serving path for BI and applications; the Spark Thrift Server remains the lightweight single-tenant reference. Engine versions must match the Spark generation (3.5 line today; Spark 4 engine support tracked upstream).
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI` to the implementation.
+- [ ] Add a test referencing the ID.
+
 ## [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
 **Type:** Epic
 **Status:** planned
@@ -20,6 +42,28 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH` to the implementation.
+- [ ] Add a test referencing the ID.
+
+## [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Implement Flink Kappa Job
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
+**Description:** Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results can be reconciled side by side.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB` to the implementation.
+- [ ] Add a test referencing the ID.
+
+## [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Implement Flink Cluster
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME`
+**Description:** JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
@@ -42,6 +86,28 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY` to the implementation.
+- [ ] Add a test referencing the ID.
+
+## [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Implement Shared Engine Pool
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL`
+**Description:** Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL` to the implementation.
+- [ ] Add a test referencing the ID.
+
+## [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Implement Kyuubi Server
+**Type:** Story
+**Status:** planned
+**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER`
+**Description:** Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines.
+**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
@@ -138,6 +204,18 @@
 - [ ] Add `@arch-rel: REL-AGENTS-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_UC_01_Behaviour`.
 
+## [REL-BI-KYUUBI-01] Implement Query governed tables over JDBC/ODBC
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-BI-KYUUBI-01`
+**Description:** Multi-tenant BI access with engine pooling; replaces direct Thrift Server connections in production topologies.
+**Required annotation:** `@arch-rel: REL-BI-KYUUBI-01`
+**Required test name:** `Test_REL_BI_KYUUBI_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-BI-KYUUBI-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_BI_KYUUBI_01_Behaviour`.
+
 ## [REL-CHAOS-LAKEHOUSE-01] Implement Crash, lose disks and restore for recovery drills
 **Type:** Integration Task
 **Status:** planned
@@ -233,6 +311,54 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-EVENTAPPS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour`.
+
+## [REL-FLINK-KAFKA-01] Implement Consume event streams (Flink kappa)
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-FLINK-KAFKA-01`
+**Description:** Consume event streams (Flink kappa) from SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB to SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER; via Kafka wire protocol; asynchronous; classification: public: open data replayed
+**Required annotation:** `@arch-rel: REL-FLINK-KAFKA-01`
+**Required test name:** `Test_REL_FLINK_KAFKA_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-FLINK-KAFKA-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_FLINK_KAFKA_01_Behaviour`.
+
+## [REL-FLINK-LAKEHOUSE-01] Implement Write table files and checkpoints
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-FLINK-LAKEHOUSE-01`
+**Description:** Write table files and checkpoints from SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: derived data
+**Required annotation:** `@arch-rel: REL-FLINK-LAKEHOUSE-01`
+**Required test name:** `Test_REL_FLINK_LAKEHOUSE_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-FLINK-LAKEHOUSE-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_FLINK_LAKEHOUSE_01_Behaviour`.
+
+## [REL-FLINK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-FLINK-TELEMETRY-01`
+**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-FLINK to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
+**Required annotation:** `@arch-rel: REL-FLINK-TELEMETRY-01`
+**Required test name:** `Test_REL_FLINK_TELEMETRY_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-FLINK-TELEMETRY-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_FLINK_TELEMETRY_01_Behaviour`.
+
+## [REL-FLINK-UC-01] Implement Commit tables via Iceberg REST
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-FLINK-UC-01`
+**Description:** Flink's Iceberg connector commits to the kappa_flink schema through the catalog.
+**Required annotation:** `@arch-rel: REL-FLINK-UC-01`
+**Required test name:** `Test_REL_FLINK_UC_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-FLINK-UC-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_FLINK_UC_01_Behaviour`.
 
 ## [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
 **Type:** Integration Task
@@ -365,6 +491,42 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-KAFKA-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KAFKA_TELEMETRY_01_Behaviour`.
+
+## [REL-KYUUBI-FLINK-01] Implement Front Flink SQL engines (experimental)
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-KYUUBI-FLINK-01`
+**Description:** Optional unified SQL surface over Flink engines; upstream support is experimental, tracked as an exploration item.
+**Required annotation:** `@arch-rel: REL-KYUUBI-FLINK-01`
+**Required test name:** `Test_REL_KYUUBI_FLINK_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-KYUUBI-FLINK-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
+
+## [REL-KYUUBI-SPARK-01] Implement Launch and pool Spark SQL engines
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-KYUUBI-SPARK-01`
+**Description:** Kyuubi submits engine applications to the Spark runtime and proxies SQL sessions to them.
+**Required annotation:** `@arch-rel: REL-KYUUBI-SPARK-01`
+**Required test name:** `Test_REL_KYUUBI_SPARK_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-KYUUBI-SPARK-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_KYUUBI_SPARK_01_Behaviour`.
+
+## [REL-KYUUBI-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-KYUUBI-TELEMETRY-01`
+**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-KYUUBI to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
+**Required annotation:** `@arch-rel: REL-KYUUBI-TELEMETRY-01`
+**Required test name:** `Test_REL_KYUUBI_TELEMETRY_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-KYUUBI-TELEMETRY-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_KYUUBI_TELEMETRY_01_Behaviour`.
 
 ## [REL-LAKEHOUSE-TELEMETRY-01] Implement Export object-store logs and metrics
 **Type:** Integration Task

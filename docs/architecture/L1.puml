@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=8014172778448a7d09ed0dad95265eef39035d236356bb94bac095328a98f703 sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=69f3c1af1b64d3cc0bb7d57c379e22ff6d697aa875144281a1919511cf5b8181 sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -25,7 +25,7 @@ Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
-Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Fetch Ossie semantic models; Query governed tables over JDBC (HTTPS / JSON; JDBC / Spark Thrift)", "HTTPS / JSON", $tags="cross_boundary")
+Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query governed tables over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-GRAFANA-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)", "HTTPS")
 Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-EVENTAPPS-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Author Ossie semantic models (CI/CD; Git)", "CI/CD")

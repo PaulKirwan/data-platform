@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=d5f1974ad332b4e6ac8c4995e61b80488081f3151fb56407b15dccd8a03de59b sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=8e3ac1aad61893fe17eb6e1fd51dbb62bc38f7fa392c46821a1fa7b22c71c54d sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -20,7 +20,7 @@ flowchart TD
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Fetch Ossie semantic models; Query governed tables over JDBC (HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
+  EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query governed tables over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626

@@ -1,0 +1,32 @@
+' d4-generated: model-sha256=3975ee22dc317a596d29784045cd4e530cfa63782b114022eb45246d77c02b91 sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)") {
+  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job (planned)", "job; Apache Flink SQL", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster (planned)", "service; Apache Flink", $tags="d4_component")
+}
+Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway (planned)", "gateway; Apache Kyuubi", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
+
+Rel(SYS_DATA_PLATFORM_CNT_FLINK, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-FLINK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-FLINK-KAFKA-01] Consume event streams (Flink kappa) (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-FLINK-LAKEHOUSE-01] Write table files and checkpoints (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, SYS_DATA_PLATFORM_CNT_UC, "[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME, "[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)", "Flink SQL Gateway / REST")

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=a79e711b8d48fe87bff7d337b0c9e63b5287520e248f15c78c0c780e538cc708 sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=8efa8a79e967603b933d6c251d03116a8da03512a18dcb1117d217c5d38be41c sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -29,7 +29,7 @@ flowchart TD
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Fetch Ossie semantic models; Query governed tables over JDBC (HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
+  EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query governed tables over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
@@ -58,30 +58,40 @@ flowchart TD
 
 ### L3 — Component View
 - [Component View — drawio](L3-agents.drawio)
+- [Component View — drawio](L3-flink.drawio)
+- [Component View — drawio](L3-kyuubi.drawio)
 - [Component View — drawio](L3-pipelines.drawio)
 - [Component View — drawio](L3-semantic.drawio)
 - [Component View — drawio](L3-spark.drawio)
 - [Component View — drawio](L3-telemetry.drawio)
 - [Component View — drawio](L3-uc.drawio)
 - [Component View — markdown](L3-agents.md)
+- [Component View — markdown](L3-flink.md)
+- [Component View — markdown](L3-kyuubi.md)
 - [Component View — markdown](L3-pipelines.md)
 - [Component View — markdown](L3-semantic.md)
 - [Component View — markdown](L3-spark.md)
 - [Component View — markdown](L3-telemetry.md)
 - [Component View — markdown](L3-uc.md)
 - [Component View — mermaid](L3-agents.mmd)
+- [Component View — mermaid](L3-flink.mmd)
+- [Component View — mermaid](L3-kyuubi.mmd)
 - [Component View — mermaid](L3-pipelines.mmd)
 - [Component View — mermaid](L3-semantic.mmd)
 - [Component View — mermaid](L3-spark.mmd)
 - [Component View — mermaid](L3-telemetry.mmd)
 - [Component View — mermaid](L3-uc.mmd)
 - [Component View — plantuml](L3-agents.puml)
+- [Component View — plantuml](L3-flink.puml)
+- [Component View — plantuml](L3-kyuubi.puml)
 - [Component View — plantuml](L3-pipelines.puml)
 - [Component View — plantuml](L3-semantic.puml)
 - [Component View — plantuml](L3-spark.puml)
 - [Component View — plantuml](L3-telemetry.puml)
 - [Component View — plantuml](L3-uc.puml)
 - [Component View — structurizr](L3-agents.dsl)
+- [Component View — structurizr](L3-flink.dsl)
+- [Component View — structurizr](L3-kyuubi.dsl)
 - [Component View — structurizr](L3-pipelines.dsl)
 - [Component View — structurizr](L3-semantic.dsl)
 - [Component View — structurizr](L3-spark.dsl)

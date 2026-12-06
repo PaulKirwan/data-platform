@@ -21,6 +21,8 @@ buildable.
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
+| Apache Kyuubi | 1.9.x (provisional; pin at spike) | multi-tenant SQL gateway over Spark engines; HA via ZooKeeper; engine must match the Spark generation (3.5 line today, Spark 4 support tracked upstream) |
+| Apache Flink | 2.1.x (provisional; pin at spike) | kappa engine comparison; Iceberg connector must support the REST catalog surface used by UC |
 | JupyterLab | 4.x | with Spark Connect client |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |

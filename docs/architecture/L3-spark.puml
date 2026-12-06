@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=3a3187c1b68e1d109ffa6d6869c061eddd78c17f4c67ca56594ba3d7c66a8f22 sidecar-sha256=8b35c5f119641e106a77b30534e6786989a62841bd6fc3ce73eb4cacb6948651 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=1b12ee704a2057814fa91832a112e15e08828c6c2e82ddf776e91c846c557d78 sidecar-sha256=1a7ea994d2d95cdb222e4a025f0ae9c74dee54911c6f4573fa88658f9bb09014 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -27,6 +27,7 @@ Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway (planned)", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
@@ -41,6 +42,7 @@ Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ENG-SPARK-02] Develo
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[REL-ENG-SPARK-01] Submit batch Spark jobs (Livy REST / HTTPS)", "Livy REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)", "Spark Connect / gRPC")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
+Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)", "spark-submit / internal RPC")
 Rel(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)", "Spark Connect / gRPC")
 Rel(SYS_DATA_PLATFORM_CNT_ORCH, SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[REL-ORCH-SPARK-01] Submit scheduled jobs (Livy REST / HTTPS)", "Livy REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)", "Spark execution", $tags="async")

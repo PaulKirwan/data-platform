@@ -187,6 +187,46 @@ system:
       output: "docs/architecture/L3-agents.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-AGENTS"
+    - format: "mermaid"
+      output: "docs/architecture/L3-kyuubi.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    - format: "mermaid"
+      output: "docs/architecture/L3-flink.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-FLINK"
+    - format: "drawio"
+      output: "docs/architecture/L3-kyuubi.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    - format: "drawio"
+      output: "docs/architecture/L3-flink.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-FLINK"
+    - format: "plantuml"
+      output: "docs/architecture/L3-kyuubi.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    - format: "plantuml"
+      output: "docs/architecture/L3-flink.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-FLINK"
+    - format: "structurizr"
+      output: "docs/architecture/L3-kyuubi.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    - format: "structurizr"
+      output: "docs/architecture/L3-flink.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-FLINK"
+    - format: "markdown"
+      output: "docs/architecture/L3-kyuubi.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    - format: "markdown"
+      output: "docs/architecture/L3-flink.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-FLINK"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -288,6 +328,48 @@ system:
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-KYUUBI
+      name: "SQL Gateway"
+      description: "Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway fronting Spark SQL engines with engine pooling and ZooKeeper-based HA. The production serving path for BI and applications; the Spark Thrift Server remains the lightweight single-tenant reference. Engine versions must match the Spark generation (3.5 line today; Spark 4 engine support tracked upstream)."
+      type: "gateway"
+      tech_stack: ["Apache Kyuubi"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+          name: "Kyuubi Server"
+          description: "Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines."
+          type: "service"
+          tech_stack: ["Apache Kyuubi"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
+          name: "Shared Engine Pool"
+          description: "Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving."
+          type: "module"
+          tech_stack: ["Apache Spark SQL"]
+          status: planned
+
+    - id: SYS-DATA-PLATFORM.CNT-FLINK
+      name: "Stream Processing (Flink)"
+      description: "Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface."
+      type: "service"
+      tech_stack: ["Apache Flink"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
+          name: "Flink Cluster"
+          description: "JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state."
+          type: "service"
+          tech_stack: ["Apache Flink"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
+          name: "Flink Kappa Job"
+          description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results can be reconciled side by side."
+          type: "job"
+          tech_stack: ["Apache Flink SQL"]
+          status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
@@ -1450,6 +1532,82 @@ system:
       data_classification: "internal: alerts"
       status: active
       plan_refs: ["docs/spikes/apps-verification.md"]
+
+    # --- SQL gateway and stream-engine alternative ---
+    - id: REL-BI-KYUUBI-01
+      source: EXT-BI
+      target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      label: "Query governed tables over JDBC/ODBC"
+      description: "Multi-tenant BI access with engine pooling; replaces direct Thrift Server connections in production topologies."
+      protocol: "JDBC/ODBC / Kyuubi Thrift"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Retry with exponential backoff; session re-established on engine failure"
+      status: planned
+
+    - id: REL-KYUUBI-SPARK-01
+      source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
+      label: "Launch and pool Spark SQL engines"
+      description: "Kyuubi submits engine applications to the Spark runtime and proxies SQL sessions to them."
+      protocol: "spark-submit / internal RPC"
+      sync: true
+      status: planned
+
+    - id: REL-KYUUBI-FLINK-01
+      source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      target: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
+      label: "Front Flink SQL engines (experimental)"
+      description: "Optional unified SQL surface over Flink engines; upstream support is experimental, tracked as an exploration item."
+      protocol: "Flink SQL Gateway / REST"
+      sync: true
+      status: planned
+
+    - id: REL-FLINK-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
+      target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
+      label: "Consume event streams (Flink kappa)"
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "public: open data replayed"
+      status: planned
+
+    - id: REL-FLINK-UC-01
+      source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+      label: "Commit tables via Iceberg REST"
+      description: "Flink's Iceberg connector commits to the kappa_flink schema through the catalog."
+      protocol: "Iceberg REST / HTTPS"
+      sync: true
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-FLINK-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Write table files and checkpoints"
+      protocol: "S3 API"
+      sync: false
+      data_classification: "internal: derived data"
+      status: planned
+
+    - id: REL-KYUUBI-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-KYUUBI
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
+
+    - id: REL-FLINK-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-FLINK
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: planned
 
     # --- metrics store (observability) ---
     - id: REL-METRICS-SERVING-01
