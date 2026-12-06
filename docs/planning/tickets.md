@@ -33,17 +33,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC` to the implementation.
 - [ ] Add a test referencing the ID.
 
-## [SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ] Implement Dead-letter Consumer
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ`
-**Description:** Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ` to the implementation.
-- [ ] Add a test referencing the ID.
-
 ## [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY] Implement Apicurio Registry
 **Type:** Story
 **Status:** planned

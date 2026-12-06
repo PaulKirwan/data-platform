@@ -332,7 +332,8 @@ system:
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-PIPELINES
       name: "Data Pipelines"

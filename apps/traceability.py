@@ -73,3 +73,4 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
 # @arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
 # @arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
+# @arch-id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=000adb9ea8e5604c19cd62aa4defa233282473321f7de28d1166a615b1175953 sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=000adb9ea8e5604c19cd62aa4defa233282473321f7de28d1166a615b1175953 sidecar-sha256=90e344c4ae6fa0ef3d8d0c2222a2da07e1d14f15ebdab4a2ca9eb5ab0007c541 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
