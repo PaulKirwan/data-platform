@@ -97,3 +97,16 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-PORTAL-ONTOLOGY-01
 
 # @arch-rel: REL-PORTAL-TELEMETRY-01
+
+# Kyuubi SQL gateway + Gold exports (DEC-DP-019).
+# @arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI
+# @arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+# @arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
+# @arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
+# @arch-rel: REL-KYUUBI-KYUUBI-01
+# @arch-rel: REL-KYUUBI-SPARK-01
+# @arch-rel: REL-BI-KYUUBI-01
+# @arch-rel: REL-PIPELINES-UC-10
+# @arch-rel: REL-PIPELINES-LAKEHOUSE-08
+# @arch-rel: REL-CHAOS-LAKEHOUSE-01
+# @arch-rel: REL-CHAOS-SPARK-01

@@ -26,19 +26,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-C80A295D` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-21194E35 — [SYS-DATA-PLATFORM.CNT-KYUUBI] Implement SQL Gateway
-**Ticket ID:** `D4-T-21194E35`
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
-**Description:** Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-21194E35` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-43A102A0 — [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
 **Ticket ID:** `D4-T-43A102A0`
 **Type:** Epic
@@ -104,32 +91,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-E38FE218` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-C9959D7E — [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Implement Shared Engine Pool
-**Ticket ID:** `D4-T-C9959D7E`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL`
-**Description:** Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-C9959D7E` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-CD834A74 — [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Implement Kyuubi Server
-**Ticket ID:** `D4-T-CD834A74`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER`
-**Description:** Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-CD834A74` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-262CDDA0 — [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
 **Ticket ID:** `D4-T-262CDDA0`
 **Type:** Story
@@ -142,19 +103,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER` to the implementation.
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-262CDDA0` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-83C6734F — [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Implement Gold Export Publisher
-**Ticket ID:** `D4-T-83C6734F`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS`
-**Description:** Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-83C6734F` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-C9D662F4 — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Implement Control Plane
 **Ticket ID:** `D4-T-C9D662F4`
@@ -266,34 +214,6 @@
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_UC_01_Behaviour`.
 - [ ] Replace `D4-T-C0FDCE9C` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-EA158618 — [REL-BI-KYUUBI-01] Implement Query governed tables over JDBC/ODBC
-**Ticket ID:** `D4-T-EA158618`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-BI-KYUUBI-01`
-**Description:** Reference phase: multi-tenant JDBC over the external BI export tables (exports.*) with static credentials. Governed managed-table JDBC stays on the 4.1 Thrift Server (DEC-DP-019) until the Spark 4 engine lands, at which point Kyuubi becomes the governed path.
-**Required annotation:** `@arch-rel: REL-BI-KYUUBI-01`
-**Required test name:** `Test_REL_BI_KYUUBI_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-BI-KYUUBI-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_BI_KYUUBI_01_Behaviour`.
-- [ ] Replace `D4-T-EA158618` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-A4B71B5F — [REL-CHAOS-LAKEHOUSE-01] Implement Crash, lose disks and restore for recovery drills
-**Ticket ID:** `D4-T-A4B71B5F`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-CHAOS-LAKEHOUSE-01`
-**Description:** Crash, lose disks and restore for recovery drills from SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via Docker Compose API; synchronous
-**Required annotation:** `@arch-rel: REL-CHAOS-LAKEHOUSE-01`
-**Required test name:** `Test_REL_CHAOS_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-CHAOS-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_CHAOS_LAKEHOUSE_01_Behaviour`.
-- [ ] Replace `D4-T-A4B71B5F` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-4327FF48 — [REL-CHAOS-ORCH-01] Implement Crash and restart for recovery drills
 **Ticket ID:** `D4-T-4327FF48`
 **Type:** Integration Task
@@ -307,20 +227,6 @@
 - [ ] Add `@arch-rel: REL-CHAOS-ORCH-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_ORCH_01_Behaviour`.
 - [ ] Replace `D4-T-4327FF48` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-3252C5BE — [REL-CHAOS-SPARK-01] Implement Crash and restart for recovery drills
-**Ticket ID:** `D4-T-3252C5BE`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-CHAOS-SPARK-01`
-**Description:** Also verifies checkpoint recovery of streaming jobs.
-**Required annotation:** `@arch-rel: REL-CHAOS-SPARK-01`
-**Required test name:** `Test_REL_CHAOS_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-CHAOS-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_CHAOS_SPARK_01_Behaviour`.
-- [ ] Replace `D4-T-3252C5BE` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-677BEC33 — [REL-CHAOS-TELEMETRY-01] Implement Export OTLP drill evidence
 **Ticket ID:** `D4-T-677BEC33`
@@ -616,34 +522,6 @@
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
 - [ ] Replace `D4-T-161E4392` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-4B24469E — [REL-KYUUBI-KYUUBI-01] Implement Manage pooled engines
-**Ticket ID:** `D4-T-4B24469E`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-KYUUBI-KYUUBI-01`
-**Description:** The server launches, shares and recycles Spark SQL engines from the pool.
-**Required annotation:** `@arch-rel: REL-KYUUBI-KYUUBI-01`
-**Required test name:** `Test_REL_KYUUBI_KYUUBI_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-KYUUBI-KYUUBI-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_KYUUBI_KYUUBI_01_Behaviour`.
-- [ ] Replace `D4-T-4B24469E` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-B2C88A21 — [REL-KYUUBI-SPARK-01] Implement Launch and pool Spark SQL engines
-**Ticket ID:** `D4-T-B2C88A21`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-KYUUBI-SPARK-01`
-**Description:** Kyuubi submits 3.5-generation engine applications to the Spark runtime and proxies SQL sessions to them; the external exports.* tables are its served set, while catalog-managed tables stay on the 4.1 Thrift Server (DEC-DP-019).
-**Required annotation:** `@arch-rel: REL-KYUUBI-SPARK-01`
-**Required test name:** `Test_REL_KYUUBI_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-KYUUBI-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_KYUUBI_SPARK_01_Behaviour`.
-- [ ] Replace `D4-T-B2C88A21` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-DBDB94D1 — [REL-KYUUBI-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-DBDB94D1`
 **Type:** Integration Task
@@ -756,20 +634,6 @@
 - [ ] Add a contract/integration test named `Test_REL_ORCH_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-29E7ADA5` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-5C5B184E — [REL-PIPELINES-LAKEHOUSE-08] Implement Write export files
-**Ticket ID:** `D4-T-5C5B184E`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-08`
-**Description:** Write export files from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: derived data
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-08`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_08_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-08` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_08_Behaviour`.
-- [ ] Replace `D4-T-5C5B184E` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-8B705D7D — [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-8B705D7D`
 **Type:** Integration Task
@@ -783,20 +647,6 @@
 - [ ] Add `@arch-rel: REL-PIPELINES-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-8B705D7D` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-2326681C — [REL-PIPELINES-UC-10] Implement Register external export tables
-**Ticket ID:** `D4-T-2326681C`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-10`
-**Description:** Creates exports.* external tables (storage_location under the platform export prefix) with DEC-DP-015 contracts.
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-10`
-**Required test name:** `Test_REL_PIPELINES_UC_10_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-10` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_10_Behaviour`.
-- [ ] Replace `D4-T-2326681C` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-9C3407D5 — [REL-PORTAL-CHAOS-01] Implement Run recovery drills (future control plane)
 **Ticket ID:** `D4-T-9C3407D5`

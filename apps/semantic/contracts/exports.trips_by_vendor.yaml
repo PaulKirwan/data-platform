@@ -1,0 +1,10 @@
+# Data-product contract — exports.trips_by_vendor (DEC-DP-015)
+owner: data-platform-team
+table: platform.exports.trips_by_vendor
+schema_version: 1
+freshness_sla: "30 minutes (rebuilt by the export job on the pipeline schedule)"
+data_classification: "public: aggregated open data"
+description: >-
+  BI-facing external export: per-vendor trip counts, revenue and average
+  distance aggregated from platform.kappa.trips. Served to BI over Kyuubi's
+  JDBC gateway (DEC-DP-019). Contains no row-level records.

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=ad25899965d225dfa9b094dc158ec5d9ff342fe424a0c7246f67da181cf6c432 sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=e84983403ba0d5a4a3df9d8d0f8c7f4441cc6852ea648ca34def4ef5ca132fa6 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -15,7 +15,7 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME["<code>[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME]</code><br/><b>Flink Cluster (planned)</b><br/><i>[Component: service; Apache Flink]</i>"]:::component
   end
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
-  SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway (planned)</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container

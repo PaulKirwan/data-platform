@@ -8,3 +8,4 @@ iac/spike/data/
 data/
 iac/spike/livy/
 iac/spike/jars/
+iac/spike/kyuubi/

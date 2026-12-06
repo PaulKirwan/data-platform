@@ -239,6 +239,25 @@ services:
     ports:
       - "127.0.0.1:8998:8998"
 
+  kyuubi:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KYUUBI"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER"
+    profiles: ["compute"]
+    image: apache/spark:3.5.10-java17
+    command: ["/bin/bash", "-c", "/opt/kyuubi/apache-kyuubi-1.9.0-bin/bin/kyuubi run"]
+    environment:
+      SPARK_HOME: /opt/spark
+      KYUUBI_CONF_DIR: /opt/kyuubi/apache-kyuubi-1.9.0-bin/conf
+    volumes:
+      - ../iac/spike/kyuubi:/opt/kyuubi
+      - ../iac/spike/kyuubi/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ../iac/spike/jars:/opt/jars:ro
+    depends_on:
+      unitycatalog:
+        condition: service_started
+    ports:
+      - "127.0.0.1:10009:10009"
+
   spark-sts:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"

@@ -155,6 +155,30 @@ docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" \
   && ok "ontology graph built" || bad "ontology build failed"
 docker rm -f verify-gateway >/dev/null 2>&1
 
+step "gold exports + Kyuubi JDBC (governed path)"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e ICEBERG_URI=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg \
+  -e UC_CATALOG=platform -e S3_ENDPOINT=http://lakehouse:9000 \
+  -e LAKEHOUSE_ROOT_USER -e LAKEHOUSE_ROOT_PASSWORD -e AWS_REGION \
+  "$APPS" python apps/pipelines/exports.py 2>&1 | grep -E "EXPORTS-OK rows=[1-9]" >/dev/null \
+  && ok "exports.trips_by_vendor published" || bad "exports publisher failed"
+$COMPOSE up -d kyuubi >/dev/null 2>&1
+for _ in $(seq 1 60); do
+  docker exec data-platform-kyuubi-1 bash -c 'echo > /dev/tcp/127.0.0.1/10009' 2>/dev/null && break
+  sleep 2
+done
+KAPPA=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
+  -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" --outputformat=tsv2 \
+  -e "SELECT COUNT(*) AS n FROM unity.kappa.trips;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
+[ -n "$KAPPA" ] && [ "$KAPPA" -gt 0 ] 2>/dev/null \
+  && ok "Kyuubi JDBC reads the governed managed table ($KAPPA rows)" \
+  || bad "Kyuubi managed read failed"
+EXPORTED=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
+  -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" --outputformat=tsv2 \
+  -e "SELECT COUNT(*) FROM unity.exports.trips_by_vendor;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
+[ "$EXPORTED" = "3" ] && ok "Kyuubi JDBC reads the BI export (3 vendors)" \
+  || bad "Kyuubi export read failed ($EXPORTED)"
+
 echo
 echo "apps-extended: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

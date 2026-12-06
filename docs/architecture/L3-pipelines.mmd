@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=9bf9477f91566c04062c67da4f6d138fc1e746c02a29ac0e19afcd7e1fe4b7fe sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=9237a355f1b7e07c95e5d973962c062cc20622e41bd73d76ba81a712e3153a62 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -12,7 +12,7 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]</code><br/><b>Gold Export Publisher (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]</code><br/><b>Gold Export Publisher</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]</code><br/><b>Kappa Pipeline</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]</code><br/><b>Iceberg Maintenance</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]</code><br/><b>Reconciliation Job</b><br/><i>[Component: job; Apache Spark]</i>"]:::component

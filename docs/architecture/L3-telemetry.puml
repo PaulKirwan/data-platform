@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=6392d79671fc66309ec7aa754123d3bcc865d64a507d72ac9583f375c58a1d26 sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=bd09c352645f45a13b5a812450615c736c5cc2bf8e1441ee6db0b8524db6b424 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -26,7 +26,7 @@ Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafan
 Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway", "gateway; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
-Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway (planned)", "gateway; Apache Kyuubi", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_METRICS, "[SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store", "database; Prometheus", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")

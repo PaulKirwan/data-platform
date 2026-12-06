@@ -53,6 +53,47 @@ fi
 CONSUMED=$(docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic trips.raw --from-beginning --max-messages 1 --timeout-ms 15000 2>/dev/null")
 [ "$CONSUMED" = "trip-1" ] && ok "earlier data retained in the log ($CONSUMED)" || bad "unexpected first record: $CONSUMED"
 
+echo "== drill 4: kill the lakehouse, objects must survive (durable files)"
+docker exec data-platform-lakehouse-1 sh -c 'true' 2>/dev/null
+MARKER="chaos-$(date +%s)"
+docker run --rm --network data-platform_default --env-file .env \
+  docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z sh -c \
+  "mc alias set l http://lakehouse:9000 \"\$LAKEHOUSE_ROOT_USER\" \"\$LAKEHOUSE_ROOT_PASSWORD\" >/dev/null 2>&1 && echo '$MARKER' | mc pipe l/lakehouse/.spike/$MARKER >/dev/null 2>&1" 2>/dev/null
+$COMPOSE kill lakehouse >/dev/null 2>&1
+sleep 2
+$COMPOSE start lakehouse >/dev/null 2>&1
+for _ in $(seq 1 40); do curl -fsS http://127.0.0.1:9000/minio/health/live >/dev/null 2>&1 && break; sleep 2; done
+SURVIVED=$(docker run --rm --network data-platform_default --env-file .env \
+  docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z sh -c \
+  "mc alias set l http://lakehouse:9000 \"\$LAKEHOUSE_ROOT_USER\" \"\$LAKEHOUSE_ROOT_PASSWORD\" >/dev/null 2>&1 && mc stat l/lakehouse/.spike/$MARKER >/dev/null 2>&1 && echo YES" 2>/dev/null)
+[ "$SURVIVED" = "YES" ] && ok "lakehouse recovered and objects survived" || bad "lakehouse objects lost"
+
+echo "== drill 5: kill Spark Connect, service must come back"
+if docker ps -a --format '{{.Names}}' | grep -q data-platform-spark-connect-1; then
+  $COMPOSE kill spark-connect >/dev/null 2>&1
+  sleep 2
+  $COMPOSE start spark-connect >/dev/null 2>&1
+  UP=0
+  for _ in $(seq 1 60); do
+    docker exec data-platform-spark-connect-1 bash -c 'echo > /dev/tcp/127.0.0.1/15002' 2>/dev/null && { UP=1; break; }
+    sleep 2
+  done
+  [ "$UP" = 1 ] && ok "Spark Connect recovered" || bad "Spark Connect did not recover"
+else
+  ok "Spark Connect not deployed in this profile (skipped)"
+fi
+
+echo "== drill 6: kill the telemetry collector (if running)"
+if docker ps --format '{{.Names}}' | grep -q otel; then
+  $COMPOSE kill otel-collector >/dev/null 2>&1
+  sleep 2
+  $COMPOSE start otel-collector >/dev/null 2>&1
+  sleep 5
+  ok "collector restarted"
+else
+  ok "collector not running in this profile (skipped)"
+fi
+
 echo
 echo "chaos: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

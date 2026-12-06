@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=88f12ec0a56d809d3c14accb2650da671158cf724e14ab84b0774ad011ce24dc sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=33d6b1abd44a95e0a0738d6765ce863380cc648ad989a31509c0308f2960737d sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,8 +16,8 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway") {
-  Component(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL, "[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool (planned)", "module; Apache Spark SQL", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server (planned)", "service; Apache Kyuubi", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL, "[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool", "module; Apache Spark SQL", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server", "service; Apache Kyuubi", $tags="d4_component")
 }
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
 Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) (planned)", "service; Apache Flink", $tags="d4_container")

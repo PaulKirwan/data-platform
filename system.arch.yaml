@@ -362,20 +362,23 @@ system:
       type: "gateway"
       tech_stack: ["Apache Kyuubi"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
           name: "Kyuubi Server"
           description: "Authenticates clients, serves Thrift/JDBC and REST endpoints, and routes sessions to pooled engines."
           type: "service"
           tech_stack: ["Apache Kyuubi"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/kyuubi-exports.md"]
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
           name: "Shared Engine Pool"
           description: "Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving."
           type: "module"
           tech_stack: ["Apache Spark SQL"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-FLINK
       name: "Stream Processing (Flink)"
@@ -507,7 +510,8 @@ system:
           description: "Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract; this set is Kyuubi's served-table surface in the reference phase."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/kyuubi-exports.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
           name: "Iceberg Maintenance"
           description: "Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies."
@@ -1135,7 +1139,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-08
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
@@ -1144,7 +1149,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-PIPELINES-UC-07
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
@@ -1625,7 +1631,8 @@ system:
       sync: true
       data_classification: "internal: derived data"
       resilience: "Retry with exponential backoff; session re-established on engine failure"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-KYUUBI-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -1634,7 +1641,8 @@ system:
       description: "The server launches, shares and recycles Spark SQL engines from the pool."
       protocol: "In-process / YARN-style pool"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-KYUUBI-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -1643,7 +1651,8 @@ system:
       description: "Kyuubi submits 3.5-generation engine applications to the Spark runtime and proxies SQL sessions to them; the external exports.* tables are its served set, while catalog-managed tables stay on the 4.1 Thrift Server (DEC-DP-019)."
       protocol: "spark-submit / internal RPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-KYUUBI-FLINK-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -2076,7 +2085,8 @@ system:
       description: "Also verifies checkpoint recovery of streaming jobs."
       protocol: "Docker Compose API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-CHAOS-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -2084,7 +2094,8 @@ system:
       label: "Crash, lose disks and restore for recovery drills"
       protocol: "Docker Compose API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     - id: REL-CHAOS-ORCH-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER

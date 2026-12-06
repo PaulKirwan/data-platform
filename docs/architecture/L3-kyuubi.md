@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=16635e35c01fd262e7939f401718036228ff200e58955c994a7e2b34c85c77be sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=5da957f82629b0ff5d61cbf35fc42507ccf841cdf01d15b085ac1b097d2f3cfa sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -31,8 +31,8 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_KYUUBI["[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway"]
-    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]</code><br/><b>Shared Engine Pool (planned)</b><br/><i>[Component: module; Apache Spark SQL]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server (planned)</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]</code><br/><b>Shared Engine Pool</b><br/><i>[Component: module; Apache Spark SQL]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink) (planned)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
@@ -53,9 +53,9 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
 | `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]` | Shared Engine Pool | Component | module; Apache Spark SQL | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]` | Kyuubi Server | Component | service; Apache Kyuubi | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
+| `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]` | Shared Engine Pool | Component | module; Apache Spark SQL | active | — |
+| `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]` | Kyuubi Server | Component | service; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 
@@ -73,11 +73,11 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | planned |
+| `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | active |
 | `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
-| `[REL-KYUUBI-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool | Manage pooled engines | In-process / YARN-style pool | sync | planned |
-| `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | planned |
+| `[REL-KYUUBI-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool | Manage pooled engines | In-process / YARN-style pool | sync | active |
+| `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | active |
 
 ## Boundary crossings
 

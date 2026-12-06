@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=bcb8aead63cb918d929d760e7d622a24b7762aba6136023c7a528f388cbaea81 sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=48a789ee9aa407f0e573c6105a0fb4fa3b778eed3619bdf0f2bd9d0cf7223ef8 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,8 +11,8 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_KYUUBI["[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway"]
-    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]</code><br/><b>Shared Engine Pool (planned)</b><br/><i>[Component: module; Apache Spark SQL]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server (planned)</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]</code><br/><b>Shared Engine Pool</b><br/><i>[Component: module; Apache Spark SQL]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink) (planned)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container

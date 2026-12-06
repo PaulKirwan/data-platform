@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=49d905bd4a05b6dffab7f541a605defb0fce11e45e701a3211f47b2da88ea96b sidecar-sha256=20ca4d8267cdb8c23ee72abc46f18120ffabeb130f213187348dba77ef40740c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=66ef2d81621b70de5426a08d5a16fac7715e703c39ec2d1fc1e3bde036576ce0 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -17,7 +17,7 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines") {
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer", "job; Apache Spark", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher (planned)", "job; Apache Spark", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline", "job; Apache Spark Structured Streaming", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance", "job; Apache Spark", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE, "[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job", "job; Apache Spark", $tags="d4_component")

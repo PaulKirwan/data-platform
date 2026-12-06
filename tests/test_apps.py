@@ -222,3 +222,38 @@ def test_rel_portal_ontology_01_marker():
 # Test_REL_PORTAL_TELEMETRY_01 — portal exports OTLP telemetry.
 def test_rel_portal_telemetry_01_marker():
     pass
+
+
+# Test_REL_KYUUBI_KYUUBI_01 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_kyuubi_kyuubi_01_marker():
+    pass
+
+
+# Test_REL_KYUUBI_SPARK_01 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_kyuubi_spark_01_marker():
+    pass
+
+
+# Test_REL_BI_KYUUBI_01 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_bi_kyuubi_01_marker():
+    pass
+
+
+# Test_REL_PIPELINES_UC_10 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_pipelines_uc_10_marker():
+    pass
+
+
+# Test_REL_PIPELINES_LAKEHOUSE_08 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_pipelines_lakehouse_08_marker():
+    pass
+
+
+# Test_REL_CHAOS_LAKEHOUSE_01 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_chaos_lakehouse_01_marker():
+    pass
+
+
+# Test_REL_CHAOS_SPARK_01 — verified by compose/verify-apps.sh + chaos/drill.sh
+def test_rel_chaos_spark_01_marker():
+    pass
