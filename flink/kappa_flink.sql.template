@@ -1,0 +1,65 @@
+-- Flink kappa job (CNT-FLINK.CMP-KAPPA-JOB, DEC-DP-019)
+SET 'execution.target' = 'remote';
+-- Bounded read of trips.raw -> kappa_flink.trips through the UC Iceberg REST
+-- catalog. Runs in batch runtime so the job completes and the reconciliation
+-- can compare Spark and Flink outputs.
+SET 'execution.runtime-mode' = 'batch';
+SET 'execution.checkpointing.interval' = '10s';
+SET 'state.checkpoints.dir' = 'file:///opt/checkpoints/flink';
+
+CREATE CATALOG iceberg_catalog WITH (
+  'type' = 'iceberg',
+  'catalog-type' = 'rest',
+  'uri' = 'http://unitycatalog:8080/api/2.1/unity-catalog/iceberg',
+  'warehouse' = 'platform',
+  'token' = 'not-used',
+  'io-impl' = 'org.apache.iceberg.aws.s3.S3FileIO',
+  's3.endpoint' = 'http://lakehouse:9000',
+  's3.path-style-access' = 'true',
+  's3.access-key-id' = '${LAKEHOUSE_ROOT_USER}',
+  's3.secret-access-key' = '${LAKEHOUSE_ROOT_PASSWORD}',
+  's3.region' = 'us-east-1'
+);
+
+CREATE DATABASE IF NOT EXISTS iceberg_catalog.kappa_flink;
+
+CREATE TABLE IF NOT EXISTS iceberg_catalog.kappa_flink.trips (
+  vendor_id INT,
+  pickup_datetime TIMESTAMP(3),
+  dropoff_datetime TIMESTAMP(3),
+  passenger_count INT,
+  trip_distance DOUBLE,
+  pickup_location_id INT,
+  dropoff_location_id INT,
+  fare_amount DOUBLE,
+  trip_key STRING
+) WITH ('format-version' = '2');
+
+CREATE TEMPORARY TABLE kafka_trips (
+  vendor_id INT,
+  pickup_datetime TIMESTAMP(3),
+  dropoff_datetime TIMESTAMP(3),
+  passenger_count INT,
+  trip_distance DOUBLE,
+  pickup_location_id INT,
+  dropoff_location_id INT,
+  fare_amount DOUBLE,
+  trip_key STRING
+) WITH (
+  'connector' = 'kafka',
+  'topic' = 'trips.raw',
+  'properties.bootstrap.servers' = 'kafka:9092',
+  'properties.group.id' = 'flink-kappa',
+  'scan.startup.mode' = 'earliest-offset',
+  'scan.bounded.mode' = 'latest-offset',
+  'format' = 'json',
+  'json.timestamp-format.standard' = 'ISO-8601',
+  'json.ignore-parse-errors' = 'true'
+);
+
+INSERT INTO iceberg_catalog.kappa_flink.trips
+SELECT vendor_id, pickup_datetime, dropoff_datetime, passenger_count,
+       trip_distance, pickup_location_id, dropoff_location_id,
+       fare_amount, trip_key
+FROM kafka_trips
+WHERE trip_key IS NOT NULL;

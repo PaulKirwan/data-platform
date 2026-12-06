@@ -179,6 +179,30 @@ EXPORTED=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
 [ "$EXPORTED" = "3" ] && ok "Kyuubi JDBC reads the BI export (3 vendors)" \
   || bad "Kyuubi export read failed ($EXPORTED)"
 
+step "Flink kappa -> three-way reconciliation"
+$COMPOSE up -d flink-jobmanager flink-taskmanager >/dev/null 2>&1
+for _ in $(seq 1 45); do curl -fsS http://127.0.0.1:8081/overview >/dev/null 2>&1 && break; sleep 2; done
+docker exec data-platform-flink-jobmanager-1 bash -c \
+  'sed -e "s|\${LAKEHOUSE_ROOT_USER}|$LAKEHOUSE_ROOT_USER|g" -e "s|\${LAKEHOUSE_ROOT_PASSWORD}|$LAKEHOUSE_ROOT_PASSWORD|g" /opt/jobs/kappa_flink.sql.template > /tmp/kappa_flink.sql' >/dev/null 2>&1
+docker exec data-platform-flink-jobmanager-1 /opt/flink/bin/sql-client.sh -f /tmp/kappa_flink.sql >/tmp/flink-submit.log 2>&1
+for _ in $(seq 1 90); do
+  STATE=$(curl -fsS http://127.0.0.1:8081/jobs/overview 2>/dev/null | python3 -c "import json,sys; jobs=json.load(sys.stdin).get('jobs',[]); print(jobs[0]['state'] if jobs else '')" 2>/dev/null)
+  [ "$STATE" = "FINISHED" ] && break
+  [ "$STATE" = "FAILED" ] && break
+  sleep 2
+done
+[ "$STATE" = "FINISHED" ] && ok "Flink kappa job finished" || bad "Flink kappa job: ${STATE:-none}"
+FLINK_ROWS=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
+  -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" --outputformat=tsv2 \
+  -e "SELECT COUNT(*) FROM unity.kappa_flink.trips;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
+[ -n "$FLINK_ROWS" ] && [ "$FLINK_ROWS" -gt 0 ] 2>/dev/null \
+  && ok "kappa_flink.trips rows ($FLINK_ROWS)" || bad "kappa_flink read failed"
+docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_CATALOG=platform "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS" /opt/pipelines/reconcile.py 2>&1 | grep -E "RECONCILE-OK .*flink=[0-9]" >/dev/null \
+  && ok "three-way reconciliation includes flink" || bad "three-way reconcile failed"
+
 echo
 echo "apps-extended: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

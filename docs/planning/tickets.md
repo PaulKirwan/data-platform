@@ -1,18 +1,5 @@
 # D4 Work Breakdown
 
-## D4-T-64259F32 — [SYS-DATA-PLATFORM.CNT-FLINK] Implement Stream Processing (Flink)
-**Ticket ID:** `D4-T-64259F32`
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK`
-**Description:** Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Checkpointing on the bind-mounted checkpoints tree; commits Iceberg tables through the Unity Catalog REST surface.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-64259F32` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-C80A295D — [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
 **Ticket ID:** `D4-T-C80A295D`
 **Type:** Epic
@@ -38,32 +25,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH` to the implementation.
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-43A102A0` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-5E3A8596 — [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Implement Flink Kappa Job
-**Ticket ID:** `D4-T-5E3A8596`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
-**Description:** Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-5E3A8596` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-2753C3A1 — [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Implement Flink Cluster
-**Ticket ID:** `D4-T-2753C3A1`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME`
-**Description:** JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-2753C3A1` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-B83B13F0 — [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
 **Ticket ID:** `D4-T-B83B13F0`
@@ -298,34 +259,6 @@
 - [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-42AC191D` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-EFC1E859 — [REL-FLINK-KAFKA-01] Implement Consume event streams (Flink kappa)
-**Ticket ID:** `D4-T-EFC1E859`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-FLINK-KAFKA-01`
-**Description:** Consume event streams (Flink kappa) from SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB to SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER; via Kafka wire protocol; asynchronous; classification: public: open data replayed
-**Required annotation:** `@arch-rel: REL-FLINK-KAFKA-01`
-**Required test name:** `Test_REL_FLINK_KAFKA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-FLINK-KAFKA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_FLINK_KAFKA_01_Behaviour`.
-- [ ] Replace `D4-T-EFC1E859` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-7DCDCBCF — [REL-FLINK-LAKEHOUSE-01] Implement Write table files and checkpoints
-**Ticket ID:** `D4-T-7DCDCBCF`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-FLINK-LAKEHOUSE-01`
-**Description:** Write table files and checkpoints from SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: derived data
-**Required annotation:** `@arch-rel: REL-FLINK-LAKEHOUSE-01`
-**Required test name:** `Test_REL_FLINK_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-FLINK-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_FLINK_LAKEHOUSE_01_Behaviour`.
-- [ ] Replace `D4-T-7DCDCBCF` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-9D2CD440 — [REL-FLINK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-9D2CD440`
 **Type:** Integration Task
@@ -339,20 +272,6 @@
 - [ ] Add `@arch-rel: REL-FLINK-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_FLINK_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-9D2CD440` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-98CF5F7C — [REL-FLINK-UC-01] Implement Commit tables via Iceberg REST
-**Ticket ID:** `D4-T-98CF5F7C`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-FLINK-UC-01`
-**Description:** Flink's Iceberg connector commits to the kappa_flink schema through the catalog.
-**Required annotation:** `@arch-rel: REL-FLINK-UC-01`
-**Required test name:** `Test_REL_FLINK_UC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-FLINK-UC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_FLINK_UC_01_Behaviour`.
-- [ ] Replace `D4-T-98CF5F7C` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-4C1E5962 — [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
 **Ticket ID:** `D4-T-4C1E5962`

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=0fa5ed545e21efe67eec3483fc4df685c6f8f16731e916f7cbc4bcb933f05ddb sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=b8a4670a501676addb2b7756491da05497de28876f46238b7b64056c262f58a6 sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -22,7 +22,7 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity C
 }
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) (planned)", "service; Apache Flink", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)", "service; Apache Flink", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway", "gateway; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")

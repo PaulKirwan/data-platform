@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=5da957f82629b0ff5d61cbf35fc42507ccf841cdf01d15b085ac1b097d2f3cfa sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=3bc588302b7fd631f0ebbdd26c8ddfc33dfded95b40e6dd65fcc2902ae1118d6 sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -35,7 +35,7 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
-  SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink) (planned)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_KYUUBI sysBoundary
@@ -52,7 +52,7 @@ flowchart TD
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]` | Shared Engine Pool | Component | module; Apache Spark SQL | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]` | Kyuubi Server | Component | service; Apache Kyuubi | active | — |

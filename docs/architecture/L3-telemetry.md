@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ec69941a51fb48f54a3b37ae4b4ff145b8b3c6170b764c8f1c9a8ad21ee74a8f sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=17ae51d66f7d12080d2f01584dcd731792b9936b408ede7746a979ab336a09b0 sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TELEMETRY`
@@ -36,7 +36,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink) (planned)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
@@ -84,7 +84,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
 | `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | active | — |
 | `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-INGEST]` | Ingestion Gateway | Container | gateway; Python, FastAPI | active | — |

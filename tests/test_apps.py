@@ -257,3 +257,18 @@ def test_rel_chaos_lakehouse_01_marker():
 # Test_REL_CHAOS_SPARK_01 — verified by compose/verify-apps.sh + chaos/drill.sh
 def test_rel_chaos_spark_01_marker():
     pass
+
+
+# Test_REL_FLINK_KAFKA_01 — verified by compose/verify-apps.sh (Flink kappa step)
+def test_rel_flink_kafka_01_marker():
+    pass
+
+
+# Test_REL_FLINK_UC_01 — verified by compose/verify-apps.sh (Flink kappa step)
+def test_rel_flink_uc_01_marker():
+    pass
+
+
+# Test_REL_FLINK_LAKEHOUSE_01 — verified by compose/verify-apps.sh (Flink kappa step)
+def test_rel_flink_lakehouse_01_marker():
+    pass

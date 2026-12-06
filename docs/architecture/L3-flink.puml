@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=a78eba98af4a119c5a901f728a7c25bf3563841ac0ea2bc64244e818763e1d28 sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=1cc8ba8438ad0fd2744d3c9b9871523991ff5af0b7aef8a13e0113f0bc722ddb sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,8 +16,8 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)") {
-  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job (planned)", "job; Apache Flink SQL", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster (planned)", "service; Apache Flink", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job", "job; Apache Flink SQL", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME, "[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster", "service; Apache Flink", $tags="d4_component")
 }
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")

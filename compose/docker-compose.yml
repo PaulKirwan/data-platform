@@ -258,6 +258,51 @@ services:
     ports:
       - "127.0.0.1:10009:10009"
 
+  flink-jobmanager:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME"
+    profiles: ["compute"]
+    image: flink:1.20.5-scala_2.12-java17
+    command: jobmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        state.checkpoints.dir: file:///opt/checkpoints/flink
+        execution.checkpointing.interval: 10s
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+    volumes:
+      - ../iac/spike/jars/iceberg-flink-runtime-1.20-1.11.0.jar:/opt/flink/lib/iceberg-flink-runtime.jar:ro
+      - ../iac/spike/jars/flink-sql-connector-kafka-3.4.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka.jar:ro
+      - ../iac/spike/jars/hadoop-client-api-3.3.6.jar:/opt/flink/lib/hadoop-client-api.jar:ro
+      - ../iac/spike/jars/hadoop-client-runtime-3.3.6.jar:/opt/flink/lib/hadoop-client-runtime.jar:ro
+      - ../iac/spike/jars/iceberg-aws-bundle-1.11.0.jar:/opt/flink/lib/iceberg-aws-bundle.jar:ro
+      - ../flink:/opt/jobs:ro
+      - ../data/checkpoints:/opt/checkpoints
+    ports:
+      - "127.0.0.1:8081:8081"
+
+  flink-taskmanager:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME"
+    profiles: ["compute"]
+    image: flink:1.20.5-scala_2.12-java17
+    command: taskmanager
+    environment:
+      FLINK_PROPERTIES: |
+        jobmanager.rpc.address: flink-jobmanager
+        taskmanager.numberOfTaskSlots: 2
+        state.checkpoints.dir: file:///opt/checkpoints/flink
+    volumes:
+      - ../iac/spike/jars/iceberg-flink-runtime-1.20-1.11.0.jar:/opt/flink/lib/iceberg-flink-runtime.jar:ro
+      - ../iac/spike/jars/flink-sql-connector-kafka-3.4.0-1.20.jar:/opt/flink/lib/flink-sql-connector-kafka.jar:ro
+      - ../iac/spike/jars/hadoop-client-api-3.3.6.jar:/opt/flink/lib/hadoop-client-api.jar:ro
+      - ../iac/spike/jars/hadoop-client-runtime-3.3.6.jar:/opt/flink/lib/hadoop-client-runtime.jar:ro
+      - ../iac/spike/jars/iceberg-aws-bundle-1.11.0.jar:/opt/flink/lib/iceberg-aws-bundle.jar:ro
+      - ../data/checkpoints:/opt/checkpoints
+    depends_on:
+      flink-jobmanager:
+        condition: service_started
+
   spark-sts:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"

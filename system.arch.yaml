@@ -386,20 +386,23 @@ system:
       type: "service"
       tech_stack: ["Apache Flink"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/flink.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
           name: "Flink Cluster"
           description: "JobManager and TaskManagers executing streaming jobs with checkpointing and exactly-once state."
           type: "service"
           tech_stack: ["Apache Flink"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/flink.md"]
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
           name: "Flink Kappa Job"
           description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019)."
           type: "job"
           tech_stack: ["Apache Flink SQL"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/flink.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
@@ -1670,7 +1673,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/flink.md"]
 
     - id: REL-FLINK-UC-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -1680,7 +1684,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/flink.md"]
 
     - id: REL-FLINK-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -1689,7 +1694,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/flink.md"]
 
     - id: REL-KYUUBI-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=d914eb20ea4ec3927ab23f33f3ae23f811f0dc9056d46735ddfacd8790faa41c sidecar-sha256=1bc92d64d01bd99a84360c2a10514078a7580294f41616375583e2cf3461512d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=6506acb087154194f5d9bdd9ab2e9c7bfe24afc514d7613313ab61ce71b0659f sidecar-sha256=a5d8d598ac08f4d79feb1b6548c38a55ba8d1ca5056cc7f5cfd324d68f5f8d4d schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-FLINK`
@@ -31,8 +31,8 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_FLINK["[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)"]
-    SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB["<code>[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB]</code><br/><b>Flink Kappa Job (planned)</b><br/><i>[Component: job; Apache Flink SQL]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME["<code>[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME]</code><br/><b>Flink Cluster (planned)</b><br/><i>[Component: service; Apache Flink]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB["<code>[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB]</code><br/><b>Flink Kappa Job</b><br/><i>[Component: job; Apache Flink SQL]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME["<code>[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME]</code><br/><b>Flink Cluster</b><br/><i>[Component: service; Apache Flink]</i>"]:::component
   end
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
@@ -51,9 +51,9 @@ flowchart TD
 
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB]` | Flink Kappa Job | Component | job; Apache Flink SQL | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME]` | Flink Cluster | Component | service; Apache Flink | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
+| `[SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB]` | Flink Kappa Job | Component | job; Apache Flink SQL | active | — |
+| `[SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME]` | Flink Cluster | Component | service; Apache Flink | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
@@ -76,7 +76,7 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-FLINK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
-| `[REL-FLINK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Flink kappa) | Kafka wire protocol | async | planned |
-| `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | planned |
-| `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | planned |
+| `[REL-FLINK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Flink kappa) | Kafka wire protocol | async | active |
+| `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | active |
+| `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |

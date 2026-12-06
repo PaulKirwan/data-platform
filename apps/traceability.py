@@ -110,3 +110,11 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-PIPELINES-LAKEHOUSE-08
 # @arch-rel: REL-CHAOS-LAKEHOUSE-01
 # @arch-rel: REL-CHAOS-SPARK-01
+
+# Flink kappa engine (DEC-DP-019).
+# @arch-id: SYS-DATA-PLATFORM.CNT-FLINK
+# @arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
+# @arch-id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
+# @arch-rel: REL-FLINK-KAFKA-01
+# @arch-rel: REL-FLINK-UC-01
+# @arch-rel: REL-FLINK-LAKEHOUSE-01
