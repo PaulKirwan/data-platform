@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=5df7fa78b06f42bdcf9338864320ce09cca36b4ea6e0f5b21e107530e156f3b0 sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=b13df0ff8f183b64081ad46149821d26a7992cf720bdad007fc36e25602b301e sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -13,8 +13,8 @@ This component view focuses on **Semantic Layer**. It shows the container's comp
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 12 — 6 containers, 3 components, 2 externals, 1 person
-- **Relationships:** 11; **boundary crossings:** 2
+- **Nodes:** 13 — 7 containers, 3 components, 2 externals, 1 person
+- **Relationships:** 12; **boundary crossings:** 2
 
 ## Diagram
 
@@ -40,6 +40,7 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal (planned)</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
@@ -51,6 +52,7 @@ flowchart TD
   PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SEMANTIC-01] Read semantic model definitions (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
   SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
@@ -68,6 +70,7 @@ flowchart TD
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]` | Ossie Semantic Models | Component | module; Apache Ossie (YAML spec) | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]` | Semantic API | Component | service; Python, FastAPI, Ossie Converters | active | — |
@@ -83,6 +86,7 @@ flowchart TD
 - **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
 - **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path). Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models** — Declarative Ossie YAML datasets, metrics, dimensions and relationships bound to governed tables; validated in CI.
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API** — Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL to the Spark Thrift Server.
@@ -100,6 +104,7 @@ flowchart TD
 | `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | planned |
 | `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch metric definitions | HTTPS / JSON | sync | active |
 | `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Ingest Ossie semantic models | File / HTTPS | sync | active |
+| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Link to semantic API docs | HTTPS (navigation) | sync | planned |
 | `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-SEMANTIC-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Read semantic model definitions | File | sync | active |
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL | JDBC / Spark Thrift | sync | planned |

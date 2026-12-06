@@ -758,3 +758,53 @@ credentials. Every export carries a DEC-DP-015 data-product contract, so the
 Kyuubi path is contract-governed even though its tables are external.
 Catalog-managed tables remain on the Spark 4.1 Thrift Server; Kyuubi becomes
 the governed JDBC path when the Spark 4 engine lands.
+
+---
+
+## DEC-DP-020 — Platform Portal: unified landing page and configuration registry
+
+- **Date:** 2026-12-06
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `CNT-PORTAL`
+
+### Context
+
+The platform's surfaces are scattered across ports: Grafana, Jupyter, the
+Silo console, and four API docs endpoints. There is no single entry point, no
+human-readable system overview, and no place to see how every component is
+configured without reading compose files and the sidecar. Operators also want
+a future control plane.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Portal container (FastAPI): generated landing page + config registry from sidecar/compose/versions | single entry point; config is always in sync with the source of truth; grows into a control plane | another service; must redact secrets carefully |
+| 2 | Hand-written static HTML page | trivial | drifts immediately; no config view |
+| 3 | Grafana as the landing page | one less service | poor fit for navigation/config; couples the portal to a plugin stack |
+
+### Decision
+
+Build `CNT-PORTAL` as a loopback-only FastAPI service:
+
+1. **Landing page** (`CMP-OVERVIEW`): system overview generated from
+   `system.arch.yaml` (name, description, container/component/relationship
+   counts, status breakdown) plus navigation cards to Grafana, Jupyter, the
+   Silo console and the serving/semantic/ontology API docs.
+2. **Configuration registry** (`CMP-CONFIG`): read-only per-container view
+   merging compose services (image, profiles, ports, environment **keys
+   only** — values redacted), sidecar metadata and the version matrix;
+   exposed as JSON for future tooling.
+3. **Control plane** (`CMP-CONTROL`, future): start/stop services and trigger
+   jobs/drills through the orchestrator and chaos harness — gated by the
+   IdP/RBAC phase (DEC-DP-018); read-only until then.
+
+### Consequences
+
+- **Positive:** one bookmark for humans; configuration always reflects the
+  deployed compose + sidecar; the control-plane path is designed, not bolted on.
+- **Negative / Accepted costs:** another process to run; redaction logic must
+  be tested (secrets never exposed).
+- **Follow-ups:** implement overview + config (this phase); control plane
+  after RBAC.

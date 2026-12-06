@@ -21,7 +21,9 @@ system:
     engines for BI and applications, Apache Flink runs the kappa comparison as
     the alternative stateful stream engine, and a Prometheus Metrics Store
     backs the plugin-free Grafana metric panels while governed telemetry and
-    replay stay in Iceberg reached through the serving API.
+    replay stay in Iceberg reached through the serving API. A Platform Portal
+    provides the unified landing page and a read-only configuration registry
+    that is designed to grow into a control plane.
     The single data domain is NYC TLC trip data, seeded from public open data.
     All durable state is enumerated in docs/decisions.md (DEC-DP-009) and
     lives on bind-mounted host directories; every component runs with health
@@ -232,6 +234,26 @@ system:
       output: "docs/architecture/L3-flink.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-FLINK"
+    - format: "mermaid"
+      output: "docs/architecture/L3-portal.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "drawio"
+      output: "docs/architecture/L3-portal.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "plantuml"
+      output: "docs/architecture/L3-portal.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "structurizr"
+      output: "docs/architecture/L3-portal.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "markdown"
+      output: "docs/architecture/L3-portal.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -664,6 +686,33 @@ system:
           tech_stack: ["Prometheus"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-PORTAL
+      name: "Platform Portal"
+      description: "Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
+      type: "ui"
+      tech_stack: ["Python", "FastAPI"]
+      owner: "data-platform-team"
+      status: planned
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+          name: "Landing Page"
+          description: "Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
+          type: "service"
+          tech_stack: ["Python", "FastAPI"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
+          name: "Configuration Registry"
+          description: "Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling."
+          type: "service"
+          tech_stack: ["Python", "FastAPI"]
+          status: planned
+        - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
+          name: "Control Plane"
+          description: "Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands."
+          type: "service"
+          tech_stack: ["Python"]
+          status: planned
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
@@ -1678,6 +1727,97 @@ system:
       data_classification: "internal: telemetry"
       status: active
       plan_refs: ["docs/spikes/apps-verification.md"]
+
+    # --- platform portal ---
+    - id: REL-ENG-PORTAL-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-PORTAL
+      label: "Open the platform portal"
+      protocol: "HTTPS"
+      sync: true
+      status: planned
+
+    - id: REL-ANALYST-PORTAL-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-PORTAL
+      label: "Open the platform portal"
+      protocol: "HTTPS"
+      sync: true
+      status: planned
+
+    - id: REL-DEV-PORTAL-01
+      source: PER-DEV
+      target: SYS-DATA-PLATFORM.CNT-PORTAL
+      label: "Open the platform portal"
+      protocol: "HTTPS"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-GRAFANA-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      label: "Link to dashboards"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-NOTEBOOKS-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
+      label: "Link to notebooks"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Link to the object-store console"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-SERVING-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
+      label: "Link to curated-data API docs"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-SEMANTIC-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
+      label: "Link to semantic API docs"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-ONTOLOGY-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
+      label: "Link to ontology API docs"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-ORCH-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
+      target: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
+      label: "Trigger scheduled jobs (future control plane)"
+      description: "Control-plane action, enabled after the IdP/RBAC phase."
+      protocol: "HTTPS / orchestrator API"
+      sync: true
+      status: planned
+
+    - id: REL-PORTAL-CHAOS-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
+      target: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      label: "Run recovery drills (future control plane)"
+      description: "Control-plane action, enabled after the IdP/RBAC phase."
+      protocol: "HTTPS / chaos API"
+      sync: true
+      status: planned
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01

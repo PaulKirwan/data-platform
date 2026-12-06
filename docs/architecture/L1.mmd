@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=8e3ac1aad61893fe17eb6e1fd51dbb62bc38f7fa392c46821a1fa7b22c71c54d sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=2caea08aac57174113bf6a8fb9cfdbbe789d9a5272b5c2207746eeb4522811dd sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -24,8 +24,8 @@ flowchart TD
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  PER_DEV -->|"[REL-DEV-EVENTAPPS-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Author Ossie semantic models (CI/CD; Git)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (CI/CD; HTTPS; Git)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 6 stroke:#DC2626,stroke-width:2px,color:#DC2626

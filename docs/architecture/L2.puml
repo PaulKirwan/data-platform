@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=04063c2884c8a98bdfe7fcdd11c8c0e67c87a57c57e609e1b498aa1b43f07eba sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=e4fde0bf865764fdfba74d92acd079d9e343b7e0bf405c1123c0addb95bbd846 sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -31,6 +31,7 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines", "service; Apache Spark, Python", $tags="d4_container")
+  Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal (planned)", "ui; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
@@ -51,13 +52,16 @@ Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-BI-SEMANTIC-01] 🔒 Fetch Oss
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-BI-SPARK-01] 🔒 Query governed tables over JDBC (JDBC / Spark Thrift)", "JDBC / Spark Thrift", $tags="cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM_CNT_INGEST, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)", "HTTPS")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-ANALYST-SERVING-01] Consume curated data products (HTTPS / JSON)", "HTTPS / JSON")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)", "Spark Connect / gRPC")
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)", "CI/CD")
+Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)", "Git")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-ENG-ONTOLOGY-01] Curate ontology relations (Git)", "Git")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)", "Livy REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_IDP, "[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)", "OIDC / HTTPS")
@@ -109,6 +113,14 @@ Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PIPE
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)", "Spark execution", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC, "[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-08, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Resolve observability tables via catalog; Publish comparison metrics table; Register external export tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)", "HTTPS / chaos API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)", "JDBC / Spark Thrift")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC, "[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)", "Iceberg REST / UC APIs")

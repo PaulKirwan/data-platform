@@ -1,0 +1,45 @@
+' d4-generated: model-sha256=c37949166b0b6f7b7a39e9e620def568799e0692623f6f9e1f331149857e2d67 sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal") {
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry (planned)", "service; Python, FastAPI", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane (planned)", "service; Python", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page (planned)", "service; Python, FastAPI", $tags="d4_component")
+}
+Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards", "ui; Grafana", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
+
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
+Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)", "HTTPS / chaos API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))", "HTTPS (navigation)")

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=8efa8a79e967603b933d6c251d03116a8da03512a18dcb1117d217c5d38be41c sidecar-sha256=63fc60d9bb2c71fbac9b5aa1272294de9ea0bb0638d1bca3ce7bc5c779853b51 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=3c5f43b649d03fab76c7c5b188107aad659a960675ddd897c4bf2a41d7fecddd sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -33,9 +33,9 @@ flowchart TD
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  PER_DEV -->|"[REL-DEV-EVENTAPPS-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Author Ossie semantic models (CI/CD; Git)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (CI/CD; HTTPS; Git)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 6 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```
@@ -61,6 +61,7 @@ flowchart TD
 - [Component View — drawio](L3-flink.drawio)
 - [Component View — drawio](L3-kyuubi.drawio)
 - [Component View — drawio](L3-pipelines.drawio)
+- [Component View — drawio](L3-portal.drawio)
 - [Component View — drawio](L3-semantic.drawio)
 - [Component View — drawio](L3-spark.drawio)
 - [Component View — drawio](L3-telemetry.drawio)
@@ -69,6 +70,7 @@ flowchart TD
 - [Component View — markdown](L3-flink.md)
 - [Component View — markdown](L3-kyuubi.md)
 - [Component View — markdown](L3-pipelines.md)
+- [Component View — markdown](L3-portal.md)
 - [Component View — markdown](L3-semantic.md)
 - [Component View — markdown](L3-spark.md)
 - [Component View — markdown](L3-telemetry.md)
@@ -77,6 +79,7 @@ flowchart TD
 - [Component View — mermaid](L3-flink.mmd)
 - [Component View — mermaid](L3-kyuubi.mmd)
 - [Component View — mermaid](L3-pipelines.mmd)
+- [Component View — mermaid](L3-portal.mmd)
 - [Component View — mermaid](L3-semantic.mmd)
 - [Component View — mermaid](L3-spark.mmd)
 - [Component View — mermaid](L3-telemetry.mmd)
@@ -85,6 +88,7 @@ flowchart TD
 - [Component View — plantuml](L3-flink.puml)
 - [Component View — plantuml](L3-kyuubi.puml)
 - [Component View — plantuml](L3-pipelines.puml)
+- [Component View — plantuml](L3-portal.puml)
 - [Component View — plantuml](L3-semantic.puml)
 - [Component View — plantuml](L3-spark.puml)
 - [Component View — plantuml](L3-telemetry.puml)
@@ -93,6 +97,7 @@ flowchart TD
 - [Component View — structurizr](L3-flink.dsl)
 - [Component View — structurizr](L3-kyuubi.dsl)
 - [Component View — structurizr](L3-pipelines.dsl)
+- [Component View — structurizr](L3-portal.dsl)
 - [Component View — structurizr](L3-semantic.dsl)
 - [Component View — structurizr](L3-spark.dsl)
 - [Component View — structurizr](L3-telemetry.dsl)
