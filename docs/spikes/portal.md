@@ -21,8 +21,14 @@
 - Read-only by construction: no Docker socket, no write endpoints. The
   control plane (`CMP-CONTROL`) remains planned and gated by the IdP/RBAC
   phase (DEC-DP-018/020).
-- Configuration is always in sync: the portal reads `system.arch.yaml`,
-  `compose/docker-compose.yml` and `docs/versions.md` from read-only mounts.
+- Configuration stays in sync: the portal reads `system.arch.yaml`,
+  `compose/docker-compose.yml` and `docs/versions.md` from **directory**
+  mounts (`/repo`), not single-file mounts. A single-file bind mount pins the
+  inode: when the sidecar is replaced atomically (git checkout, editor
+  temp-file rename) the container keeps reading the stale copy and the
+  landing page 500s until the container is recreated. Directory mounts
+  re-resolve on every open, so replacements are picked up live. `compose/.env`
+  is masked with `/dev/null` because the registry must never read secrets.
 - Environment values are never returned; only keys. A regression assert in
   the verification greps for known secret values.
 
@@ -42,3 +48,16 @@
 - **Landing-page typography**: the description renders as spaced paragraphs
   (max-width 80ch, line-height 1.7) instead of one wall of text.
 - Chaos drill re-run after the port change: 6/6.
+
+## Incident: stale sidecar mount (2026-12-06)
+
+The portal returned 500 (`expected <block end>, but found '<scalar>'`) while
+the host sidecar was valid. The container's `/config/system.arch.yaml` was an
+old inode from before the corruption repair (mtime 13:08, different md5).
+Fix: replaced the three single-file mounts with one read-only directory mount
+(`../:/repo:ro`, `compose/.env` masked), switched the `ARCH_FILE`,
+`COMPOSE_FILE` and `VERSIONS_FILE` paths, and recreated the container.
+Proven by atomically replacing the sidecar (`mv`): the container's view
+changed with no recreate (94621 → 94622 → 94621 bytes restored), portal 200
+throughout. `verify-apps.sh` now checks landing / API / redaction on every
+run so a stale or broken registry fails verification.

@@ -203,6 +203,31 @@ docker run --rm --network data-platform_default \
   --jars "$SPARK_JARS" /opt/pipelines/reconcile.py 2>&1 | grep -E "RECONCILE-OK .*flink=[0-9]" >/dev/null \
   && ok "three-way reconciliation includes flink" || bad "three-way reconcile failed"
 
+step "platform portal (landing + config registry)"
+$COMPOSE up -d portal >/dev/null 2>&1
+PORTAL_UP=0
+for _ in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:8005/api/overview >/dev/null 2>&1 && { PORTAL_UP=1; break; }
+  sleep 2
+done
+[ "$PORTAL_UP" = 1 ] && ok "portal API reachable" || bad "portal API unreachable"
+LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
+[ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
+CONFIG_JSON=$(curl -fsS http://127.0.0.1:8005/api/config 2>/dev/null)
+printf '%s' "$CONFIG_JSON" | python3 -c '
+import json, re, sys
+d = json.load(sys.stdin)
+pat = re.compile(r"(PASSWORD|SECRET|TOKEN|CREDENTIAL|ACCESS_KEY|PRIVATE_KEY)", re.I)
+exposed = [k for s in d.get("services", []) for k in s.get("environment_keys", []) if pat.search(k)]
+redacted = all(v == "<redacted:secret>" for s in d.get("services", []) for v in s.get("secret_keys", []))
+sys.exit(0 if not exposed and redacted else 1)
+' && ok "config registry serves with secret names redacted" || bad "config registry redaction failed"
+if [ -n "${LAKEHOUSE_ROOT_PASSWORD:-}" ] && printf '%s' "$CONFIG_JSON" | grep -F "$LAKEHOUSE_ROOT_PASSWORD" >/dev/null; then
+  bad "secret value leaked into the registry"
+else
+  ok "no secret values in the registry"
+fi
+
 echo
 echo "apps-extended: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

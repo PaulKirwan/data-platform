@@ -341,10 +341,15 @@ services:
     working_dir: /app
     volumes:
       - ../apps:/app/apps:ro
-      - ../system.arch.yaml:/config/system.arch.yaml:ro
-      - ./docker-compose.yml:/config/docker-compose.yml:ro
-      - ../docs/versions.md:/config/versions.md:ro
+      # Directory mounts (not single-file) so atomic sidecar replacements are
+      # picked up without recreating the container. compose/.env is masked:
+      # the registry must never see secret values or key names.
+      - ../:/repo:ro
+      - /dev/null:/repo/compose/.env:ro
     environment:
+      ARCH_FILE: /repo/system.arch.yaml
+      COMPOSE_FILE: /repo/compose/docker-compose.yml
+      VERSIONS_FILE: /repo/docs/versions.md
       GRAFANA_URL: http://127.0.0.1:13000
       JUPYTER_URL: http://127.0.0.1:8888
       SILO_URL: http://127.0.0.1:9001
