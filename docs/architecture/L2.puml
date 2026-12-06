@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=a06a825ffec3c4c81e29ce90788f037f643fc2990bce2a2d533575d1cd782881 sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=09c96ed9de32ca90746ca448f6f9cc1a3c5d25829a83c7f190f3b0e2f3deea2e sidecar-sha256=6cd1275ca8c649f0d8c15c769a76d4c2af0b581f72f3c42a6540381df590de1a schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -121,6 +121,7 @@ Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-PORTAL-O
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (JDBC / Spark Thrift)", "JDBC / Spark Thrift")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC, "[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)", "Iceberg REST / UC APIs")

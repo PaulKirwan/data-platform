@@ -25,12 +25,12 @@ mkdir -p ../data/staging ../data/checkpoints
 chmod 777 ../data/staging ../data/checkpoints 2>/dev/null || true
 
 # Ensure the platform catalog + schemas exist.
-curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs \
+curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs \
   -H 'Content-Type: application/json' \
   -d "{\"name\":\"platform\",\"storage_root\":\"s3://${LAKEHOUSE_BUCKET}/platform\"}" >/dev/null 2>&1 || true
-curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs/platform/schemas \
+curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/platform/schemas \
   -H 'Content-Type: application/json' -d '{"name":"bronze"}' >/dev/null 2>&1 || true
-curl -fsS -X POST http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs/platform/schemas \
+curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/platform/schemas \
   -H 'Content-Type: application/json' -d '{"name":"kappa"}' >/dev/null 2>&1 || true
 
 step "seed loader (batch parquet)"

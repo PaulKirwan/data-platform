@@ -1840,6 +1840,16 @@ system:
       sync: true
       status: planned
 
+    - id: REL-PORTAL-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
+
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS

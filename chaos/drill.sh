@@ -18,18 +18,18 @@ wait_http() { # url, seconds
 echo "== drill 1: kill the catalog (UC), metadata must survive (PostgreSQL)"
 $COMPOSE kill unitycatalog >/dev/null 2>&1
 sleep 2
-if wait_http "http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs" 3; then
+if wait_http "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs" 3; then
   bad "UC answered while killed"
 else
   ok "UC is down while killed"
 fi
 $COMPOSE start unitycatalog >/dev/null 2>&1
-if wait_http "http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs" 60; then
+if wait_http "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs" 60; then
   ok "UC recovered after restart"
 else
   bad "UC did not recover"
 fi
-if curl -fsS "http://127.0.0.1:8080/api/2.1/unity-catalog/catalogs/foundation_spike" >/dev/null 2>&1; then
+if curl -fsS "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/foundation_spike" >/dev/null 2>&1; then
   ok "catalog metadata survived the crash (PostgreSQL)"
 else
   bad "catalog metadata missing after crash"

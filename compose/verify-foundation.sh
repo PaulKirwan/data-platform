@@ -10,7 +10,7 @@ set -uo pipefail
 cd "$(dirname "$0")"
 
 COMPOSE="docker compose -p data-platform -f docker-compose.yml"
-BASE="http://127.0.0.1:8080/api/2.1/unity-catalog"
+BASE="http://127.0.0.1:18080/api/2.1/unity-catalog"
 PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }

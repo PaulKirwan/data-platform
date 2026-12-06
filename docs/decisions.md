@@ -808,3 +808,16 @@ Build `CNT-PORTAL` as a loopback-only FastAPI service:
   be tested (secrets never exposed).
 - **Follow-ups:** implement overview + config (this phase); control plane
   after RBAC.
+
+### Amended 2026-12-06 (third-pass portal review, 019)
+
+- **Secret key names are redacted too**: the configuration registry returns
+  public environment keys, a secret-key count, and `<redacted:secret>`
+  placeholders — never the names of secret-bearing variables. Policy is
+  pattern-based (`PASSWORD|SECRET|TOKEN|CREDENTIAL|ACCESS_KEY|PRIVATE_KEY`).
+- **Unity Catalog binds host port 18080**, not 8080: port 8080 is commonly
+  occupied by local AI tooling (observed: a llama UI shadowing the link on
+  the operator's browser). In-network consumers still use
+  `unitycatalog:8080`; only the host mapping and portal link change.
+- `REL-PORTAL-TELEMETRY-01` added so the portal follows the
+  "every instrumented container exports OTLP" rule.

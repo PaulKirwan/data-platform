@@ -17,6 +17,7 @@ ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
 from __future__ import annotations
 
 import os
+import re
 from html import escape
 from pathlib import Path
 
@@ -36,7 +37,9 @@ LINKS = {
     "Semantic API docs": os.environ.get("SEMANTIC_URL", "http://127.0.0.1:8001/docs"),
     "Ontology API docs": os.environ.get("ONTOLOGY_URL", "http://127.0.0.1:8004/docs"),
     "Livy job server": os.environ.get("LIVY_URL", "http://127.0.0.1:8998"),
-    "Unity Catalog REST": os.environ.get("UC_URL", "http://127.0.0.1:8080"),
+    "Unity Catalog API": os.environ.get(
+        "UC_URL", "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs"
+    ),
 }
 
 app = FastAPI(title="Platform Portal")
@@ -83,6 +86,22 @@ def parse_versions() -> list[dict]:
     return rows
 
 
+SECRET_KEY_RE = re.compile(
+    r"(PASSWORD|SECRET|TOKEN|CREDENTIAL|ACCESS_KEY|PRIVATE_KEY)", re.IGNORECASE
+)
+
+
+def redact_env_keys(keys: list[str]) -> dict:
+    """Never expose secret key *names*: values were already omitted."""
+    public = [k for k in keys if not SECRET_KEY_RE.search(k)]
+    secrets = [k for k in keys if SECRET_KEY_RE.search(k)]
+    return {
+        "environment_keys": public,
+        "secret_key_count": len(secrets),
+        "secret_keys": ["<redacted:secret>"] * len(secrets),
+    }
+
+
 def overview() -> dict:
     system = load_arch()
     containers = system.get("containers", [])
@@ -111,13 +130,13 @@ def config_registry() -> dict:
     arch_ids = compose_arch_ids()
     out = []
     for name, svc in services.items():
-        env_keys = sorted((svc.get("environment") or {}).keys())
+        env = redact_env_keys(sorted((svc.get("environment") or {}).keys()))
         out.append({
             "service": name,
             "image": svc.get("image"),
             "profiles": svc.get("profiles", ["default"]),
             "ports": [str(p) for p in svc.get("ports", [])],
-            "environment_keys": env_keys,  # values deliberately omitted
+            **env,  # keys only; secret names replaced
             "depends_on": sorted((svc.get("depends_on") or {}).keys()),
             "volumes": [str(v).split(":")[0] for v in svc.get("volumes", [])],
             "sidecar": {
@@ -156,6 +175,12 @@ def landing() -> str:
         f"<td>{escape(', '.join(c.get('tech_stack', [])))}</td></tr>"
         for c in load_arch().get("containers", [])
     )
+    desc = " ".join(o["description"].split())
+    sentences = re.split(r"(?<=[.!?])\s+", desc)
+    paragraphs = [
+        " ".join(sentences[i:i + 2]) for i in range(0, len(sentences), 2)
+    ]
+    about = "\n".join(f"<p>{escape(x)}</p>" for x in paragraphs)
     standards = ", ".join(escape(s) for s in o["standards"])
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><title>{escape(o['name'])}</title>
@@ -166,12 +191,13 @@ h1{{margin:0 0 4px;font-size:28px}} p.sub{{color:#94a3b8;margin:0 0 24px}}
 .grid{{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin:24px 0}}
 .card{{display:block;background:#1e293b;border:1px solid #334155;border-radius:10px;padding:14px 16px;color:#e2e8f0;text-decoration:none}}
 .card:hover{{border-color:#38bdf8}} .card span{{display:block;color:#94a3b8;font-size:12px;margin-top:4px}}
+.about{{max-width:80ch;margin:0 0 8px}} .about p{{line-height:1.7;color:#cbd5e1;font-size:15px;margin:0 0 10px}}
 .stats{{display:flex;gap:24px;color:#94a3b8;margin:16px 0 8px}} .stats b{{color:#f8fafc;font-size:20px;display:block}}
 table{{width:100%;border-collapse:collapse;margin-top:8px;font-size:14px}}
 td,th{{text-align:left;padding:6px 8px;border-bottom:1px solid #1e293b}} th{{color:#94a3b8;font-weight:500}}
 .tag{{font-size:12px;color:#94a3b8}} a.plain{{color:#38bdf8}}
 </style></head><body><main>
-<h1>{escape(o['name'])}</h1><p class="sub">{escape(o['description'])}</p>
+<h1>{escape(o['name'])}</h1><div class="about">{about}</div>
 <div class="stats">
 <div><b>{o['containers']}</b>containers</div><div><b>{o['components']}</b>components</div>
 <div><b>{o['relationships']}</b>relationships</div><div><b>{len(o['standards'])}</b>standards</div>

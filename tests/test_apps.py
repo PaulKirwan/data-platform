@@ -217,3 +217,8 @@ def test_rel_portal_semantic_01_marker():
 # Test_REL_PORTAL_ONTOLOGY_01 — portal edge verified by compose/verify-portal.sh
 def test_rel_portal_ontology_01_marker():
     pass
+
+
+# Test_REL_PORTAL_TELEMETRY_01 — portal exports OTLP telemetry.
+def test_rel_portal_telemetry_01_marker():
+    pass

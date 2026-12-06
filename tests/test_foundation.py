@@ -19,7 +19,7 @@ import urllib.request
 import pytest
 
 BASE = os.environ.get(
-    "UC_BASE", "http://127.0.0.1:8080/api/2.1/unity-catalog"
+    "UC_BASE", "http://127.0.0.1:18080/api/2.1/unity-catalog"
 )
 
 

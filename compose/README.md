@@ -16,7 +16,7 @@ bash verify-foundation.sh              # up + full spine verification
 ```
 
 Services and ports (loopback only): lakehouse :9000/:9001, UC :8080,
-PostgreSQL :5432, Kafka :9092.
+PostgreSQL :5432, Kafka :9092, UC :18080.
 
 Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 `ucdb/`, `kafka/`) per DEC-DP-009. It is git-ignored.

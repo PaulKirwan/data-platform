@@ -95,3 +95,5 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-PORTAL-SERVING-01
 # @arch-rel: REL-PORTAL-SEMANTIC-01
 # @arch-rel: REL-PORTAL-ONTOLOGY-01
+
+# @arch-rel: REL-PORTAL-TELEMETRY-01

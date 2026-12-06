@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=a6f37ec9341200162c4369b2566262be21228423f945f22c39ce3152b45d6a8e sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=b17e4fe4ec55c6a549a365d44b489f0cddc4e5d5bbc3724d5fc63354721a78b9 sidecar-sha256=6cd1275ca8c649f0d8c15c769a76d4c2af0b581f72f3c42a6540381df590de1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -31,10 +31,12 @@ Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Sema
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)", "HTTPS / chaos API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))", "HTTPS (navigation)")

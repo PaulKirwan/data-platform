@@ -25,3 +25,20 @@
   `compose/docker-compose.yml` and `docs/versions.md` from read-only mounts.
 - Environment values are never returned; only keys. A regression assert in
   the verification greps for known secret values.
+
+## Review follow-ups (architect 019 + operator feedback)
+
+- **Secret key names redacted**: `/api/config` now returns public env keys,
+  `secret_key_count`, and `<redacted:secret>` placeholders; the policy regex
+  covers PASSWORD/SECRET/TOKEN/CREDENTIAL/ACCESS_KEY/PRIVATE_KEY. Verified
+  that no secret key name (e.g. `MINIO_ROOT_PASSWORD`) appears in responses.
+- **`REL-PORTAL-TELEMETRY-01`** added so the portal follows the
+  "every instrumented container exports OTLP" rule.
+- **Host port collision fixed**: Unity Catalog now publishes on
+  `127.0.0.1:18080` (8080 is commonly shadowed by local AI tooling — a llama
+  UI in practice). The portal links to the UC API path on 18080; host-side
+  scripts, tests and deploy docs updated. In-network traffic is unchanged
+  (`unitycatalog:8080`).
+- **Landing-page typography**: the description renders as spaced paragraphs
+  (max-width 80ch, line-height 1.7) instead of one wall of text.
+- Chaos drill re-run after the port change: 6/6.

@@ -94,7 +94,7 @@ services:
       - ./uc/extensions:/opt/ucext:ro
       - ./uc/entrypoint.sh:/opt/uc-entrypoint.sh:ro
     ports:
-      - "127.0.0.1:8080:8080"
+      - "127.0.0.1:18080:8080"
 
   kafka:
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA"
@@ -288,7 +288,7 @@ services:
       SEMANTIC_URL: http://127.0.0.1:8001/docs
       ONTOLOGY_URL: http://127.0.0.1:8004/docs
       LIVY_URL: http://127.0.0.1:8998
-      UC_URL: http://127.0.0.1:8080
+      UC_URL: http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs
     ports:
       - "127.0.0.1:8005:8005"
 
