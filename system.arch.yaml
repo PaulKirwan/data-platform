@@ -621,20 +621,27 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
       name: "Notebook Analytics"
-      description: "Interactive analytics workspace driving Spark through Spark Connect."
+      description: "Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP."
       type: "ui"
       tech_stack: ["JupyterLab", "Spark Connect Client"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/notebooks.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
           name: "Jupyter Workspace"
-          description: "JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted; notebooks persist on a bind-mounted host directory (data/notebooks/)."
+          description: "JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted. Curated examples are served read-only from /work/examples; user notebooks persist on the bind-mounted data/notebooks/ tree."
           type: "service"
           tech_stack: ["JupyterLab"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
+        - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-EXAMPLES
+          name: "Example Notebooks"
+          description: "Curated executable notebooks: 01_lakehouse_tour (Spark Connect + Iceberg SQL across bronze/lambda/kappa/kappa_flink and the exports) and 02_platform_apis (serving, semantic, ontology and portal APIs). Mounted read-only and executed by the verification harness."
+          type: "module"
+          tech_stack: ["Jupyter", "Spark Connect", "HTTP APIs"]
+          status: active
+          plan_refs: ["docs/spikes/notebooks.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
       name: "Telemetry Collection"
@@ -1551,6 +1558,17 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: planned
+
+    - id: REL-NOTEBOOKS-EXAMPLES-01
+      source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
+      target: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-EXAMPLES
+      label: "Serve curated example notebooks"
+      description: "JupyterLab serves the read-only example tree; the notebooks are generated from the platform's catalog and API contracts."
+      protocol: "read-only bind mount"
+      sync: true
+      data_classification: "public: example queries and API responses"
+      status: active
+      plan_refs: ["docs/spikes/notebooks.md"]
 
     - id: REL-NOTEBOOKS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS

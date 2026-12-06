@@ -106,11 +106,19 @@ docker build -q -t data-platform/jupyter:latest "$ROOT/apps/notebooks" >/dev/nul
 $COMPOSE up -d >/dev/null 2>&1
 $COMPOSE up -d jupyter >/dev/null 2>&1
 for _ in $(seq 1 90); do docker exec data-platform-spark-connect-1 bash -c 'echo > /dev/tcp/127.0.0.1/15002' 2>/dev/null && break; sleep 2; done
+# The API notebook executes metrics through the semantic API -> Kyuubi.
+for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1 && break; sleep 2; done
+for _ in $(seq 1 60); do docker exec data-platform-kyuubi-1 bash -c 'echo > /dev/tcp/127.0.0.1/10009' 2>/dev/null && break; sleep 2; done
 sleep 5
-docker exec data-platform-jupyter-1 jupyter nbconvert --to notebook --execute \
-  /work/notebooks/demo.ipynb --output /tmp/demo-executed.ipynb >/dev/null 2>&1
-docker exec data-platform-jupyter-1 sh -c 'grep -q "NOTEBOOK-OK" /tmp/demo-executed.ipynb' \
-  && ok "notebook executed against Spark Connect" || bad "notebook execution failed"
+NB_FAIL=0
+for nb in demo:NOTEBOOK-OK 01_lakehouse_tour:NOTEBOOK-01-OK 02_platform_apis:NOTEBOOK-02-OK; do
+  NAME="${nb%%:*}"; MARKER="${nb##*:}"
+  docker exec data-platform-jupyter-1 jupyter nbconvert --to notebook --execute \
+    "/work/examples/$NAME.ipynb" --output "/tmp/$NAME-executed.ipynb" >/dev/null 2>&1 || NB_FAIL=1
+  docker exec data-platform-jupyter-1 sh -c "grep -q '$MARKER' '/tmp/$NAME-executed.ipynb'" 2>/dev/null || NB_FAIL=1
+done
+[ "$NB_FAIL" -eq 0 ] && ok "3 example notebooks executed (Spark Connect + platform APIs)" \
+  || bad "notebook execution failed"
 
 
 step "grafana dashboards (Infinity datasource over serving API)"

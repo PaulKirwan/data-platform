@@ -61,6 +61,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
 # @arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
 # @arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
+# @arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-EXAMPLES
 # @arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
 # @arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
 # @arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
@@ -91,6 +92,7 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-DEV-PORTAL-01
 # @arch-rel: REL-PORTAL-PORTAL-01
 # @arch-rel: REL-PORTAL-GRAFANA-01
+# @arch-rel: REL-NOTEBOOKS-EXAMPLES-01
 # @arch-rel: REL-PORTAL-NOTEBOOKS-01
 # @arch-rel: REL-PORTAL-LAKEHOUSE-01
 # @arch-rel: REL-PORTAL-SERVING-01
