@@ -272,19 +272,22 @@ system:
           description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
           type: "service"
           tech_stack: ["Apache Livy"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
           name: "Spark Connect Server"
           description: "Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs."
           type: "service"
           tech_stack: ["Spark Connect (gRPC)"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
           name: "Spark Thrift Server"
           description: "JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog."
           type: "service"
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
@@ -352,7 +355,8 @@ system:
           description: "Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
           name: "Kappa Pipeline"
           description: "Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs)."
@@ -365,31 +369,36 @@ system:
           description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
           name: "Telemetry Replay Engine"
           description: "Reads observability tables for a chosen time window and re-emits telemetry to isolated replay topics, stamping every record with replay_id/is_replay so downstream consumers can exclude or attribute replays deterministically."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
           name: "Telemetry Rollups"
           description: "Scheduled pre-aggregation of telemetry into rollup tables so Grafana dashboards read small aggregates instead of scanning raw Iceberg at refresh cadence."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
           name: "Reconciliation Job"
           description: "Compares lambda and kappa outputs table by table (row counts, checksums, freshness, latency) and writes the comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010)."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
           name: "Iceberg Maintenance"
           description: "Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies."
           type: "job"
           tech_stack: ["Apache Spark"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SERVING
       name: "Query Serving App"
@@ -453,7 +462,8 @@ system:
           description: "SQLite-backed store serving ontology entities and relations for agent resolution queries."
           type: "module"
           tech_stack: ["Python", "SQLite"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
           name: "Ontology Builder"
           description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator."
@@ -468,20 +478,23 @@ system:
       type: "service"
       tech_stack: ["Python", "Kafka Client"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
           name: "Event Consumer Services"
           description: "Message-triggered microservices reacting to trip events and processed results; also consume the alert topics and hand notifications to the sink."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY
           name: "Notification Sink"
           description: "Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path."
           type: "service"
           tech_stack: ["Python"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
       name: "Notebook Analytics"
@@ -489,14 +502,16 @@ system:
       type: "ui"
       tech_stack: ["JupyterLab", "Spark Connect Client"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
           name: "Jupyter Workspace"
           description: "JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted; notebooks persist on a bind-mounted host directory (data/notebooks/)."
           type: "service"
           tech_stack: ["JupyterLab"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
       name: "Telemetry Collection"
@@ -521,20 +536,23 @@ system:
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
           description: "Dashboards over the Curated Data API (Infinity/JSON API plugin) for realtime interaction views and reconciliation metrics; alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
           description: "Receives Grafana alert webhooks and publishes them onto the Kafka alert topics."
           type: "service"
           tech_stack: ["Python"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
@@ -550,13 +568,15 @@ system:
           description: "Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here; the egress policy in DEC-DP-012 restricts what may reach remote providers."
           type: "library"
           tech_stack: ["Model Gateway OpenAPI contract"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
           name: "Data Interrogation Tools"
           description: "Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream."
           type: "module"
           tech_stack: ["Spark Connect Client"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
           name: "Monitoring Agents"
           description: "Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics."
@@ -724,7 +744,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: quarantine"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -734,7 +755,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: quarantine"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-INGEST-UC-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -743,7 +765,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: quarantine"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -773,7 +796,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -782,7 +806,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -791,7 +816,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
@@ -852,7 +878,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -861,7 +888,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -870,7 +898,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-05
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -879,7 +908,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -889,7 +919,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-05
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
@@ -899,7 +930,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-07
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
@@ -908,7 +940,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-06
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
@@ -917,7 +950,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-09
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
@@ -927,7 +961,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-07
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
@@ -937,7 +972,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-08
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -947,7 +983,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-06
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
@@ -957,7 +994,8 @@ system:
       protocol: "S3 API"
       sync: false
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- Spark runtime reaches the data plane ---
     - id: REL-SPARK-UC-01
@@ -997,7 +1035,8 @@ system:
       label: "Submit submitted jobs to the cluster"
       protocol: "Spark internal RPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-SPARK-SPARK-02
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
@@ -1005,7 +1044,8 @@ system:
       label: "Execute decoupled sessions on the cluster"
       protocol: "Spark internal RPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-SPARK-SPARK-03
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
@@ -1013,7 +1053,8 @@ system:
       label: "Execute JDBC queries on the cluster"
       protocol: "Spark internal RPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- orchestration ---
     - id: REL-ORCH-SPARK-01
@@ -1040,7 +1081,8 @@ system:
       label: "Submit batch Spark jobs"
       protocol: "Livy REST / HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-ENG-NOTEBOOKS-01
       source: PER-ENG
@@ -1048,7 +1090,8 @@ system:
       label: "Author and run notebooks"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-ANALYST-GRAFANA-01
       source: PER-ANALYST
@@ -1056,7 +1099,8 @@ system:
       label: "Monitor dashboards"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-ENG-CHAOS-01
       source: PER-ENG
@@ -1088,7 +1132,8 @@ system:
       label: "Develop pipelines interactively"
       protocol: "Spark Connect / gRPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-ANALYST-SPARK-01
       source: PER-ANALYST
@@ -1096,7 +1141,8 @@ system:
       label: "Run ad-hoc SQL and analysis"
       protocol: "Spark Connect / gRPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-NOTEBOOKS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
@@ -1104,7 +1150,8 @@ system:
       label: "Execute Spark sessions from notebooks"
       protocol: "Spark Connect / gRPC"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-ANALYST-SERVING-01
       source: PER-ANALYST
@@ -1112,7 +1159,8 @@ system:
       label: "Consume curated data products"
       protocol: "HTTPS / JSON"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-SERVING-UC-01
       source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
@@ -1143,7 +1191,8 @@ system:
       sync: true
       data_classification: "internal: derived data"
       resilience: "Retry with exponential backoff; query-level timeouts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-BI-SEMANTIC-01
       source: EXT-BI
@@ -1153,7 +1202,8 @@ system:
       sync: true
       data_classification: "public: semantic definitions"
       resilience: "Retry with exponential backoff; cached model fallback"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-AGENT-SEMANTIC-01
       source: EXT-AGENT
@@ -1360,7 +1410,8 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-GRAFANA-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
@@ -1379,7 +1430,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01
@@ -1409,7 +1461,8 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       data_classification: "internal: ontology metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-AGENTS-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
@@ -1467,7 +1520,8 @@ system:
       sync: true
       data_classification: "internal: prompts and telemetry"
       resilience: "Lease-aware busy handling and per-model fallback; contract-version check at startup"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- ontology harvesting ---
     - id: REL-ONTOLOGY-UC-01
@@ -1554,7 +1608,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-EVENTAPPS-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
@@ -1564,7 +1619,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     - id: REL-EVENTAPPS-EVENTAPPS-01
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
@@ -1573,7 +1629,8 @@ system:
       protocol: "In-process / webhook"
       sync: true
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- chaos drills ---
     - id: REL-CHAOS-KAFKA-01
@@ -1627,4 +1684,5 @@ system:
       label: "Build and deploy event-driven services"
       protocol: "CI/CD"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]

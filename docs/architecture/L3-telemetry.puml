@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=54f42f7fb2f3503958f8774eedc371f0aee2df8387776a7c9706a689ab3a7a3c sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=248da9436c14a70f8fad58858727761b70fc7ab6d9008626a390654bf9f78b6c sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -20,13 +20,13 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELE
 }
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications (planned)", "service; Python, Kafka Client", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards (planned)", "ui; Grafana", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications", "service; Python, Kafka Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards", "ui; Grafana", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway", "gateway; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
-Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics (planned)", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines", "service; Apache Spark, Python", $tags="d4_container")

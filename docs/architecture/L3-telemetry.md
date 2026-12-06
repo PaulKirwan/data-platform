@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=5f996faca61ba82d2e1a60bb760eeadb412d1dc5d033cb68aad35130bcdb1667 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=a7dfc38307c7f076cc337710d81f8d89af334293ebde60991367e782c07030c1 sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TELEMETRY`
@@ -35,13 +35,13 @@ flowchart TD
   end
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications (planned)</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards (planned)</b><br/><i>[Container: ui; Grafana]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
@@ -75,13 +75,13 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | active | — |
 | `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-INGEST]` | Ingestion Gateway | Container | gateway; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=a3ebde48df286eddbab36cb0abb6669e1da1f86a9e32b6248b368e2c589c5607 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=444169bd5211760156b06d7028acc77ca039e5a19a547fd48d8280426f1d866f sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`
@@ -33,12 +33,12 @@ flowchart TD
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]</code><br/><b>Kappa Pipeline</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]</code><br/><b>Iceberg Maintenance (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]</code><br/><b>Reconciliation Job (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY]</code><br/><b>Telemetry Replay Engine (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP]</code><br/><b>Telemetry Rollups (planned)</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM]</code><br/><b>Lambda Speed Layer (planned)</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY]</code><br/><b>Telemetry Pipeline (planned)</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]</code><br/><b>Iceberg Maintenance</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]</code><br/><b>Reconciliation Job</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY]</code><br/><b>Telemetry Replay Engine</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP]</code><br/><b>Telemetry Rollups</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM]</code><br/><b>Lambda Speed Layer</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY]</code><br/><b>Telemetry Pipeline</b><br/><i>[Component: job; Apache Spark Structured Streaming]</i>"]:::component
   end
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
@@ -78,12 +78,12 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]` | Lambda Batch Layer | Component | job; Apache Spark | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA]` | Kappa Pipeline | Component | job; Apache Spark Structured Streaming | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]` | Iceberg Maintenance | Component | job; Apache Spark | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]` | Reconciliation Job | Component | job; Apache Spark | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY]` | Telemetry Replay Engine | Component | job; Apache Spark | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP]` | Telemetry Rollups | Component | job; Apache Spark | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM]` | Lambda Speed Layer | Component | job; Apache Spark Structured Streaming | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY]` | Telemetry Pipeline | Component | job; Apache Spark Structured Streaming | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT]` | Iceberg Maintenance | Component | job; Apache Spark | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE]` | Reconciliation Job | Component | job; Apache Spark | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY]` | Telemetry Replay Engine | Component | job; Apache Spark | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP]` | Telemetry Rollups | Component | job; Apache Spark | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM]` | Lambda Speed Layer | Component | job; Apache Spark Structured Streaming | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY]` | Telemetry Pipeline | Component | job; Apache Spark Structured Streaming | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
@@ -116,17 +116,17 @@ flowchart TD
 | `[REL-PIPELINES-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Kappa) | Kafka wire protocol | async | active |
 | `[REL-PIPELINES-LAKEHOUSE-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write streaming-served table files | S3 API | async | active |
 | `[REL-PIPELINES-UC-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA] Kappa Pipeline | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming-only table updates | Iceberg REST / HTTPS | sync | active |
-| `[REL-PIPELINES-LAKEHOUSE-06]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Compact, expire and clean up table files | S3 API | async | planned |
-| `[REL-PIPELINES-UC-07]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit maintenance metadata | Iceberg REST / HTTPS | sync | planned |
-| `[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Read lambda and kappa outputs for comparison; Publish comparison metrics table | Iceberg REST / HTTPS | sync | planned |
-| `[REL-PIPELINES-KAFKA-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Re-emit telemetry to isolated replay topics | Kafka wire protocol | async | planned |
-| `[REL-PIPELINES-LAKEHOUSE-05]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read observability tables for replay windows | S3 API | async | planned |
-| `[REL-PIPELINES-UC-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve observability tables via catalog | Iceberg REST / HTTPS | sync | planned |
-| `[REL-PIPELINES-LAKEHOUSE-07]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP] Telemetry Rollups | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write rollup table files | S3 API | async | planned |
-| `[REL-PIPELINES-UC-05]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP] Telemetry Rollups | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit telemetry rollup tables | Iceberg REST / HTTPS | sync | planned |
-| `[REL-PIPELINES-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams | Kafka wire protocol | async | planned |
-| `[REL-PIPELINES-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Silver speed-view files | S3 API | async | planned |
-| `[REL-PIPELINES-UC-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming micro-batches | Iceberg REST / HTTPS | sync | planned |
-| `[REL-PIPELINES-KAFKA-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume telemetry streams | Kafka wire protocol | async | planned |
-| `[REL-PIPELINES-LAKEHOUSE-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write logs, metrics and traces files | S3 API | async | planned |
-| `[REL-PIPELINES-UC-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit observability tables | Iceberg REST / HTTPS | sync | planned |
+| `[REL-PIPELINES-LAKEHOUSE-06]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Compact, expire and clean up table files | S3 API | async | active |
+| `[REL-PIPELINES-UC-07]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Iceberg Maintenance | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit maintenance metadata | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Reconciliation Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Read lambda and kappa outputs for comparison; Publish comparison metrics table | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-KAFKA-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Re-emit telemetry to isolated replay topics | Kafka wire protocol | async | active |
+| `[REL-PIPELINES-LAKEHOUSE-05]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read observability tables for replay windows | S3 API | async | active |
+| `[REL-PIPELINES-UC-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Telemetry Replay Engine | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve observability tables via catalog | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-LAKEHOUSE-07]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP] Telemetry Rollups | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write rollup table files | S3 API | async | active |
+| `[REL-PIPELINES-UC-05]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP] Telemetry Rollups | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit telemetry rollup tables | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams | Kafka wire protocol | async | active |
+| `[REL-PIPELINES-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Silver speed-view files | S3 API | async | active |
+| `[REL-PIPELINES-UC-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Lambda Speed Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming micro-batches | Iceberg REST / HTTPS | sync | active |
+| `[REL-PIPELINES-KAFKA-03]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume telemetry streams | Kafka wire protocol | async | active |
+| `[REL-PIPELINES-LAKEHOUSE-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write logs, metrics and traces files | S3 API | async | active |
+| `[REL-PIPELINES-UC-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Telemetry Pipeline | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit observability tables | Iceberg REST / HTTPS | sync | active |

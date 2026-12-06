@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=50d361d3ae7b353a7cc791b6008e6595ad2e1a013454fe39d319c7f117bca1da sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=9c171781fb325fd47d0b576345106fe121ac0bc1b69c8cc3350f63908e00d92d sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -31,10 +31,10 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_SPARK["[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute"]
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server (planned)</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]</code><br/><b>Livy Server (planned)</b><br/><i>[Component: service; Apache Livy]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]</code><br/><b>Livy Server</b><br/><i>[Component: service; Apache Livy]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME]</code><br/><b>Spark Runtime</b><br/><i>[Component: module; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]</code><br/><b>Spark Thrift Server (planned)</b><br/><i>[Component: service; Apache Spark Thrift Server, Hive JDBC]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]</code><br/><b>Spark Thrift Server</b><br/><i>[Component: service; Apache Spark Thrift Server, Hive JDBC]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -43,7 +43,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
@@ -81,15 +81,15 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]` | Spark Connect Server | Component | service; Spark Connect (gRPC) | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]` | Livy Server | Component | service; Apache Livy | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]` | Spark Connect Server | Component | service; Spark Connect (gRPC) | active | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]` | Livy Server | Component | service; Apache Livy | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME]` | Spark Runtime | Component | module; Apache Spark | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]` | Spark Thrift Server | Component | service; Apache Spark Thrift Server, Hive JDBC | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]` | Spark Thrift Server | Component | service; Apache Spark Thrift Server, Hive JDBC | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
 
@@ -118,23 +118,23 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-BI-SPARK-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Query governed tables over JDBC | JDBC / Spark Thrift | sync | planned |
-| `[REL-ANALYST-SPARK-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Run ad-hoc SQL and analysis | Spark Connect / gRPC | sync | planned |
-| `[REL-ENG-SPARK-02]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Develop pipelines interactively | Spark Connect / gRPC | sync | planned |
-| `[REL-ENG-SPARK-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | Submit batch Spark jobs | Livy REST / HTTPS | sync | planned |
+| `[REL-BI-SPARK-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Query governed tables over JDBC | JDBC / Spark Thrift | sync | active |
+| `[REL-ANALYST-SPARK-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Run ad-hoc SQL and analysis | Spark Connect / gRPC | sync | active |
+| `[REL-ENG-SPARK-02]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Develop pipelines interactively | Spark Connect / gRPC | sync | active |
+| `[REL-ENG-SPARK-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | Submit batch Spark jobs | Livy REST / HTTPS | sync | active |
 | `[REL-AGENTS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Interrogate tables via Spark SQL | Spark Connect / gRPC | sync | planned |
 | `[REL-CHAOS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Crash and restart for recovery drills | Docker Compose API | sync | planned |
-| `[REL-NOTEBOOKS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Execute Spark sessions from notebooks | Spark Connect / gRPC | sync | planned |
+| `[REL-NOTEBOOKS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Execute Spark sessions from notebooks | Spark Connect / gRPC | sync | active |
 | `[REL-ORCH-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | Submit scheduled jobs | Livy REST / HTTPS | sync | planned |
 | `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Execute metric expressions via Spark SQL | JDBC / Spark Thrift | sync | planned |
 | `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
-| `[REL-SPARK-SPARK-02]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute decoupled sessions on the cluster | Spark internal RPC | sync | planned |
-| `[REL-SPARK-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Submit submitted jobs to the cluster | Spark internal RPC | sync | planned |
+| `[REL-SPARK-SPARK-02]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute decoupled sessions on the cluster | Spark internal RPC | sync | active |
+| `[REL-SPARK-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Submit submitted jobs to the cluster | Spark internal RPC | sync | active |
 | `[REL-SPARK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Read and write streams | Kafka wire protocol | async | active |
 | `[REL-SPARK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read and write table data files | S3 API | async | active |
 | `[REL-SPARK-UC-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve and commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
-| `[REL-SPARK-SPARK-03]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute JDBC queries on the cluster | Spark internal RPC | sync | planned |
+| `[REL-SPARK-SPARK-03]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute JDBC queries on the cluster | Spark internal RPC | sync | active |
 
 ## Boundary crossings
 

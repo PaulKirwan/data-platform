@@ -1,27 +1,5 @@
 # D4 Work Breakdown
 
-## [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Implement Event-Driven Applications
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-EVENTAPPS`
-**Description:** Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-GRAFANA] Implement Grafana Dashboards
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-GRAFANA`
-**Description:** Visualization and alerting surface for live system interaction and replayed telemetry views, fed by the platform's own query serving app via the Infinity datasource plugin. Also hosts a lambda-vs-kappa comparison dashboard fed by the reconciliation metrics, and a disk-capacity alert.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA` to the implementation.
-- [ ] Add a test referencing the ID.
-
 ## [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
 **Type:** Epic
 **Status:** planned
@@ -33,17 +11,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP` to the implementation.
 - [ ] Add a test referencing the ID.
 
-## [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Implement Notebook Analytics
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-NOTEBOOKS`
-**Description:** Interactive analytics workspace driving Spark through Spark Connect.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS` to the implementation.
-- [ ] Add a test referencing the ID.
-
 ## [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
 **Type:** Epic
 **Status:** planned
@@ -53,72 +20,6 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Implement Data Interrogation Tools
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS`
-**Description:** Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Implement Model Gateway Client
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT`
-**Description:** Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here; the egress policy in DEC-DP-012 restricts what may reach remote providers.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER] Implement Event Consumer Services
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER`
-**Description:** Message-triggered microservices reacting to trip events and processed results; also consume the alert topics and hand notifications to the sink.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY] Implement Notification Sink
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY`
-**Description:** Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE] Implement Alert Webhook Bridge
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE`
-**Description:** Receives Grafana alert webhooks and publishes them onto the Kafka alert topics.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS] Implement Grafana Server
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS`
-**Description:** Dashboards over the Curated Data API (Infinity/JSON API plugin) for realtime interaction views and reconciliation metrics; alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
@@ -154,28 +55,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY` to the implementation.
 - [ ] Add a test referencing the ID.
 
-## [SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER] Implement Jupyter Workspace
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER`
-**Description:** JupyterLab server with Spark Connect sessions and Iceberg catalogs mounted; notebooks persist on a bind-mounted host directory (data/notebooks/).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH] Implement Ontology Graph Store
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH`
-**Description:** SQLite-backed store serving ontology entities and relations for agent resolution queries.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH` to the implementation.
-- [ ] Add a test referencing the ID.
-
 ## [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
 **Type:** Story
 **Status:** planned
@@ -185,105 +64,6 @@
 **Acceptance criteria:**
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT] Implement Iceberg Maintenance
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT`
-**Description:** Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE] Implement Reconciliation Job
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE`
-**Description:** Compares lambda and kappa outputs table by table (row counts, checksums, freshness, latency) and writes the comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY] Implement Telemetry Replay Engine
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY`
-**Description:** Reads observability tables for a chosen time window and re-emits telemetry to isolated replay topics, stamping every record with replay_id/is_replay so downstream consumers can exclude or attribute replays deterministically.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP] Implement Telemetry Rollups
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP`
-**Description:** Scheduled pre-aggregation of telemetry into rollup tables so Grafana dashboards read small aggregates instead of scanning raw Iceberg at refresh cadence.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM] Implement Lambda Speed Layer
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM`
-**Description:** Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY] Implement Telemetry Pipeline
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY`
-**Description:** Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Implement Spark Connect Server
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT`
-**Description:** Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Implement Livy Server
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY`
-**Description:** Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY` to the implementation.
-- [ ] Add a test referencing the ID.
-
-## [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Implement Spark Thrift Server
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH`
-**Description:** JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH` to the implementation.
 - [ ] Add a test referencing the ID.
 
 ## [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
@@ -333,30 +113,6 @@
 - [ ] Add `@arch-rel: REL-AGENTS-KAFKA-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_KAFKA_02_Behaviour`.
 
-## [REL-AGENTS-MODELGW-01] Implement Generate completions via OpenAI-compatible gateway
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-AGENTS-MODELGW-01`
-**Description:** Generate completions via OpenAI-compatible gateway from SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT to EXT-MODELGW; via HTTPS / OpenAI-compatible JSON; synchronous; classification: internal: prompts and telemetry; resilience: Lease-aware busy handling and per-model fallback; contract-version check at startup
-**Required annotation:** `@arch-rel: REL-AGENTS-MODELGW-01`
-**Required test name:** `Test_REL_AGENTS_MODELGW_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-AGENTS-MODELGW-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_AGENTS_MODELGW_01_Behaviour`.
-
-## [REL-AGENTS-ONTOLOGY-01] Implement Resolve entities and ownership
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-AGENTS-ONTOLOGY-01`
-**Description:** Resolve entities and ownership from SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS to SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH; via HTTPS / JSON; synchronous; classification: internal: ontology metadata
-**Required annotation:** `@arch-rel: REL-AGENTS-ONTOLOGY-01`
-**Required test name:** `Test_REL_AGENTS_ONTOLOGY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-AGENTS-ONTOLOGY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_AGENTS_ONTOLOGY_01_Behaviour`.
-
 ## [REL-AGENTS-SPARK-01] Implement Interrogate tables via Spark SQL
 **Type:** Integration Task
 **Status:** planned
@@ -392,66 +148,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-AGENTS-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_UC_01_Behaviour`.
-
-## [REL-ANALYST-GRAFANA-01] Implement Monitor dashboards
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ANALYST-GRAFANA-01`
-**Description:** Monitor dashboards from PER-ANALYST to SYS-DATA-PLATFORM.CNT-GRAFANA; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ANALYST-GRAFANA-01`
-**Required test name:** `Test_REL_ANALYST_GRAFANA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ANALYST-GRAFANA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ANALYST_GRAFANA_01_Behaviour`.
-
-## [REL-ANALYST-SERVING-01] Implement Consume curated data products
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ANALYST-SERVING-01`
-**Description:** Consume curated data products from PER-ANALYST to SYS-DATA-PLATFORM.CNT-SERVING; via HTTPS / JSON; synchronous
-**Required annotation:** `@arch-rel: REL-ANALYST-SERVING-01`
-**Required test name:** `Test_REL_ANALYST_SERVING_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ANALYST-SERVING-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ANALYST_SERVING_01_Behaviour`.
-
-## [REL-ANALYST-SPARK-01] Implement Run ad-hoc SQL and analysis
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ANALYST-SPARK-01`
-**Description:** Run ad-hoc SQL and analysis from PER-ANALYST to SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT; via Spark Connect / gRPC; synchronous
-**Required annotation:** `@arch-rel: REL-ANALYST-SPARK-01`
-**Required test name:** `Test_REL_ANALYST_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ANALYST-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ANALYST_SPARK_01_Behaviour`.
-
-## [REL-BI-SEMANTIC-01] Implement Fetch Ossie semantic models
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-BI-SEMANTIC-01`
-**Description:** Fetch Ossie semantic models from EXT-BI to SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE; via HTTPS / JSON; synchronous; classification: public: semantic definitions; resilience: Retry with exponential backoff; cached model fallback
-**Required annotation:** `@arch-rel: REL-BI-SEMANTIC-01`
-**Required test name:** `Test_REL_BI_SEMANTIC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-BI-SEMANTIC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_BI_SEMANTIC_01_Behaviour`.
-
-## [REL-BI-SPARK-01] Implement Query governed tables over JDBC
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-BI-SPARK-01`
-**Description:** BI tools speak SQL; the Iceberg REST catalog API is table lifecycle, not a query API.
-**Required annotation:** `@arch-rel: REL-BI-SPARK-01`
-**Required test name:** `Test_REL_BI_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-BI-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_BI_SPARK_01_Behaviour`.
 
 ## [REL-CHAOS-LAKEHOUSE-01] Implement Crash, lose disks and restore for recovery drills
 **Type:** Integration Task
@@ -501,18 +197,6 @@
 - [ ] Add `@arch-rel: REL-CHAOS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
 
-## [REL-DEV-EVENTAPPS-01] Implement Build and deploy event-driven services
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-DEV-EVENTAPPS-01`
-**Description:** Build and deploy event-driven services from PER-DEV to SYS-DATA-PLATFORM.CNT-EVENTAPPS; via CI/CD; synchronous
-**Required annotation:** `@arch-rel: REL-DEV-EVENTAPPS-01`
-**Required test name:** `Test_REL_DEV_EVENTAPPS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-DEV-EVENTAPPS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_DEV_EVENTAPPS_01_Behaviour`.
-
 ## [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
 **Type:** Integration Task
 **Status:** planned
@@ -537,18 +221,6 @@
 - [ ] Add `@arch-rel: REL-ENG-CHAOS-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ENG_CHAOS_01_Behaviour`.
 
-## [REL-ENG-NOTEBOOKS-01] Implement Author and run notebooks
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ENG-NOTEBOOKS-01`
-**Description:** Author and run notebooks from PER-ENG to SYS-DATA-PLATFORM.CNT-NOTEBOOKS; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ENG-NOTEBOOKS-01`
-**Required test name:** `Test_REL_ENG_NOTEBOOKS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ENG-NOTEBOOKS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ENG_NOTEBOOKS_01_Behaviour`.
-
 ## [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations
 **Type:** Integration Task
 **Status:** planned
@@ -560,66 +232,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-ENG-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ENG_ONTOLOGY_01_Behaviour`.
-
-## [REL-ENG-SPARK-01] Implement Submit batch Spark jobs
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ENG-SPARK-01`
-**Description:** Submit batch Spark jobs from PER-ENG to SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY; via Livy REST / HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ENG-SPARK-01`
-**Required test name:** `Test_REL_ENG_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ENG-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ENG_SPARK_01_Behaviour`.
-
-## [REL-ENG-SPARK-02] Implement Develop pipelines interactively
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ENG-SPARK-02`
-**Description:** Develop pipelines interactively from PER-ENG to SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT; via Spark Connect / gRPC; synchronous
-**Required annotation:** `@arch-rel: REL-ENG-SPARK-02`
-**Required test name:** `Test_REL_ENG_SPARK_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ENG-SPARK-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ENG_SPARK_02_Behaviour`.
-
-## [REL-EVENTAPPS-EVENTAPPS-01] Implement Route alerts to notification sink
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-EVENTAPPS-EVENTAPPS-01`
-**Description:** Route alerts to notification sink from SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER to SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY; via In-process / webhook; synchronous; classification: internal: alerts
-**Required annotation:** `@arch-rel: REL-EVENTAPPS-EVENTAPPS-01`
-**Required test name:** `Test_REL_EVENTAPPS_EVENTAPPS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-EVENTAPPS-EVENTAPPS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_EVENTAPPS_01_Behaviour`.
-
-## [REL-EVENTAPPS-KAFKA-01] Implement Consume trip events and publish processed results
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-EVENTAPPS-KAFKA-01`
-**Description:** Consume trip events and publish processed results from SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER to SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER; via Kafka wire protocol; asynchronous; classification: public: open data replayed
-**Required annotation:** `@arch-rel: REL-EVENTAPPS-KAFKA-01`
-**Required test name:** `Test_REL_EVENTAPPS_KAFKA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-EVENTAPPS-KAFKA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_KAFKA_01_Behaviour`.
-
-## [REL-EVENTAPPS-KAFKA-02] Implement Consume alert topics and route notifications
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-EVENTAPPS-KAFKA-02`
-**Description:** Closes the monitoring feedback loop: alerts and agent findings reach a sink.
-**Required annotation:** `@arch-rel: REL-EVENTAPPS-KAFKA-02`
-**Required test name:** `Test_REL_EVENTAPPS_KAFKA_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-EVENTAPPS-KAFKA-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_EVENTAPPS_KAFKA_02_Behaviour`.
 
 ## [REL-EVENTAPPS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
@@ -644,30 +256,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-GRAFANA-GRAFANA-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
-
-## [REL-GRAFANA-KAFKA-01] Implement Publish alert events
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-GRAFANA-KAFKA-01`
-**Description:** Grafana alerting fires webhooks; the bridge publishes them onto the alert topics.
-**Required annotation:** `@arch-rel: REL-GRAFANA-KAFKA-01`
-**Required test name:** `Test_REL_GRAFANA_KAFKA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-GRAFANA-KAFKA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_GRAFANA_KAFKA_01_Behaviour`.
-
-## [REL-GRAFANA-SERVING-01] Implement Query live and replayed telemetry
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-GRAFANA-SERVING-01`
-**Description:** Via the Infinity/JSON API datasource plugin; reads rollup tables for refresh-cadence queries.
-**Required annotation:** `@arch-rel: REL-GRAFANA-SERVING-01`
-**Required test name:** `Test_REL_GRAFANA_SERVING_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-GRAFANA-SERVING-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_GRAFANA_SERVING_01_Behaviour`.
 
 ## [REL-GRAFANA-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
@@ -705,18 +293,6 @@
 - [ ] Add `@arch-rel: REL-INGEST-KAFKA-02` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_KAFKA_02_Behaviour`.
 
-## [REL-INGEST-KAFKA-03] Implement Consume dead-letter topic
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-KAFKA-03`
-**Description:** Closes the dead-letter loop promised in the ingest resilience policy.
-**Required annotation:** `@arch-rel: REL-INGEST-KAFKA-03`
-**Required test name:** `Test_REL_INGEST_KAFKA_03_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-KAFKA-03` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_KAFKA_03_Behaviour`.
-
 ## [REL-INGEST-LAKEHOUSE-01] Implement Write Bronze trip files
 **Type:** Integration Task
 **Status:** planned
@@ -728,18 +304,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_01_Behaviour`.
-
-## [REL-INGEST-LAKEHOUSE-02] Implement Write quarantine tables
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-LAKEHOUSE-02`
-**Description:** Malformed events with DQ rule metadata for triage and reprocessing.
-**Required annotation:** `@arch-rel: REL-INGEST-LAKEHOUSE-02`
-**Required test name:** `Test_REL_INGEST_LAKEHOUSE_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_02_Behaviour`.
 
 ## [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows
 **Type:** Integration Task
@@ -801,18 +365,6 @@
 - [ ] Add `@arch-rel: REL-INGEST-UC-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_UC_01_Behaviour`.
 
-## [REL-INGEST-UC-02] Implement Commit quarantine tables
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-UC-02`
-**Description:** Commit quarantine tables from SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous; classification: internal: quarantine
-**Required annotation:** `@arch-rel: REL-INGEST-UC-02`
-**Required test name:** `Test_REL_INGEST_UC_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-UC-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_UC_02_Behaviour`.
-
 ## [REL-KAFKA-TELEMETRY-01] Implement Export broker logs and metrics
 **Type:** Integration Task
 **Status:** planned
@@ -836,18 +388,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-LAKEHOUSE-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour`.
-
-## [REL-NOTEBOOKS-SPARK-01] Implement Execute Spark sessions from notebooks
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-NOTEBOOKS-SPARK-01`
-**Description:** Execute Spark sessions from notebooks from SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER to SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT; via Spark Connect / gRPC; synchronous
-**Required annotation:** `@arch-rel: REL-NOTEBOOKS-SPARK-01`
-**Required test name:** `Test_REL_NOTEBOOKS_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-NOTEBOOKS-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_NOTEBOOKS_SPARK_01_Behaviour`.
 
 ## [REL-NOTEBOOKS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
@@ -909,102 +449,6 @@
 - [ ] Add `@arch-rel: REL-ORCH-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_TELEMETRY_01_Behaviour`.
 
-## [REL-PIPELINES-KAFKA-01] Implement Consume event streams
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-KAFKA-01`
-**Description:** Consume event streams from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM to SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER; via Kafka wire protocol; asynchronous; classification: public: open data replayed
-**Required annotation:** `@arch-rel: REL-PIPELINES-KAFKA-01`
-**Required test name:** `Test_REL_PIPELINES_KAFKA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-KAFKA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_KAFKA_01_Behaviour`.
-
-## [REL-PIPELINES-KAFKA-03] Implement Consume telemetry streams
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-KAFKA-03`
-**Description:** Live topics only (telemetry.live.*); replay topics are isolated and marked.
-**Required annotation:** `@arch-rel: REL-PIPELINES-KAFKA-03`
-**Required test name:** `Test_REL_PIPELINES_KAFKA_03_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-KAFKA-03` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_KAFKA_03_Behaviour`.
-
-## [REL-PIPELINES-KAFKA-04] Implement Re-emit telemetry to isolated replay topics
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-KAFKA-04`
-**Description:** Every replayed record carries replay_id/is_replay; consumers attribute or exclude replays.
-**Required annotation:** `@arch-rel: REL-PIPELINES-KAFKA-04`
-**Required test name:** `Test_REL_PIPELINES_KAFKA_04_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-KAFKA-04` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_KAFKA_04_Behaviour`.
-
-## [REL-PIPELINES-LAKEHOUSE-01] Implement Write Silver speed-view files
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-01`
-**Description:** Write Silver speed-view files from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: derived data
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-01`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_01_Behaviour`.
-
-## [REL-PIPELINES-LAKEHOUSE-04] Implement Write logs, metrics and traces files
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-04`
-**Description:** Write logs, metrics and traces files from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-04`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_04_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-04` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_04_Behaviour`.
-
-## [REL-PIPELINES-LAKEHOUSE-05] Implement Read observability tables for replay windows
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-05`
-**Description:** Read observability tables for replay windows from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-05`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_05_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-05` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_05_Behaviour`.
-
-## [REL-PIPELINES-LAKEHOUSE-06] Implement Compact, expire and clean up table files
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-06`
-**Description:** Scheduled Iceberg maintenance keeping the laptop disk healthy.
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-06`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_06_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-06` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_06_Behaviour`.
-
-## [REL-PIPELINES-LAKEHOUSE-07] Implement Write rollup table files
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-LAKEHOUSE-07`
-**Description:** Write rollup table files from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-PIPELINES-LAKEHOUSE-07`
-**Required test name:** `Test_REL_PIPELINES_LAKEHOUSE_07_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-LAKEHOUSE-07` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_LAKEHOUSE_07_Behaviour`.
-
 ## [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task
 **Status:** planned
@@ -1016,90 +460,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-PIPELINES-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`.
-
-## [REL-PIPELINES-UC-01] Implement Commit streaming micro-batches
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-01`
-**Description:** Commit streaming micro-batches from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous; classification: internal: derived data
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-01`
-**Required test name:** `Test_REL_PIPELINES_UC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_01_Behaviour`.
-
-## [REL-PIPELINES-UC-04] Implement Commit observability tables
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-04`
-**Description:** Commit observability tables from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-04`
-**Required test name:** `Test_REL_PIPELINES_UC_04_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-04` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_04_Behaviour`.
-
-## [REL-PIPELINES-UC-05] Implement Commit telemetry rollup tables
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-05`
-**Description:** Pre-aggregates that keep dashboards off raw Iceberg scans.
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-05`
-**Required test name:** `Test_REL_PIPELINES_UC_05_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-05` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_05_Behaviour`.
-
-## [REL-PIPELINES-UC-06] Implement Read lambda and kappa outputs for comparison
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-06`
-**Description:** Read lambda and kappa outputs for comparison from SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous; classification: internal: derived data
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-06`
-**Required test name:** `Test_REL_PIPELINES_UC_06_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-06` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_06_Behaviour`.
-
-## [REL-PIPELINES-UC-07] Implement Commit maintenance metadata
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-07`
-**Description:** Snapshot expiry, compaction and manifest rewrites commit through the catalog.
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-07`
-**Required test name:** `Test_REL_PIPELINES_UC_07_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-07` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_07_Behaviour`.
-
-## [REL-PIPELINES-UC-08] Implement Resolve observability tables via catalog
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-08`
-**Description:** Replay reads through the catalog, not by path.
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-08`
-**Required test name:** `Test_REL_PIPELINES_UC_08_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-08` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_08_Behaviour`.
-
-## [REL-PIPELINES-UC-09] Implement Publish comparison metrics table
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-UC-09`
-**Description:** Gives the Grafana comparison dashboard a data source via the serving API.
-**Required annotation:** `@arch-rel: REL-PIPELINES-UC-09`
-**Required test name:** `Test_REL_PIPELINES_UC_09_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-UC-09` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_UC_09_Behaviour`.
 
 ## [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
 **Type:** Integration Task
@@ -1148,42 +508,6 @@
 - [ ] Implement the behaviour described above.
 - [ ] Add `@arch-rel: REL-SERVING-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SERVING_TELEMETRY_01_Behaviour`.
-
-## [REL-SPARK-SPARK-01] Implement Submit submitted jobs to the cluster
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-SPARK-SPARK-01`
-**Description:** Submit submitted jobs to the cluster from SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY to SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME; via Spark internal RPC; synchronous
-**Required annotation:** `@arch-rel: REL-SPARK-SPARK-01`
-**Required test name:** `Test_REL_SPARK_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-SPARK-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_SPARK_SPARK_01_Behaviour`.
-
-## [REL-SPARK-SPARK-02] Implement Execute decoupled sessions on the cluster
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-SPARK-SPARK-02`
-**Description:** Execute decoupled sessions on the cluster from SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT to SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME; via Spark internal RPC; synchronous
-**Required annotation:** `@arch-rel: REL-SPARK-SPARK-02`
-**Required test name:** `Test_REL_SPARK_SPARK_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-SPARK-SPARK-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_SPARK_SPARK_02_Behaviour`.
-
-## [REL-SPARK-SPARK-03] Implement Execute JDBC queries on the cluster
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-SPARK-SPARK-03`
-**Description:** Execute JDBC queries on the cluster from SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH to SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME; via Spark internal RPC; synchronous
-**Required annotation:** `@arch-rel: REL-SPARK-SPARK-03`
-**Required test name:** `Test_REL_SPARK_SPARK_03_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-SPARK-SPARK-03` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_SPARK_SPARK_03_Behaviour`.
 
 ## [REL-SPARK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Type:** Integration Task

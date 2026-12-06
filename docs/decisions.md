@@ -650,3 +650,40 @@ runtimes; the compose profiles keep them separable.
 - **Negative / Accepted costs:** two Spark distributions on one laptop; jobs
   must target the correct generation.
 - **Follow-ups:** stage 3 (Livy round-trip); Thrift Server JDBC check.
+
+---
+
+## DEC-DP-018 — Deferred: authorization enablement, registry enforcement, Dagster
+
+- **Date:** 2026-12-06
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `CNT-IDP`, `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`, `CMP-REGISTRY`, `CNT-ORCH`
+
+### Context
+
+The ticket sweep implemented every workload, UI and access path verified in
+`docs/spikes/apps-verification.md`. Three items cannot be turned on without a
+dedicated migration phase and would break the working stack if half-applied:
+
+1. UC authorization requires every client to present IdP-issued tokens
+   (Spark REST catalogs, PyIceberg, serving, agents). Enabling it with the
+   current static-token setup would break all verified paths.
+2. Producer-side schema registration with Apicurio changes the trip-event
+   production contract and needs registry availability guarantees.
+3. Dagster replaces the script-driven scheduling with a long-running
+   orchestrator and job definitions.
+
+### Decision
+
+Ship the platform with these as explicit next-phase items (tickets remain in
+`docs/planning/tickets.md`); do not half-enable them. Order: registry, then
+OIDC enablement with token provisioning, then Dagster adoption.
+
+### Consequences
+
+- **Positive:** the verified stack stays green; each deferred item has a
+  sequenced entry point.
+- **Negative / Accepted costs:** authorization is still disabled at the UC
+  server (documented limitation until the IdP phase).
+- **Follow-ups:** the three tickets remain open with this decision linked.

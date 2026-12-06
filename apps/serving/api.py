@@ -56,8 +56,18 @@ def health() -> dict:
 
 @app.get("/catalog/tables")
 def tables() -> dict:
-    response = requests.get(f"{UC_BASE}/tables", timeout=5)
-    return {"tables": response.json().get("tables", []) if response.ok else []}
+    out = []
+    for catalog in requests.get(f"{UC_BASE}/catalogs", timeout=5).json().get("catalogs", []):
+        name = catalog["name"]
+        schemas = requests.get(
+            f"{UC_BASE}/schemas?catalog_name={name}", timeout=5
+        ).json().get("schemas", [])
+        for schema in schemas:
+            found = requests.get(
+                f"{UC_BASE}/tables?catalog_name={name}&schema_name={schema['name']}", timeout=5
+            ).json().get("tables", [])
+            out.extend(found)
+    return {"tables": out}
 
 
 @app.get("/trips/summary")

@@ -1,0 +1,59 @@
+{
+  "uid": "platform-trips",
+  "title": "Trips — live curated view",
+  "schemaVersion": 39,
+  "refresh": "10s",
+  "panels": [
+    {
+      "id": 1,
+      "title": "Rows in kappa.trips",
+      "type": "stat",
+      "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "CuratedData"},
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "url": "http://serving:8002/trips/summary",
+          "root_selector": "",
+          "columns": [{"selector": "rows", "text": "rows", "type": "number"}]
+        }
+      ],
+      "gridPos": {"x": 0, "y": 0, "w": 8, "h": 6}
+    },
+    {
+      "id": 2,
+      "title": "Revenue",
+      "type": "stat",
+      "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "CuratedData"},
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "url": "http://serving:8002/trips/summary",
+          "root_selector": "",
+          "columns": [{"selector": "revenue", "text": "revenue", "type": "number"}]
+        }
+      ],
+      "gridPos": {"x": 8, "y": 0, "w": 8, "h": 6}
+    },
+    {
+      "id": 3,
+      "title": "Avg distance",
+      "type": "stat",
+      "datasource": {"type": "yesoreyeram-infinity-datasource", "uid": "CuratedData"},
+      "targets": [
+        {
+          "refId": "A",
+          "type": "json",
+          "source": "url",
+          "url": "http://serving:8002/trips/summary",
+          "root_selector": "",
+          "columns": [{"selector": "avg_distance", "text": "avg_distance", "type": "number"}]
+        }
+      ],
+      "gridPos": {"x": 16, "y": 0, "w": 8, "h": 6}
+    }
+  ]
+}

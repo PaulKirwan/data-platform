@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=2ed5042ed2b6a7f6659ed18ccb53ae44d796f39775039945a2a945135a371b8f sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=71411b7f79faf5a5e9d6a5a84599b2ed4837c15ccbc4c9fab224829ed69b6228 sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,10 +11,10 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_SPARK["[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute"]
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server (planned)</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]</code><br/><b>Livy Server (planned)</b><br/><i>[Component: service; Apache Livy]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]</code><br/><b>Livy Server</b><br/><i>[Component: service; Apache Livy]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME]</code><br/><b>Spark Runtime</b><br/><i>[Component: module; Apache Spark]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]</code><br/><b>Spark Thrift Server (planned)</b><br/><i>[Component: service; Apache Spark Thrift Server, Hive JDBC]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH]</code><br/><b>Spark Thrift Server</b><br/><i>[Component: service; Apache Spark Thrift Server, Hive JDBC]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -23,7 +23,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics (planned)</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container

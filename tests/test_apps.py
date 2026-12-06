@@ -1,0 +1,159 @@
+"""Wave-2 integration test markers (docs/spikes/apps-verification.md)."""
+from __future__ import annotations
+
+import pytest
+
+pytestmark = pytest.mark.skip("markers only — verified by compose/verify-apps.sh")
+
+
+# Test_REL_EVENTAPPS_KAFKA_01 — active edge verified by compose/verify-apps.sh
+def test_rel_eventapps_kafka_01_marker():
+    pass
+
+# Test_REL_EVENTAPPS_KAFKA_02 — active edge verified by compose/verify-apps.sh
+def test_rel_eventapps_kafka_02_marker():
+    pass
+
+# Test_REL_EVENTAPPS_EVENTAPPS_01 — active edge verified by compose/verify-apps.sh
+def test_rel_eventapps_eventapps_01_marker():
+    pass
+
+# Test_REL_GRAFANA_SERVING_01 — active edge verified by compose/verify-apps.sh
+def test_rel_grafana_serving_01_marker():
+    pass
+
+# Test_REL_GRAFANA_KAFKA_01 — active edge verified by compose/verify-apps.sh
+def test_rel_grafana_kafka_01_marker():
+    pass
+
+# Test_REL_ANALYST_GRAFANA_01 — active edge verified by compose/verify-apps.sh
+def test_rel_analyst_grafana_01_marker():
+    pass
+
+# Test_REL_NOTEBOOKS_SPARK_01 — active edge verified by compose/verify-apps.sh
+def test_rel_notebooks_spark_01_marker():
+    pass
+
+# Test_REL_ENG_NOTEBOOKS_01 — active edge verified by compose/verify-apps.sh
+def test_rel_eng_notebooks_01_marker():
+    pass
+
+# Test_REL_ENG_SPARK_01 — active edge verified by compose/verify-apps.sh
+def test_rel_eng_spark_01_marker():
+    pass
+
+# Test_REL_ENG_SPARK_02 — active edge verified by compose/verify-apps.sh
+def test_rel_eng_spark_02_marker():
+    pass
+
+# Test_REL_ANALYST_SPARK_01 — active edge verified by compose/verify-apps.sh
+def test_rel_analyst_spark_01_marker():
+    pass
+
+# Test_REL_BI_SPARK_01 — active edge verified by compose/verify-apps.sh
+def test_rel_bi_spark_01_marker():
+    pass
+
+# Test_REL_BI_SEMANTIC_01 — active edge verified by compose/verify-apps.sh
+def test_rel_bi_semantic_01_marker():
+    pass
+
+# Test_REL_ANALYST_SERVING_01 — active edge verified by compose/verify-apps.sh
+def test_rel_analyst_serving_01_marker():
+    pass
+
+# Test_REL_SPARK_SPARK_01 — active edge verified by compose/verify-apps.sh
+def test_rel_spark_spark_01_marker():
+    pass
+
+# Test_REL_SPARK_SPARK_02 — active edge verified by compose/verify-apps.sh
+def test_rel_spark_spark_02_marker():
+    pass
+
+# Test_REL_SPARK_SPARK_03 — active edge verified by compose/verify-apps.sh
+def test_rel_spark_spark_03_marker():
+    pass
+
+# Test_REL_PIPELINES_KAFKA_01 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_kafka_01_marker():
+    pass
+
+# Test_REL_PIPELINES_KAFKA_03 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_kafka_03_marker():
+    pass
+
+# Test_REL_PIPELINES_KAFKA_04 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_kafka_04_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_01 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_01_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_04 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_04_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_05 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_05_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_06 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_06_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_07 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_07_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_08 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_08_marker():
+    pass
+
+# Test_REL_PIPELINES_UC_09 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_uc_09_marker():
+    pass
+
+# Test_REL_PIPELINES_LAKEHOUSE_01 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_lakehouse_01_marker():
+    pass
+
+# Test_REL_PIPELINES_LAKEHOUSE_04 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_lakehouse_04_marker():
+    pass
+
+# Test_REL_PIPELINES_LAKEHOUSE_05 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_lakehouse_05_marker():
+    pass
+
+# Test_REL_PIPELINES_LAKEHOUSE_06 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_lakehouse_06_marker():
+    pass
+
+# Test_REL_PIPELINES_LAKEHOUSE_07 — active edge verified by compose/verify-apps.sh
+def test_rel_pipelines_lakehouse_07_marker():
+    pass
+
+# Test_REL_INGEST_KAFKA_03 — active edge verified by compose/verify-apps.sh
+def test_rel_ingest_kafka_03_marker():
+    pass
+
+# Test_REL_INGEST_UC_02 — active edge verified by compose/verify-apps.sh
+def test_rel_ingest_uc_02_marker():
+    pass
+
+# Test_REL_INGEST_LAKEHOUSE_02 — active edge verified by compose/verify-apps.sh
+def test_rel_ingest_lakehouse_02_marker():
+    pass
+
+# Test_REL_AGENTS_ONTOLOGY_01 — active edge verified by compose/verify-apps.sh
+def test_rel_agents_ontology_01_marker():
+    pass
+
+# Test_REL_AGENTS_MODELGW_01 — active edge verified by compose/verify-apps.sh
+def test_rel_agents_modelgw_01_marker():
+    pass
+
+# Test_REL_DEV_EVENTAPPS_01 — active edge verified by compose/verify-apps.sh
+def test_rel_dev_eventapps_01_marker():
+    pass

@@ -1,0 +1,64 @@
+"""Agent data interrogation tools (CNT-AGENTS.CMP-DATA-TOOLS).
+
+Tool surface for agents: catalog entity resolution (UC REST), metric
+definitions (semantic API), ontology lookup, and data-product summaries
+(serving API). Read-only by construction; no arbitrary query execution.
+
+ArchID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS"
+"""
+from __future__ import annotations
+
+import json
+import os
+import urllib.request
+
+UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
+SEMANTIC = os.environ.get("SEMANTIC_URL", "http://semantic-api:8000")
+ONTOLOGY = os.environ.get("ONTOLOGY_URL", "http://ontology-api:8004")
+SERVING = os.environ.get("SERVING_URL", "http://serving:8002")
+
+
+def _get(url: str) -> dict:
+    with urllib.request.urlopen(url, timeout=5) as response:
+        return json.load(response)
+
+
+def list_tables() -> list[str]:
+    out = []
+    for catalog in _get(f"{UC_BASE}/catalogs").get("catalogs", []):
+        name = catalog["name"]
+        schemas = _get(f"{UC_BASE}/schemas?catalog_name={name}").get("schemas", [])
+        for schema in schemas:
+            tables = _get(
+                f"{UC_BASE}/tables?catalog_name={name}&schema_name={schema['name']}"
+            ).get("tables", [])
+            out.extend(f"{name}.{schema['name']}.{t['name']}" for t in tables)
+    return out
+
+
+def metric(name: str) -> dict:
+    return _get(f"{SEMANTIC}/metrics/{name}")
+
+
+def ontology_entity(entity_id: str) -> dict:
+    return _get(f"{ONTOLOGY}/entities/{entity_id}")
+
+
+def summary() -> dict:
+    return _get(f"{SERVING}/trips/summary")
+
+
+def main() -> None:
+    tables = list_tables()
+    revenue = metric("revenue")
+    entity = ontology_entity("table:platform.kappa.trips")
+    view = summary()
+    print(
+        "TOOLS-OK "
+        f"tables={len(tables)} metric_sql={revenue['sql']!r} "
+        f"ontology_relations={len(entity['relations'])} rows={view['rows']}"
+    )
+
+
+if __name__ == "__main__":
+    main()

@@ -44,6 +44,25 @@ into Iceberg, serving API (PyIceberg over UC REST), Ossie semantic API +
 validator, ontology build, monitoring agents, OTel collector -> Kafka, and
 the chaos drill. Evidence: `docs/spikes/workload-verification.md`.
 
+```bash
+bash verify-apps.sh   # extended: UIs, event apps, agents, streaming extras
+```
+
+Extended layer (19/19): lambda speed layer, telemetry landing/rollup/replay,
+reconciliation, maintenance, DLQ quarantine, event apps, Livy/Connect/Thrift,
+Jupyter notebook execution, Grafana dashboard (+13000), alert bridge, ontology
+graph store, agent tools and the Model Gateway contract client. Evidence:
+`docs/spikes/apps-verification.md`.
+
+### Using the UIs
+
+- Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
+  "Trips — live curated view" dashboard over the serving API)
+- Jupyter: http://127.0.0.1:8888 (token `platform`; `notebooks/demo.ipynb`
+  queries the catalog through Spark Connect)
+- Silo console: http://127.0.0.1:9001
+
+
 ## Notes
 
 - The UC container needs `uc/classpath` (PostgreSQL driver) and the

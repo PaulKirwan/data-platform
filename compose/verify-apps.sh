@@ -1,0 +1,160 @@
+#!/usr/bin/env bash
+# Extended application verification — UIs, streaming extras, event apps,
+# telemetry pipeline, replay, DLQ, compute access paths and agents.
+# Requires: foundation up, workloads verified, images built, fetched jars.
+set -uo pipefail
+cd "$(dirname "$0")"
+ROOT="$(cd .. && pwd)"
+set -a; source ./.env; set +a
+
+PASS=0; FAIL=0
+ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
+bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
+step(){ echo "== $1"; }
+
+JARS="$ROOT/iac/spike/jars"
+SPARK="apache/spark:4.1.4-python3"
+SPARK_JARS="/opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,/opt/jars/iceberg-aws-bundle-1.11.0.jar,/opt/jars/spark-sql-kafka-0-10_2.13-4.1.4.jar,/opt/jars/spark-token-provider-kafka-0-10_2.13-4.1.4.jar,/opt/jars/commons-pool2-2.12.1.jar,/opt/jars/kafka-clients-3.9.0.jar"
+APPS="data-platform/apps:latest"
+COMPOSE="docker compose -p data-platform -f docker-compose.yml --profile apps --profile compute"
+
+docker run --rm -v "$ROOT/data:/d" alpine:latest sh -c 'mkdir -p /d/staging /d/checkpoints /d/ontology /d/alerts /d/grafana /d/notebooks && chmod 777 /d/staging /d/checkpoints /d/ontology /d/alerts /d/grafana /d/notebooks' >/dev/null 2>&1
+# ensure the newer topics exist (kafka-init only ran at first boot)
+docker exec data-platform-kafka-1 sh -c 'for t in trips.processed telemetry.replay.logs; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic "$t" --partitions 1 --replication-factor 1 >/dev/null 2>&1; done' 2>/dev/null || true
+docker build -q -f "$ROOT/apps/Dockerfile.apps" -t "$APPS" "$ROOT/apps" >/dev/null 2>&1
+docker build -q -t data-platform/ingest:latest "$ROOT/apps/ingest" >/dev/null 2>&1
+
+step "lambda speed layer (kappa-parallel streaming view)"
+docker rm -f verify-producer >/dev/null 2>&1
+docker run -d --name verify-producer --network data-platform_default \
+  data-platform/ingest:latest --mode stream --count 60 --rate 10 >/dev/null 2>&1
+if docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -v "$ROOT/data/checkpoints:/opt/checkpoints" \
+  -e UC_CATALOG=platform -e RUN_SECONDS=40 -e TRIGGER_SECONDS=10 \
+  "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" --jars "$SPARK_JARS" \
+  /opt/pipelines/lambda_stream.py 2>&1 | grep -E "LAMBDA-OK rows=[1-9]" >/dev/null; then
+  ok "lambda.trips streamed rows"
+else
+  bad "lambda stream failed"
+fi
+docker rm -f verify-producer >/dev/null 2>&1
+
+step "telemetry landing + rollup + replay"
+docker exec data-platform-kafka-1 sh -c "printf '{\"resourceLogs\":[{\"body\":\"telemetry-landing-marker\"}]}\n' | /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic telemetry.live.logs >/dev/null 2>&1"
+if docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -v "$ROOT/data/checkpoints:/opt/checkpoints" \
+  -e UC_CATALOG=platform -e RUN_SECONDS=35 -e TRIGGER_SECONDS=5 \
+  "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" --jars "$SPARK_JARS" \
+  /opt/pipelines/telemetry_landing.py 2>&1 | grep -E "TELEMETRY-OK rows=[1-9]" >/dev/null; then
+  ok "telemetry landed to obs tables"
+else
+  bad "telemetry landing failed"
+fi
+docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_CATALOG=platform "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS" /opt/pipelines/rollup.py 2>&1 | grep -E "ROLLUP-OK" >/dev/null \
+  && ok "telemetry rollups built" || bad "rollup failed"
+docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_CATALOG=platform "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS" /opt/pipelines/replay.py 2>&1 | grep -E "REPLAY-OK" >/dev/null \
+  && ok "telemetry replay emitted" || bad "replay failed"
+
+step "reconciliation + maintenance"
+docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_CATALOG=platform "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS" /opt/pipelines/reconcile.py 2>&1 | grep -E "RECONCILE-OK" >/dev/null \
+  && ok "reconciliation metrics written" || bad "reconcile failed"
+docker run --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_CATALOG=platform "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS" /opt/pipelines/maintenance.py 2>&1 | grep -E "MAINT-OK tables=[1-9]" >/dev/null \
+  && ok "iceberg maintenance ran" || bad "maintenance failed"
+
+step "DLQ -> quarantine"
+docker exec data-platform-kafka-1 sh -c "printf 'not-json\n' | /opt/kafka/bin/kafka-console-producer.sh --bootstrap-server localhost:9092 --topic trips.dlq >/dev/null 2>&1"
+docker run --rm --network data-platform_default \
+  -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e ICEBERG_URI=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg \
+  -e UC_CATALOG=platform -e S3_ENDPOINT=http://lakehouse:9000 \
+  -e LAKEHOUSE_ROOT_USER -e LAKEHOUSE_ROOT_PASSWORD -e AWS_REGION \
+  "$APPS" python apps/ingest/dlq_consumer.py 2>&1 | grep -E "DLQ-OK quarantined_now=[1-9]" >/dev/null \
+  && ok "dead-letter event quarantined" || bad "DLQ consumer failed"
+
+step "event apps (trips processed + alert routing)"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e KAFKA_BOOTSTRAP=kafka:9092 "$APPS" python apps/events/consumer.py --mode trips --seconds 20 \
+  2>&1 | grep -E "EVENTAPP-TRIPS-OK vendors=[1-9]" >/dev/null \
+  && ok "trip consumer published vendor counts" || bad "trip consumer failed"
+docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic trips.processed --from-beginning --max-messages 1 --timeout-ms 10000 2>/dev/null" | grep -E "vendor_id" >/dev/null \
+  && ok "trips.processed carries vendor counts" || bad "trips.processed empty"
+
+step "compute access paths (Connect, Livy, Thrift)"
+$COMPOSE up -d >/dev/null 2>&1
+for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:8998/batches >/dev/null 2>&1 && break; sleep 2; done
+curl -fsS http://127.0.0.1:8998/batches >/dev/null 2>&1 && ok "Livy server up" || bad "Livy down"
+for _ in $(seq 1 60); do docker exec data-platform-spark-sts-1 bash -c 'echo > /dev/tcp/127.0.0.1/10000' 2>/dev/null && break; sleep 2; done
+BEELINE=$(docker exec data-platform-spark-sts-1 /opt/spark/bin/beeline -u "jdbc:hive2://127.0.0.1:10000" -n spike -e "SELECT 40+2 AS answer;" 2>/dev/null | grep -E "42")
+[ -n "$BEELINE" ] && ok "Thrift Server JDBC returns 42" || bad "Thrift JDBC failed"
+
+step "notebook analytics (Jupyter -> Spark Connect -> UC)"
+docker build -q -t data-platform/jupyter:latest "$ROOT/apps/notebooks" >/dev/null 2>&1
+$COMPOSE up -d >/dev/null 2>&1
+$COMPOSE up -d jupyter >/dev/null 2>&1
+for _ in $(seq 1 90); do docker exec data-platform-spark-connect-1 bash -c 'echo > /dev/tcp/127.0.0.1/15002' 2>/dev/null && break; sleep 2; done
+sleep 5
+docker exec data-platform-jupyter-1 jupyter nbconvert --to notebook --execute \
+  /work/notebooks/demo.ipynb --output /tmp/demo-executed.ipynb >/dev/null 2>&1
+docker exec data-platform-jupyter-1 sh -c 'grep -q "NOTEBOOK-OK" /tmp/demo-executed.ipynb' \
+  && ok "notebook executed against Spark Connect" || bad "notebook execution failed"
+
+
+step "grafana dashboards (Infinity datasource over serving API)"
+$COMPOSE up -d semantic-api serving grafana alert-bridge ontology-api >/dev/null 2>&1
+for _ in $(seq 1 90); do curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && break; sleep 2; done
+curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && ok "Grafana healthy" || bad "Grafana not healthy"
+for _ in $(seq 1 45); do curl -fsS "http://127.0.0.1:13000/api/search?query=Trips" 2>/dev/null | grep -E "Trips" >/dev/null && break; sleep 2; done
+curl -fsS "http://127.0.0.1:13000/api/search?query=Trips" 2>/dev/null | grep -E "Trips" >/dev/null \
+  && ok "dashboards provisioned" || bad "dashboard not provisioned"
+
+step "alert bridge -> Kafka alerts"
+for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8003/health >/dev/null 2>&1 && break; sleep 2; done
+curl -fsS -X POST http://127.0.0.1:8003/grafana/alerts -H 'Content-Type: application/json' \
+  -d '{"status":"firing","alerts":[{"labels":{"alertname":"DiskFull"}}]}' >/dev/null 2>&1
+sleep 3
+docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic alerts --from-beginning --timeout-ms 8000 2>/dev/null" | grep -E "DiskFull" >/dev/null \
+  && ok "webhook alert published to Kafka" || bad "alert bridge failed"
+
+step "ontology graph store + agents"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" \
+  -v "$ROOT/data/ontology:/data" -w /app \
+  -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e ONTOLOGY_DB=/data/ontology.db "$APPS" python apps/ontology/build.py 2>&1 | grep -E "ONTOLOGY-OK" >/dev/null \
+  && ok "ontology graph built" || bad "ontology build failed"
+docker rm -f verify-gateway >/dev/null 2>&1
+docker run -d --name verify-gateway --network data-platform_default \
+  -v "$ROOT/apps:/app/apps:ro" -w /app "$APPS" python apps/agents/gateway_stub.py >/dev/null 2>&1
+sleep 2
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e MODEL_GATEWAY_URL=http://verify-gateway:8080 "$APPS" python apps/agents/llm_client.py 2>&1 | grep -E "LLMCLIENT-OK|LLMCLIENT-CHAT-OK" >/dev/null \
+  && ok "Model Gateway contract client works" || bad "LLM client failed"
+for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1 && break; sleep 2; done
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e SEMANTIC_URL=http://semantic-api:8000 -e ONTOLOGY_URL=http://ontology-api:8004 \
+  -e SERVING_URL=http://serving:8002 "$APPS" python apps/agents/tools.py 2>&1 | grep -E "TOOLS-OK" >/dev/null \
+  && ok "agent data tools resolve catalog/metrics/ontology/serving" || bad "agent tools failed"
+docker run --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" \
+  -v "$ROOT/data/ontology:/data" -w /app \
+  -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e ONTOLOGY_DB=/data/ontology.db "$APPS" python apps/ontology/build.py 2>&1 | grep -E "ONTOLOGY-OK" >/dev/null \
+  && ok "ontology graph built" || bad "ontology build failed"
+docker rm -f verify-gateway >/dev/null 2>&1
+
+echo
+echo "apps-extended: $PASS passed, $FAIL failed"
+[ "$FAIL" -eq 0 ]

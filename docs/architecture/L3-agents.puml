@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=d0e933c016aa0362d4e6a76ae3ffff7d0557b4effd25c1281d43a6f5378b3cc0 sidecar-sha256=aab0c4cb0b314c4745b34088d91683375627c2fd1ede7634facf8c4c728e2696 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=1e30b664ad52005ab471701cc4a73b8aa857977f94835b3a2272412281960732 sidecar-sha256=e280480f99fd69044687a25f9d413ee49c9714a13bb1e1fc9af06deb6160c086 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,9 +16,9 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime") {
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools (planned)", "module; Spark Connect Client", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools", "module; Spark Connect Client", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness", "job; Python", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client (planned)", "library; Model Gateway OpenAPI contract", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client", "library; Model Gateway OpenAPI contract", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents", "service; Python, Kafka Client", $tags="d4_component")
 }
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")

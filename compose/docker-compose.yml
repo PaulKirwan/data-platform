@@ -131,7 +131,7 @@ services:
         condition: service_healthy
     entrypoint: >
       /bin/sh -c "
-      for t in trips.raw trips.dlq alerts telemetry.live.logs telemetry.live.metrics telemetry.live.traces telemetry.live.audit; do
+      for t in trips.raw trips.dlq trips.processed alerts telemetry.live.logs telemetry.live.metrics telemetry.live.traces telemetry.live.audit telemetry.replay.logs; do
         /opt/kafka/bin/kafka-topics.sh --bootstrap-server kafka:9092 --create --if-not-exists --topic \"$$t\" --partitions 1 --replication-factor 1;
       done; echo 'topics ready'"
 
@@ -174,7 +174,7 @@ services:
     environment:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       ICEBERG_URI: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
-      UC_CATALOG: unity
+      UC_CATALOG: platform
       TRIPS_TABLE: kappa.trips
       S3_ENDPOINT: http://lakehouse:9000
       LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
@@ -198,3 +198,115 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:4318:4318"
+
+  spark-connect:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT"
+    profiles: ["compute"]
+    image: apache/spark:4.1.4-python3
+    command: >
+      /bin/bash -c "/opt/spark/sbin/start-connect-server.sh --master local[*]
+      --conf spark.sql.catalog.unity=org.apache.iceberg.spark.SparkCatalog
+      --conf spark.sql.catalog.unity.type=rest
+      --conf spark.sql.catalog.unity.uri=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      --conf spark.sql.catalog.unity.warehouse=platform
+      --conf spark.sql.catalog.unity.token=not-used
+      --conf spark.sql.catalog.unity.s3.endpoint=http://lakehouse:9000
+      --conf spark.sql.catalog.unity.s3.path-style-access=true
+      --conf spark.sql.catalog.unity.credentials.uri=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      --conf spark.sql.defaultCatalog=unity
+      --jars /opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,/opt/jars/iceberg-aws-bundle-1.11.0.jar
+      && sleep infinity"
+    volumes:
+      - ../iac/spike/jars:/opt/jars:ro
+    ports:
+      - "127.0.0.1:15002:15002"
+
+  livy:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY"
+    profiles: ["compute"]
+    image: apache/spark:3.5.10-python3
+    command: ["/bin/bash", "-c", "/opt/livy/apache-livy-0.9.0-incubating_2.11-bin/bin/livy-server"]
+    environment:
+      SPARK_HOME: /opt/spark
+      LIVY_CONF_DIR: /opt/livy/conf
+    volumes:
+      - ../iac/spike/livy:/opt/livy
+      - ../apps/pipelines:/opt/pipelines:ro
+    ports:
+      - "127.0.0.1:8998:8998"
+
+  spark-sts:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"
+    profiles: ["compute"]
+    image: apache/spark:3.5.10-python3
+    command: >
+      /bin/bash -c "/opt/spark/sbin/start-thriftserver.sh --name sts --master 'local[*]'
+      --hiveconf hive.server2.thrift.port=10000
+      --hiveconf hive.server2.thrift.bind.host=0.0.0.0
+      --conf spark.sql.warehouse.dir=/tmp/warehouse && sleep infinity"
+    ports:
+      - "127.0.0.1:10000:10000"
+
+  jupyter:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER"
+    profiles: ["apps"]
+    image: data-platform/jupyter:latest
+    build: { context: ../apps/notebooks }
+    command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.token=platform"]
+    volumes:
+      - ../apps/notebooks:/work/notebooks:ro
+    depends_on:
+      spark-connect:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8888:8888"
+
+  grafana:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS"
+    profiles: ["apps"]
+    image: grafana/grafana:11.3.0
+    environment:
+      GF_INSTALL_PLUGINS: yesoreyeram-infinity-datasource
+      GF_AUTH_ANONYMOUS_ENABLED: "true"
+      GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
+      GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-grafana}
+    volumes:
+      - ../apps/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../apps/grafana/dashboards:/etc/grafana/dashboards:ro
+      - ../data/grafana:/var/lib/grafana
+    depends_on:
+      serving:
+        condition: service_started
+    ports:
+      - "127.0.0.1:13000:3000"
+
+  alert-bridge:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.grafana.bridge:app", "--host", "0.0.0.0", "--port", "8003"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+    environment:
+      KAFKA_BOOTSTRAP: kafka:9092
+      ALERT_TOPIC: alerts
+    depends_on:
+      kafka:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:8003:8003"
+
+  ontology-api:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.ontology.api:app", "--host", "0.0.0.0", "--port", "8004"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../data/ontology:/data
+    environment:
+      ONTOLOGY_DB: /data/ontology.db
+    ports:
+      - "127.0.0.1:8004:8004"
