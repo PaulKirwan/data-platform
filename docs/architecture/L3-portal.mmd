@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=bb00ae735186abc0cb183147fd95cc09e3e1463f00c29847efc92262ec1f5ca1 sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=abdff188c6875e078df3c51a745728ef4b2841b2be230ec3401a8914c512ede8 sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,9 +11,9 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PORTAL["[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal"]
-    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry (planned)</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane (planned)</b><br/><i>[Component: service; Python]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page (planned)</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -36,5 +36,6 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING

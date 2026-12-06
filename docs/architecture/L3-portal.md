@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=296388d48cb01a09fde5e9372139c6cedf4f58ad5c16ca4127d1bd4e9246ba25 sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=0e44f7ccbf971e30bd7e3c45f12d98679735c5c188b6b5ee5f80befb74eae10f sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL`
@@ -14,7 +14,7 @@ This component view focuses on **Platform Portal**. It shows the container's com
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
 - **Nodes:** 15 — 9 containers, 3 components, 3 persons
-- **Relationships:** 11; **boundary crossings:** 0
+- **Relationships:** 12; **boundary crossings:** 0
 
 ## Diagram
 
@@ -31,9 +31,9 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PORTAL["[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal"]
-    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry (planned)</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane (planned)</b><br/><i>[Component: service; Python]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page (planned)</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -56,6 +56,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
 ```
@@ -73,10 +74,10 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]` | Configuration Registry | Component | service; Python, FastAPI | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]` | Configuration Registry | Component | service; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]` | Control Plane | Component | service; Python | planned | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]` | Landing Page | Component | service; Python, FastAPI | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]` | Landing Page | Component | service; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
 
@@ -102,14 +103,15 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-ANALYST-PORTAL-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | planned |
-| `[REL-DEV-PORTAL-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | planned |
-| `[REL-ENG-PORTAL-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | planned |
+| `[REL-ANALYST-PORTAL-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
+| `[REL-DEV-PORTAL-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
+| `[REL-ENG-PORTAL-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
 | `[REL-PORTAL-CHAOS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Run recovery drills (future control plane) | HTTPS / chaos API | sync | planned |
 | `[REL-PORTAL-ORCH-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | Trigger scheduled jobs (future control plane) | HTTPS / orchestrator API | sync | planned |
-| `[REL-PORTAL-GRAFANA-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | Link to dashboards | HTTPS (navigation) | sync | planned |
-| `[REL-PORTAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Link to the object-store console | HTTPS (navigation) | sync | planned |
-| `[REL-PORTAL-NOTEBOOKS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Link to notebooks | HTTPS (navigation) | sync | planned |
-| `[REL-PORTAL-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Link to ontology API docs | HTTPS (navigation) | sync | planned |
-| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Link to semantic API docs | HTTPS (navigation) | sync | planned |
-| `[REL-PORTAL-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Link to curated-data API docs | HTTPS (navigation) | sync | planned |
+| `[REL-PORTAL-GRAFANA-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | Link to dashboards | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Link to the object-store console | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-NOTEBOOKS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Link to notebooks | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Link to ontology API docs | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-PORTAL-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry | Link to the configuration registry | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Link to semantic API docs | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Link to curated-data API docs | HTTPS (navigation) | sync | active |

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=163109c8757e99f0685793512f7a47b42b8cd2f763ab11c2d8280f300f7790ff sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=ff24cbdfb2429b41b55f5d5a30b6739f6c5b457800f604eeb97cfba35f8c8ce2 sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -25,7 +25,7 @@ System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal (planned)", "ui; Python, FastAPI", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")

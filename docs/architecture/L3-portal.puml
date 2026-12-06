@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=c37949166b0b6f7b7a39e9e620def568799e0692623f6f9e1f331149857e2d67 sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=a6f37ec9341200162c4369b2566262be21228423f945f22c39ce3152b45d6a8e sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,9 +16,9 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal") {
-  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry (planned)", "service; Python, FastAPI", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry", "service; Python, FastAPI", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane (planned)", "service; Python", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page (planned)", "service; Python, FastAPI", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page", "service; Python, FastAPI", $tags="d4_component")
 }
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
@@ -41,5 +41,6 @@ Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))", "HTTPS (navigation)")

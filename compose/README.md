@@ -56,6 +56,10 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
 
 ### Using the UIs
 
+- Portal (start here): http://127.0.0.1:8005 - unified landing page with the
+  system overview, links to every UI/API, and the read-only configuration
+  registry (`/api/config`, secrets redacted). Designed to grow into a
+  control plane (DEC-DP-020).
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
   "Trips — live curated view" dashboard; core Prometheus datasource backed
   by the Metrics Store scraping the serving API `/metrics`)

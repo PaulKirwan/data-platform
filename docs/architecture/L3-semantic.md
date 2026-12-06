@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=b13df0ff8f183b64081ad46149821d26a7992cf720bdad007fc36e25602b301e sidecar-sha256=387b3543961496da6b01b54cac517d3db0067708645fb630adc6459bd9ead88a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=23877cda1f1ba5d676a166bf87540f2b92fe6d535d6467668c15d4aecff39a63 sidecar-sha256=a48201930653f7e74d43bce2be3500ea1e8268e38874d268ae7a7c9b65febc1a schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -40,7 +40,7 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal (planned)</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
@@ -70,7 +70,7 @@ flowchart TD
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | planned | — |
+| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]` | Ossie Semantic Models | Component | module; Apache Ossie (YAML spec) | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]` | Semantic API | Component | service; Python, FastAPI, Ossie Converters | active | — |
@@ -104,7 +104,7 @@ flowchart TD
 | `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | planned |
 | `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch metric definitions | HTTPS / JSON | sync | active |
 | `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Ingest Ossie semantic models | File / HTTPS | sync | active |
-| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Link to semantic API docs | HTTPS (navigation) | sync | planned |
+| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Link to semantic API docs | HTTPS (navigation) | sync | active |
 | `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-SEMANTIC-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Read semantic model definitions | File | sync | active |
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL | JDBC / Spark Thrift | sync | planned |

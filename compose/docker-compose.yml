@@ -150,6 +150,7 @@ services:
       KAFKA_BOOTSTRAP: kafka:9092
 
   semantic-api:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE"
     profiles: ["apps"]
     image: data-platform/apps:latest
@@ -164,6 +165,7 @@ services:
       - "127.0.0.1:8001:8000"
 
   serving:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI"
     profiles: ["apps"]
     image: data-platform/apps:latest
@@ -200,6 +202,7 @@ services:
       - "127.0.0.1:4318:4318"
 
   spark-connect:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT"
     profiles: ["compute"]
     image: apache/spark:4.1.4-python3
@@ -222,6 +225,7 @@ services:
       - "127.0.0.1:15002:15002"
 
   livy:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY"
     profiles: ["compute"]
     image: apache/spark:3.5.10-python3
@@ -236,6 +240,7 @@ services:
       - "127.0.0.1:8998:8998"
 
   spark-sts:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"
     profiles: ["compute"]
     image: apache/spark:3.5.10-python3
@@ -248,6 +253,7 @@ services:
       - "127.0.0.1:10000:10000"
 
   jupyter:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER"
     profiles: ["apps"]
     image: data-platform/jupyter:latest
@@ -260,6 +266,31 @@ services:
         condition: service_started
     ports:
       - "127.0.0.1:8888:8888"
+
+  portal:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.portal.app:app", "--host", "0.0.0.0", "--port", "8005"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../system.arch.yaml:/config/system.arch.yaml:ro
+      - ./docker-compose.yml:/config/docker-compose.yml:ro
+      - ../docs/versions.md:/config/versions.md:ro
+    environment:
+      GRAFANA_URL: http://127.0.0.1:13000
+      JUPYTER_URL: http://127.0.0.1:8888
+      SILO_URL: http://127.0.0.1:9001
+      SERVING_URL: http://127.0.0.1:8002/docs
+      SEMANTIC_URL: http://127.0.0.1:8001/docs
+      ONTOLOGY_URL: http://127.0.0.1:8004/docs
+      LIVY_URL: http://127.0.0.1:8998
+      UC_URL: http://127.0.0.1:8080
+    ports:
+      - "127.0.0.1:8005:8005"
 
   prometheus:
     # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS"
@@ -277,6 +308,7 @@ services:
       - "127.0.0.1:9090:9090"
 
   grafana:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS"
     profiles: ["apps"]
     image: grafana/grafana:11.3.0
@@ -295,6 +327,7 @@ services:
       - "127.0.0.1:13000:3000"
 
   alert-bridge:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE"
     profiles: ["apps"]
     image: data-platform/apps:latest
@@ -312,6 +345,7 @@ services:
       - "127.0.0.1:8003:8003"
 
   ontology-api:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY"
     # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH"
     profiles: ["apps"]
     image: data-platform/apps:latest

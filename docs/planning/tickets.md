@@ -52,19 +52,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-43A102A0` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-8542A192 — [SYS-DATA-PLATFORM.CNT-PORTAL] Implement Platform Portal
-**Ticket ID:** `D4-T-8542A192`
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL`
-**Description:** Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar with navigation to every UI and API; the configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-8542A192` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-5E3A8596 — [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Implement Flink Kappa Job
 **Ticket ID:** `D4-T-5E3A8596`
 **Type:** Story
@@ -169,19 +156,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-83C6734F` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-341619A8 — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Implement Configuration Registry
-**Ticket ID:** `D4-T-341619A8`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG`
-**Description:** Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-341619A8` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-C9D662F4 — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Implement Control Plane
 **Ticket ID:** `D4-T-C9D662F4`
 **Type:** Story
@@ -194,19 +168,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL` to the implementation.
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-C9D662F4` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-FE6ED62A — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Implement Landing Page
-**Ticket ID:** `D4-T-FE6ED62A`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW`
-**Description:** Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-FE6ED62A` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-F833CF49 — [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
 **Ticket ID:** `D4-T-F833CF49`
@@ -305,20 +266,6 @@
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_UC_01_Behaviour`.
 - [ ] Replace `D4-T-C0FDCE9C` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-C9BEF699 — [REL-ANALYST-PORTAL-01] Implement Open the platform portal
-**Ticket ID:** `D4-T-C9BEF699`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ANALYST-PORTAL-01`
-**Description:** Open the platform portal from PER-ANALYST to SYS-DATA-PLATFORM.CNT-PORTAL; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ANALYST-PORTAL-01`
-**Required test name:** `Test_REL_ANALYST_PORTAL_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ANALYST-PORTAL-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ANALYST_PORTAL_01_Behaviour`.
-- [ ] Replace `D4-T-C9BEF699` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-EA158618 — [REL-BI-KYUUBI-01] Implement Query governed tables over JDBC/ODBC
 **Ticket ID:** `D4-T-EA158618`
 **Type:** Integration Task
@@ -389,20 +336,6 @@
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-677BEC33` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-C12D27A4 — [REL-DEV-PORTAL-01] Implement Open the platform portal
-**Ticket ID:** `D4-T-C12D27A4`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-DEV-PORTAL-01`
-**Description:** Open the platform portal from PER-DEV to SYS-DATA-PLATFORM.CNT-PORTAL; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-DEV-PORTAL-01`
-**Required test name:** `Test_REL_DEV_PORTAL_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-DEV-PORTAL-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_DEV_PORTAL_01_Behaviour`.
-- [ ] Replace `D4-T-C12D27A4` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-D5B8014F — [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
 **Ticket ID:** `D4-T-D5B8014F`
 **Type:** Integration Task
@@ -444,20 +377,6 @@
 - [ ] Add `@arch-rel: REL-ENG-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ENG_ONTOLOGY_01_Behaviour`.
 - [ ] Replace `D4-T-D1D9491A` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-92C8EFBA — [REL-ENG-PORTAL-01] Implement Open the platform portal
-**Ticket ID:** `D4-T-92C8EFBA`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ENG-PORTAL-01`
-**Description:** Open the platform portal from PER-ENG to SYS-DATA-PLATFORM.CNT-PORTAL; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ENG-PORTAL-01`
-**Required test name:** `Test_REL_ENG_PORTAL_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ENG-PORTAL-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ENG_PORTAL_01_Behaviour`.
-- [ ] Replace `D4-T-92C8EFBA` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-42AC191D — [REL-EVENTAPPS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-42AC191D`
@@ -893,62 +812,6 @@
 - [ ] Add a contract/integration test named `Test_REL_PORTAL_CHAOS_01_Behaviour`.
 - [ ] Replace `D4-T-9C3407D5` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-0CF1E0E1 — [REL-PORTAL-GRAFANA-01] Implement Link to dashboards
-**Ticket ID:** `D4-T-0CF1E0E1`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-GRAFANA-01`
-**Description:** Link to dashboards from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-GRAFANA-01`
-**Required test name:** `Test_REL_PORTAL_GRAFANA_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-GRAFANA-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_GRAFANA_01_Behaviour`.
-- [ ] Replace `D4-T-0CF1E0E1` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-ED7FA285 — [REL-PORTAL-LAKEHOUSE-01] Implement Link to the object-store console
-**Ticket ID:** `D4-T-ED7FA285`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-LAKEHOUSE-01`
-**Description:** Link to the object-store console from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-LAKEHOUSE-01`
-**Required test name:** `Test_REL_PORTAL_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_LAKEHOUSE_01_Behaviour`.
-- [ ] Replace `D4-T-ED7FA285` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-3468C7D7 — [REL-PORTAL-NOTEBOOKS-01] Implement Link to notebooks
-**Ticket ID:** `D4-T-3468C7D7`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-NOTEBOOKS-01`
-**Description:** Link to notebooks from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-NOTEBOOKS-01`
-**Required test name:** `Test_REL_PORTAL_NOTEBOOKS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-NOTEBOOKS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_NOTEBOOKS_01_Behaviour`.
-- [ ] Replace `D4-T-3468C7D7` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-E95B41BB — [REL-PORTAL-ONTOLOGY-01] Implement Link to ontology API docs
-**Ticket ID:** `D4-T-E95B41BB`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-ONTOLOGY-01`
-**Description:** Link to ontology API docs from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-ONTOLOGY-01`
-**Required test name:** `Test_REL_PORTAL_ONTOLOGY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-ONTOLOGY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_ONTOLOGY_01_Behaviour`.
-- [ ] Replace `D4-T-E95B41BB` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-F3C55407 — [REL-PORTAL-ORCH-01] Implement Trigger scheduled jobs (future control plane)
 **Ticket ID:** `D4-T-F3C55407`
 **Type:** Integration Task
@@ -962,34 +825,6 @@
 - [ ] Add `@arch-rel: REL-PORTAL-ORCH-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_PORTAL_ORCH_01_Behaviour`.
 - [ ] Replace `D4-T-F3C55407` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-0AACA96F — [REL-PORTAL-SEMANTIC-01] Implement Link to semantic API docs
-**Ticket ID:** `D4-T-0AACA96F`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-SEMANTIC-01`
-**Description:** Link to semantic API docs from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-SEMANTIC-01`
-**Required test name:** `Test_REL_PORTAL_SEMANTIC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-SEMANTIC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_SEMANTIC_01_Behaviour`.
-- [ ] Replace `D4-T-0AACA96F` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-D9FD38A2 — [REL-PORTAL-SERVING-01] Implement Link to curated-data API docs
-**Ticket ID:** `D4-T-D9FD38A2`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-SERVING-01`
-**Description:** Link to curated-data API docs from SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW to SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI; via HTTPS (navigation); synchronous
-**Required annotation:** `@arch-rel: REL-PORTAL-SERVING-01`
-**Required test name:** `Test_REL_PORTAL_SERVING_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-SERVING-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_SERVING_01_Behaviour`.
-- [ ] Replace `D4-T-D9FD38A2` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL
 **Ticket ID:** `D4-T-BF542EC1`

@@ -167,3 +167,53 @@ def test_rel_metrics_serving_01_marker():
 # Test_REL_GRAFANA_METRICS_01 — dashboards query the metrics store.
 def test_rel_grafana_metrics_01_marker():
     pass
+
+
+# Test_REL_ENG_PORTAL_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_eng_portal_01_marker():
+    pass
+
+
+# Test_REL_ANALYST_PORTAL_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_analyst_portal_01_marker():
+    pass
+
+
+# Test_REL_DEV_PORTAL_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_dev_portal_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_PORTAL_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_portal_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_GRAFANA_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_grafana_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_NOTEBOOKS_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_notebooks_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_LAKEHOUSE_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_lakehouse_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_SERVING_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_serving_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_SEMANTIC_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_semantic_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_ONTOLOGY_01 — portal edge verified by compose/verify-portal.sh
+def test_rel_portal_ontology_01_marker():
+    pass

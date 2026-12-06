@@ -693,20 +693,23 @@ system:
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
           name: "Landing Page"
           description: "Serves the system overview (live counts and status from the architecture sidecar) plus navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
           name: "Configuration Registry"
           description: "Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
-          status: planned
+          status: active
+          plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
           name: "Control Plane"
           description: "Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands."
@@ -1735,7 +1738,8 @@ system:
       label: "Open the platform portal"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-ANALYST-PORTAL-01
       source: PER-ANALYST
@@ -1743,7 +1747,8 @@ system:
       label: "Open the platform portal"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-DEV-PORTAL-01
       source: PER-DEV
@@ -1751,7 +1756,17 @@ system:
       label: "Open the platform portal"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
+
+    - id: REL-PORTAL-PORTAL-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
+      label: "Link to the configuration registry"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1759,7 +1774,8 @@ system:
       label: "Link to dashboards"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-NOTEBOOKS-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1767,7 +1783,8 @@ system:
       label: "Link to notebooks"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1775,7 +1792,8 @@ system:
       label: "Link to the object-store console"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-SERVING-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1783,7 +1801,8 @@ system:
       label: "Link to curated-data API docs"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1791,7 +1810,8 @@ system:
       label: "Link to semantic API docs"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-ONTOLOGY-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -1799,7 +1819,8 @@ system:
       label: "Link to ontology API docs"
       protocol: "HTTPS (navigation)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/portal.md"]
 
     - id: REL-PORTAL-ORCH-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL

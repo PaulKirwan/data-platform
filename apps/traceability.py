@@ -80,3 +80,18 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
 # @arch-rel: REL-METRICS-SERVING-01
 # @arch-rel: REL-GRAFANA-METRICS-01
+
+# Platform Portal — landing page + configuration registry.
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
+# @arch-rel: REL-ENG-PORTAL-01
+# @arch-rel: REL-ANALYST-PORTAL-01
+# @arch-rel: REL-DEV-PORTAL-01
+# @arch-rel: REL-PORTAL-PORTAL-01
+# @arch-rel: REL-PORTAL-GRAFANA-01
+# @arch-rel: REL-PORTAL-NOTEBOOKS-01
+# @arch-rel: REL-PORTAL-LAKEHOUSE-01
+# @arch-rel: REL-PORTAL-SERVING-01
+# @arch-rel: REL-PORTAL-SEMANTIC-01
+# @arch-rel: REL-PORTAL-ONTOLOGY-01
