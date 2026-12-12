@@ -1,8 +1,8 @@
 # Extended application verification — UIs, event apps, agents (ticket closure)
 
-- date: 2026-12-06
+- date: 2026-12-12
 - command: `bash compose/verify-apps.sh`
-- result: **PASS (19/19)**
+- result: **PASS (45/45)**
 
 ## Completed tickets (implemented + verified)
 
