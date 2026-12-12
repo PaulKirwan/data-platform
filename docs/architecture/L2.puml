@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=9edbf9988354e9aff3fc6d8e6c48be79a1634884253ac62c7ca3fa09cefbc3ba sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=eb05e1b056bb03ad3ad93c19ef18f76926c5513715dcb0d35b46816f9f570e05 sidecar-sha256=cce28b3355d8b13f821230ee96d75ed3b2f78f0d71f36df76fb74ed625b68306 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -90,6 +90,7 @@ Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_UC, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)", "Docker Compose API")
+Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_METABASE, "[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)", "pg_dump / pg_restore")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-CHAOS-ORCH-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

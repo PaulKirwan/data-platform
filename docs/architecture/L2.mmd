@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=1f228836cf18d0cab5de7bf5c50c62b7e2e4405afb5106eef15e919e254a087d sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=0ba3140e99fe40aeb963bd2904689fa7da68aa434593d115faf61ccc86564a6c sidecar-sha256=cce28b3355d8b13f821230ee96d75ed3b2f78f0d71f36df76fb74ed625b68306 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -96,6 +96,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
@@ -126,7 +127,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 68 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 69 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

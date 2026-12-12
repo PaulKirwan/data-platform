@@ -5,7 +5,7 @@
 - Metabase: `metabase/metabase:v0.65.9.4`
 - Metabase app DB: `postgres:16.9`
 - Verification: `bash compose/verify-cube-metabase.sh` → **7 passed, 0 failed**
-- AI verification: `bash compose/verify-metabase-ai.sh` → **4 passed, 0 failed**
+- AI verification: `bash compose/verify-metabase-ai.sh` → **5 passed, 0 failed**
 
 ## Cube + Metabase
 
@@ -117,10 +117,31 @@ Verified:
 - The environment provider is `usable: true`.
 - `MB_LLM_METABOT_PROVIDER` resolves to `vllm/deepseek-v4.1-flash`.
 - `MB_METABOT_ENABLED` and `MB_AI_FEATURES_ENABLED` are true.
+- A real Metabot turn (`POST /api/metabot/agent-streaming`) streamed a
+  `text-delta`, finished with `[DONE]`, and reported
+  `usageByModel["vllm/deepseek-v4.1-flash"]`.
 
 The gateway itself runs on the host (`local-ai-tools`, port 8699) and is not a
-compose service; `compose/verify-metabase-ai.sh` verifies the Metabase side of
-the connection. Metabot can now be used against the TLC dashboard.
+compose service; `compose/verify-metabase-ai.sh` exercises the Metabase side
+of the connection. The gateway is started with `compose/start-llm-gateway.sh`,
+logs to `~/.workbench/gateway-compose.log`, and must be restarted after a
+reboot. Token rotation and supervision are documented in
+`docs/user/analytics/cube-metabase.md`.
+
+## Backup and restore
+
+The Metabase application database under `data/metabase/` is covered by a
+logical backup/restore drill. `chaos/drill.sh` drill 7:
+
+1. runs `pg_dump -Fc` on the live Metabase database;
+2. creates the `metabase_restore_check` scratch database;
+3. restores the dump with `pg_restore --no-owner --no-privileges`;
+4. asserts that the **TLC Trip Analytics** dashboard is present;
+5. drops the scratch database.
+
+The live database is not modified. Latest drill: **11 passed, 0 failed**.
+The dump/restore commands and token-rotation procedure are in
+`docs/user/analytics/cube-metabase.md`.
 
 ## Known limits
 

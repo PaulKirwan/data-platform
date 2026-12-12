@@ -105,7 +105,8 @@ application database, runs a Cube SQL query, initialises Metabase, connects it
 to Cube and executes a Cube SQL question through Metabase.
 `setup-metabase-reports.sh` creates the six TLC saved questions and the **TLC
 Trip Analytics** dashboard. `verify-metabase-ai.sh` checks the Metabase →
-Workbench Model Gateway AI provider. Evidence: `docs/spikes/cube-metabase.md`.
+Workbench Model Gateway AI provider and runs a real Metabot chat turn.
+Evidence: `docs/spikes/cube-metabase.md`.
 
 ### DBCode
 

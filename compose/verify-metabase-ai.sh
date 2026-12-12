@@ -49,6 +49,21 @@ else
   bad "Metabase does not list $MODEL"
 fi
 
+# Exercise a real Metabot turn through the AI proxy and the external gateway.
+CONVERSATION_ID=$(cat /proc/sys/kernel/random/uuid 2>/dev/null \
+  || python3 -c 'import uuid; print(uuid.uuid4())')
+CHAT=$(curl -sS -N --max-time 180 -X POST "$METABASE_URL/api/metabot/agent-streaming" \
+  -H "X-Metabase-Session: $SESSION" -H 'Content-Type: application/json' \
+  -d "$(jq -n --arg m 'Reply with the single word pong.' --arg c "$CONVERSATION_ID" \
+    '{message:$m,context:{},conversation_id:$c}')" 2>/dev/null)
+if printf '%s' "$CHAT" | grep -q '"type":"text-delta"' \
+   && printf '%s' "$CHAT" | grep -q '\[DONE\]' \
+   && printf '%s' "$CHAT" | grep -Fq "$MODEL"; then
+  ok "Metabot chat completes through the gateway ($MODEL)"
+else
+  bad "Metabot chat did not complete through the gateway"
+fi
+
 echo
 echo "metabase AI verification: $PASS passed, $FAIL failed"
 exit $(( FAIL > 0 ? 1 : 0 ))

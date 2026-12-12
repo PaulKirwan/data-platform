@@ -2,7 +2,7 @@
 
 - date: 2026-12-05
 - command: `bash compose/verify-workloads.sh` (foundation stack up)
-- result: **PASS (10/10)** + chaos drill 6/6
+- result: **PASS (10/10)** + chaos drill 11/11
 
 ## Covered paths
 
@@ -17,7 +17,7 @@
 | `CNT-ONTOLOGY.CMP-BUILDER` | SQLite ontology graph built from catalog + semantic models | ✓ |
 | `CNT-AGENTS.CMP-MONITOR` / `CMP-EVAL` | 3 findings, alert published to Kafka, evaluation scored | ✓ |
 | `CNT-TELEMETRY.CMP-COLLECTOR` | OTLP log → Kafka `telemetry.live.logs` | ✓ |
-| `CNT-CHAOS.CMP-ROLLER` | UC kill/recover + metadata survives; Kafka kill/recover + log retained | ✓ |
+| `CNT-CHAOS.CMP-ROLLER` | UC kill/recover + metadata survives; Kafka kill/recover + log retained; Metabase app DB dump/restore | ✓ |
 
 ## Integration notes discovered
 

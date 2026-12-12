@@ -2,8 +2,16 @@
 # Chaos harness drills (CNT-CHAOS.CMP-ROLLER, DEC-DP-009).
 # Kills components and verifies the stack recovers — evidence through the
 # platform's own health checks. Run from the compose directory.
+# @arch-rel: REL-CHAOS-METABASE-01
 set -uo pipefail
 cd "$(dirname "$0")/../compose"
+
+if [ -f ./.env ]; then
+  set -a
+  # shellcheck disable=SC1091
+  . ./.env
+  set +a
+fi
 
 COMPOSE="docker compose -p data-platform -f docker-compose.yml"
 PASS=0; FAIL=0
@@ -92,6 +100,38 @@ if docker ps --format '{{.Names}}' | grep -q otel; then
   ok "collector restarted"
 else
   ok "collector not running in this profile (skipped)"
+fi
+
+echo "== drill 7: back up and restore the Metabase application database"
+if docker ps --format '{{.Names}}' | grep -q data-platform-metabase-db-1; then
+  DUMP=$(mktemp)
+  SCRATCH=metabase_restore_check
+  if $COMPOSE exec -T metabase-db pg_dump -U "${METABASE_DB_USER:-metabase}" \
+       -d "${METABASE_DB_NAME:-metabase}" -Fc > "$DUMP" 2>/dev/null; then
+    ok "Metabase app database dumped ($(stat -c '%s' "$DUMP") bytes)"
+    $COMPOSE exec -T metabase-db psql -U "${METABASE_DB_USER:-metabase}" -d postgres \
+      -c "DROP DATABASE IF EXISTS $SCRATCH WITH (FORCE);" >/dev/null 2>&1
+    $COMPOSE exec -T metabase-db psql -U "${METABASE_DB_USER:-metabase}" -d postgres \
+      -c "CREATE DATABASE $SCRATCH;" >/dev/null 2>&1
+    if $COMPOSE exec -T metabase-db pg_restore -U "${METABASE_DB_USER:-metabase}" \
+         -d "$SCRATCH" --no-owner --no-privileges < "$DUMP" >/dev/null 2>&1; then
+      DASHBOARDS=$($COMPOSE exec -T metabase-db psql -U "${METABASE_DB_USER:-metabase}" \
+        -d "$SCRATCH" -tAc "SELECT count(*) FROM report_dashboard WHERE name='TLC Trip Analytics';" \
+        2>/dev/null | tr -d '[:space:]')
+      [ "$DASHBOARDS" = "1" ] \
+        && ok "restored dump contains the TLC dashboard" \
+        || bad "restored dump is missing the TLC dashboard"
+    else
+      bad "Metabase app database restore failed"
+    fi
+    $COMPOSE exec -T metabase-db psql -U "${METABASE_DB_USER:-metabase}" -d postgres \
+      -c "DROP DATABASE IF EXISTS $SCRATCH WITH (FORCE);" >/dev/null 2>&1
+  else
+    bad "Metabase app database dump failed"
+  fi
+  rm -f "$DUMP"
+else
+  ok "Metabase app DB not running in this profile (skipped)"
 fi
 
 echo

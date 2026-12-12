@@ -129,10 +129,82 @@ Verify the connection:
 bash verify-metabase-ai.sh
 ```
 
-The script checks that Metabase lists the gateway model and that the provider
-is usable. Then open Metabot in Metabase and ask a question about the TLC
-dashboard, for example: *"Which vendor has the highest revenue, and how did
-daily trip volume change?"*
+The script checks that Metabase lists the gateway model, that the provider is
+usable, and that a real Metabot turn completes through the gateway. Then open
+Metabot in Metabase and ask a question about the TLC dashboard, for example:
+*"Which vendor has the highest revenue, and how did daily trip volume change?"*
+
+### Gateway supervision and token rotation
+
+The gateway is a host process, not a compose service. `start-llm-gateway.sh`
+starts it with `nohup` and prints the PID; the log defaults to
+`~/.workbench/gateway-compose.log`. It is not restarted automatically after a
+reboot, so run the script again (or supervise it with your workstation's
+process manager) before using Metabot.
+
+Check it without printing the token:
+
+```bash
+set -a; . compose/.env; set +a
+curl -fsS http://127.0.0.1:8699/v1/models \
+  -H "Authorization: Bearer $LLM_GATEWAY_TOKEN" | jq -r '.data[].id'
+tail -n 20 ~/.workbench/gateway-compose.log
+```
+
+The gateway token lives in `~/.workbench/gateway-token`; Metabase reads the
+same value from `LLM_GATEWAY_TOKEN` in `compose/.env`. To rotate it:
+
+1. Stop the running gateway (the PID printed by the start script, or the
+   matching `apps/workbench/gateway` process).
+2. Replace the token file using your Workbench token procedure.
+3. Update `LLM_GATEWAY_TOKEN` in the git-ignored `compose/.env` without
+   echoing it into shell history or logs.
+4. Recreate Metabase so it picks up the new value, then start the gateway:
+
+   ```bash
+   cd compose
+   docker compose -p data-platform -f docker-compose.yml --profile apps up -d --force-recreate metabase
+   bash start-llm-gateway.sh
+   ```
+
+5. Run `bash verify-metabase-ai.sh` again.
+
+Never commit the token, paste it into a dashboard question, or expose port
+8699 beyond the host.
+
+## Backup and restore
+
+Metabase state lives in the dedicated PostgreSQL database under
+`data/metabase/`. Take a logical dump rather than copying a live data
+directory:
+
+```bash
+cd compose
+set -a; . ./.env; set +a
+docker compose -p data-platform -f docker-compose.yml exec -T metabase-db \
+  pg_dump -U "$METABASE_DB_USER" -d "$METABASE_DB_NAME" -Fc > metabase.dump
+```
+
+Restore into a scratch database to validate a dump without touching the live
+application:
+
+```bash
+docker compose -p data-platform -f docker-compose.yml exec -T metabase-db \
+  psql -U "$METABASE_DB_USER" -d postgres -c "DROP DATABASE IF EXISTS metabase_restore_check WITH (FORCE);"
+docker compose -p data-platform -f docker-compose.yml exec -T metabase-db \
+  psql -U "$METABASE_DB_USER" -d postgres -c "CREATE DATABASE metabase_restore_check;"
+docker compose -p data-platform -f docker-compose.yml exec -T metabase-db \
+  pg_restore -U "$METABASE_DB_USER" -d metabase_restore_check --no-owner --no-privileges < metabase.dump
+docker compose -p data-platform -f docker-compose.yml exec -T metabase-db \
+  psql -U "$METABASE_DB_USER" -d metabase_restore_check -tAc \
+  "SELECT count(*) FROM report_dashboard WHERE name='TLC Trip Analytics';"
+```
+
+`chaos/drill.sh` drill 7 runs the same dump/restore check and asserts the TLC
+dashboard is present. For a full recovery, stop Metabase and its database,
+restore the dump into the application database (or restore the `data/metabase/`
+bind mount from a stopped-state copy), then restart and verify `/api/health`.
+Never restore over a running database.
 
 ## Credentials
 

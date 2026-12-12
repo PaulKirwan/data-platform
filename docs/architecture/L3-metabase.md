@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=8532350c8aa4ae77cce54be4d91f5fb463f0e12768040da5ead181bbdefdd353 sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=188039de9f0e73945524e5afcd2bd7a60beccf58907cbc033c39f5cf60de2ea1 sidecar-sha256=cce28b3355d8b13f821230ee96d75ed3b2f78f0d71f36df76fb74ed625b68306 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-METABASE`
@@ -13,8 +13,8 @@ This component view focuses on **Metabase BI**. It shows the container's compone
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 7 — 3 containers, 2 components, 1 external, 1 person
-- **Relationships:** 5; **boundary crossings:** 1
+- **Nodes:** 8 — 4 containers, 2 components, 1 external, 1 person
+- **Relationships:** 6; **boundary crossings:** 1
 
 ## Diagram
 
@@ -36,12 +36,14 @@ flowchart TD
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_METABASE sysBoundary
   PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
@@ -53,6 +55,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-MODELGW]` | Workbench Model Gateway | External | external_system | — | — |
 | `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
+| `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, Trino driver, Postgres SQL API | active | — |
 | `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP]` | Metabase Application | Component | service; Metabase, Java | active | — |
@@ -63,10 +66,11 @@ flowchart TD
 
 - **[EXT-MODELGW] Workbench Model Gateway** — OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases. Owner: local-ai-tools / team-workbench
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
+- **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application** — Metabase web application: questions, dashboards, collections and the SQL editor. Connects to Cube as a PostgreSQL database and stores its metadata in CMP-DB.
-- **[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database** — Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore.
+- **[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database** — Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore. Logical backup/restore is drilled by the chaos harness (pg_dump into a scratch database).
 - **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists. Owner: data-platform-team
 
 ## Relationships
@@ -74,6 +78,7 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-ANALYST-METABASE-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application | Build dashboards and questions | HTTPS | sync | active |
+| `[REL-CHAOS-METABASE-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database | Back up and restore the Metabase application database | pg_dump / pg_restore | sync | active |
 | `[REL-METABASE-MODELGW-01]` | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application | [EXT-MODELGW] Workbench Model Gateway | Use AI features through the Workbench Model Gateway | HTTPS / OpenAI-compatible JSON | sync | active |
 | `[REL-METABASE-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Query semantic cubes over the Postgres protocol | PostgreSQL wire / SQL | sync | active |
 | `[REL-METABASE-METABASE-01]` | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application | [SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database | Persist users, dashboards and questions | PostgreSQL wire / SQL | sync | active |

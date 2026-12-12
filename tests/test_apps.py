@@ -322,3 +322,8 @@ def test_rel_dbcode_kafka_01_marker():
 # Test_REL_DBCODE_LAKEHOUSE_01 — download a Parquet object, then inspect locally
 def test_rel_dbcode_lakehouse_01_marker():
     pass
+
+
+# Test_REL_CHAOS_METABASE_01 — chaos drill 7 dumps and restores the Metabase app DB
+def test_rel_chaos_metabase_01_marker():
+    pass

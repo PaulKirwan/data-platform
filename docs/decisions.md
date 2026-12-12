@@ -365,6 +365,12 @@ It is separate from the Unity Catalog metastore. Cube Core uses the in-memory
 cache/queue and has no durable Cube Store in the reference, so there is no
 additional Cube data directory to back up.
 
+Backup/restore coverage: `chaos/drill.sh` drill 7 runs `pg_dump` on the
+Metabase app database, restores the custom-format dump into a scratch
+database and verifies that the **TLC Trip Analytics** dashboard is present.
+The live database is not modified. A portable dump can also be produced with
+the same `pg_dump` command described in the Cube/Metabase user guide.
+
 ---
 
 ## DEC-DP-010 — Controlled lambda/kappa comparison and log retention
@@ -1325,3 +1331,17 @@ Iceberg catalog through **Trino 484**:
 
 Evidence: `docs/spikes/cube-metabase.md`. The Hive/SparkSQL driver remains
 incompatible with Kyuubi and is not used by Cube.
+
+### Amended 2026-12-12 (Metabot chat and Metabase backup)
+
+`compose/verify-metabase-ai.sh` now runs a real Metabot turn through
+`POST /api/metabot/agent-streaming`. The streamed response completes through
+the Workbench Model Gateway and reports the configured model in
+`usageByModel`. The script passes 5/5.
+
+`data/metabase/` is covered by a logical backup/restore drill: `chaos/drill.sh`
+drill 7 dumps the app database with `pg_dump -Fc`, restores it into a scratch
+database, verifies the **TLC Trip Analytics** dashboard, and drops the scratch
+database without touching the live application. The full chaos run passes
+11/11. Gateway supervision and token rotation are documented in
+`docs/user/analytics/cube-metabase.md`.

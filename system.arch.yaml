@@ -735,7 +735,7 @@ system:
           plan_refs: ["docs/spikes/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB
           name: "Metabase Application Database"
-          description: "Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore."
+          description: "Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore. Logical backup/restore is drilled by the chaos harness (pg_dump into a scratch database)."
           type: "module"
           tech_stack: ["PostgreSQL"]
           status: active
@@ -2731,6 +2731,17 @@ system:
       protocol: "Docker Compose API"
       sync: true
       status: planned
+
+    - id: REL-CHAOS-METABASE-01
+      source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
+      target: SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB
+      label: "Back up and restore the Metabase application database"
+      description: "Drill 7 dumps the Metabase PostgreSQL app database with pg_dump -Fc, restores it into a scratch database with pg_restore, verifies the TLC Trip Analytics dashboard and drops the scratch database. The live application database is not modified."
+      protocol: "pg_dump / pg_restore"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
 
     - id: REL-DEV-EVENTAPPS-01
       source: PER-DEV

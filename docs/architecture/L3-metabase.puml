@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=287f5c5c16cb2a6153d78c4d9be6ad1173db0f62108f4993b9fa8b5bea46a030 sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=45bfb5ef16630e55c392ae2bd7e15195ccb6d6c1a00b30ea47f98392d425caf0 sidecar-sha256=cce28b3355d8b13f821230ee96d75ed3b2f78f0d71f36df76fb74ed625b68306 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -21,10 +21,12 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METAB
 }
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
 
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)", "pg_dump / pg_restore")
 Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, EXT_MODELGW, "[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
 Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
