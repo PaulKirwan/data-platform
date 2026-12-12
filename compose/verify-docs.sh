@@ -1,0 +1,83 @@
+#!/usr/bin/env bash
+# Documentation site + MCP verification.
+# Builds the docs images, starts the docs services and checks the rendered
+# site, the raw D4 artifacts and the MCP tool surface.
+set -uo pipefail
+cd "$(dirname "$0")"
+ROOT="$(cd .. && pwd)"
+
+PASS=0; FAIL=0
+ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
+bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
+step(){ echo "== $1"; }
+
+COMPOSE="docker compose -p data-platform -f docker-compose.yml --profile apps --profile compute"
+DOCS_URL="http://127.0.0.1:8086"
+MCP_URL="http://127.0.0.1:8087"
+
+check_body() {
+  local url="$1" pattern="$2" label="$3" content
+  content=$(curl -fsS "$url" 2>/dev/null || true)
+  if grep -q "$pattern" <<<"$content"; then
+    ok "$label"
+  else
+    bad "$label"
+  fi
+}
+
+check_status() {
+  local url="$1" label="$2" code
+  code=$(curl -sS -o /dev/null -w "%{http_code}" "$url" 2>/dev/null || true)
+  if [ "$code" = "200" ]; then
+    ok "$label"
+  else
+    bad "$label (HTTP $code)"
+  fi
+}
+
+step "build docs images"
+if $COMPOSE build docs docs-mcp >/dev/null 2>&1; then
+  ok "docs and docs-mcp images built"
+else
+  bad "docs image build failed"
+fi
+
+step "start docs services"
+$COMPOSE up -d docs docs-mcp >/dev/null 2>&1 || bad "docs services failed to start"
+
+for _ in $(seq 1 60); do
+  curl -fsS "$DOCS_URL/" >/dev/null 2>&1 && break
+  sleep 2
+done
+for _ in $(seq 1 60); do
+  curl -fsS "$MCP_URL/health" >/dev/null 2>&1 && break
+  sleep 2
+done
+
+step "static site"
+check_body "$DOCS_URL/" "Open Standards Data Platform" "home page serves"
+check_body "$DOCS_URL/user/" "User guide" "user guide serves"
+check_body "$DOCS_URL/user/connecting/kyuubi/" "Kyuubi SQL gateway" "Kyuubi connection recipe serves"
+check_body "$DOCS_URL/architecture/L3-docs/" "Documentation Site" "compiled docs architecture view serves"
+check_body "$DOCS_URL/architecture/L3-docs/" "architecture-diagram" "architecture page embeds the SVG diagram"
+check_status "$DOCS_URL/architecture/L3-docs.svg" "draw.io SVG export serves"
+check_body "$DOCS_URL/system.arch.yaml" "SYS-DATA-PLATFORM" "D4 sidecar is published at the site root"
+check_body "$DOCS_URL/architecture/L3-docs.mmd" "flowchart" "raw Mermaid artifact serves as text"
+
+step "MCP health"
+check_body "$MCP_URL/health" '"status":"ok"' "MCP health endpoint reports ok"
+check_body "$MCP_URL/health" '"doc_count":"[1-9]' "MCP index contains documents"
+
+step "MCP Streamable HTTP tool surface"
+MCP_OUT=$($COMPOSE run --rm -T --no-deps docs-mcp \
+  python mcp_smoke.py "http://docs-mcp:8087/mcp" 2>&1)
+if echo "$MCP_OUT" | grep -q "MCP-SMOKE-OK"; then
+  ok "MCP client lists tools, searches docs and resolves the docs component"
+else
+  bad "MCP smoke test failed"
+  echo "$MCP_OUT" | tail -20
+fi
+
+echo
+echo "docs verification: $PASS passed, $FAIL failed"
+exit $(( FAIL > 0 ? 1 : 0 ))

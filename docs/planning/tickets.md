@@ -105,6 +105,20 @@
 - [ ] Add a contract/integration test named `Test_REL_AGENT_SEMANTIC_01_Behaviour`.
 - [ ] Replace `D4-T-64384CAB` with the tracker ticket ID in `plan_refs` when filed.
 
+## D4-T-F010D8D2 — [REL-AGENTS-DOCS-01] Implement Ground tool use in platform documentation
+**Ticket ID:** `D4-T-F010D8D2`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-AGENTS-DOCS-01`
+**Description:** The agent tools use the documentation MCP to discover supported access paths, active versus planned capabilities, table layers, connection recipes and product-building guidance before acting.
+**Required annotation:** `@arch-rel: REL-AGENTS-DOCS-01`
+**Required test name:** `Test_REL_AGENTS_DOCS_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-AGENTS-DOCS-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_AGENTS_DOCS_01_Behaviour`.
+- [ ] Replace `D4-T-F010D8D2` with the tracker ticket ID in `plan_refs` when filed.
+
 ## D4-T-79302981 — [REL-AGENTS-IDP-01] Implement Obtain read-only service identity
 **Ticket ID:** `D4-T-79302981`
 **Type:** Integration Task
@@ -138,7 +152,7 @@
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-AGENTS-SPARK-01`
-**Description:** Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012).
+**Description:** Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012). Planned: the current tools resolve catalog, semantic, ontology and serving metadata only.
 **Required annotation:** `@arch-rel: REL-AGENTS-SPARK-01`
 **Required test name:** `Test_REL_AGENTS_SPARK_01_Behaviour`
 **Acceptance criteria:**
@@ -202,6 +216,76 @@
 - [ ] Add `@arch-rel: REL-CHAOS-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-677BEC33` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-38AD89F8 — [REL-CUBE-KYUUBI-01] Implement Query governed tables through Hive/SparkSQL (upgrade path)
+**Ticket ID:** `D4-T-38AD89F8`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-CUBE-KYUUBI-01`
+**Description:** Planned direct lakehouse path. Cube's Hive/SparkSQL driver was tested against Kyuubi and crashed while parsing the Thrift SASL frames (InputBufferUnderrunError); the reference uses the governed Parquet export via DuckDB instead. Direct Kyuubi access needs a fixed driver or Trino (DEC-DP-025).
+**Required annotation:** `@arch-rel: REL-CUBE-KYUUBI-01`
+**Required test name:** `Test_REL_CUBE_KYUUBI_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-CUBE-KYUUBI-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_CUBE_KYUUBI_01_Behaviour`.
+- [ ] Replace `D4-T-38AD89F8` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-F829C583 — [REL-DBCODE-KAFKA-01] Implement Browse topics and inspect messages
+**Ticket ID:** `D4-T-F829C583`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-DBCODE-KAFKA-01`
+**Description:** DBCode's Kafka client uses a host-facing EXTERNAL listener advertised at 127.0.0.1:9094, because the internal advertised address (kafka:9092) is not resolvable from the host. Topic browsing and message inspection are read paths; producing messages uses the same listener.
+**Required annotation:** `@arch-rel: REL-DBCODE-KAFKA-01`
+**Required test name:** `Test_REL_DBCODE_KAFKA_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-DBCODE-KAFKA-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_DBCODE_KAFKA_01_Behaviour`.
+- [ ] Replace `D4-T-F829C583` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-EBCE3B40 — [REL-DBCODE-KYUUBI-01] Implement Query governed tables over HiveServer2/Thrift
+**Ticket ID:** `D4-T-EBCE3B40`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-DBCODE-KYUUBI-01`
+**Description:** Primary direct SQL path. DBCode's Apache Hive driver connects to Kyuubi on 127.0.0.1:10009 using SASL/PLAIN with the anonymous user and no password check. NOSASL (`auth=noSasl`) fails with Invalid status -128. The Kyuubi engine pool serves the Unity catalog's managed tables and the exports.* external tables. TLS and per-user identity are the upgrade path (DEC-DP-018/023).
+**Required annotation:** `@arch-rel: REL-DBCODE-KYUUBI-01`
+**Required test name:** `Test_REL_DBCODE_KYUUBI_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-DBCODE-KYUUBI-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_DBCODE_KYUUBI_01_Behaviour`.
+- [ ] Replace `D4-T-EBCE3B40` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-F30C587E — [REL-DBCODE-LAKEHOUSE-01] Implement Inspect local Parquet data files (read-only)
+**Ticket ID:** `D4-T-F30C587E`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-DBCODE-LAKEHOUSE-01`
+**Description:** Host-only inspection of the bind-mounted Iceberg data files with DBCode's Parquet support. This path bypasses the catalog and manifests, so snapshot consistency, partition pruning and governance do not apply; use Kyuubi for governed queries.
+**Required annotation:** `@arch-rel: REL-DBCODE-LAKEHOUSE-01`
+**Required test name:** `Test_REL_DBCODE_LAKEHOUSE_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-DBCODE-LAKEHOUSE-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_DBCODE_LAKEHOUSE_01_Behaviour`.
+- [ ] Replace `D4-T-F30C587E` with the tracker ticket ID in `plan_refs` when filed.
+
+## D4-T-772081DA — [REL-DBCODE-UC-01] Implement Inspect catalog metadata (read-only)
+**Ticket ID:** `D4-T-772081DA`
+**Type:** Integration Task
+**Status:** planned
+**Traceability:** `REL-DBCODE-UC-01`
+**Description:** Operators inspect Unity Catalog's PostgreSQL metastore directly. Read-only access is mandatory: writes bypass catalog invariants and can corrupt the metastore. Governance metadata only, not the data plane.
+**Required annotation:** `@arch-rel: REL-DBCODE-UC-01`
+**Required test name:** `Test_REL_DBCODE_UC_01_Behaviour`
+**Acceptance criteria:**
+- [ ] Implement the behaviour described above.
+- [ ] Add `@arch-rel: REL-DBCODE-UC-01` to the implementation.
+- [ ] Add a contract/integration test named `Test_REL_DBCODE_UC_01_Behaviour`.
+- [ ] Replace `D4-T-772081DA` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-D5B8014F — [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
 **Ticket ID:** `D4-T-D5B8014F`

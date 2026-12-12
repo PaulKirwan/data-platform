@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=39c4a88a2f374051d5fdcd8f1dcd0c715f734266b35078d285debaf74d7a3b70 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=cd6e205510e0be2fd463a6b182f1940ab833507868925de096da08c4a147ca5a sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL`
@@ -13,8 +13,8 @@ This component view focuses on **Platform Portal**. It shows the container's com
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 17 — 10 containers, 4 components, 3 persons
-- **Relationships:** 14; **boundary crossings:** 0
+- **Nodes:** 20 — 13 containers, 4 components, 3 persons
+- **Relationships:** 17; **boundary crossings:** 0
 
 ## Diagram
 
@@ -40,8 +40,11 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
+  SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration (planned)</b><br/><i>[Container: service; Dagster]</i>"]:::container
@@ -55,8 +58,11 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG
@@ -73,8 +79,11 @@ flowchart TD
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
 | `[PER-ENG]` | Data Engineer | Person | internal_person | — | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
+| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API | active | — |
+| `[SYS-DATA-PLATFORM.CNT-DOCS]` | Documentation Site | Container | ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose | active | — |
 | `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | active | — |
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
+| `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | planned | — |
@@ -93,8 +102,11 @@ flowchart TD
 - **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
 - **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
 - **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025). Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site** — Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards** — Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
@@ -117,8 +129,11 @@ flowchart TD
 | `[REL-PORTAL-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-PORTAL-CHAOS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Run recovery drills (future control plane) | HTTPS / chaos API | sync | planned |
 | `[REL-PORTAL-ORCH-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | Trigger scheduled jobs (future control plane) | HTTPS / orchestrator API | sync | planned |
+| `[REL-PORTAL-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Link to the Cube semantic API | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Link to the documentation site | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-GRAFANA-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | Link to dashboards | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Link to the object-store console | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-METABASE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | Link to Metabase | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-NOTEBOOKS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Link to notebooks | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Link to ontology API docs | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-PORTAL-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry | Link to the configuration registry | HTTPS (navigation) | sync | active |

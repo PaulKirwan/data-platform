@@ -259,6 +259,15 @@ for _ in $(seq 1 30); do
   sleep 2
 done
 [ "$PORTAL_UP" = 1 ] && ok "portal API reachable" || bad "portal API unreachable"
+DOCS_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Documentation site",""))' 2>/dev/null)
+[ "$DOCS_LINK" = "http://127.0.0.1:8086" ] \
+  && ok "portal links to the documentation site" || bad "portal docs link ($DOCS_LINK)"
+CUBE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Cube semantic API",""))' 2>/dev/null)
+METABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Metabase BI",""))' 2>/dev/null)
+[ "$CUBE_LINK" = "http://127.0.0.1:14000" ] \
+  && ok "portal links to Cube" || bad "portal Cube link ($CUBE_LINK)"
+[ "$METABASE_LINK" = "http://127.0.0.1:13001" ] \
+  && ok "portal links to Metabase" || bad "portal Metabase link ($METABASE_LINK)"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
 [ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
 LANDING_HTML=$(curl -fsS http://127.0.0.1:8005/ 2>/dev/null)

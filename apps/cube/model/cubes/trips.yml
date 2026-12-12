@@ -1,0 +1,52 @@
+# @arch-rel: REL-CUBE-LAKEHOUSE-01
+# @arch-rel: REL-CUBE-CUBE-01
+# @arch-rel: REL-CUBE-CUBE-02
+# @arch-rel: REL-CUBE-SEMANTIC-01
+# @arch-rel: REL-METABASE-CUBE-01
+# @arch-rel: REL-METABASE-METABASE-01
+# @arch-rel: REL-ANALYST-CUBE-01
+# @arch-rel: REL-ANALYST-METABASE-01
+# @arch-rel: REL-DEV-CUBE-01
+# @arch-rel: REL-PORTAL-CUBE-01
+# @arch-rel: REL-PORTAL-METABASE-01
+# @arch-rel: REL-METABASE-MODELGW-01
+cubes:
+  - name: trips
+    sql: >
+      SELECT * FROM read_parquet('s3://lakehouse/platform/bi/trips/latest.parquet')
+      WHERE vendor_id IS NOT NULL AND pickup_datetime IS NOT NULL
+    description: Trip-level TLC analytics snapshot from the lambda view.
+    measures:
+      - name: count
+        type: count
+      - name: revenue
+        sql: fare_amount
+        type: sum
+      - name: average_fare
+        sql: fare_amount
+        type: avg
+      - name: average_distance
+        sql: trip_distance
+        type: avg
+      - name: total_distance
+        sql: trip_distance
+        type: sum
+    dimensions:
+      - name: vendor_id
+        sql: vendor_id
+        type: number
+      - name: pickup_datetime
+        sql: pickup_datetime
+        type: time
+      - name: pickup_location_id
+        sql: pickup_location_id
+        type: number
+      - name: dropoff_location_id
+        sql: dropoff_location_id
+        type: number
+      - name: passenger_count
+        sql: passenger_count
+        type: number
+      - name: trip_distance
+        sql: trip_distance
+        type: number

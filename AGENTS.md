@@ -5,13 +5,29 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 ## Read first
 
 - [D4 skill](https://github.com/PaulKirwan/d4-docs/blob/main/skills/d4/SKILL.md)
-- [Architecture notes](docs/architecture/README.md)
+- [Architecture notes](docs/architecture/overview.md)
 - [`system.arch.yaml`](system.arch.yaml)
+
+## Documentation MCP
+
+When the docs services are running, point MCP-capable agents at
+`http://127.0.0.1:8087/mcp` before changing the platform. The server is
+read-only and exposes the user guide, architecture, decisions and connection
+catalog. Start it with:
+
+```bash
+cd compose && docker compose --profile apps --profile compute up -d docs docs-mcp
+```
+
+Use `platform_overview` first, then `search_docs`/`fetch_doc`,
+`get_architecture_entity`, `get_connection_recipe` and
+`get_data_product_guide`. The server reports `active` versus `planned`
+capabilities; do not assume a planned capability exists.
 
 ## Rules
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
-  `.mmd`, `.drawio`, or `.puml` artifacts.
+  `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
 - v1.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages, and architecture indexes.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
@@ -23,6 +39,7 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 
 ```bash
 python3 scripts/compile-all.py --arch system.arch.yaml
+bash scripts/export-architecture-svg.sh   # after sidecar changes (draw.io CLI)
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 python3 d4_linter.py --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose
 ```

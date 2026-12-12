@@ -4,6 +4,11 @@ __pycache__/
 .pytest_cache/
 .obsidian/
 .env
+data/
+site/
+.cache/
+build/
+docs/system.arch.yaml
 iac/spike/data/
 data/
 iac/spike/livy/

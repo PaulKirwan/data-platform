@@ -9,6 +9,9 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | :--- | :--- | :--- |
 | Apache Iceberg | **1.11.0** for all UC REST clients (`iceberg-spark-runtime-3.5_2.12` and `4.1_2.13` both exist) / 1.7.1 only where unverified (Livy path until retest) | the earlier "3.5 cannot refresh vended credentials" limitation was the 1.7.1 client, not Spark 3.5 — see DEC-DP-019 amendment |
 | Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
+| Cube Core | **1.8.39** (`cubejs/cube:v1.8.39`) | BI semantic layer over the governed Parquet export; Hive/SparkSQL driver incompatible with current Kyuubi (DEC-DP-025) |
+| Metabase | **0.65.9.4** | BI application; connects to Cube's Postgres-protocol SQL API; dedicated PostgreSQL app DB |
+| Workbench Model Gateway | `local-ai-tools` (external) | OpenAI-compatible LLM seam for agents and Metabase AI; started with `compose/start-llm-gateway.sh` |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
 | Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
@@ -23,6 +26,10 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Apache Kyuubi | **1.9.0** (`apache-kyuubi-1.9.0-bin.tgz`, Apache archive) | Spark 3.5 engine pool with iceberg **1.11** clients: serves governed catalog-managed tables with vended credentials and external exports; single-instance reference, ZooKeeper HA is the production topology (DEC-DP-019 amendments) |
 | Apache Flink | **1.20.5** (`flink:1.20.5-scala_2.12-java17`) | session cluster; `iceberg-flink-runtime` **1.11.0** + `flink-sql-connector-kafka` **3.4.0-1.20**; runtime marks Hadoop provided, so shade `hadoop-client-api`/`hadoop-client-runtime` **3.3.6** into `/opt/flink/lib`; AWS SDK from `iceberg-aws-bundle` **1.11.0**. Reference job runs bounded batch for deterministic reconciliation (DEC-DP-019). |
 | JupyterLab | 4.x | with Spark Connect client |
+| Zensical | **0.1.6** | static documentation site (CNT-DOCS, DEC-DP-022); pinned in the image build stage, nginx serves the output |
+| draw.io desktop | **32.8.0** | build-time SVG export of the D4 `.drawio` views (`scripts/export-architecture-svg.sh`); not a runtime dependency |
+| MCP Python SDK | **2.3.0** | documentation MCP server (`CNT-DOCS.CMP-MCP`, DEC-DP-024); Streamable HTTP, protocol 2026-07-28 |
+| nginx | **1.29.8-alpine** | static docs runtime (CNT-DOCS.CMP-WEB) |
 | Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |
 

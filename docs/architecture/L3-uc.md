@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=01b4d121a2f5fb139825839e2a8953f3e210b237df4e3e2fbef758fa6d9cfede sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=69c06ca20cc023c83fadbbac1ccd17f46df955c452d8eb6f4d46ec0b22802ab9 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC`
@@ -13,8 +13,8 @@ This component view focuses on **Unity Catalog**. It shows the container's compo
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 16 — 13 containers, 3 components
-- **Relationships:** 14; **boundary crossings:** 0
+- **Nodes:** 17 — 13 containers, 3 components, 1 external
+- **Relationships:** 15; **boundary crossings:** 1
 
 ## Diagram
 
@@ -35,7 +35,8 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_UC_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-DB]</code><br/><b>Catalog Metastore</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end
-  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
+  EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
@@ -48,6 +49,8 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_UC sysBoundary
+  EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
@@ -68,7 +71,8 @@ flowchart TD
 
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
+| `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
 | `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | planned | — |
@@ -87,7 +91,8 @@ flowchart TD
 
 ### Node notes
 
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
+- **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
+- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Full Spark SQL interrogation with a read-only principal, per-query row/time/cost limits, allow-listed tools and action audit is planned under DEC-DP-012; the current tools perform no arbitrary query execution. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)** — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider** — Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path. Owner: data-platform-team
@@ -108,6 +113,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | planned |
 | `[REL-AGENTS-UC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Read findings and telemetry for evaluation | Iceberg REST / HTTPS | sync | planned |
 | `[REL-CHAOS-UC-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Crash, back up and restore catalog state | Docker Compose API | sync | active |
 | `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
@@ -122,3 +128,9 @@ flowchart TD
 | `[REL-UC-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Manage metadata and vend storage credentials | S3 API | sync | active |
 | `[REL-UC-UC-01]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs | Enforce privileges on every request | In-process | sync | planned |
 | `[REL-UC-UC-02]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore | Persist catalog metadata | PostgreSQL wire / SQL | sync | active |
+
+## Boundary crossings
+
+These relationships cross the system boundary and require security review.
+
+- **[REL-DBCODE-UC-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-UC.CMP-DB — Inspect catalog metadata (read-only)

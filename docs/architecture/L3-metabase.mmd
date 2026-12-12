@@ -1,0 +1,27 @@
+%% d4-generated: model-sha256=eb0af781dbde696ecaa62e6a619080da1d35493e3b284254bfeae080471d1f7b sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  subgraph SYS_DATA_PLATFORM_CNT_METABASE["[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI"]
+    SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP["<code>[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP]</code><br/><b>Metabase Application</b><br/><i>[Component: service; Metabase, Java]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB]</code><br/><b>Metabase Application Database</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
+  end
+  EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
+  PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_METABASE sysBoundary
+  PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
+  SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
+  SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP

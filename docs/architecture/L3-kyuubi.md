@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ef224d03d96150f326f679da80d14edcc210ceb21c4fd481399fd59596580db0 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=3ad745737c45e74349072ad925700765934dfdb7aa1ee69cf36e355ccd4a9e43 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -13,8 +13,8 @@ This component view focuses on **SQL Gateway**. It shows the container's compone
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 8 — 5 containers, 2 components, 1 external
-- **Relationships:** 6; **boundary crossings:** 1
+- **Nodes:** 10 — 6 containers, 2 components, 2 externals
+- **Relationships:** 8; **boundary crossings:** 2
 
 ## Diagram
 
@@ -35,6 +35,8 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
@@ -42,6 +44,9 @@ flowchart TD
   class SYS_DATA_PLATFORM_CNT_KYUUBI sysBoundary
   EXT_BI -->|"[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
   SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-KYUUBI-01] Manage pooled engines (In-process / YARN-style pool)"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL
@@ -54,6 +59,8 @@ flowchart TD
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
+| `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
+| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API | active | — |
 | `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]` | Shared Engine Pool | Component | module; Apache Spark SQL | active | — |
@@ -65,6 +72,8 @@ flowchart TD
 ### Node notes
 
 - **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
+- **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
+- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)** — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool** — Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving.
@@ -78,6 +87,8 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | active |
+| `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | planned |
+| `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables through Hive/SparkSQL (upgrade path) | HiveServer2 / Thrift (SASL/PLAIN) | sync | planned |
 | `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
 | `[REL-KYUUBI-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool | Manage pooled engines | In-process / YARN-style pool | sync | active |
@@ -89,3 +100,4 @@ flowchart TD
 These relationships cross the system boundary and require security review.
 
 - **[REL-BI-KYUUBI-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER — Query governed tables over JDBC/ODBC
+- **[REL-DBCODE-KYUUBI-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER — Query governed tables over HiveServer2/Thrift

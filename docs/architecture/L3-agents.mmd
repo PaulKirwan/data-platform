@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=9254086905df2f66259c64c3f538e11167ca44ddcba9aa315ba36732f8d216c1 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=e533ec09e7f2f0ecd2a7c400e239e8fe5b1a6177ccdaca2c8a9d6c348850fa00 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,12 +11,13 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_AGENTS["[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime"]
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools</b><br/><i>[Component: module; Spark Connect Client]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools</b><br/><i>[Component: module; Python, HTTP APIs]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness</b><br/><i>[Component: job; Python]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]</code><br/><b>Model Gateway Client</b><br/><i>[Component: library; Model Gateway OpenAPI contract]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
@@ -27,11 +28,12 @@ flowchart TD
   class SYS_DATA_PLATFORM_CNT_AGENTS sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -.->|"[REL-AGENTS-KAFKA-02] Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 7 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR -.->|"[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA

@@ -1,0 +1,99 @@
+[project]
+site_name = "Open Standards Data Platform"
+site_url = "http://127.0.0.1:8086"
+site_description = "User guide, architecture documentation and agent knowledge for the Open Standards Data Platform."
+site_author = "data-platform-team"
+copyright = "Open Standards Data Platform — reference implementation"
+docs_dir = "docs"
+site_dir = "site"
+strict = true
+repo_url = "https://github.com/PaulKirwan/data-platform"
+repo_name = "PaulKirwan/data-platform"
+extra_css = ["stylesheets/extra.css"]
+nav = [
+  { "Home" = "index.md" },
+  { "User guide" = [
+    "user/index.md",
+    "user/getting-started.md",
+    { "Connecting" = [
+      "user/connecting/index.md",
+      "user/connecting/dbcode.md",
+      "user/connecting/kyuubi.md",
+      "user/connecting/uc-postgres.md",
+      "user/connecting/kafka.md",
+      "user/connecting/parquet.md",
+    ] },
+    "user/cookbook.md",
+    "user/building-products.md",
+    { "Analytics" = [
+      "user/analytics/cube-metabase.md",
+    ] },
+    { "Agents" = [
+      "user/agents/index.md",
+      "user/agents/mcp.md",
+    ] },
+    "user/troubleshooting.md",
+  ] },
+  { "Architecture" = [
+    "architecture/overview.md",
+    "architecture/index.md",
+    "architecture/L1.md",
+    "architecture/L2.md",
+    { "Component views" = [
+      "architecture/L3-agents.md",
+      "architecture/L3-cube.md",
+      "architecture/L3-docs.md",
+      "architecture/L3-flink.md",
+      "architecture/L3-kyuubi.md",
+      "architecture/L3-metabase.md",
+      "architecture/L3-pipelines.md",
+      "architecture/L3-portal.md",
+      "architecture/L3-semantic.md",
+      "architecture/L3-spark.md",
+      "architecture/L3-telemetry.md",
+      "architecture/L3-uc.md",
+    ] },
+  ] },
+  { "Decisions" = "decisions.md" },
+  { "Reference" = [
+    "telemetry-schema.md",
+    "versions.md",
+  ] },
+  { "Planning" = "planning/tickets.md" },
+  { "Evidence" = [
+    "spikes/foundation-verification.md",
+    "spikes/workload-verification.md",
+    "spikes/apps-verification.md",
+    "spikes/kyuubi-exports.md",
+    "spikes/flink.md",
+    "spikes/notebooks.md",
+    "spikes/portal.md",
+    "spikes/bitemporal.md",
+    "spikes/docs-site.md",
+    "spikes/docs-mcp.md",
+    "spikes/dbcode-connectivity.md",
+    "spikes/cube-metabase.md",
+    "spikes/dec-dp-013-stage1.md",
+    "spikes/dec-dp-013-stage2.md",
+    "spikes/dec-dp-013-stage3.md",
+  ] },
+]
+
+[project.theme]
+features = [
+  "navigation.tabs",
+  "navigation.sections",
+  "navigation.top",
+  "navigation.tracking",
+  "toc.follow",
+  "content.code.copy",
+]
+
+[project.validation]
+invalid_links = true
+invalid_link_anchors = true
+
+[project.markdown_extensions]
+pymdownx.superfences.custom_fences = [
+  { name = "mermaid", class = "mermaid", format = "pymdownx.superfences.fence_code_format" },
+]

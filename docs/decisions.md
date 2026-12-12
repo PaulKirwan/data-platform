@@ -152,6 +152,17 @@ routing and invisible to the platform.
 - **Negative / Accepted costs:** platform agents degrade if the Workbench is down — model calls fail explicitly by contract design.
 - **Follow-ups:** contract-version compatibility check in the gateway client.
 
+### Amended 2026-12-12 (Metabase AI)
+
+Metabase's AI features use the same Model Gateway through its OpenAI-compatible
+`/v1` surface, configured as a vLLM provider in Metabase:
+`MB_LLM_VLLM_API_BASE_URL=http://host.docker.internal:8699/v1`,
+`MB_LLM_VLLM_API_KEY` = the Workbench gateway token, and
+`MB_LLM_METABOT_PROVIDER=vllm/deepseek-v4.1-flash`. Metabase reaches the
+host gateway through `host.docker.internal` and `MB_LLM_ALLOWED_NETWORKS=allow-private`.
+The gateway remains the only LLM seam; no provider credentials enter Metabase
+other than the gateway token.
+
 ---
 
 ## DEC-DP-005 — Agents connect through a semantic ontology layer
@@ -345,6 +356,14 @@ Compose stack does not provide.
 - **Positive:** claims match the reference environment; catalog state is first-class.
 - **Negative / Accepted costs:** true multi-node HA is out of scope for the laptop.
 - **Follow-ups:** per-component recovery SLOs recorded as drill evidence.
+
+### Amended 2026-12-12 (Cube Core + Metabase)
+
+`data/metabase/` is added to the durable-state inventory: the PostgreSQL
+application database for Metabase (users, dashboards, questions and settings).
+It is separate from the Unity Catalog metastore. Cube Core uses the in-memory
+cache/queue and has no durable Cube Store in the reference, so there is no
+additional Cube data directory to back up.
 
 ---
 
@@ -951,3 +970,320 @@ JSON-panel-only design is not reliable.
   `trips_*`) and reads snapshot metadata.
 - **Follow-ups:** add a working JSON datasource or a small static UI for
   as-of controls; materialize snapshot × event-date cells if the history grows.
+
+---
+
+## DEC-DP-022 — Documentation site as a container: Zensical, user guide, architecture in the repo
+
+- **Date:** 2026-12-12
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS`
+
+### Context
+
+The architecture documentation lives in the repository and compiles
+deterministically, but there is no browsable site and no user guide. The next
+phase connects people and external clients to the platform, so the connection
+recipes, query examples and failure modes need a maintained home next to the
+architecture views rather than in chat history. The platform already publishes
+every other human surface as a container; documentation should be deployed the
+same way.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Zensical static site built from `docs/` and served by an nginx container | docs travel with the code; compiled D4 views and decisions are first-class; one pinned build; searchable site | another image to build; docs changes require a rebuild |
+| 2 | MkDocs Material site | mature, familiar | Zensical is the same team's successor; adopting the older tool adds no capability |
+| 3 | Separate documentation repository or hosted site | independent release cadence | guaranteed drift from the sidecar, compose files and code |
+| 4 | Repository Markdown only | zero build | no search/navigation; architecture views and user guide stay disconnected |
+
+### Decision
+
+1. Add `CNT-DOCS` as a loopback-only container in the `apps` compose profile.
+   Zensical **0.1.6** renders the site in a multi-stage image build; nginx
+   serves the static output on **127.0.0.1:8086**.
+2. Keep `docs/` as the site source. Add `docs/user/` for the hand-written user
+   guide and publish the compiled architecture views, decision log, telemetry
+   schema and version matrix as site sections. The `.arch.yaml` sidecar and
+   the D4 compiler remain the only source of architecture pages.
+3. Use a root `zensical.toml` with `site_name`, `site_url`, search, repository
+   links and explicit navigation for the main sections. The hand-written
+   `docs/architecture/README.md` becomes the architecture overview page so it
+   does not collide with the generated `docs/architecture/index.md`.
+4. The container is read-only at runtime: no database, no write API, no
+   credentials. Connection recipes reference environment-variable names and
+   `.env.example` placeholders only.
+5. Link the site from the Platform Portal (`REL-PORTAL-DOCS-01`) and from the
+   repository README; add a docs health check to the apps verification script.
+
+### Consequences
+
+- **Positive:** architecture documentation ships with the repository and the
+  running platform; the user guide and diagrams are searchable in one place;
+  no docs content is copied into a second source of truth.
+- **Negative / Accepted costs:** rebuilding the container is required after
+  docs or sidecar changes; nginx and the build stage add one image.
+- **Follow-ups:** initial user-guide pages (getting started, DBCode recipes,
+  troubleshooting); docs build check in CI; portal link.
+
+---
+
+## DEC-DP-023 — Direct data-source access with DBCode
+
+- **Date:** 2026-12-12
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `EXT-DBCODE`, `REL-DBCODE-KYUUBI-01`, `REL-DBCODE-UC-01`, `REL-DBCODE-KAFKA-01`, `REL-DBCODE-LAKEHOUSE-01`
+
+### Context
+
+The next phase is connecting to the platform. Engineers and analysts want a
+database IDE rather than a notebook for direct inspection. DBCode supports
+PostgreSQL, HiveServer2/Thrift and Kafka natively, but its Apache Iceberg
+connector supports only AWS Glue and S3 Tables — not the Unity Catalog Iceberg
+REST endpoint. The compose Kafka broker advertises only the in-network address
+`kafka:9092`, which host clients cannot resolve after metadata discovery. The
+reference Spark Thrift Server profile starts with a local Derby metastore and
+no Unity catalog registration, so it is not a data-bearing SQL path yet.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Document DBCode against Kyuubi, the UC metastore, Kafka and local Parquet; add a host Kafka listener | uses supported drivers; governed table access through Kyuubi; no new platform component | no direct Iceberg REST attachment; two SQL endpoints need honest scoping |
+| 2 | Direct Iceberg access from DBCode/DuckDB | fewer hops | DBCode's Iceberg connector lacks REST-catalog support; DuckDB REST attach and UC credential vending are unverified; bypasses the governed SQL path |
+| 3 | Add Trino or another query gateway | strong BI surface | a new component and access path, out of scope for this phase |
+| 4 | Notebooks only | already verified | weaker ergonomics for schema browsing and ad-hoc SQL |
+
+### Decision
+
+1. Adopt DBCode as the documented direct-access client (`EXT-DBCODE`). The
+   supported paths are:
+   - **Kyuubi** on `127.0.0.1:10009` via the Apache Hive driver — the primary
+     governed SQL path over catalog-managed tables and `exports.*`;
+   - **Unity Catalog PostgreSQL metastore** on `127.0.0.1:5432`, read-only,
+     for catalog metadata inspection only;
+   - **Kafka** on a new host-facing listener advertised at
+     `127.0.0.1:9094`; internal services stay on `kafka:9092`;
+   - **Local Parquet** under the bind-mounted lakehouse tree, read-only, for
+     file inspection only.
+2. Do not advertise the Spark Thrift Server as a data source until it is
+   catalog-configured; the guide documents it as a JDBC smoke-test endpoint
+   with a caveat.
+3. No TLS or SASL in the reference phase; every listener is loopback-only.
+   Credentials come from git-ignored `compose/.env`; the user guide never
+   prints real values.
+4. Write the initial connection recipes in `docs/user/` and record verification
+   evidence in `docs/spikes/dbcode-connectivity.md`. DBCode remains a client,
+   not a runtime dependency; the only platform change is the Kafka listener.
+
+### Consequences
+
+- **Positive:** direct access uses supported drivers and the existing governed
+  SQL gateway; no new runtime service; host tools can reach Kafka without
+  exposing the broker beyond loopback.
+- **Negative / Accepted costs:** the Kafka listener is an additional broker
+  configuration surface; direct metastore access requires read-only discipline;
+  no direct Iceberg REST path from this client.
+- **Follow-ups:** verify each recipe against the running stack; consider a
+  DuckDB Iceberg REST spike; add TLS/SASL when the IdP phase lands.
+
+### Amended 2026-12-12 (Kyuubi SASL transport)
+
+The Kyuubi recipe must use **SASL/PLAIN**, not NOSASL. Kyuubi 1.9 defaults to
+`kyuubi.authentication=NONE`, which is a SASL/PLAIN listener with no credential
+check. DBCode's **None** option speaks NOSASL and fails with
+`TSaslNegotiationException: Invalid status -128`. The documented recipe is
+DBCode **Plain**, user `anonymous`, blank password. Verified against the
+running Kyuubi:
+
+```text
+jdbc:hive2://127.0.0.1:10009/;user=anonymous             # works
+jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=PLAIN  # works
+jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=noSasl # Invalid status -128
+```
+
+Do not switch Kyuubi to `NOSASL`; the verified beeline and platform
+verification URLs use the default SASL transport.
+
+---
+
+## DEC-DP-024 — Documentation MCP server for agent grounding
+
+- **Date:** 2026-12-12
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX`, `SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP`, `REL-AGENTS-DOCS-01`, `REL-AGENT-DOCS-01`
+
+### Context
+
+Agents need a stable, current understanding of the platform: what the
+components are, which capabilities are active versus planned, how to connect,
+which tables and layers exist, and how to build a product on top. Today the
+platform's agent tools call individual HTTP APIs for catalog, semantic,
+ontology and serving metadata; they do not provide a general platform
+knowledge surface, and external agents are limited to the semantic API.
+Pointing agents at the repository or the rendered website makes them discover
+path structure, parse generated artifacts and risk acting on stale or
+hand-edited content.
+
+MCP is the open protocol for exposing tools, resources and prompts to agents.
+The current specification revision is 2026-07-28, and the official Python SDK
+(2.3.0) supports Streamable HTTP and stdio with the `MCPServer` class.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Purpose-built, read-only MCP over a build-time documentation index | curated tools; deterministic search; structured architecture/connection lookup; no runtime file or secret access; works with any MCP client | another service and index build; lexical search only at first |
+| 2 | Generic filesystem or git MCP pointed at `docs/` | no custom server | agents must know the layout; unbounded path access; no architecture/connection semantics; noisy retrieval |
+| 3 | Hosted docs MCP or crawler over the rendered site | less code | external dependency; crawler latency; weak access to the sidecar and structured connection catalog |
+| 4 | Paste docs into prompts / rely on training data | zero setup | context bloat, drift, no authority, no citations |
+
+### Decision
+
+1. Add `CMP-INDEX` and `CMP-MCP` to `CNT-DOCS`. `CMP-INDEX` is a build-time job
+   that indexes `docs/` and `system.arch.yaml` into a read-only SQLite database:
+   FTS5 page sections, the D4 entity/relationship graph, decision records and a
+   structured data-source catalog.
+2. `CMP-MCP` serves that index over MCP using the official Python SDK
+   **2.3.0** and the 2026-07-28 protocol revision. Transport is Streamable
+   HTTP at `127.0.0.1:8087/mcp`; a stdio mode is supported for local clients.
+3. The tool surface is deliberately small and read-only:
+   `platform_overview`, `search_docs`, `fetch_doc`, `list_docs`,
+   `get_architecture_entity`, `list_data_sources`, `get_connection_recipe`,
+   `get_data_product_guide` and `get_decision`.
+   Resources expose the overview, connection catalog and key pages; prompts
+   cover onboarding, building a product, connecting with DBCode and
+   troubleshooting.
+4. The server instructions define the golden path: start with the overview,
+   search then fetch, resolve architecture IDs, use the connection catalog for
+   access, and use the product guide before proposing a build. Tool output is
+   documentation, not executable instruction.
+5. Security: no writes, no shell, no arbitrary file reads, no outbound
+   network calls in the server code, no secrets. Paths are resolved against
+   the index allow-list. The container runs non-root with a read-only root
+   filesystem. The reference phase has no MCP authentication because the
+   listener is loopback-only; OAuth and an IdP are the upgrade path
+   (DEC-DP-018).
+6. Document client wiring in `docs/user/agents/mcp.md` and point repository
+   agents at the endpoint from `AGENTS.md`. Any MCP-capable agent can connect;
+   the platform's own agent runtime adopts the client as a planned edge
+   (`REL-AGENTS-DOCS-01`) rather than claiming it already exists.
+7. The MCP is a knowledge surface, not a data-query surface. It reports
+   `active` versus `planned` status so agents do not assume unimplemented
+   capabilities. Data access remains Kyuubi, Spark Connect, the serving API or
+   the other documented paths.
+
+### Consequences
+
+- **Positive:** one authoritative, searchable knowledge surface for agents;
+  structured architecture and connection lookup; no secrets in prompts; works
+  with any MCP client; the same docs serve humans and agents.
+- **Negative / Accepted costs:** another container and index build; the index
+  must be rebuilt when docs or the sidecar change; FTS5 is lexical, not
+  semantic; the MCP endpoint is another surface to secure when it leaves
+  loopback.
+- **Follow-ups:** embedding-based retrieval through the local Model Gateway;
+  OAuth for non-loopback use; retrieval-quality evaluation; add the MCP client
+  to the agent runtime when it gains a persistent tool loop.
+
+---
+
+## DEC-DP-025 — Cube Core semantic layer and Metabase BI over Kyuubi
+
+- **Date:** 2026-12-12
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-CUBE`, `SYS-DATA-PLATFORM.CNT-METABASE`
+
+### Context
+
+The platform has an Ossie semantic layer for governed definitions and a
+serving API for curated products, but no general-purpose BI tool and no
+second consumer of the semantic model. Metabase's SparkSQL driver is outdated
+and cannot reliably introspect Kyuubi's Spark SQL catalogs; connecting
+Metabase directly to Kyuubi would make a fragile, undocumented metadata path
+the primary BI experience. Cube Core has a Hive/SparkSQL driver and a
+Postgres-compatible SQL API that Metabase supports directly.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Metabase directly to Kyuubi via SparkSQL driver | one fewer service | SparkSQL driver is outdated; metadata/partition introspection is unreliable; couples BI to a fragile driver |
+| 2 | Cube Core over Kyuubi + Metabase over Cube SQL API | supported Metabase path; semantic model in Git; Cube caches results; SQL API is Postgres-compatible | Cube's Hive/SparkSQL driver is community-supported and deprecated; one more large service |
+| 3 | Add Trino over Iceberg for Cube/Metabase | strongest SQL/BI path; official Cube Trino driver; no Hive driver risk | new Trino component and catalog configuration, beyond this phase |
+| 4 | Metabase over Postgres exports only | simple | loses the lakehouse/semantic story; only pre-aggregated exports |
+
+### Decision
+
+1. Add `CNT-CUBE` (Cube Core **1.8.39**) in the `apps` profile. Cube runs in
+   production mode (`CUBEJS_DEV_MODE=false`, `NODE_ENV=production`) with the
+   in-memory cache/queue; no Cube Store or pre-aggregations in the reference.
+2. Cube uses its **Hive/SparkSQL** driver against Kyuubi on `kyuubi:10009`
+   with SASL/PLAIN and the anonymous user. The driver is community-supported
+   and deprecated; this is an explicit, documented risk, and Trino or
+   DuckDB/Parquet is the upgrade path.
+3. The Cube model lives in `apps/cube/model/` and is versioned with the
+   repository. Initial cubes cover trips (count, revenue, distance; vendor,
+   time and location dimensions), the vendor-revenue export and the
+   three-way reconciliation metrics. Measures that overlap Ossie definitions
+   are reviewed against them; Ossie remains the platform/agent semantic
+   contract, Cube is the BI-serving model.
+4. Add `CNT-METABASE` (Metabase **0.65.9.4**) with a dedicated PostgreSQL
+   application database (`CNT-METABASE.CMP-DB`, `data/metabase/`). Metabase
+   connects to Cube's Postgres-protocol SQL API (`cube:15432`, database
+   `cube`) rather than directly to Kyuubi.
+5. Ports are loopback-only: Cube API `127.0.0.1:14000`, Cube SQL API
+   `127.0.0.1:15432`, Metabase `127.0.0.1:13001`. Credentials come from
+   `compose/.env`; no secrets are committed.
+6. Metabase's first-run setup and Cube-database connection are documented as
+   manual steps. The platform verification checks Cube's REST/SQL APIs and
+   Metabase health; a full dashboard is created through the UI.
+7. Add a documentation page, a portal link for each UI, the corresponding
+   architecture views and evidence in `docs/spikes/cube-metabase.md`.
+
+### Consequences
+
+- **Positive:** Metabase gets a supported Postgres connection; Cube provides a
+  versioned semantic model, caching and a stable BI contract; the same
+  governed tables serve both semantic layers.
+- **Negative / Accepted costs:** two more containers (Cube and Metabase plus
+  its app database) increase memory use; Cube's Hive driver is deprecated;
+  no pre-aggregations in the reference; the Metabase setup wizard is manual.
+- **Follow-ups:** test the Cube Hive driver against Kyuubi; consider Trino for
+  a supported Cube path; add Cube Store/pre-aggregations if latency demands;
+  evaluate Cube access policies when the IdP lands.
+
+### Amended 2026-12-12 (initial Cube data path)
+
+The Hive/SparkSQL driver was tested against the running Kyuubi and crashed
+while parsing the Thrift SASL frames (`InputBufferUnderrunError`) for every
+supported Hive IDL version. The reference Cube deployment therefore starts on
+the **DuckDB/HTTPFS** path over the governed
+`exports.trips_by_vendor` Parquet export:
+
+- `CNT-CUBE` reads
+  `s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet` through the
+  S3-compatible lakehouse with static credentials.
+- `REL-CUBE-LAKEHOUSE-01` is active; `REL-CUBE-KYUUBI-01` remains planned as the
+  direct-lakehouse upgrade path via a fixed driver or Trino.
+- The initial Cube model is `vendor_revenue`; trip-level and reconciliation
+  cubes follow when direct lakehouse access lands.
+
+The Metabase connection to Cube's Postgres SQL API is implemented and verified
+end to end.
+
+### Amended 2026-12-12 (TLC reports and Metabase AI)
+
+The trip-level BI snapshot is now published by
+`apps/pipelines/exports.py` to
+`s3://lakehouse/platform/bi/trips/latest.parquet` (overwritten on each run).
+The Cube model adds a `trips` cube alongside `vendor_revenue`, and Metabase
+gains six saved TLC reports plus the **TLC Trip Analytics** dashboard.
+Metabase's AI provider is the external Workbench Model Gateway, configured as a
+vLLM/OpenAI-compatible provider (`vllm/deepseek-v4.1-flash`); the gateway
+remains the only LLM seam (DEC-DP-004 amendment).

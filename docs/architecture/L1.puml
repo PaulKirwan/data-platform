@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=fd330205d65142b36b7c3b80ad0cbb34dfe06c8921913dcf4eca352dd9dfb74a sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=752c6874bc7a09df3efba426107eb41f063ad99378180674ab10e83c6775e076 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -18,16 +18,19 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 System(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Platform")
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
+System_Ext(EXT_DBCODE, "[EXT-DBCODE] DBCode Database Client", "external_system", $tags="d4_ext")
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
 System_Ext(EXT_TLC, "[EXT-TLC] NYC TLC Open Data", "external_system", $tags="d4_ext")
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 
-Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
-Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query governed tables over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
+Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-DOCS-01, REL-AGENT-SEMANTIC-01] 🔒 Retrieve documentation context; Fetch AI-ready semantic context (MCP / Streamable HTTP; HTTPS / JSON)", "MCP / Streamable HTTP", $tags="cross_boundary")
+Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query Spark SQL over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
+Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
+Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect local Parquet data files (read-only) (Kafka wire protocol; Host filesystem / Parquet)", "Kafka wire protocol", $tags="async, cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
-Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-GRAFANA-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)", "HTTPS")
-Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (CI/CD; HTTPS; Git)", "CI/CD")
-Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)", "HTTPS")
-Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)", "HTTPS / JSON")
+Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)", "Git")
+Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)", "HTTPS")
+Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")

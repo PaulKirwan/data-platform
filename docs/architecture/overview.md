@@ -22,9 +22,31 @@ here for review:
 | Semantic Layer | L3 | `CNT-SEMANTIC` | [`L3-semantic.md`](L3-semantic.md) |
 | Telemetry Collection | L3 | `CNT-TELEMETRY` | [`L3-telemetry.md`](L3-telemetry.md) |
 | Agent Runtime | L3 | `CNT-AGENTS` | [`L3-agents.md`](L3-agents.md) |
+| Documentation Site | L3 | `CNT-DOCS` | [`L3-docs.md`](L3-docs.md) |
+| Cube Core | L3 | `CNT-CUBE` | [`L3-cube.md`](L3-cube.md) |
+| Metabase | L3 | `CNT-METABASE` | [`L3-metabase.md`](L3-metabase.md) |
 
-Each page embeds the Mermaid rendering and links back to the sidecar and the
-raw `.mmd` artifact.
+Each page embeds the compiled diagram. The repository Markdown pages keep the
+D4-generated Mermaid block; the documentation site renders the matching
+draw.io SVG export instead.
+
+## Diagram rendering
+
+The site uses static SVG exports of the `.drawio` views:
+
+```bash
+python3 scripts/compile-all.py --arch system.arch.yaml
+bash scripts/export-architecture-svg.sh
+bash scripts/build-docs.sh
+```
+
+`export-architecture-svg.sh` requires the draw.io desktop CLI (`drawio` on
+`PATH`, or set `DRAWIO=/path/to/drawio`). Install from the
+[draw.io desktop releases](https://github.com/jgraph/drawio-desktop/releases).
+On a headless machine, run it under Xvfb or with an available display.
+The SVGs are derived artifacts; do not hand-edit them. `prepare-docs-site.py`
+replaces the Mermaid blocks in a staging copy of the architecture pages, so the
+committed D4 Markdown remains deterministic.
 
 ## Compiled artifacts
 
@@ -67,5 +89,6 @@ docker run --rm -v "$PWD:/workspace" -w /workspace \
   structurizr/structurizr:2026.09.19 validate -w docs/architecture/L2.dsl
 ```
 
-All eight `.dsl` views validate with the official CLI; the linter's `D4-L009`
-duplicate-declaration precheck catches the common failure class without it.
+All declared `.dsl` views validate with the official CLI; the linter's
+`D4-L009` duplicate-declaration precheck catches the common failure class
+without it.

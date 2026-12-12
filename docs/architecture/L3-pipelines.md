@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=0671707ff4e6585d2195bc98a19e5f180b7e04ff48db08ca2bf10f0c56058f78 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=0671707ff4e6585d2195bc98a19e5f180b7e04ff48db08ca2bf10f0c56058f78 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`
@@ -94,7 +94,7 @@ flowchart TD
 
 ### Node notes
 
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer** — Spark batch jobs reading Bronze tables and building the authoritative Silver/Gold views under the lambda schema; scheduled by the platform scripts today, with Dagster becoming the schedule owner in the next phase (DEC-DP-018).

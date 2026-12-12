@@ -1,0 +1,86 @@
+# Getting started
+
+## Prerequisites
+
+- Docker Engine with Docker Compose v2
+- This repository checked out locally
+- DBCode installed in VS Code, Cursor, Windsurf or another compatible editor
+
+The platform pins its versions in [the version matrix](../versions.md). The
+reference machine runs the whole stack on a laptop; it is not a production
+deployment.
+
+## Start the platform
+
+```bash
+cd compose
+cp .env.example .env
+docker compose --profile apps --profile compute up -d
+```
+
+The `apps` profile includes the documentation site and the documentation MCP
+server. The `compute` profile includes Spark Connect, Livy, Kyuubi and Flink.
+
+!!! note "Spark client jars"
+    Some compute and workload paths need the pinned Spark/Iceberg client jars.
+    The repository instructions in [`compose/README.md`](https://github.com/PaulKirwan/data-platform/blob/main/compose/README.md)
+    describe how to fetch them.
+
+## Open the services
+
+| Service | URL | Notes |
+| :--- | :--- | :--- |
+| Platform Portal | <http://127.0.0.1:8005> | Start here for links and configuration |
+| Documentation site | <http://127.0.0.1:8086> | This guide and the architecture views |
+| Documentation MCP | <http://127.0.0.1:8087/mcp> | For agents; see [MCP client setup](agents/mcp.md) |
+| Cube semantic API | <http://127.0.0.1:14000> | BI semantic layer; SQL API `127.0.0.1:15432` |
+| Metabase | <http://127.0.0.1:13001> | BI dashboards; see [Cube and Metabase](analytics/cube-metabase.md) |
+| Grafana | <http://127.0.0.1:13000> | Provisioned dashboards |
+| JupyterLab | <http://127.0.0.1:8888> | Token: `platform` |
+| Silo console | <http://127.0.0.1:9001> | Object-store browser |
+| Unity Catalog API | <http://127.0.0.1:18080> | Iceberg REST and catalog APIs |
+
+## Get your credentials
+
+The local credentials live in `compose/.env`, created from
+`compose/.env.example`. Never commit that file.
+
+| Variable | Used for | Default placeholder |
+| :--- | :--- | :--- |
+| `UCDB_USER` | Unity Catalog PostgreSQL user | `uc` |
+| `UCDB_PASSWORD` | Unity Catalog PostgreSQL password | `change-me-ucdb` |
+| `LAKEHOUSE_ROOT_USER` | S3-compatible object store | `dp-foundation` |
+| `LAKEHOUSE_ROOT_PASSWORD` | S3-compatible object store | `change-me-lakehouse` |
+
+The placeholders in `.env.example` are **not** usable production secrets.
+Change them locally if you expose the stack beyond loopback.
+
+## Install DBCode
+
+1. Install the DBCode extension from your editor's marketplace.
+2. Open the DBCode panel.
+3. Add a connection using the recipes in [Connecting](connecting/index.md).
+
+DBCode connects from the host to loopback ports. The platform's internal
+service names (`kafka`, `unitycatalog`, `kyuubi`) do not resolve from the host,
+so use `127.0.0.1` and the published ports.
+
+## Verify the stack
+
+```bash
+cd compose
+bash verify-foundation.sh
+bash verify-workloads.sh
+bash verify-apps.sh
+bash verify-docs.sh
+```
+
+`verify-docs.sh` builds and checks the documentation site and MCP server. The
+other scripts produce the evidence recorded under [Evidence](../spikes/docs-site.md).
+
+## Where to go next
+
+- [Connection matrix](connecting/index.md) — which source, driver and port.
+- [Query cookbook](cookbook.md) — copy-paste SQL for the platform tables.
+- [Building products](building-products.md) — contracts, semantics and serving.
+- [Troubleshooting](troubleshooting.md) — the usual connection failures.

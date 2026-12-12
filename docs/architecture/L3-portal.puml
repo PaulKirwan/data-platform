@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=2bb4003c0977c506c6c4af467bcffd1627ce5c38eb09184cf0779b2ec48d66df sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=a9af2f56349e5deaa8fd893ddad5a18e7325941fb54cfcca4f94621a73f70300 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -25,8 +25,11 @@ Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site", "ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards", "ui; Grafana", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI", "ui; Metabase 0.65.9.4, PostgreSQL 16.9", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
@@ -40,8 +43,11 @@ Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platfor
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)", "HTTPS / chaos API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_METABASE, "[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[REL-PORTAL-PORTAL-01] Link to the configuration registry (HTTPS (navigation))", "HTTPS (navigation)")

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=d8f14e0a7086ac47636ddf6333c11f7c82e1f3c5aa8d04aa8d5590a4731b7f34 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=ee48a7be12bd9160076b141bac9834c98489840866cbaaa97c0e8673cf6f2ee3 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-AGENTS`
@@ -13,8 +13,8 @@ This component view focuses on **Agent Runtime**. It shows the container's compo
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 13 — 8 containers, 4 components, 1 external
-- **Relationships:** 9; **boundary crossings:** 1
+- **Nodes:** 14 — 9 containers, 4 components, 1 external
+- **Relationships:** 10; **boundary crossings:** 1
 
 ## Diagram
 
@@ -31,12 +31,13 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_AGENTS["[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime"]
-    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools</b><br/><i>[Component: module; Spark Connect Client]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]</code><br/><b>Data Interrogation Tools</b><br/><i>[Component: module; Python, HTTP APIs]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]</code><br/><b>Agent Evaluation Harness</b><br/><i>[Component: job; Python]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]</code><br/><b>Model Gateway Client</b><br/><i>[Component: library; Model Gateway OpenAPI contract]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR["<code>[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]</code><br/><b>Monitoring Agents</b><br/><i>[Component: service; Python, Kafka Client]</i>"]:::component
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
+  SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
@@ -47,13 +48,14 @@ flowchart TD
   class SYS_DATA_PLATFORM_CNT_AGENTS sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -.->|"[REL-AGENTS-KAFKA-02] Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 7 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR -.->|"[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
 ```
 
@@ -62,11 +64,12 @@ flowchart TD
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-MODELGW]` | Workbench Model Gateway | External | external_system | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]` | Data Interrogation Tools | Component | module; Spark Connect Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]` | Data Interrogation Tools | Component | module; Python, HTTP APIs | active | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]` | Agent Evaluation Harness | Component | job; Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]` | Model Gateway Client | Component | library; Model Gateway OpenAPI contract | active | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]` | Monitoring Agents | Component | service; Python, Kafka Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-DOCS]` | Documentation Site | Container | ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose | active | — |
 | `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | planned | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
@@ -78,13 +81,14 @@ flowchart TD
 ### Node notes
 
 - **[EXT-MODELGW] Workbench Model Gateway** — OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases. Owner: local-ai-tools / team-workbench
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools** — Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream.
+- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Full Spark SQL interrogation with a read-only principal, per-query row/time/cost limits, allow-listed tools and action audit is planned under DEC-DP-012; the current tools perform no arbitrary query execution. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools** — Read-only metadata and metric tool surface: catalog table listing (Unity Catalog REST), metric definitions (semantic API), ontology entity/relation lookup and serving summaries. Ad-hoc Spark SQL with a read-only principal and per-query limits is the planned path (REL-AGENTS-SPARK-01); the current module performs no arbitrary query execution. Tool descriptions and docs are available to agents through the documentation MCP server.
 - **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness** — Scores monitoring-agent findings against recorded incidents and telemetry to measure false positives/negatives, making the prototype monitoring system verifiable.
 - **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client** — Implements the Workbench Model Gateway contract (packages/contracts): OpenAI-compatible chat and tools, model metadata, contract-version check, lease-aware busy handling. Provider choice (local vs remote) is gateway routing, invisible here; the egress policy in DEC-DP-012 restricts what may reach remote providers.
-- **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents** — Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics.
+- **[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents** — Rule-based monitoring checks over the live platform: catalog reachability, semantic binding health and trips.raw presence; findings are published to the alert topics. Anomaly correlation across traces and logs is the upgrade path; the rule engine stays deterministic so the monitoring claims are verifiable without an LLM.
+- **[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site** — Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider** — Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
@@ -97,6 +101,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-AGENTS-IDP-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Obtain read-only service identity | OIDC / HTTPS | sync | planned |
 | `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | planned |
+| `[REL-AGENTS-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Ground tool use in platform documentation | MCP / Streamable HTTP | sync | planned |
 | `[REL-AGENTS-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Resolve entities and ownership | HTTPS / JSON | sync | active |
 | `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch metric definitions | HTTPS / JSON | sync | active |
 | `[REL-AGENTS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Interrogate tables via Spark SQL | Spark Connect / gRPC | sync | planned |

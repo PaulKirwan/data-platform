@@ -1,0 +1,34 @@
+%% d4-generated: model-sha256=66352057e2456fa40c7754cbcb1b1c924f54fdfc36c91bffceecf972f0af3fbb sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  subgraph SYS_DATA_PLATFORM_CNT_CUBE["[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer"]
+    SYS_DATA_PLATFORM_CNT_CUBE_CMP_API["<code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-API]</code><br/><b>Cube API</b><br/><i>[Component: service; Cube Core, Node.js]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL["<code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]</code><br/><b>Cube Data Model</b><br/><i>[Component: module; Cube YAML, Git]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL["<code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL]</code><br/><b>Cube SQL API</b><br/><i>[Component: gateway; Cube Core, PostgreSQL wire protocol]</i>"]:::component
+  end
+  PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
+  SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_CUBE sysBoundary
+  PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API
+  PER_DEV -->|"[REL-DEV-CUBE-01] Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-CUBE-01] Load cube definitions (File / Cube model loader)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet export (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL -->|"[REL-CUBE-CUBE-02] Expose cubes as SQL tables (In-process / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
+  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API

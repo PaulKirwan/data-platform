@@ -1,0 +1,100 @@
+# Structured, secret-free connection catalog for the documentation MCP.
+# Values here are endpoints and environment-variable NAMES only. Never add
+# passwords, tokens or customer data.
+sources:
+  - id: kyuubi
+    name: "Kyuubi SQL gateway"
+    driver: "Apache Hive"
+    endpoint: "127.0.0.1:10009"
+    database: ""
+    username: "anonymous"
+    auth: "plain"
+    credentials_env: []
+    status: active
+    tier: "primary governed SQL"
+    doc: "user/connecting/kyuubi.md"
+    summary: "HiveServer2/Thrift over pooled Spark SQL engines. Primary path for managed Iceberg tables and exports.*."
+    caveats:
+      - "Use SASL/PLAIN (DBCode Plain, user anonymous, empty password); NOSASL fails with Invalid status -128."
+      - "First query may take 30-90 seconds while the Spark engine starts."
+      - "Use SELECT only; there is no enforced read-only principal."
+    objects:
+      - "unity.bronze.trips"
+      - "unity.lambda.trips"
+      - "unity.kappa.trips"
+      - "unity.kappa_flink.trips"
+      - "unity.exports.trips_by_vendor"
+      - "unity.obs.logs"
+      - "unity.obs.metrics"
+      - "unity.obs.traces"
+      - "unity.obs.audit"
+      - "unity.obs.rollup_logs"
+      - "unity.ops.reconciliation"
+      - "unity.quarantine.trips"
+
+  - id: uc-postgres
+    name: "Unity Catalog PostgreSQL metastore"
+    driver: "PostgreSQL"
+    endpoint: "127.0.0.1:5432"
+    database: "unitycatalog"
+    username_env: "UCDB_USER"
+    auth: "password"
+    credentials_env: ["UCDB_USER", "UCDB_PASSWORD"]
+    status: active
+    tier: "metadata inspection"
+    doc: "user/connecting/uc-postgres.md"
+    summary: "Catalog metadata only: catalogs, schemas, tables, credentials bindings and grants."
+    caveats:
+      - "Read-only. Direct writes bypass catalog invariants and can corrupt the metastore."
+      - "Does not contain Iceberg table data."
+      - "SSL is off in the reference phase."
+
+  - id: kafka
+    name: "Kafka host listener"
+    driver: "Apache Kafka"
+    endpoint: "127.0.0.1:9094"
+    database: ""
+    username: ""
+    auth: "none"
+    credentials_env: []
+    status: active
+    tier: "event streaming"
+    doc: "user/connecting/kafka.md"
+    summary: "Browse topics, inspect messages, monitor consumer groups and produce test messages."
+    caveats:
+      - "Use 9094, not 9092; the broker advertises kafka:9092 to internal clients."
+      - "No TLS or SASL in the reference phase."
+      - "Producing messages feeds real pipelines."
+
+  - id: parquet
+    name: "Local Parquet files"
+    driver: "Parquet file"
+    endpoint: "data/lakehouse/..."
+    database: ""
+    username: ""
+    auth: "none"
+    credentials_env: []
+    status: active
+    tier: "file inspection"
+    doc: "user/connecting/parquet.md"
+    summary: "Open individual Iceberg data files with DuckDB-backed Parquet support."
+    caveats:
+      - "Bypasses the catalog and Iceberg manifests."
+      - "One file is not a table snapshot; snapshot and governance semantics do not apply."
+      - "Do not delete or move data files."
+
+  - id: spark-sts
+    name: "Spark Thrift Server"
+    driver: "Apache Hive"
+    endpoint: "127.0.0.1:10000"
+    database: ""
+    username: "anonymous"
+    auth: "none"
+    credentials_env: []
+    status: limited
+    tier: "JDBC smoke test"
+    doc: "user/connecting/index.md"
+    summary: "JDBC/ODBC Spark SQL endpoint for a smoke test; it is not catalog-configured in the reference compose profile."
+    caveats:
+      - "No Unity catalog registration; use Kyuubi for platform tables."
+      - "The verification script only checks a simple SELECT."

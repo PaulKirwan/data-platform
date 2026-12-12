@@ -103,10 +103,11 @@ services:
     environment:
       KAFKA_NODE_ID: 1
       KAFKA_PROCESS_ROLES: broker,controller
-      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
+      KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093,EXTERNAL://:9094
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092,EXTERNAL://127.0.0.1:9094
       KAFKA_CONTROLLER_LISTENER_NAMES: CONTROLLER
-      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT
+      KAFKA_LISTENER_SECURITY_PROTOCOL_MAP: CONTROLLER:PLAINTEXT,PLAINTEXT:PLAINTEXT,EXTERNAL:PLAINTEXT
+      KAFKA_INTER_BROKER_LISTENER_NAME: PLAINTEXT
       KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_TRANSACTION_STATE_LOG_REPLICATION_FACTOR: 1
@@ -117,6 +118,7 @@ services:
       - ../data/kafka:/var/lib/kafka/data
     ports:
       - "127.0.0.1:9092:9092"
+      - "127.0.0.1:9094:9094"
     healthcheck:
       test: ["CMD-SHELL", "/opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server localhost:9092 >/dev/null 2>&1"]
       interval: 10s
@@ -163,6 +165,43 @@ services:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
     ports:
       - "127.0.0.1:8001:8000"
+
+  cube:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE.CMP-API"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL"
+    profiles: ["apps"]
+    image: cubejs/cube:v1.8.39
+    environment:
+      CUBEJS_DEV_MODE: "false"
+      NODE_ENV: production
+      CUBEJS_API_SECRET: ${CUBE_API_SECRET:-change-me-cube-api}
+      CUBEJS_DB_TYPE: duckdb
+      CUBEJS_DB_DUCKDB_S3_ENDPOINT: lakehouse:9000
+      CUBEJS_DB_DUCKDB_S3_ACCESS_KEY_ID: ${LAKEHOUSE_ROOT_USER}
+      CUBEJS_DB_DUCKDB_S3_SECRET_ACCESS_KEY: ${LAKEHOUSE_ROOT_PASSWORD}
+      CUBEJS_DB_DUCKDB_S3_REGION: ${AWS_REGION}
+      CUBEJS_DB_DUCKDB_S3_USE_SSL: "false"
+      CUBEJS_DB_DUCKDB_S3_URL_STYLE: path
+      CUBEJS_DB_DUCKDB_EXTENSIONS: httpfs
+      CUBEJS_PG_SQL_PORT: "15432"
+      CUBEJS_SQL_USER: ${CUBE_SQL_USER:-cube}
+      CUBEJS_SQL_PASSWORD: ${CUBE_SQL_PASSWORD:-change-me-cube-sql}
+      CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
+    volumes:
+      - ../apps/cube:/cube/conf:ro
+    depends_on:
+      lakehouse:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:14000:4000"
+      - "127.0.0.1:15432:15432"
+    healthcheck:
+      test: ["CMD-SHELL", "node -e \"fetch('http://127.0.0.1:4000/livez').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))\""]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
   serving:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING"
@@ -353,6 +392,9 @@ services:
       ARCH_FILE: /repo/system.arch.yaml
       COMPOSE_FILE: /repo/compose/docker-compose.yml
       VERSIONS_FILE: /repo/docs/versions.md
+      DOCS_URL: http://127.0.0.1:8086
+      CUBE_URL: http://127.0.0.1:14000
+      METABASE_URL: http://127.0.0.1:13001
       GRAFANA_URL: http://127.0.0.1:13000
       JUPYTER_URL: http://127.0.0.1:8888
       SILO_URL: http://127.0.0.1:9001
@@ -363,6 +405,105 @@ services:
       UC_URL: http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs
     ports:
       - "127.0.0.1:8005:8005"
+
+  docs:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB"
+    profiles: ["apps"]
+    build:
+      context: ..
+      dockerfile: apps/docs/Dockerfile
+      target: docs
+    read_only: true
+    tmpfs:
+      - /var/cache/nginx
+      - /var/run
+      - /var/log/nginx
+    ports:
+      - "127.0.0.1:8086:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  docs-mcp:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP"
+    profiles: ["apps"]
+    build:
+      context: ..
+      dockerfile: apps/docs/Dockerfile
+      target: docs-mcp
+    read_only: true
+    tmpfs:
+      - /tmp
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    ports:
+      - "127.0.0.1:8087:8087"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8087/health', timeout=2)"]
+      interval: 10s
+      timeout: 3s
+      retries: 6
+
+  metabase-db:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB"
+    profiles: ["apps"]
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${METABASE_DB_USER:-metabase}
+      POSTGRES_PASSWORD: ${METABASE_DB_PASSWORD:-change-me-metabase}
+      POSTGRES_DB: ${METABASE_DB_NAME:-metabase}
+    volumes:
+      - ../data/metabase:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${METABASE_DB_USER:-metabase} -d ${METABASE_DB_NAME:-metabase}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  metabase:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP"
+    profiles: ["apps"]
+    image: metabase/metabase:v0.65.9.4
+    environment:
+      MB_DB_TYPE: postgres
+      MB_DB_HOST: metabase-db
+      MB_DB_PORT: "5432"
+      MB_DB_DBNAME: ${METABASE_DB_NAME:-metabase}
+      MB_DB_USER: ${METABASE_DB_USER:-metabase}
+      MB_DB_PASS: ${METABASE_DB_PASSWORD:-change-me-metabase}
+      MB_SITE_NAME: Open Standards Data Platform
+      MB_JETTY_PORT: "3000"
+      JAVA_TIMEZONE: UTC
+      MB_LLM_VLLM_API_BASE_URL: ${LLM_GATEWAY_URL:-http://host.docker.internal:8699/v1}
+      MB_LLM_VLLM_API_KEY: ${LLM_GATEWAY_TOKEN:-change-me-workbench-token}
+      MB_LLM_METABOT_PROVIDER: vllm/${METABASE_LLM_MODEL:-deepseek-v4.1-flash}
+      MB_LLM_ALLOWED_NETWORKS: allow-private
+      MB_METABOT_ENABLED: "true"
+      MB_AI_FEATURES_ENABLED: "true"
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    depends_on:
+      metabase-db:
+        condition: service_healthy
+      cube:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:13001:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:3000/api/health >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
 
   prometheus:
     # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS"

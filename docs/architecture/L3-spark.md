@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7b49edb516dbb5f984f8df056995ed49bc5bf1b8a94eb15e0415bdc55bff0db9 sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=c94b35ecbe95b106035b5845bb36eb82e815d74d2243d38a204ca93fdf2ac5c6 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -39,7 +39,7 @@ flowchart TD
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, Model Gateway Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
@@ -51,7 +51,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SPARK sysBoundary
-  EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query governed tables over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
+  EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
   PER_ENG -->|"[REL-ENG-SPARK-02] Develop pipelines interactively (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
@@ -79,7 +79,7 @@ flowchart TD
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
 | `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
 | `[PER-ENG]` | Data Engineer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, Model Gateway Client | active | — |
+| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
@@ -101,9 +101,9 @@ flowchart TD
 - **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
 - **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Full Spark SQL interrogation with a read-only principal, per-query row/time/cost limits, allow-listed tools and action audit is planned under DEC-DP-012; the current tools perform no arbitrary query execution. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
@@ -114,7 +114,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server** — Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs.
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server** — Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x).
 - **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime** — Spark cluster runtimes executing submitted workloads — Spark 4.1 generation (Connect, Thrift Server, Iceberg REST clients) and Spark 3.5 generation (Livy submissions). Structured Streaming checkpoints live on bind-mounted host directories (data/checkpoints/).
-- **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server** — JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog.
+- **[SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server** — JDBC/ODBC endpoint over Spark SQL. The compose reference profile starts Spark 3.5 with a local Derby metastore and no Unity catalog registration, so it is a JDBC smoke-test path; governed table access goes through Kyuubi or the catalog-configured Thrift Server described in DEC-DP-019.
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
 
@@ -122,7 +122,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-BI-SPARK-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Query governed tables over JDBC | JDBC / Spark Thrift | sync | active |
+| `[REL-BI-SPARK-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Query Spark SQL over JDBC | JDBC / Spark Thrift | sync | active |
 | `[REL-ANALYST-SPARK-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Run ad-hoc SQL and analysis | Spark Connect / gRPC | sync | active |
 | `[REL-ENG-SPARK-02]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Develop pipelines interactively | Spark Connect / gRPC | sync | active |
 | `[REL-ENG-SPARK-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | Submit batch Spark jobs | Livy REST / HTTPS | sync | active |
@@ -145,4 +145,4 @@ flowchart TD
 
 These relationships cross the system boundary and require security review.
 
-- **[REL-BI-SPARK-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH — Query governed tables over JDBC
+- **[REL-BI-SPARK-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH — Query Spark SQL over JDBC

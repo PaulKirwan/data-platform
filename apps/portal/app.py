@@ -36,6 +36,9 @@ VERSIONS = Path(os.environ.get("VERSIONS_FILE", "/config/versions.md"))
 STATIC = Path(__file__).resolve().parent / "static"
 
 LINKS = {
+    "Documentation site": os.environ.get("DOCS_URL", "http://127.0.0.1:8086"),
+    "Cube semantic API": os.environ.get("CUBE_URL", "http://127.0.0.1:14000"),
+    "Metabase BI": os.environ.get("METABASE_URL", "http://127.0.0.1:13001"),
     "Grafana dashboards": os.environ.get("GRAFANA_URL", "http://127.0.0.1:13000"),
     "Bi-temporal view": os.environ.get(
         "BITEMPORAL_URL", "http://127.0.0.1:13000/d/platform-bitemporal"
@@ -72,6 +75,9 @@ ICON_BY_ID = {
     "SYS-DATA-PLATFORM.CNT-GRAFANA": "grafana",
     "SYS-DATA-PLATFORM.CNT-METRICS": "prometheus",
     "SYS-DATA-PLATFORM.CNT-PORTAL": "portal",
+    "SYS-DATA-PLATFORM.CNT-DOCS": "docs",
+    "SYS-DATA-PLATFORM.CNT-CUBE": "cube",
+    "SYS-DATA-PLATFORM.CNT-METABASE": "metabase",
     "SYS-DATA-PLATFORM.CNT-AGENTS": "agents",
     "SYS-DATA-PLATFORM.CNT-CHAOS": "docker",
     "SYS-DATA-PLATFORM.CNT-IDP": "openid",

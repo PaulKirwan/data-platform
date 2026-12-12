@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=3c5f43b649d03fab76c7c5b188107aad659a960675ddd897c4bf2a41d7fecddd sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=f6725e85315d08edc183edfe0397f61264395db76cfa275c53c0766f0adb5fef sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -22,22 +22,27 @@ flowchart TD
   SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]:::sysBoundary
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   EXT_TLC["<code>[EXT-TLC]</code><br/><b>NYC TLC Open Data</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM
+  EXT_AGENT -->|"[REL-AGENT-DOCS-01, REL-AGENT-SEMANTIC-01] 🔒 Retrieve documentation context; Fetch AI-ready semantic context (MCP / Streamable HTTP; HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query governed tables over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
+  EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query Spark SQL over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
+  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Monitor dashboards; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS; HTTPS / JSON; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  PER_DEV -->|"[REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (CI/CD; HTTPS; Git)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 6 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect local Parquet data files (read-only) (Kafka wire protocol; Host filesystem / Parquet)"| SYS_DATA_PLATFORM
+  linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
+  linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```
 
 ## Detailed views
@@ -58,8 +63,11 @@ flowchart TD
 
 ### L3 — Component View
 - [Component View — drawio](L3-agents.drawio)
+- [Component View — drawio](L3-cube.drawio)
+- [Component View — drawio](L3-docs.drawio)
 - [Component View — drawio](L3-flink.drawio)
 - [Component View — drawio](L3-kyuubi.drawio)
+- [Component View — drawio](L3-metabase.drawio)
 - [Component View — drawio](L3-pipelines.drawio)
 - [Component View — drawio](L3-portal.drawio)
 - [Component View — drawio](L3-semantic.drawio)
@@ -67,8 +75,11 @@ flowchart TD
 - [Component View — drawio](L3-telemetry.drawio)
 - [Component View — drawio](L3-uc.drawio)
 - [Component View — markdown](L3-agents.md)
+- [Component View — markdown](L3-cube.md)
+- [Component View — markdown](L3-docs.md)
 - [Component View — markdown](L3-flink.md)
 - [Component View — markdown](L3-kyuubi.md)
+- [Component View — markdown](L3-metabase.md)
 - [Component View — markdown](L3-pipelines.md)
 - [Component View — markdown](L3-portal.md)
 - [Component View — markdown](L3-semantic.md)
@@ -76,8 +87,11 @@ flowchart TD
 - [Component View — markdown](L3-telemetry.md)
 - [Component View — markdown](L3-uc.md)
 - [Component View — mermaid](L3-agents.mmd)
+- [Component View — mermaid](L3-cube.mmd)
+- [Component View — mermaid](L3-docs.mmd)
 - [Component View — mermaid](L3-flink.mmd)
 - [Component View — mermaid](L3-kyuubi.mmd)
+- [Component View — mermaid](L3-metabase.mmd)
 - [Component View — mermaid](L3-pipelines.mmd)
 - [Component View — mermaid](L3-portal.mmd)
 - [Component View — mermaid](L3-semantic.mmd)
@@ -85,8 +99,11 @@ flowchart TD
 - [Component View — mermaid](L3-telemetry.mmd)
 - [Component View — mermaid](L3-uc.mmd)
 - [Component View — plantuml](L3-agents.puml)
+- [Component View — plantuml](L3-cube.puml)
+- [Component View — plantuml](L3-docs.puml)
 - [Component View — plantuml](L3-flink.puml)
 - [Component View — plantuml](L3-kyuubi.puml)
+- [Component View — plantuml](L3-metabase.puml)
 - [Component View — plantuml](L3-pipelines.puml)
 - [Component View — plantuml](L3-portal.puml)
 - [Component View — plantuml](L3-semantic.puml)
@@ -94,8 +111,11 @@ flowchart TD
 - [Component View — plantuml](L3-telemetry.puml)
 - [Component View — plantuml](L3-uc.puml)
 - [Component View — structurizr](L3-agents.dsl)
+- [Component View — structurizr](L3-cube.dsl)
+- [Component View — structurizr](L3-docs.dsl)
 - [Component View — structurizr](L3-flink.dsl)
 - [Component View — structurizr](L3-kyuubi.dsl)
+- [Component View — structurizr](L3-metabase.dsl)
 - [Component View — structurizr](L3-pipelines.dsl)
 - [Component View — structurizr](L3-portal.dsl)
 - [Component View — structurizr](L3-semantic.dsl)

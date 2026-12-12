@@ -1,0 +1,40 @@
+%% d4-generated: model-sha256=dd569448485187c7126b41beb2aab3058a9c37d1d47a6091a99a477bde1830d5 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=mermaid generator=d4-compiler/1.0.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
+  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
+  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
+  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
+  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
+  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
+  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
+  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
+  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  subgraph SYS_DATA_PLATFORM_CNT_DOCS["[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site"]
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS]</code><br/><b>Architecture Documentation</b><br/><i>[Component: module; D4 compiled views, Markdown]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX]</code><br/><b>Documentation Index Builder</b><br/><i>[Component: job; Python, SQLite FTS5, PyYAML]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP]</code><br/><b>Documentation MCP Server</b><br/><i>[Component: service; MCP Python SDK 2.3.0, Python, SQLite]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE]</code><br/><b>Zensical Site Build</b><br/><i>[Component: job; Zensical 0.1.6, draw.io desktop 32.8.0]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE]</code><br/><b>User Guide</b><br/><i>[Component: module; Markdown, DBCode]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB]</code><br/><b>Static Docs Server</b><br/><i>[Component: service; nginx]</i>"]:::component
+  end
+  EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
+  PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_DOCS sysBoundary
+  EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  PER_DEV -->|"[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-05] Index architecture and reference content (Markdown + sidecar / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-06] Publish search and entity index (SQLite (read-only))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-04] Index user guide content (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-02] Render architecture and reference pages (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-01] Render user guide pages (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -.->|"[REL-DOCS-DOCS-03] Publish static site output (File system)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB

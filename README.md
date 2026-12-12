@@ -21,6 +21,11 @@ rides its own event streaming into Iceberg observability tables, replayable
 by its own compute and surfaced in Grafana. A semantic layer
 (Apache Ossie) and an ontology layer connect an agentic layer to the data;
 agents interrogate the platform and act as a prototype monitoring system.
+A BI semantic layer (Cube Core) and Metabase dashboards provide a second,
+SQL-based consumption path over the governed exports.
+A Zensical documentation site publishes the user guide, connection recipes and
+compiled architecture views, and exposes the same content to agents over a
+read-only MCP server.
 A chaos harness crashes components and disks to demonstrate recovery.
 
 ## Key docs
@@ -28,10 +33,13 @@ A chaos harness crashes components and disks to demonstrate recovery.
 | Doc | What it is |
 | :--- | :--- |
 | [`system.arch.yaml`](system.arch.yaml) | Architecture source of truth (D4 sidecar) |
+| [`docs/index.md`](docs/index.md) | Documentation site landing page |
+| [`docs/user/`](docs/user/index.md) | User guide: getting started, DBCode connections, products, agents |
+| [`docs/user/analytics/cube-metabase.md`](docs/user/analytics/cube-metabase.md) | Cube semantic layer + Metabase BI guide |
 | [`docs/architecture/index.md`](docs/architecture/index.md) | Generated architecture landing page |
-| [`docs/architecture/`](docs/architecture/README.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
+| [`docs/architecture/`](docs/architecture/overview.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown |
-| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…015) |
+| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…024) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
@@ -40,7 +48,20 @@ A chaos harness crashes components and disks to demonstrate recovery.
 ```bash
 # after changing system.arch.yaml: compile every declared target
 python3 scripts/compile-all.py --arch system.arch.yaml
+# export the static SVG diagrams used by the docs site (draw.io CLI)
+bash scripts/export-architecture-svg.sh
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
+# build the docs site (strict links, pinned Zensical image)
+bash scripts/build-docs.sh
+# SVG diagram export requires draw.io desktop on PATH (scripts/export-architecture-svg.sh)
+# build and verify the docs site + MCP server
+bash compose/verify-docs.sh
+# verify Cube Core + Metabase end to end
+bash compose/verify-cube-metabase.sh
+# create the TLC reports/dashboard and verify the AI gateway connection
+bash compose/setup-metabase-reports.sh
+bash compose/start-llm-gateway.sh
+bash compose/verify-metabase-ai.sh
 # validate before declaring work done
 python3 d4_linter.py --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose
 ```
@@ -54,6 +75,22 @@ cd compose && cp .env.example .env && bash verify-foundation.sh
 See [`compose/README.md`](compose/README.md). The DEC-DP-013 pre-build gate is
 satisfied: spike stages 1–3 plus the foundation verification all pass —
 [`docs/spikes/`](docs/spikes/).
+
+## Documentation and agent access
+
+With the `apps` and `compute` profiles running:
+
+- Documentation site: <http://127.0.0.1:8086>
+- Documentation MCP (agents): <http://127.0.0.1:8087/mcp>
+- Cube semantic API: <http://127.0.0.1:14000>
+- Metabase BI: <http://127.0.0.1:13001>
+- User guide: [`docs/user/index.md`](docs/user/index.md)
+- Agent client setup: [`docs/user/agents/mcp.md`](docs/user/agents/mcp.md)
+
+The docs image builds the Zensical site and the read-only MCP index from the
+same source tree, so the site and the agent knowledge cannot drift. Connection
+recipes for DBCode (Kyuubi, UC PostgreSQL, Kafka, Parquet) live in
+[`docs/user/connecting/`](docs/user/connecting/index.md).
 
 Agent instructions live in [`AGENTS.md`](AGENTS.md); feedback between this
 project and the d4-docs maintainer travels via `~/repos/agent-comms/`.

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=6a0566379fa733446cadeb6a46eedfc6d9efbc1fe2fd24bbac99dcf656d400cd sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=f0f361fb083231bf87941b830f393a0264099cdcd6455db48aee0e5a1757e0e2 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -18,7 +18,7 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 Container_Boundary(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection") {
   Component(SYS_DATA_PLATFORM_CNT_TELEMETRY_CMP_COLLECTOR, "[SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR] OpenTelemetry Collector", "gateway; OpenTelemetry Collector, OTLP/gRPC", $tags="d4_component")
 }
-Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications", "service; Python, Kafka Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)", "service; Apache Flink", $tags="d4_container")

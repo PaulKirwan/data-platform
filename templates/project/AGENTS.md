@@ -5,7 +5,7 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 ## Read first
 
 - [D4 skill](https://github.com/PaulKirwan/d4-docs/blob/main/skills/d4/SKILL.md)
-- [Architecture notes](docs/architecture/README.md)
+- [Architecture notes](docs/architecture/overview.md)
 - [`system.arch.yaml`](system.arch.yaml)
 
 ## Rules

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=8462b31dfc8f56521ff8a150686c0214ca333987f74bd1d4e5ac9d2bbcb7a97e sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=8ab15a65f763840d13615d4d66359ac1f23f57cf45781dd494158be83f0bbec5 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -24,7 +24,7 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] S
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
@@ -36,7 +36,7 @@ Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Sema
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
-Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH, "[REL-BI-SPARK-01] 🔒 Query governed tables over JDBC (JDBC / Spark Thrift)", "JDBC / Spark Thrift", $tags="cross_boundary")
+Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH, "[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)", "JDBC / Spark Thrift", $tags="cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)", "Spark Connect / gRPC")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ENG-SPARK-02] Develop pipelines interactively (Spark Connect / gRPC)", "Spark Connect / gRPC")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[REL-ENG-SPARK-01] Submit batch Spark jobs (Livy REST / HTTPS)", "Livy REST / HTTPS")

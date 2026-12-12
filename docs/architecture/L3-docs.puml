@@ -1,0 +1,44 @@
+' d4-generated: model-sha256=9bfb04363915f09f0d9297c0622b1eb623fe4810bff829afcad4034c374e9a6b sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site") {
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS] Architecture Documentation", "module; D4 compiled views, Markdown", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX] Documentation Index Builder", "job; Python, SQLite FTS5, PyYAML", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP] Documentation MCP Server", "service; MCP Python SDK 2.3.0, Python, SQLite", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE] Zensical Site Build", "job; Zensical 0.1.6, draw.io desktop 32.8.0", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE] User Guide", "module; Markdown, DBCode", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB] Static Docs Server", "service; nginx", $tags="d4_component")
+}
+System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
+Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
+
+Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP, "[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)", "MCP / Streamable HTTP", $tags="cross_boundary")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)", "HTTPS")
+Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)", "HTTPS")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP, "[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)", "MCP / Streamable HTTP")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX, SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS, "[REL-DOCS-DOCS-05] Index architecture and reference content (Markdown + sidecar / build)", "Markdown + sidecar / build")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX, SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP, "[REL-DOCS-DOCS-06] Publish search and entity index (SQLite (read-only))", "SQLite (read-only)")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX, SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE, "[REL-DOCS-DOCS-04] Index user guide content (Markdown / build)", "Markdown / build")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS, "[REL-DOCS-DOCS-02] Render architecture and reference pages (Markdown / build)", "Markdown / build")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE, "[REL-DOCS-DOCS-01] Render user guide pages (Markdown / build)", "Markdown / build")
+Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-DOCS-DOCS-03] Publish static site output (File system)", "File system", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))", "HTTPS (navigation)")

@@ -23,14 +23,18 @@ system:
     backs the plugin-free Grafana metric panels while governed telemetry and
     replay stay in Iceberg reached through the serving API. A Platform Portal
     provides the unified landing page and a read-only configuration registry
-    that is designed to grow into a control plane.
+    that is designed to grow into a control plane. A Zensical documentation
+    site publishes the user guide, including DBCode connection recipes for the
+    supported data sources, together with the compiled architecture views and
+    the decision log. Cube Core and Metabase add a BI semantic layer and
+    dashboards over the governed vendor-revenue export.
     The single data domain is NYC TLC trip data, seeded from public open data.
     All durable state is enumerated in docs/decisions.md (DEC-DP-009) and
     lives on bind-mounted host directories; every component runs with health
     checks, and a chaos harness crashes components and disks to demonstrate
     recovery. This is a single-host laptop reference: high availability means
     process-level recovery, not load-balanced replicas. Compose is organized
-    in profiles (core / observability / agents) per DEC-DP-009.
+    in profiles (core / jobs / apps / compute / observability).
   owner: "data-platform-team"
   standards:
     - "Apache Iceberg table spec"
@@ -254,6 +258,66 @@ system:
       output: "docs/architecture/L3-portal.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "mermaid"
+      output: "docs/architecture/L3-docs.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DOCS"
+    - format: "drawio"
+      output: "docs/architecture/L3-docs.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DOCS"
+    - format: "plantuml"
+      output: "docs/architecture/L3-docs.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DOCS"
+    - format: "structurizr"
+      output: "docs/architecture/L3-docs.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DOCS"
+    - format: "markdown"
+      output: "docs/architecture/L3-docs.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DOCS"
+    - format: "mermaid"
+      output: "docs/architecture/L3-cube.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-CUBE"
+    - format: "drawio"
+      output: "docs/architecture/L3-cube.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-CUBE"
+    - format: "plantuml"
+      output: "docs/architecture/L3-cube.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-CUBE"
+    - format: "structurizr"
+      output: "docs/architecture/L3-cube.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-CUBE"
+    - format: "markdown"
+      output: "docs/architecture/L3-cube.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-CUBE"
+    - format: "mermaid"
+      output: "docs/architecture/L3-metabase.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-METABASE"
+    - format: "drawio"
+      output: "docs/architecture/L3-metabase.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-METABASE"
+    - format: "plantuml"
+      output: "docs/architecture/L3-metabase.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-METABASE"
+    - format: "structurizr"
+      output: "docs/architecture/L3-metabase.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-METABASE"
+    - format: "markdown"
+      output: "docs/architecture/L3-metabase.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-METABASE"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -267,7 +331,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-KAFKA
       name: "Event Streaming"
-      description: "Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka."
+      description: "Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023)."
       type: "queue"
       tech_stack: ["Apache Kafka"]
       owner: "data-platform-team"
@@ -350,7 +414,7 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
           name: "Spark Thrift Server"
-          description: "JDBC/ODBC endpoint over Spark SQL so external BI tools can query governed tables through the catalog."
+          description: "JDBC/ODBC endpoint over Spark SQL. The compose reference profile starts Spark 3.5 with a local Derby metastore and no Unity catalog registration, so it is a JDBC smoke-test path; governed table access goes through Kyuubi or the catalog-configured Thrift Server described in DEC-DP-019."
           type: "service"
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
           status: active
@@ -578,6 +642,61 @@ system:
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-CUBE
+      name: "Cube Core Semantic Layer"
+      description: "Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025)."
+      type: "service"
+      tech_stack: ["Cube Core 1.8.39", "DuckDB/HTTPFS", "Postgres SQL API"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+          name: "Cube API"
+          description: "REST/GraphQL API for cube queries. Serves the semantic model over loopback HTTP; application and BI queries use the SQL API or this API."
+          type: "service"
+          tech_stack: ["Cube Core", "Node.js"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
+          name: "Cube SQL API"
+          description: "Postgres-protocol SQL API on 127.0.0.1:15432. Exposes cubes and views as tables so Metabase and other Postgres-compatible BI tools can query the semantic layer."
+          type: "gateway"
+          tech_stack: ["Cube Core", "PostgreSQL wire protocol"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+          name: "Cube Data Model"
+          description: "Versioned YAML cubes in apps/cube/model: a trip-level cube over the lambda BI snapshot (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over the governed export. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
+          type: "module"
+          tech_stack: ["Cube YAML", "Git"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-METABASE
+      name: "Metabase BI"
+      description: "Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO."
+      type: "ui"
+      tech_stack: ["Metabase 0.65.9.4", "PostgreSQL 16.9"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+          name: "Metabase Application"
+          description: "Metabase web application: questions, dashboards, collections and the SQL editor. Connects to Cube as a PostgreSQL database and stores its metadata in CMP-DB."
+          type: "service"
+          tech_stack: ["Metabase", "Java"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB
+          name: "Metabase Application Database"
+          description: "Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore."
+          type: "module"
+          tech_stack: ["PostgreSQL"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
       description: "Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path)."
@@ -745,11 +864,63 @@ system:
           tech_stack: ["Python"]
           status: planned
 
+    - id: SYS-DATA-PLATFORM.CNT-DOCS
+      name: "Documentation Site"
+      description: "Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
+      type: "ui"
+      tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0", "MCP Python SDK 2.3.0", "SQLite FTS5", "nginx", "Docker Compose"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md", "docs/spikes/docs-mcp.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+          name: "Zensical Site Build"
+          description: "Multi-stage image build: pinned Zensical renders docs/ (user guide, architecture pages, decision log, telemetry schema, version matrix) into static HTML. The build also consumes the static SVG exports of the D4 .drawio views and replaces the generated Mermaid blocks in a staging copy, so the site shows the draw.io rendering while the committed D4 Markdown remains deterministic. Generated D4 pages are consumed as-is and never hand-edited."
+          type: "job"
+          tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0"]
+          status: active
+          plan_refs: ["docs/spikes/docs-site.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+          name: "Documentation Index Builder"
+          description: "Build-time indexer over docs/ and system.arch.yaml. It emits a read-only SQLite database with FTS5 page chunks, the D4 entity/relationship graph, decision records and the structured data-source catalog. The MCP server serves only this index, so there is no runtime filesystem or arbitrary path access."
+          type: "job"
+          tech_stack: ["Python", "SQLite FTS5", "PyYAML"]
+          status: active
+          plan_refs: ["docs/spikes/docs-mcp.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+          name: "Documentation MCP Server"
+          description: "Read-only Model Context Protocol server over the documentation index. Exposes search/fetch, platform overview, architecture entity resolution, decisions, data-source connection recipes and a data-product guide, plus onboarding prompts. Streamable HTTP at 127.0.0.1:8087/mcp; loopback-only, no secrets, no writes, no arbitrary file access. Agents use it to understand the platform, use it correctly and build products on it."
+          type: "service"
+          tech_stack: ["MCP Python SDK 2.3.0", "Python", "SQLite"]
+          status: active
+          plan_refs: ["docs/spikes/docs-mcp.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
+          name: "User Guide"
+          description: "Hand-written docs/user/ pages: getting started, DBCode installation and connection recipes for Kyuubi, the Unity Catalog metastore, Kafka and local Parquet, query cookbooks, agent onboarding and troubleshooting. Connection recipes name environment variables and .env.example placeholders only; real credentials never enter the repository or the site."
+          type: "module"
+          tech_stack: ["Markdown", "DBCode"]
+          status: active
+          plan_refs: ["docs/spikes/docs-site.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+          name: "Architecture Documentation"
+          description: "Compiled D4 views (L1-L3), the architecture landing page, decision log, telemetry schema and version matrix published as site sections and indexed for agent retrieval. The .arch.yaml sidecar remains the source of truth; the site is a deterministic view of the repository."
+          type: "module"
+          tech_stack: ["D4 compiled views", "Markdown"]
+          status: active
+          plan_refs: ["docs/spikes/docs-site.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+          name: "Static Docs Server"
+          description: "nginx serving the built site on 127.0.0.1:8086 with directory URLs and a 404 page. Read-only, loopback-only and health-checked; no application runtime, database or file-write surface."
+          type: "service"
+          tech_stack: ["nginx"]
+          status: active
+          plan_refs: ["docs/spikes/docs-site.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
-      description: "Agentic layer that interrogates the platform's data and acts as a prototype monitoring system, under the guardrails of DEC-DP-012 (read-only principal, query limits, tool allow-list, action audit). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
+      description: "Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Full Spark SQL interrogation with a read-only principal, per-query row/time/cost limits, allow-listed tools and action audit is planned under DEC-DP-012; the current tools perform no arbitrary query execution. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
       type: "service"
-      tech_stack: ["Python", "Model Gateway Client"]
+      tech_stack: ["Python", "HTTP APIs", "Model Gateway Client"]
       owner: "data-platform-team"
       status: active
       plan_refs: ["docs/spikes/workload-verification.md"]
@@ -763,14 +934,14 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
           name: "Data Interrogation Tools"
-          description: "Agent tool surface: run Spark SQL over governed tables with a read-only principal and per-query row/time/cost limits, resolve entities and ownership through the ontology, fetch metric definitions from the semantic API. Tool invocations are allow-listed and audited onto the telemetry stream."
+          description: "Read-only metadata and metric tool surface: catalog table listing (Unity Catalog REST), metric definitions (semantic API), ontology entity/relation lookup and serving summaries. Ad-hoc Spark SQL with a read-only principal and per-query limits is the planned path (REL-AGENTS-SPARK-01); the current module performs no arbitrary query execution. Tool descriptions and docs are available to agents through the documentation MCP server."
           type: "module"
-          tech_stack: ["Spark Connect Client"]
+          tech_stack: ["Python", "HTTP APIs"]
           status: active
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
           name: "Monitoring Agents"
-          description: "Prototype monitoring agents watching telemetry streams, correlating anomalies across traces and logs, and publishing findings and alerts to the alert topics."
+          description: "Rule-based monitoring checks over the live platform: catalog reachability, semantic binding health and trips.raw presence; findings are published to the alert topics. Anomaly correlation across traces and logs is the upgrade path; the rule engine stays deterministic so the monitoring claims are verifiable without an LLM."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
@@ -826,6 +997,12 @@ system:
       name: "BI and Analytics Tools"
       description: "External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server."
       type: "external_saas"
+      owner: "external"
+
+    - id: EXT-DBCODE
+      name: "DBCode Database Client"
+      description: "Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners."
+      type: "external_system"
       owner: "external"
 
     - id: EXT-AGENT
@@ -1408,8 +1585,8 @@ system:
     - id: REL-BI-SPARK-01
       source: EXT-BI
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
-      label: "Query governed tables over JDBC"
-      description: "BI tools speak SQL; the Iceberg REST catalog API is table lifecycle, not a query API."
+      label: "Query Spark SQL over JDBC"
+      description: "BI tools speak SQL; the Iceberg REST catalog API is table lifecycle, not a query API. The compose reference Thrift Server is a JDBC smoke-test endpoint without the Unity catalog; governed JDBC goes through Kyuubi (REL-BI-KYUUBI-01)."
       protocol: "JDBC / Spark Thrift"
       sync: true
       data_classification: "internal: derived data"
@@ -1680,6 +1857,139 @@ system:
       status: active
       plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
+    # --- BI semantic layer and dashboards ---
+    - id: REL-CUBE-KYUUBI-01
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      label: "Query governed tables through Hive/SparkSQL (upgrade path)"
+      description: "Planned direct lakehouse path. Cube's Hive/SparkSQL driver was tested against Kyuubi and crashed while parsing the Thrift SASL frames (InputBufferUnderrunError); the reference uses the governed Parquet export via DuckDB instead. Direct Kyuubi access needs a fixed driver or Trino (DEC-DP-025)."
+      protocol: "HiveServer2 / Thrift (SASL/PLAIN)"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Retry after a cold Kyuubi engine; per-query timeouts and cached results protect the warehouse"
+      status: planned
+
+    - id: REL-CUBE-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read the governed Parquet export"
+      description: "Cube's DuckDB/HTTPFS driver reads the trip-level snapshot s3://lakehouse/platform/bi/trips/latest.parquet and the vendor-revenue export s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet over the S3 API with path-style access and static lakehouse credentials. Both are derived BI snapshots/contracts; Cube reads Parquet data, not Iceberg metadata."
+      protocol: "S3 API / DuckDB HTTPFS"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Retry on object-store errors; Cube's memory cache absorbs repeated queries"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-CUBE-CUBE-01
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+      label: "Load cube definitions"
+      description: "Cube reads the versioned YAML model from apps/cube/model at startup and serves the cube over the API and SQL API."
+      protocol: "File / Cube model loader"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-CUBE-CUBE-02
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+      label: "Expose cubes as SQL tables"
+      description: "The Postgres-protocol SQL API exposes cube and view names as tables so Postgres-compatible BI tools can query them with MEASURE()."
+      protocol: "In-process / Cube SQL"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-CUBE-SEMANTIC-01
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+      target: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      label: "Mirror governed metric definitions"
+      description: "Cube's trip-count, revenue and average-distance measures follow the overlapping Ossie metric definitions. Ossie remains the platform/agent contract; Cube is the BI-serving model."
+      protocol: "Git / review"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-METABASE-CUBE-01
+      source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
+      label: "Query semantic cubes over the Postgres protocol"
+      description: "Metabase connects to Cube's SQL API as a PostgreSQL database. Questions and dashboards execute Cube SQL (MEASURE/dimensions) rather than raw Spark SQL."
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Reconnect on Cube restart; Metabase caches the schema"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-METABASE-METABASE-01
+      source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+      target: SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB
+      label: "Persist users, dashboards and questions"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-METABASE-MODELGW-01
+      source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+      target: EXT-MODELGW
+      label: "Use AI features through the Workbench Model Gateway"
+      description: "Metabase's AI provider is the external Workbench Model Gateway, configured through the vLLM/OpenAI-compatible provider at http://host.docker.internal:8699/v1 with the gateway bearer token. Metabot and SQL generation use the gateway's deepseek-v4.1-flash model."
+      protocol: "HTTPS / OpenAI-compatible JSON"
+      sync: true
+      data_classification: "internal: prompts and telemetry"
+      resilience: "Gateway retry/fallback; private host-gateway network only"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-ANALYST-CUBE-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      label: "Explore cubes and metrics"
+      protocol: "HTTPS / JSON"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-ANALYST-METABASE-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+      label: "Build dashboards and questions"
+      protocol: "HTTPS"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-DEV-CUBE-01
+      source: PER-DEV
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+      label: "Author Cube data models"
+      protocol: "Git"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-PORTAL-CUBE-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      label: "Link to the Cube semantic API"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-PORTAL-METABASE-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
+      label: "Link to Metabase"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
     - id: REL-KYUUBI-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
@@ -1919,16 +2229,180 @@ system:
       status: active
       plan_refs: ["docs/spikes/portal.md"]
 
+    # --- documentation site ---
+    - id: REL-DOCS-DOCS-01
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
+      label: "Render user guide pages"
+      description: "Zensical consumes the hand-written docs/user/ tree and emits the getting-started, connection and troubleshooting pages."
+      protocol: "Markdown / build"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-DOCS-DOCS-02
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+      label: "Render architecture and reference pages"
+      description: "Consumes the compiled D4 views, decision log, telemetry schema and version matrix; the sidecar stays the source of truth."
+      protocol: "Markdown / build"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-DOCS-DOCS-03
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+      label: "Publish static site output"
+      protocol: "File system"
+      sync: false
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-DOCS-DOCS-04
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
+      label: "Index user guide content"
+      description: "Build-time indexing of the hand-written guides into FTS5 sections, including headings and anchors for precise retrieval."
+      protocol: "Markdown / build"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-mcp.md"]
+
+    - id: REL-DOCS-DOCS-05
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+      label: "Index architecture and reference content"
+      description: "Indexes compiled views, the decision log, telemetry schema and version matrix; also loads the D4 entity and relationship graph and the data-source catalog."
+      protocol: "Markdown + sidecar / build"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-mcp.md"]
+
+    - id: REL-DOCS-DOCS-06
+      source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+      label: "Publish search and entity index"
+      description: "The MCP server opens the generated SQLite database read-only; it has no access to the repository, environment secrets or the network."
+      protocol: "SQLite (read-only)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-mcp.md"]
+
+    - id: REL-ENG-DOCS-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+      label: "Read the user guide and architecture docs"
+      protocol: "HTTPS"
+      sync: true
+      data_classification: "public: documentation"
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-ANALYST-DOCS-01
+      source: PER-ANALYST
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+      label: "Read getting-started and SQL connection guides"
+      protocol: "HTTPS"
+      sync: true
+      data_classification: "public: documentation"
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-DEV-DOCS-01
+      source: PER-DEV
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+      label: "Read API and platform guides"
+      protocol: "HTTPS"
+      sync: true
+      data_classification: "public: documentation"
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    - id: REL-PORTAL-DOCS-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
+      label: "Link to the documentation site"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/docs-site.md"]
+
+    # --- direct data-source access (DBCode, DEC-DP-023) ---
+    - id: REL-DBCODE-KYUUBI-01
+      source: EXT-DBCODE
+      target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
+      label: "Query governed tables over HiveServer2/Thrift"
+      description: "Primary direct SQL path. DBCode's Apache Hive driver connects to Kyuubi on 127.0.0.1:10009 using SASL/PLAIN with the anonymous user and no password check. NOSASL (`auth=noSasl`) fails with Invalid status -128. The Kyuubi engine pool serves the Unity catalog's managed tables and the exports.* external tables. TLS and per-user identity are the upgrade path (DEC-DP-018/023)."
+      protocol: "HiveServer2 / Thrift (binary)"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Reconnect after an engine restart; query timeouts and a read-only principal are the production posture"
+      status: planned
+
+    - id: REL-DBCODE-UC-01
+      source: EXT-DBCODE
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-DB
+      label: "Inspect catalog metadata (read-only)"
+      description: "Operators inspect Unity Catalog's PostgreSQL metastore directly. Read-only access is mandatory: writes bypass catalog invariants and can corrupt the metastore. Governance metadata only, not the data plane."
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: table metadata"
+      status: planned
+
+    - id: REL-DBCODE-KAFKA-01
+      source: EXT-DBCODE
+      target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
+      label: "Browse topics and inspect messages"
+      description: "DBCode's Kafka client uses a host-facing EXTERNAL listener advertised at 127.0.0.1:9094, because the internal advertised address (kafka:9092) is not resolvable from the host. Topic browsing and message inspection are read paths; producing messages uses the same listener."
+      protocol: "Kafka wire protocol"
+      sync: false
+      data_classification: "public: open data replayed"
+      resilience: "No TLS or SASL in the reference phase; loopback-only"
+      status: planned
+
+    - id: REL-DBCODE-LAKEHOUSE-01
+      source: EXT-DBCODE
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Inspect local Parquet data files (read-only)"
+      description: "Host-only inspection of the bind-mounted Iceberg data files with DBCode's Parquet support. This path bypasses the catalog and manifests, so snapshot consistency, partition pruning and governance do not apply; use Kyuubi for governed queries."
+      protocol: "Host filesystem / Parquet"
+      sync: false
+      data_classification: "public: open data"
+      status: planned
+
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
       label: "Interrogate tables via Spark SQL"
-      description: "Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012)."
+      description: "Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012). Planned: the current tools resolve catalog, semantic, ontology and serving metadata only."
       protocol: "Spark Connect / gRPC"
       sync: true
       data_classification: "internal: derived data"
       status: planned
+
+    - id: REL-AGENTS-DOCS-01
+      source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+      label: "Ground tool use in platform documentation"
+      description: "The agent tools use the documentation MCP to discover supported access paths, active versus planned capabilities, table layers, connection recipes and product-building guidance before acting."
+      protocol: "MCP / Streamable HTTP"
+      sync: true
+      data_classification: "public: documentation"
+      status: planned
+
+    - id: REL-AGENT-DOCS-01
+      source: EXT-AGENT
+      target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+      label: "Retrieve documentation context"
+      description: "External MCP-capable agents use the read-only documentation server to understand the platform, choose supported access paths and build products without scraping the repository or website."
+      protocol: "MCP / Streamable HTTP"
+      sync: true
+      data_classification: "public: documentation"
+      resilience: "Retry with exponential backoff; search results include page paths and section anchors for deterministic follow-up"
+      status: active
+      plan_refs: ["docs/spikes/docs-mcp.md"]
 
     - id: REL-AGENTS-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS

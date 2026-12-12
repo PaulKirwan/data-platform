@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=d08af86f84d0cbde999fbcfdaf9c9874b1f93df9e89ad20d682932ec07ddacea sidecar-sha256=5593fc55afcd2f5b42fd319cfcf73635956ed57737e518783911b9bbe9e5a594 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=1acd82aa8125823ce583af3fa3dd6373c6fa93e55c5d59f9641dbb53976aeda3 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -23,7 +23,8 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMAN
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
@@ -35,6 +36,7 @@ Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENT-SEMANTIC-
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)", "Git")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)", "HTTPS / JSON")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)", "Git / review")
 Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS, "[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)", "File / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE, "[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

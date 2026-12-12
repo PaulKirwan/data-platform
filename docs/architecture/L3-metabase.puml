@@ -1,0 +1,31 @@
+' d4-generated: model-sha256=9eebc12224a0899632ef0837d12fab8e1fced5bb9aa4fd8ae8a251065f2b3268 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI") {
+  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application", "service; Metabase, Java", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database", "module; PostgreSQL", $tags="d4_component")
+}
+System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
+Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
+
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, EXT_MODELGW, "[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))", "HTTPS (navigation)")

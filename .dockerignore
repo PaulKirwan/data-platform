@@ -1,0 +1,17 @@
+# Keep the docs image build context small and free of secrets.
+.git
+.github
+.venv
+.pytest_cache
+**/__pycache__
+**/*.pyc
+data
+site
+build
+.cache
+docs/system.arch.yaml
+compose/.env
+**/.env
+iac/spike/jars
+iac/spike/kyuubi
+iac/spike/livy

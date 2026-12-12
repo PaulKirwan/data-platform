@@ -1,0 +1,30 @@
+# @arch-rel: REL-CUBE-LAKEHOUSE-01
+# @arch-rel: REL-CUBE-CUBE-01
+# @arch-rel: REL-CUBE-CUBE-02
+# @arch-rel: REL-CUBE-SEMANTIC-01
+# @arch-rel: REL-METABASE-CUBE-01
+# @arch-rel: REL-METABASE-METABASE-01
+# @arch-rel: REL-ANALYST-CUBE-01
+# @arch-rel: REL-ANALYST-METABASE-01
+# @arch-rel: REL-DEV-CUBE-01
+# @arch-rel: REL-PORTAL-CUBE-01
+# @arch-rel: REL-PORTAL-METABASE-01
+cubes:
+  - name: vendor_revenue
+    sql: >
+      SELECT * FROM read_parquet('s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet')
+    description: Governed BI export with a DEC-DP-015 data-product contract.
+    measures:
+      - name: trips
+        sql: trips
+        type: sum
+      - name: revenue
+        sql: revenue
+        type: sum
+      - name: average_distance
+        sql: avg_distance
+        type: avg
+    dimensions:
+      - name: vendor_id
+        sql: vendor_id
+        type: number

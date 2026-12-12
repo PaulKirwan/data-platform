@@ -16,7 +16,8 @@ bash verify-foundation.sh              # up + full spine verification
 ```
 
 Services and ports (loopback only): lakehouse :9000/:9001, UC :8080,
-PostgreSQL :5432, Kafka :9092, UC :18080.
+PostgreSQL :5432, Kafka :9092 + host listener :9094, UC :18080, docs :8086,
+docs MCP :8087, Cube :14000 + SQL :15432, Metabase :13001.
 
 Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 `ucdb/`, `kafka/`) per DEC-DP-009. It is git-ignored.
@@ -60,12 +61,56 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   system overview, links to every UI/API, and the read-only configuration
   registry (`/api/config`, secrets redacted). Designed to grow into a
   control plane (DEC-DP-020).
+- Documentation: http://127.0.0.1:8086 - the user guide, connection recipes
+  (DBCode, Kyuubi, PostgreSQL, Kafka, Parquet), compiled architecture views and
+  decisions. Built by Zensical; strict link validation (DEC-DP-022).
+- Documentation MCP: http://127.0.0.1:8087/mcp - read-only agent knowledge
+  server over the same docs (DEC-DP-024). Health at `/health`; client setup in
+  `docs/user/agents/mcp.md`.
+- Cube semantic API: http://127.0.0.1:14000 - BI semantic layer over the
+  governed vendor-revenue export; SQL API on `127.0.0.1:15432` (DEC-DP-025).
+- Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
+  setup via `bash setup-metabase.sh`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
   "Trips — live curated view" dashboard; core Prometheus datasource backed
   by the Metrics Store scraping the serving API `/metrics`)
 - Jupyter: http://127.0.0.1:8888 (token `platform`; `notebooks/demo.ipynb`
   queries the catalog through Spark Connect)
 - Silo console: http://127.0.0.1:9001
+
+### Documentation verification
+
+```bash
+bash verify-docs.sh
+```
+
+Builds the pinned docs images, starts `docs` + `docs-mcp`, checks the rendered
+site, the raw D4 artifacts, the MCP health endpoint and a Streamable HTTP tool
+call. Evidence: `docs/spikes/docs-site.md` and `docs/spikes/docs-mcp.md`.
+
+### Cube and Metabase verification
+
+```bash
+bash verify-cube-metabase.sh
+bash setup-metabase-reports.sh
+bash start-llm-gateway.sh
+bash verify-metabase-ai.sh
+```
+
+`verify-cube-metabase.sh` starts the lakehouse, Cube, Metabase and the Metabase
+application database, runs a Cube SQL query, initialises Metabase, connects it
+to Cube and executes a Cube SQL question through Metabase.
+`setup-metabase-reports.sh` creates the six TLC saved questions and the **TLC
+Trip Analytics** dashboard. `verify-metabase-ai.sh` checks the Metabase →
+Workbench Model Gateway AI provider. Evidence: `docs/spikes/cube-metabase.md`.
+
+### DBCode
+
+DBCode connects from the host to the loopback listeners: Kyuubi
+`127.0.0.1:10009` (Apache Hive driver), UC PostgreSQL `127.0.0.1:5432`
+(read-only metadata), Kafka `127.0.0.1:9094` (host listener) and local Parquet
+files. The Spark Thrift Server on `:10000` is a smoke-test endpoint, not a
+catalog-configured data path. Full recipes: `docs/user/connecting/`.
 
 
 ## Notes
