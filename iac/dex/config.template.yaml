@@ -1,0 +1,27 @@
+issuer: http://dex:5556
+storage:
+  type: sqlite3
+  config:
+    file: /data/dex.db
+web:
+  http: 0.0.0.0:5556
+connectors:
+  # Service-identity phase (DEC-DP-014): client credentials do not use a
+  # connector. The mock callback keeps Dex's browser flow available for
+  # governance tests; replace it with the workstation IdP for human login.
+  - type: mockCallback
+    id: mock
+    name: Governance test
+oauth2:
+  grantTypes:
+    - client_credentials
+    - authorization_code
+    - refresh_token
+  skipApprovalScreen: true
+staticClients:
+  - id: unitycatalog
+    name: Unity Catalog
+    secret: ${DEX_UC_CLIENT_SECRET}
+  - id: platform-services
+    name: Platform services
+    secret: ${DEX_SERVICES_CLIENT_SECRET}

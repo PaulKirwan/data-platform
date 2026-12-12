@@ -33,7 +33,12 @@ HIBCFG
 
 cat > etc/conf/server.properties <<SRVCFG
 server.env=dev
-server.authorization=disable
+server.authorization=${UC_AUTHORIZATION:-disable}
+server.authorization-url=${DEX_ISSUER:-http://dex:5556}/auth
+server.token-url=${DEX_ISSUER:-http://dex:5556}/token
+server.client-id=${UC_SERVER_CLIENT_ID:-unitycatalog}
+server.allowed-issuers=${DEX_ISSUER:-http://dex:5556}
+server.audiences=*
 server.managed-table.enabled=true
 server.iceberg-table.enabled=true
 server.cookie-timeout=P5D

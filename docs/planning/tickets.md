@@ -1,57 +1,5 @@
 # D4 Work Breakdown
 
-## D4-T-C80A295D — [SYS-DATA-PLATFORM.CNT-IDP] Implement Identity Provider
-**Ticket ID:** `D4-T-C80A295D`
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-IDP`
-**Description:** Dex OIDC provider issuing identities for services; persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). The prerequisite for Unity Catalog authorization: UC users authenticate with the IdP and exchange tokens at /auth/tokens. Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-IDP`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-C80A295D` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-43A102A0 — [SYS-DATA-PLATFORM.CNT-ORCH] Implement Orchestration
-**Ticket ID:** `D4-T-43A102A0`
-**Type:** Epic
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH`
-**Description:** Scheduler and dependency manager for all batch and maintenance workloads: lambda batch layer, telemetry rollups, reconciliation, Iceberg maintenance, replay windows and ontology rebuilds. Owns schedules, retries and SLAs (see DEC-DP-010). Dagster metadata (DAGSTER_HOME SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-43A102A0` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-B83B13F0 — [SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC] Implement OIDC Provider
-**Ticket ID:** `D4-T-B83B13F0`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC`
-**Description:** Issues and verifies OIDC identity tokens. In phase 1 every service holds a distinct identity so UC grants are per service user; persons act through front-door service identities until end-user context propagation lands.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-B83B13F0` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-262CDDA0 — [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
-**Ticket ID:** `D4-T-262CDDA0`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`
-**Description:** Defines schedules, dependencies, retries and SLAs for every Spark job; triggers Livy submissions and rebuilds.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-262CDDA0` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-C9D662F4 — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Implement Control Plane
 **Ticket ID:** `D4-T-C9D662F4`
 **Type:** Story
@@ -64,19 +12,6 @@
 - [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL` to the implementation.
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-C9D662F4` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-F833CF49 — [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Implement Governance and ACLs
-**Ticket ID:** `D4-T-F833CF49`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`
-**Description:** UC privilege model enforced on every catalog request (server.authorization=enable). Identities come from Dex OIDC (CNT-IDP), exchanged at /auth/tokens; every service runs as its own UC user with credentials from git-ignored env files (DEC-DP-014). UC OSS provides no audit-log facility; access auditing is limited to captured server logs, with a full audit facility as the upgrade path.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-F833CF49` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-64384CAB — [REL-AGENT-SEMANTIC-01] Implement Fetch AI-ready semantic context
 **Ticket ID:** `D4-T-64384CAB`
@@ -497,20 +432,6 @@
 - [ ] Add `@arch-rel: REL-ORCH-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_ONTOLOGY_01_Behaviour`.
 - [ ] Replace `D4-T-6DCAD1CD` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-858B9386 — [REL-ORCH-SPARK-01] Implement Submit scheduled jobs
-**Ticket ID:** `D4-T-858B9386`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ORCH-SPARK-01`
-**Description:** Batch layer, rollups, reconciliation, maintenance and replay windows with retries and SLAs.
-**Required annotation:** `@arch-rel: REL-ORCH-SPARK-01`
-**Required test name:** `Test_REL_ORCH_SPARK_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ORCH-SPARK-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ORCH_SPARK_01_Behaviour`.
-- [ ] Replace `D4-T-858B9386` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-29E7ADA5 — [REL-ORCH-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-29E7ADA5`

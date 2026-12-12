@@ -15,12 +15,13 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Workbench Model Gateway | `local-ai-tools` (external) | OpenAI-compatible LLM seam for agents and Metabase AI; started with `compose/start-llm-gateway.sh` |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | **2.6.13.Final** (`apicurio/apicurio-registry-sql:2.6.13.Final`) | Apache-2.0 schema registry (chosen over Confluent SR for licensing); trip-event JSON Schema with BACKWARD compatibility, PostgreSQL storage |
+| Dex | **2.46.1** (`dexidp/dex:v2.46.1-alpine`) | OIDC provider in the optional governance profile; client-credentials service tokens; UC authorization remains gated |
 | Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
 | Apache Livy | 0.9.0 (`apache-livy-0.9.0-incubating_2.11-bin`, Apache archive) | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017); binary is source-of-truth from archive.apache.org |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
 | PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
-| Dagster | 1.8.x | orchestrator for batch, rollups, maintenance, replay, reconciliation |
+| Dagster | **1.13.33** (`dagster` + `dagster-webserver`) | orchestrator for batch, rollups, maintenance, replay and reconciliation; SQLite state in `data/orch/` |
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
 | Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |

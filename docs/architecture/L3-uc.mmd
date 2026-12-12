@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=286af6d5ebc5733f826a521303691d69aa940236d0b3ac55c53cca9b4243429a sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=2d64324073a1e482f121da6520925f2fc0fa707c8a444b2ae15df72aac6cf0e0 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,7 +11,7 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_UC["[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog"]
-    SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ]</code><br/><b>Governance and ACLs (planned)</b><br/><i>[Component: module; Unity Catalog OSS]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ]</code><br/><b>Governance and ACLs (planned)</b><br/><i>[Component: module; Unity Catalog OSS, Dex OIDC]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-DB]</code><br/><b>Catalog Metastore</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end
@@ -19,7 +19,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
-  SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider (planned)</b><br/><i>[Container: service; Dex]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container

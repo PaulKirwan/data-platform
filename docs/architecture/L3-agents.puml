@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=9da4d558174e445950867cd43af07fc427812b83a0efbb987ab56ab51933ef15 sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=d14e919a2e008f55caa58918708240ed8ac0b99746dac5ecbe06d275a65c3f2b sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -23,7 +23,7 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS]
 }
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
 Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site", "ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")

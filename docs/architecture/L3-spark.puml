@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=8ab15a65f763840d13615d4d66359ac1f23f57cf45781dd494158be83f0bbec5 sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=ad1cdf0599bbb93d512cf634ab82016b498bf36c9b5f3e546dad645b635174cf sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -30,7 +30,7 @@ Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Stre
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration (planned)", "service; Dagster", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration", "service; Dagster", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines", "service; Apache Spark, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
@@ -44,7 +44,7 @@ Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)", "spark-submit / internal RPC")
 Rel(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)", "Spark Connect / gRPC")
-Rel(SYS_DATA_PLATFORM_CNT_ORCH, SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, "[REL-ORCH-SPARK-01] Submit scheduled jobs (Livy REST / HTTPS)", "Livy REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_ORCH, SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, "[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)", "Docker exec / Spark submit")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)", "Spark execution", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH, "[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (reference path) (JDBC / Spark Thrift)", "JDBC / Spark Thrift")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

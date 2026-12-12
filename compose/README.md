@@ -74,6 +74,8 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   for Cube; read-only, loopback-only.
 - Schema registry: http://127.0.0.1:18081 - Apicurio Registry 2.6.13 for the
   trip-event contract; producer validation is enforced (DEC-DP-018).
+- Dagster: http://127.0.0.1:13002 - orchestration webserver for export,
+  reconciliation and maintenance jobs; state in `data/orch/`.
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
   setup via `bash setup-metabase.sh`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
@@ -136,6 +138,27 @@ bash verify-registry.sh
 Checks registry readiness, the registered `trip-event` schema, the BACKWARD
 compatibility rule and producer-side validation. Evidence:
 `docs/spikes/registry.md`.
+
+### Identity-provider readiness
+
+```bash
+docker compose --profile governance up -d dex
+bash verify-idp.sh
+```
+
+Dex issues client-credentials service tokens and UC is configured for OIDC,
+but `UC_AUTHORIZATION` stays `disable` until every catalog client is migrated
+to token exchange. Evidence and checklist: `docs/spikes/governance.md`.
+
+### Orchestration verification
+
+```bash
+bash verify-orchestration.sh
+```
+
+Starts Dagster and its daemon, runs the Docker-socket smoke job and the export
+job, and checks the daily schedule. Evidence:
+`docs/spikes/orchestration.md`.
 
 
 ## Notes

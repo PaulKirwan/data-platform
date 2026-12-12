@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=b9b556e4ae788dac522082d94ba21107e23fcb80375b4cb1d781d159184f46d3 sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=fa0033f2cc075c0c06e62ade44ffb93bb54a31cb1b796ccc77c3c78e0ac065b0 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,7 +16,7 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog") {
-  Component(SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs (planned)", "module; Unity Catalog OSS", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs (planned)", "module; Unity Catalog OSS, Dex OIDC", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore", "module; PostgreSQL", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API", "gateway; Iceberg REST Catalog OpenAPI", $tags="d4_component")
 }
@@ -24,7 +24,7 @@ System_Ext(EXT_DBCODE, "[EXT-DBCODE] DBCode Database Client", "external_system",
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)", "service; Apache Flink", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider (planned)", "service; Dex", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider", "service; Dex", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway", "gateway; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")

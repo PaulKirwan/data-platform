@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=188039de9f0e73945524e5afcd2bd7a60beccf58907cbc033c39f5cf60de2ea1 sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=188039de9f0e73945524e5afcd2bd7a60beccf58907cbc033c39f5cf60de2ea1 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-METABASE`

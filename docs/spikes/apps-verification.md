@@ -33,13 +33,12 @@
 - **OIDC authorization enablement** (`CNT-IDP`, `CMP-AUTHZ`): enabling UC
   authorization requires token provisioning across every client (Spark REST,
   PyIceberg, serving, agents) — a dedicated phase, not a toggle. The Dex-based
-  design and audit story stay in DEC-DP-014.
-- **Dagster orchestration** (`CNT-ORCH`): scheduling currently runs through
-  the verification/workload scripts; Dagster is the adopted runtime for the
-  next phase (heavyweight image + job definitions).
+  design and audit story stay in DEC-DP-014; Dex is ready and the switch is
+  gated off (`docs/spikes/governance.md`).
 
 The registry increment is enabled: Apicurio Registry 2.6.13 enforces the
-trip-event JSON Schema for producers (`docs/spikes/registry.md`).
+trip-event JSON Schema for producers (`docs/spikes/registry.md`). Dagster
+orchestration is active (`docs/spikes/orchestration.md`).
 
 ## Grafana datasource decision
 

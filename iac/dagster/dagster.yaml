@@ -1,0 +1,5 @@
+storage:
+  sqlite:
+    base_dir: /data/orch
+telemetry:
+  enabled: false

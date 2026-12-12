@@ -751,6 +751,38 @@ The IdP/UC-authorization and Dagster increments remain sequenced behind this
 one. UC authorization stays disabled until every client has a provisioned
 identity and token path; do not enable it half-way.
 
+### Amended 2026-12-12 (Dex OIDC increment; authorization still gated)
+
+Dex **2.46.1** now runs in the optional `governance` profile and issues
+client-credentials service tokens with per-client audiences for
+`unitycatalog` and `platform-services` (`compose/verify-idp.sh`, 5/5). The UC
+entrypoint renders `authorization-url`, `token-url`, `client-id`,
+`allowed-issuers` and `audiences` from environment variables, but
+`UC_AUTHORIZATION` remains `disable` by default.
+
+This is deliberate: flipping the switch requires migrating Spark, PyIceberg,
+Trino, Flink, Kyuubi and agent clients to UC token exchange, provisioning a
+UC user per service (client ID as `externalId`), and granting the governed
+objects. Doing it in one change would turn the verified catalog paths into
+`401`s. The exact checklist is in `docs/spikes/governance.md`; the next
+increment is Dagster orchestration, not an authz toggle.
+
+### Amended 2026-12-12 (Dagster increment)
+
+Dagster **1.13.33** is active (`CNT-ORCH`) with a webserver on
+`127.0.0.1:13002`, a daemon, SQLite state in `data/orch/`, and jobs for the
+export publisher, reconciliation, Iceberg maintenance, a Docker-socket smoke
+test and the composed `daily_platform` job. `daily_platform_schedule` runs at
+02:00 UTC. `compose/verify-orchestration.sh` passes 4/4; export, reconcile and
+maintenance runs are recorded as successful. The block remains loopback-only
+and the webserver has no authentication, so it belongs behind the IdP phase
+before any shared deployment.
+
+All three DEC-DP-018 items now have an explicit state: registry enforced,
+Dex ready with UC authorization gated off, Dagster active. The remaining
+governance work is the client-token migration and the authz switch, not a new
+component.
+
 
 ---
 

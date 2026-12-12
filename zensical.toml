@@ -25,6 +25,9 @@ nav = [
     ] },
     "user/cookbook.md",
     "user/building-products.md",
+    { "Operations" = [
+      "user/operations/orchestration.md",
+    ] },
     { "Analytics" = [
       "user/analytics/cube-metabase.md",
     ] },
@@ -51,6 +54,7 @@ nav = [
       "architecture/L3-semantic.md",
       "architecture/L3-spark.md",
       "architecture/L3-telemetry.md",
+      "architecture/L3-trino.md",
       "architecture/L3-uc.md",
     ] },
   ] },
@@ -73,6 +77,9 @@ nav = [
     "spikes/docs-mcp.md",
     "spikes/dbcode-connectivity.md",
     "spikes/cube-metabase.md",
+    "spikes/registry.md",
+    "spikes/governance.md",
+    "spikes/orchestration.md",
     "spikes/dec-dp-013-stage1.md",
     "spikes/dec-dp-013-stage2.md",
     "spikes/dec-dp-013-stage3.md",

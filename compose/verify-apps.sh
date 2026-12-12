@@ -270,11 +270,14 @@ DOCS_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -
   && ok "portal links to the documentation site" || bad "portal docs link ($DOCS_LINK)"
 CUBE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Cube semantic API",""))' 2>/dev/null)
 TRINO_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Trino query UI",""))' 2>/dev/null)
+DAGSTER_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Dagster orchestration",""))' 2>/dev/null)
 METABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Metabase BI",""))' 2>/dev/null)
 [ "$CUBE_LINK" = "http://127.0.0.1:14000" ] \
   && ok "portal links to Cube" || bad "portal Cube link ($CUBE_LINK)"
 [ "$TRINO_LINK" = "http://127.0.0.1:8085" ] \
   && ok "portal links to Trino" || bad "portal Trino link ($TRINO_LINK)"
+[ "$DAGSTER_LINK" = "http://127.0.0.1:13002" ] \
+  && ok "portal links to Dagster" || bad "portal Dagster link ($DAGSTER_LINK)"
 [ "$METABASE_LINK" = "http://127.0.0.1:13001" ] \
   && ok "portal links to Metabase" || bad "portal Metabase link ($METABASE_LINK)"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)

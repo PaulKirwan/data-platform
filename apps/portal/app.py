@@ -39,6 +39,7 @@ LINKS = {
     "Documentation site": os.environ.get("DOCS_URL", "http://127.0.0.1:8086"),
     "Cube semantic API": os.environ.get("CUBE_URL", "http://127.0.0.1:14000"),
     "Trino query UI": os.environ.get("TRINO_URL", "http://127.0.0.1:8085"),
+    "Dagster orchestration": os.environ.get("DAGSTER_URL", "http://127.0.0.1:13002"),
     "Metabase BI": os.environ.get("METABASE_URL", "http://127.0.0.1:13001"),
     "Grafana dashboards": os.environ.get("GRAFANA_URL", "http://127.0.0.1:13000"),
     "Bi-temporal view": os.environ.get(

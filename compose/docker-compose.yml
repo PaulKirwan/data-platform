@@ -87,6 +87,11 @@ services:
       AWS_REGION: ${AWS_REGION}
       AWS_ENDPOINT_URL_S3: http://${LAKEHOUSE_HOST}:9000
       AWS_ENDPOINT_URL: http://${LAKEHOUSE_HOST}:9000
+      # Authorization stays disabled on the reference stack. The OIDC values
+      # are rendered for the governance migration; see DEC-DP-018.
+      UC_AUTHORIZATION: ${UC_AUTHORIZATION:-disable}
+      DEX_ISSUER: ${DEX_ISSUER:-http://dex:5556}
+      UC_SERVER_CLIENT_ID: ${UC_SERVER_CLIENT_ID:-unitycatalog}
     working_dir: /home/unitycatalog
     entrypoint: ["/bin/sh", "/opt/uc-entrypoint.sh"]
     volumes:
@@ -175,6 +180,67 @@ services:
       interval: 10s
       timeout: 5s
       retries: 18
+
+  dex:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-IDP"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC"
+    profiles: ["governance"]
+    image: dexidp/dex:v2.46.1-alpine
+    environment:
+      DEX_UC_CLIENT_SECRET: ${DEX_UC_CLIENT_SECRET:-change-me-dex-uc}
+      DEX_SERVICES_CLIENT_SECRET: ${DEX_SERVICES_CLIENT_SECRET:-change-me-dex-services}
+      DEX_CLIENT_CREDENTIAL_GRANT_ENABLED_BY_DEFAULT: "true"
+    volumes:
+      - ../iac/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
+      - ../iac/dex/entrypoint.sh:/opt/dex-entrypoint.sh:ro
+      - ../data/dex:/data
+    entrypoint: ["/bin/sh", "/opt/dex-entrypoint.sh"]
+    ports:
+      - "127.0.0.1:5556:5556"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:5556/.well-known/openid-configuration || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  dagster:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
+    profiles: ["apps"]
+    build: { context: ../apps/orchestration }
+    command: ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-w", "/opt/dagster/app/workspace.yaml"]
+    environment:
+      DAGSTER_HOME: /data/orch
+      SPARK_CONTAINER: data-platform-spark-connect-1
+      SERVING_CONTAINER: data-platform-serving-1
+    volumes:
+      - ../data/orch:/data/orch
+      - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    ports:
+      - "127.0.0.1:13002:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:3000/server_info')\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+
+  dagster-daemon:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
+    profiles: ["apps"]
+    build: { context: ../apps/orchestration }
+    command: ["dagster-daemon", "run", "-w", "/opt/dagster/app/workspace.yaml"]
+    environment:
+      DAGSTER_HOME: /data/orch
+      SPARK_CONTAINER: data-platform-spark-connect-1
+      SERVING_CONTAINER: data-platform-serving-1
+    volumes:
+      - ../data/orch:/data/orch
+      - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    depends_on:
+      dagster:
+        condition: service_healthy
 
   ingest:
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
@@ -327,6 +393,9 @@ services:
       && sleep infinity"
     volumes:
       - ../iac/spike/jars:/opt/jars:ro
+      - ../apps/pipelines:/opt/pipelines:ro
+    environment:
+      UC_CATALOG: platform
     ports:
       - "127.0.0.1:15002:15002"
 
