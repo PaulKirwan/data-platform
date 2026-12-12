@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.0.0.
+"""D4 Traceability & Drift Linter — v1.1.0.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -16,6 +16,9 @@ and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 - D4-L045 architecture index missing a declared target (error)
 - D4-L046 container/component with no incident relationships (warning)
 - D4-L047 duplicate node ID occurrence in an artifact (error)
+- D4-L050 Draw.io edge endpoint references a missing cell (error)
+- D4-L051 Draw.io cell has a missing parent (error)
+- D4-L052 duplicate Draw.io cell ID (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -42,6 +45,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
+VERSION = "1.1.0"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 
@@ -53,6 +57,7 @@ from d4_model import (  # noqa: E402
     ModelError,
     apply_defaults,
     check_schema_version,
+    collect_entities,
     load_sidecar_file,
     load_sidecar_text,
     placeholder_count,
@@ -61,6 +66,26 @@ from d4_model import (  # noqa: E402
     sidecar_sha256,
     validate_model,
     validate_schema,
+)
+from d4_config import (  # noqa: E402
+    DEFAULT_DOCS_DIR,
+    ConfigError,
+    discover_config,
+    load_config,
+    resolve_output_path,
+    resolve_roots,
+)
+from d4_registry import (  # noqa: E402
+    RegistryError,
+    discover_registry,
+    load_registry,
+)
+from d4_theme import (  # noqa: E402
+    ThemeError,
+    is_default_theme,
+    load_resolved_theme,
+    theme_name,
+    theme_sha256,
 )
 
 DEFAULT_SCHEMA = "schema/d4-arch.schema.json"
@@ -82,6 +107,7 @@ DSL_DECL_RE = re.compile(
 
 HEADER_RE = re.compile(
     r"d4-generated:\s*model-sha256=([0-9a-f]{64})\s+sidecar-sha256=([0-9a-f]{64})\s+"
+    r"(?:theme-name=(\S+)\s+theme-sha256=([0-9a-f]{64})\s+)?"
     r"schema_version=([0-9.]+)\s+level=([123])\s+focus=(\S+)\s+"
     r"target=(mermaid|drawio|plantuml|structurizr|markdown|architecture-index)\s+generator=d4-compiler/(\S+)")
 
@@ -284,7 +310,7 @@ def extract_ids(text: str) -> Tuple[Set[str], Set[str]]:
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(
         prog="d4_linter.py",
-        description="D4 Traceability & Drift Linter v1.0.0 (CI gate)")
+        description=f"D4 Traceability & Drift Linter v{VERSION} (CI gate)")
     parser.add_argument("--arch", action="append", required=True,
                         help="sidecar path or glob (repeatable)")
     parser.add_argument("--src", action="append", default=[],
@@ -309,7 +335,15 @@ def main(argv: Optional[List[str]] = None) -> int:
     parser.add_argument("--strict-drift", action="store_true",
                         help="fail on sidecar-sha256 mismatch as well")
     parser.add_argument("--config", default=None,
-                        help="reserved for v1.1 (d4.config.yaml); ignored in v1.0")
+                        help="path to d4.config.yaml for default roots")
+    parser.add_argument("--no-config", action="store_true",
+                        help="ignore an auto-discovered d4.config.yaml")
+    parser.add_argument("--theme", default=None,
+                        help="path to a d4.theme.yaml; overrides the config theme")
+    parser.add_argument("--registry", default=None,
+                        help="path to d4.registry.yaml for cross-sidecar checks")
+    parser.add_argument("--no-registry", action="store_true",
+                        help="ignore an auto-discovered d4.registry.yaml")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
@@ -332,10 +366,87 @@ def main(argv: Optional[List[str]] = None) -> int:
     if not arch_paths:
         print("error: --arch matched no sidecar files", file=sys.stderr)
         return 2
+
+    if args.config and args.no_config:
+        print("error: --config and --no-config are mutually exclusive",
+              file=sys.stderr)
+        return 2
+    config_path = args.config
+    if config_path is None and not args.no_config:
+        try:
+            config_path = discover_config(arch_paths)
+        except ConfigError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+    try:
+        config = load_config(config_path) if config_path else None
+    except ConfigError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    if config is not None:
+        args.src = resolve_roots(args.src, config, "src", arch_paths)
+        args.tests = resolve_roots(args.tests, config, "tests", arch_paths)
+        args.iac = resolve_roots(args.iac, config, "iac", arch_paths)
+
+    try:
+        theme = load_resolved_theme(config.theme if config else None, args.theme)
+    except ThemeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    docs_dir = config.docs_dir if config is not None else DEFAULT_DOCS_DIR
+    project_root = os.path.dirname(config.path) if config is not None else None
+
+    if args.registry and args.no_registry:
+        print("error: --registry and --no-registry are mutually exclusive",
+              file=sys.stderr)
+        return 2
+    registry = None
+    registry_path = args.registry
+    if registry_path is None and not args.no_registry:
+        try:
+            registry_path = discover_registry(arch_paths)
+        except RegistryError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+    if registry_path:
+        try:
+            registry = load_registry(registry_path)
+        except RegistryError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+        seen_paths = {os.path.normpath(path) for path in arch_paths}
+        for entry in registry.systems.values():
+            normalized = os.path.normpath(str(entry.sidecar))
+            if normalized not in seen_paths:
+                arch_paths.append(normalized)
+                seen_paths.add(normalized)
+
     sidecars, load_diags = load_sidecars(arch_paths)
     diagnostics.extend(load_diags)
     if load_diags:
         return fatal_exit()
+
+    registry_entities: Optional[Dict[str, Dict[str, Any]]] = None
+    if registry is not None:
+        loaded_by_path = {
+            os.path.normpath(str(path)): model for path, model in sidecars
+        }
+        registry_entities = {}
+        for entry in registry.systems.values():
+            normalized = os.path.normpath(str(entry.sidecar))
+            model = loaded_by_path.get(normalized)
+            if model is None:
+                continue
+            actual = model.get("system", {}).get("id")
+            if actual != entry.system_id:
+                add("D4-L048", "error",
+                    f"registry entry {entry.system_id!r} points at {normalized}, "
+                    f"but that sidecar declares {actual!r}", normalized,
+                    entry.system_id)
+                continue
+            registry_entities[entry.system_id] = collect_entities(model)
+        if any(d["severity"] == "error" for d in diagnostics):
+            return fatal_exit()
 
     # 2. friendly placeholder pre-check — stop before cascading schema errors
     for path, model in sidecars:
@@ -370,18 +481,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     if any(d["severity"] == "error" for d in diagnostics):
         return fatal_exit()
 
-    # 4. global ID registry — duplicates across the run are fatal
-    registry: Dict[str, str] = {}
+    # 4. global ID registry — nodes are global; relationships are namespaced by
+    # their system id in v1.1.
+    id_registry: Dict[str, Tuple[str, str]] = {}
     duplicate = False
     for path, model in sidecars:
+        system_id = model.get("system", {}).get("id", "")
         for eid, kind in collect_ids(model):
-            if eid in registry and registry[eid][0] != path:
+            key = f"{system_id}/{eid}" if kind == "REL" else eid
+            if key in id_registry and id_registry[key][0] != path:
                 add(DIAG_CODES["lint_dup"], "error",
-                    f"{kind} id {eid!r} is declared in both {registry[eid][0]} and "
-                    f"{path}", path, eid)
+                    f"{kind} id {key!r} is declared in both "
+                    f"{id_registry[key][0]} and {path}", path, eid)
                 duplicate = True
             else:
-                registry[eid] = (path, kind)
+                id_registry[key] = (path, kind)
     if duplicate:
         return fatal_exit()
 
@@ -409,17 +523,30 @@ def main(argv: Optional[List[str]] = None) -> int:
     # 6. per-sidecar model checks with defaults applied
     for path, model in sidecars:
         apply_defaults(model)
-        for d in validate_model(model, path, codes=LINT_CODES):
+        for d in validate_model(model, path, codes=LINT_CODES,
+                                registry_entities=registry_entities):
             add(d.code, d.severity, d.message, d.path, d.id)
     if any(d["severity"] == "error" for d in diagnostics):
         return fatal_exit()
 
     # 7. scan annotations
-    declared_nodes = set(registry.keys())
+    declared_nodes: Set[str] = set()
     declared_rels: Set[str] = set()
+    rel_owners: Dict[str, Set[str]] = {}
     for _, model in sidecars:
+        system_id = model.get("system", {}).get("id", "")
+        for eid, kind in collect_ids(model):
+            if kind != "REL":
+                declared_nodes.add(eid)
         for rel in model.get("system", {}).get("relationships", []) or []:
             declared_rels.add(rel["id"])
+            rel_owners.setdefault(rel["id"], set()).add(system_id)
+    for rel_id, owners in sorted(rel_owners.items()):
+        if len(owners) > 1:
+            add("D4-L049", "warning",
+                f"relationship id {rel_id!r} is used by multiple systems "
+                f"({', '.join(sorted(owners))}); use a qualified annotation",
+                "", rel_id)
 
     annotated_nodes = scan_annotations(args.src, args.iac)
     annotated_rels = scan_rel_annotations(args.src, args.tests, declared_rels)
@@ -448,7 +575,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             continue
         add(DIAG_CODES["lint_ghost_node"], "error",
             f"@arch-id {annotated_id!r} is not declared in any sidecar",
-            annotated_nodes.get(annotated_id, registry.get(annotated_id, ("",))[0]),
+            annotated_nodes.get(annotated_id, id_registry.get(annotated_id, ("",))[0]),
             annotated_id)
     for annotated_id in sorted(annotated_rels):
         if annotated_id not in declared_rels:
@@ -459,7 +586,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     # 9-10. diagram validation + provenance drift per declared render target
     for path, model in sidecars:
         for target in model.get("system", {}).get("render_targets", []) or []:
-            validate_target(model, target, path, add, args)
+            validate_target(model, target, path, add, args, theme,
+                            docs_dir, project_root)
 
     # 11. boundary audit
     boundary_audit(sidecars, args, add)
@@ -472,7 +600,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             continue
         for target in model.get("system", {}).get("render_targets", []) or []:
             out = target.get("output", "")
-            artifact = resolve_output(path, out) if out else ""
+            artifact = resolve_output(path, out, docs_dir, project_root) if out else ""
             if artifact and os.path.exists(artifact) and os.path.getmtime(artifact) < arch_mtime:
                 add(DIAG_CODES["lint_mtime"], "warning",
                     f"{out} is older than {path} (mtime fallback warning only; "
@@ -521,15 +649,56 @@ def orphan_check(entity: Dict[str, Any], path: str, annotated_nodes: Set[str],
             "use --strict-tickets to fail)", path, eid)
 
 
-def resolve_output(sidecar_path: str, out: str) -> str:
-    """Render-target outputs resolve relative to the sidecar's directory (§2.7)."""
+def resolve_output(sidecar_path: str, out: str,
+                   docs_dir: str = DEFAULT_DOCS_DIR,
+                   project_root: Optional[str] = None) -> str:
+    """Resolve a render-target output, including the v1.1 `{docs}` token."""
     if os.path.isabs(out):
         return out
-    return os.path.normpath(os.path.join(os.path.dirname(os.path.abspath(sidecar_path)), out))
+    return resolve_output_path(sidecar_path, out, docs_dir, project_root)
+
+
+def check_drawio_structure(artifact_path: str, out_path: str, path: str,
+                           add) -> None:
+    """Validate Draw.io cell references that label-based checks cannot see."""
+    try:
+        tree = ET.parse(artifact_path)
+    except (OSError, ET.ParseError) as exc:
+        add("D4-L050", "error",
+            f"{out_path}: cannot parse Draw.io XML: {exc}", artifact_path)
+        return
+
+    ids: Dict[str, int] = {}
+    for element in tree.iter():
+        cell_id = element.get("id")
+        if cell_id is not None:
+            ids[cell_id] = ids.get(cell_id, 0) + 1
+    for cell_id, count in sorted(ids.items()):
+        if count > 1:
+            add("D4-L052", "error",
+                f"{out_path}: Draw.io cell id {cell_id!r} appears {count} times",
+                artifact_path, cell_id)
+
+    for element in tree.iter("mxCell"):
+        cell_id = element.get("id")
+        parent = element.get("parent")
+        if parent and parent not in ids:
+            add("D4-L051", "error",
+                f"{out_path}: Draw.io cell {cell_id!r} has missing parent "
+                f"{parent!r}", artifact_path, cell_id)
+        if element.get("edge") == "1":
+            for field in ("source", "target"):
+                endpoint = element.get(field)
+                if endpoint and endpoint not in ids:
+                    add("D4-L050", "error",
+                        f"{out_path}: Draw.io edge {cell_id!r} {field} "
+                        f"{endpoint!r} does not exist", artifact_path, cell_id)
 
 
 def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
-                    add, args) -> None:
+                    add, args, theme: Dict[str, Any],
+                    docs_dir: str = DEFAULT_DOCS_DIR,
+                    project_root: Optional[str] = None) -> None:
     out_path = target.get("output", "")
     fmt = target.get("format", "")
     level = target.get("zoom_level")
@@ -538,7 +707,7 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
         add(DIAG_CODES["lint_target"], "error",
             f"render target {out_path!r}: unsupported format {fmt!r}", path)
         return
-    artifact_path = resolve_output(path, out_path)
+    artifact_path = resolve_output(path, out_path, docs_dir, project_root)
     if not out_path or not os.path.exists(artifact_path):
         add(DIAG_CODES["lint_header"], "error",
             f"declared artifact missing: {out_path}", path)
@@ -564,7 +733,10 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
         add(DIAG_CODES["lint_header"], "error",
             f"missing or malformed provenance header in {out_path}", path)
         return
-    check_header(header, model, level, focus, fmt, out_path, path, add, args)
+    check_header(header, model, level, focus, fmt, out_path, path, add, args, theme)
+
+    if fmt == "drawio":
+        check_drawio_structure(artifact_path, out_path, path, add)
 
     if fmt == "structurizr":
         for identifier in duplicate_dsl_declarations(text):
@@ -592,8 +764,9 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
             for other in model["system"].get("render_targets", []) or []:
                 if other.get("format") == "architecture-index" or not other.get("output"):
                     continue
-                other_abs = os.path.normpath(os.path.join(
-                    os.path.dirname(os.path.abspath(path)), other["output"]))
+                other_abs = resolve_output(
+                    path, other["output"], docs_dir, project_root
+                )
                 relative = os.path.relpath(other_abs, start=artifact_dir)
                 if relative not in link_targets:
                     add(DIAG_CODES["lint_index_missing"], "error",
@@ -627,9 +800,25 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
 
 def check_header(header: "re.Match[str]", model: Dict[str, Any], level: int,
                  focus: Optional[str], fmt: str, out_path: str, path: str,
-                 add, args) -> None:
-    model_hash, sidecar_hash, schema_version, hdr_level, hdr_focus, hdr_target, _ = \
-        header.groups()
+                 add, args, theme: Dict[str, Any]) -> None:
+    (model_hash, sidecar_hash, hdr_theme_name, hdr_theme_hash,
+     schema_version, hdr_level, hdr_focus, hdr_target, _) = header.groups()
+    if is_default_theme(theme):
+        if hdr_theme_name is not None:
+            add("D4-L053", "error",
+                f"{out_path}: compiled with theme {hdr_theme_name!r}; pass the "
+                "same theme/config to verify it", path)
+    else:
+        want_name = theme_name(theme)
+        want_hash = theme_sha256(theme)
+        if hdr_theme_name is None:
+            add("D4-L053", "error",
+                f"{out_path}: missing theme provenance for configured theme "
+                f"{want_name!r} (recompile)", path)
+        elif (hdr_theme_name, hdr_theme_hash) != (want_name, want_hash):
+            add("D4-L053", "error",
+                f"{out_path}: theme {hdr_theme_name!r} does not match configured "
+                f"theme {want_name!r} (recompile)", path)
     want_focus = focus if (level == 3 and focus) else "-"
     if hdr_focus != want_focus:
         add(DIAG_CODES["lint_header"], "error",
@@ -779,7 +968,7 @@ def finish(diagnostics: List[Dict[str, Any]], sidecars: List[str], args,
             "diagnostics": diagnostics,
         }, ensure_ascii=False))
     else:
-        print("=== D4 Traceability & Drift Linter (v1.0.0) ===")
+        print(f"=== D4 Traceability & Drift Linter (v{VERSION}) ===")
         for path in sidecars:
             relevant = [d for d in diagnostics if d.get("path", "") == path]
             print(f"--- {path}")

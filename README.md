@@ -39,18 +39,25 @@ A chaos harness crashes components and disks to demonstrate recovery.
 | [`docs/architecture/index.md`](docs/architecture/index.md) | Generated architecture landing page |
 | [`docs/architecture/`](docs/architecture/overview.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown |
-| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…024) |
+| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…025) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
 ## Working with the D4 tooling
 
+D4 **1.1.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+`docs_dir` and the optional theme live in `d4.config.yaml`.
+
 ```bash
+# preflight: config, roots, annotations, themes and artifacts
+python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
 # after changing system.arch.yaml: compile every declared target
-python3 scripts/compile-all.py --arch system.arch.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
 # export the static SVG diagrams used by the docs site (draw.io CLI)
 bash scripts/export-architecture-svg.sh
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
+# verify the Zensical nav covers every generated page
+python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
 # build the docs site (strict links, pinned Zensical image)
 bash scripts/build-docs.sh
 # SVG diagram export requires draw.io desktop on PATH (scripts/export-architecture-svg.sh)
@@ -63,7 +70,7 @@ bash compose/setup-metabase-reports.sh
 bash compose/start-llm-gateway.sh
 bash compose/verify-metabase-ai.sh
 # validate before declaring work done
-python3 d4_linter.py --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
 ```
 
 ## Running the platform foundation

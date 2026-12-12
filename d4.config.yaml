@@ -1,0 +1,22 @@
+# D4 project configuration.
+#
+# Default roots for the linter. Add one entry per source, test, or IaC root.
+# Paths are resolved relative to this file. Explicit CLI --src/--tests/--iac
+# flags override the corresponding list.
+config_version: "1.0"
+
+# Root for generated documentation pages. Render targets use the {docs} token.
+docs_dir: docs
+
+# Diagram theme: the built-in `default` theme is used when this is unset.
+# Copy templates/project/themes/default.yaml to themes/ and set
+# `theme: ./themes/default.yaml` to customize the palette.
+
+src:
+  - src
+  - apps
+tests:
+  - tests
+iac:
+  - iac
+  - compose

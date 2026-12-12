@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=8fe0833a97f87737c134c2c06711df02f680d3b5e6a17d8373d63114b6f5f8e3 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=8fe0833a97f87737c134c2c06711df02f680d3b5e6a17d8373d63114b6f5f8e3 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.1.0
 @startuml
 !include <C4/C4_Component>
 

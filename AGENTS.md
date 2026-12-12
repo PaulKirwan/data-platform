@@ -28,7 +28,9 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- v1.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages, and architecture indexes.
+- D4 v1.1 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+  architecture indexes, project config, themes, a cross-sidecar registry, and
+  docs publishing checks. The sidecar schema remains `1.0`.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
 - Run the compiler after sidecar changes and the linter before declaring work
@@ -38,8 +40,13 @@ capabilities; do not assume a planned capability exists.
 ## Commands
 
 ```bash
-python3 scripts/compile-all.py --arch system.arch.yaml
+python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
 bash scripts/export-architecture-svg.sh   # after sidecar changes (draw.io CLI)
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
-python3 d4_linter.py --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose
+python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
 ```
+
+`d4.config.yaml` is the source of the default source, test, IaC and docs roots;
+do not repeat them on every command unless you are overriding them.

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=125e2a5fa37cc6ae418523eb8e4815cc2600a10e79dc42bd2be3e37fd727923a sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=125e2a5fa37cc6ae418523eb8e4815cc2600a10e79dc42bd2be3e37fd727923a sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TELEMETRY`

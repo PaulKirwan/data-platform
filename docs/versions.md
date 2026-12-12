@@ -7,6 +7,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 
 | Component | Provisional version | Notes / constraints |
 | :--- | :--- | :--- |
+| D4 tooling | **1.1.0** (manifest v1.1.0) | Vendored compiler/linter/model/schema/scripts; project roots and docs root in `d4.config.yaml`; sidecar schema remains `1.0` |
 | Apache Iceberg | **1.11.0** for all UC REST clients (`iceberg-spark-runtime-3.5_2.12` and `4.1_2.13` both exist) / 1.7.1 only where unverified (Livy path until retest) | the earlier "3.5 cannot refresh vended credentials" limitation was the 1.7.1 client, not Spark 3.5 — see DEC-DP-019 amendment |
 | Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
 | Cube Core | **1.8.39** (`cubejs/cube:v1.8.39`) | BI semantic layer; connects to Trino with the official Trino driver (DEC-DP-025) |

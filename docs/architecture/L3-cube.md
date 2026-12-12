@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/1.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-CUBE`

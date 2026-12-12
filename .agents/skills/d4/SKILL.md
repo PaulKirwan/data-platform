@@ -5,9 +5,8 @@ description: Use when designing, documenting, or scaffolding a system with D4; l
 
 # D4 Documentation
 
-Read and follow the canonical skill at
-[`../../../skills/d4/SKILL.md`](../../../skills/d4/SKILL.md), including its
-quick reference. Do not duplicate or improvise the D4 workflow from memory.
+Read and follow the canonical skill at `skills/d4/SKILL.md`, including its quick
+reference. Do not duplicate or improvise the D4 workflow from memory.
 
 Key guardrails:
 

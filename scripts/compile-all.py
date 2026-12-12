@@ -22,6 +22,15 @@ import yaml
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 COMPILER = ROOT / "tools" / "d4_compile.py"
+sys.path.insert(0, str(ROOT / "tools"))
+
+from d4_config import (  # noqa: E402
+    DEFAULT_DOCS_DIR,
+    ConfigError,
+    discover_config,
+    load_config,
+    resolve_output_path,
+)
 
 
 def sorted_targets(model: dict[str, Any]) -> list[dict[str, Any]]:
@@ -34,7 +43,7 @@ def sorted_targets(model: dict[str, Any]) -> list[dict[str, Any]]:
 
 
 def compile_target(arch: pathlib.Path, target: dict[str, Any], out: str,
-                   dry_run: bool) -> int:
+                   dry_run: bool, config_path: str | None = None) -> int:
     command = [
         sys.executable, str(COMPILER), "render",
         "--arch", str(arch),
@@ -42,6 +51,8 @@ def compile_target(arch: pathlib.Path, target: dict[str, Any], out: str,
         "--level", str(target["zoom_level"]),
         "--out", out,
     ]
+    if config_path:
+        command += ["--config", config_path]
     if target.get("focus"):
         command += ["--focus", target["focus"]]
     if dry_run:
@@ -62,6 +73,8 @@ def main(argv: list[str] | None = None) -> int:
         description="Compile every declared render target.",
     )
     parser.add_argument("--arch", required=True, help="sidecar path")
+    parser.add_argument("--config", default=None,
+                        help="path to d4.config.yaml (default: next to sidecar)")
     parser.add_argument("--check", action="store_true",
                         help="compile to a temp dir and compare with committed artifacts")
     parser.add_argument("--dry-run", action="store_true",
@@ -73,6 +86,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: sidecar not found: {arch}", file=sys.stderr)
         return 2
     try:
+        config_path = args.config
+        if config_path is None:
+            config_path = discover_config([str(arch)])
+        config = load_config(config_path) if config_path else None
+    except ConfigError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    docs_dir = config.docs_dir if config else DEFAULT_DOCS_DIR
+    project_root = str(config.path.parent) if config else None
+    try:
         model = yaml.safe_load(arch.read_text(encoding="utf-8"))
     except yaml.YAMLError as exc:
         print(f"error: cannot parse {arch}: {exc}", file=sys.stderr)
@@ -82,6 +105,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"error: no render_targets in {arch}", file=sys.stderr)
         return 2
 
+    config_arg = str(config_path) if config_path else None
     failed = False
     with tempfile.TemporaryDirectory(prefix="d4-compile-") as tmp:
         for index, target in enumerate(targets):
@@ -90,10 +114,13 @@ def main(argv: list[str] | None = None) -> int:
                 print(f"FAIL target {index}: missing output", file=sys.stderr)
                 failed = True
                 continue
-            committed = arch.parent / output
+            committed = pathlib.Path(
+                resolve_output_path(str(arch), output, docs_dir, project_root)
+            )
             if args.check:
                 temporary = pathlib.Path(tmp) / f"{index}.out"
-                code = compile_target(arch, target, str(temporary), args.dry_run)
+                code = compile_target(arch, target, str(temporary),
+                                      args.dry_run, config_arg)
                 if code:
                     failed = True
                 elif not committed.exists():
@@ -105,7 +132,8 @@ def main(argv: list[str] | None = None) -> int:
                 else:
                     print(f"FRESH {target['format']} L{target['zoom_level']} -> {output}")
             else:
-                code = compile_target(arch, target, str(committed), args.dry_run)
+                code = compile_target(arch, target, str(committed),
+                                      args.dry_run, config_arg)
                 if code:
                     failed = True
 

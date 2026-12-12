@@ -3,7 +3,7 @@
 
 Used by both tools/d4_compile.py (compiler) and the root linter so that
 canonicalization and zoom-level semantics can never diverge between the two
-tools (spec specification.md v1.0.0 §3, §4.6; tool contracts
+tools (spec specification.md v1.1.0 §3, §4.6; tool contracts
 compiler.md §3–§5, linter.md §3–§8).
 """
 
@@ -92,8 +92,9 @@ ID_PATTERNS = {
     "REL": re.compile(r"^REL-[A-Z0-9]+(-[A-Z0-9]+)*-[A-Z0-9]+(-[A-Z0-9]+)*-[0-9]{2}$"),
 }
 
+VERSION = "1.1.0"
 SCHEMA_VERSION = "1.0"
-GENERATOR = "d4-compiler/1.0.0"
+GENERATOR = f"d4-compiler/{VERSION}"
 SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown", "architecture-index")
 
 # ----------------------------------------------------------------- YAML load
@@ -240,12 +241,26 @@ def collect_entities(model: Dict[str, Any]) -> Dict[str, Dict[str, Any]]:
     return out
 
 
+def _system_of(node_id: str) -> Optional[str]:
+    if node_id.startswith("SYS-") and "." in node_id:
+        return node_id.split(".", 1)[0]
+    return None
+
+
 def validate_model(model: Dict[str, Any], path: str,
-                   codes: Optional[Dict[str, str]] = None) -> List[Diag]:
+                   codes: Optional[Dict[str, str]] = None,
+                   registry_entities: Optional[Dict[str, Dict[str, Any]]] = None,
+                   allow_cross_system: bool = False) -> List[Diag]:
     """Cross-field checks: IDs, endpoints, self-edges, status, focus rules.
 
     ``codes`` maps check categories to diagnostic codes; defaults are the
     compiler's D4-E* codes. The linter passes its D4-L* codes.
+
+    ``registry_entities`` maps a system ID to its collected entities. When
+    supplied, a relationship target in another registered system resolves.
+    ``allow_cross_system`` accepts a syntactically valid cross-system target
+    without checking it; the per-sidecar compiler uses this because it does not
+    load the registry.
     """
     c = {"id": "D4-E003", "endpoint": "D4-E004", "status": "D4-E005",
          "focus": "D4-E005", "target": "D4-E006"}
@@ -288,19 +303,43 @@ def validate_model(model: Dict[str, Any], path: str,
         diags.append(Diag(c["status"], "error",
                           "status is not allowed on the system entity", path, sys_model["id"]))
 
-    # relationships: endpoints resolvable, same sidecar, no self-edge, no SYS
+    # relationships: endpoints resolvable, same sidecar/registry, no self-edge,
+    # no SYS
+    local_system = sys_model.get("id", "")
     for rel in sys_model.get("relationships", []) or []:
         for field in ("source", "target"):
             endpoint = rel.get(field, "")
-            if endpoint not in entities:
-                diags.append(Diag(c["endpoint"], "error",
-                                  f"relationship {rel.get('id', '?')} {field} {endpoint!r} "
-                                  "does not resolve in this sidecar", path, rel.get("id")))
-            elif entities[endpoint]["kind"] == "SYS":
-                diags.append(Diag(c["endpoint"], "error",
-                                  f"relationship {rel.get('id', '?')} {field} {endpoint!r} is a "
-                                  "SYS boundary; SYS MUST NOT be a relationship endpoint",
-                                  path, rel.get("id")))
+            if endpoint in entities:
+                if entities[endpoint]["kind"] == "SYS":
+                    diags.append(Diag(c["endpoint"], "error",
+                                      f"relationship {rel.get('id', '?')} {field} "
+                                      f"{endpoint!r} is a SYS boundary; SYS MUST NOT "
+                                      "be a relationship endpoint",
+                                      path, rel.get("id")))
+                continue
+            target_system = _system_of(endpoint) if field == "target" else None
+            if target_system and target_system != local_system:
+                if registry_entities is not None:
+                    other = registry_entities.get(target_system)
+                    if other is None:
+                        diags.append(Diag(
+                            c["endpoint"], "error",
+                            f"relationship {rel.get('id', '?')} target {endpoint!r} "
+                            f"belongs to unregistered system {target_system!r}",
+                            path, rel.get("id")))
+                    elif endpoint not in other:
+                        diags.append(Diag(
+                            c["endpoint"], "error",
+                            f"relationship {rel.get('id', '?')} target {endpoint!r} "
+                            f"does not resolve in registered system {target_system!r}",
+                            path, rel.get("id")))
+                    continue
+                if allow_cross_system:
+                    continue
+            diags.append(Diag(c["endpoint"], "error",
+                              f"relationship {rel.get('id', '?')} {field} {endpoint!r} "
+                              "does not resolve in this sidecar",
+                              path, rel.get("id")))
         if rel.get("source") and rel.get("source") == rel.get("target"):
             diags.append(Diag(c["endpoint"], "error",
                               f"relationship {rel.get('id', '?')} is a self-edge "
@@ -468,7 +507,12 @@ def render_view(model: Dict[str, Any], level: int, focus: Optional[str]) -> Tupl
         return endpoint
 
     groups: Dict[Tuple[str, str, bool], List[Dict[str, Any]]] = {}
+    local_ids = set(entities)
     for rel in sys_model.get("relationships", []) or []:
+        # Per-sidecar views render only edges whose endpoints are in this
+        # sidecar. Cross-system edges belong to the registry-level system map.
+        if rel["source"] not in local_ids or rel["target"] not in local_ids:
+            continue
         src, tgt = map_endpoint(rel["source"]), map_endpoint(rel["target"])
         if src == tgt:
             continue
@@ -582,11 +626,22 @@ def model_sha256(model: Dict[str, Any], target: str, level: int, focus: Optional
 
 
 def provenance_header(model: Dict[str, Any], target: str, level: int,
-                      focus: Optional[str]) -> str:
+                      focus: Optional[str],
+                      theme: Optional[Dict[str, Any]] = None) -> str:
     focus_field = focus if (level == 3 and focus) else "-"
+    theme_fields = ""
+    if theme is not None:
+        from d4_theme import is_default_theme, theme_name, theme_sha256
+
+        if not is_default_theme(theme):
+            theme_fields = (
+                f" theme-name={theme_name(theme)}"
+                f" theme-sha256={theme_sha256(theme)}"
+            )
     return (
         f"d4-generated: model-sha256={model_sha256(model, target, level, focus)} "
-        f"sidecar-sha256={sidecar_sha256(model)} schema_version={SCHEMA_VERSION} "
+        f"sidecar-sha256={sidecar_sha256(model)}{theme_fields} "
+        f"schema_version={SCHEMA_VERSION} "
         f"level={level} focus={focus_field} target={target} generator={GENERATOR}"
     )
 
