@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=a899a9f0b6d5a1da5bcdbdb255c33ea5dad52b35262b5d7f12521f318b03f56d sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=0b3a2fdb92303dfc95bebb1bb12551f6d7d7b195ab339a9afed876061ec5ccdc sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -87,7 +87,7 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | active |
-| `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | planned |
+| `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | active |
 | `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables through Hive/SparkSQL (retired) | HiveServer2 / Thrift (SASL/PLAIN) | sync | deprecated |
 | `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |

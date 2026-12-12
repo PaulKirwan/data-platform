@@ -1108,6 +1108,22 @@ jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=noSasl # Invalid status -128
 Do not switch Kyuubi to `NOSASL`; the verified beeline and platform
 verification URLs use the default SASL transport.
 
+### Amended 2026-12-12 (DBCode paths verified; Parquet download)
+
+All four host paths were exercised from the host with native clients
+(`compose/verify-dbcode.sh`, 5/5): Kyuubi SASL/PLAIN, the UC PostgreSQL
+metastore in a read-only session, the Kafka `EXTERNAL` listener on 9094 and a
+downloaded Parquet export.
+
+The original decision assumed the bind-mounted lakehouse tree contained plain
+Parquet files. It does not: Silo stores each S3 object as an `xl.meta` plus
+part files, so `*.parquet` paths under `data/lakehouse/` are directories and
+cannot be opened by a Parquet client. The revised path downloads an object
+through the S3 API with `compose/download-parquet.sh` into
+`data/lakehouse/dbcode/`, outside the bucket tree, and opens that local copy.
+`REL-DBCODE-*` relationships are active with this evidence; the DBCode GUI
+remains a manual check.
+
 ---
 
 ## DEC-DP-024 — Documentation MCP server for agent grounding

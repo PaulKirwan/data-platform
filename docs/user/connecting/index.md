@@ -12,7 +12,7 @@ access goes through the SQL gateways.
 | [Kyuubi SQL gateway](kyuubi.md) | Apache Hive | `127.0.0.1:10009` | **Plain** (SASL/PLAIN); user `anonymous`, no password | **Primary governed SQL**: managed Iceberg tables and `exports.*` |
 | [Unity Catalog metastore](uc-postgres.md) | PostgreSQL | `127.0.0.1:5432` | `UCDB_USER` / `UCDB_PASSWORD` from `compose/.env` | Read-only catalog metadata inspection |
 | [Kafka](kafka.md) | Apache Kafka | `127.0.0.1:9094` | None | Topic browsing, message inspection, test produces |
-| [Local Parquet](parquet.md) | Parquet file | `data/lakehouse/...` | None | Inspecting individual data files |
+| [Local Parquet](parquet.md) | Parquet file | `data/lakehouse/dbcode/` | None | Inspecting a downloaded export |
 | Spark Thrift Server | Apache Hive | `127.0.0.1:10000` | None | JDBC smoke test only; **not catalog-configured** |
 
 !!! warning "No TLS or SASL in the reference phase"
@@ -29,8 +29,9 @@ access goes through the SQL gateways.
   [Unity Catalog PostgreSQL metastore](uc-postgres.md), read-only.
 - **I want to see raw events, consumer groups or produce a test message** →
   use [Kafka](kafka.md).
-- **I want to open a specific Parquet file** → use the
-  [Parquet viewer](parquet.md), but remember it bypasses the catalog.
+- **I want to open a specific Parquet file** → download an export with
+  `bash compose/download-parquet.sh`, then use the [Parquet viewer](parquet.md);
+  remember it bypasses the catalog.
 - **I want to test a JDBC client** → the Spark Thrift Server accepts JDBC, but
   its reference compose profile starts with a local Derby metastore and does
   not register the Unity catalog. Use Kyuubi for real data.

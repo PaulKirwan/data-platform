@@ -1,57 +1,56 @@
 # Local Parquet files
 
 DBCode's Parquet support opens individual `.parquet` files and queries them
-with DuckDB. On the reference laptop, Iceberg data files are plain Parquet
-files under the bind-mounted `data/lakehouse/` tree.
+with DuckDB. The platform's S3 objects are valid Parquet, but **the bind-mounted
+lakehouse tree is not**. Silo stores every object in its own on-disk layout
+(`xl.meta` plus part files), so a path such as
+`data/lakehouse/.../00000-0-....parquet` is a directory, not a Parquet file.
 
-!!! warning "This bypasses the catalog"
-    A Parquet file is one data file, not a table snapshot. Reading it directly
-    ignores Iceberg manifests, snapshot isolation, partition pruning and
-    governance. Use [Kyuubi](kyuubi.md) for governed queries.
-
-## Find a file
-
-From the repository root:
+Download a governed export through the S3 API, then open the downloaded copy:
 
 ```bash
-find data/lakehouse -name '*.parquet' | head -20
+bash compose/download-parquet.sh
 ```
 
-The BI export is the easiest file to open:
+The helper streams the newest object under
+`s3://lakehouse/platform/exports/trips_by_vendor/data/` to
+`data/lakehouse/dbcode/` and prints the local path. The directory is
+git-ignored. To fetch another prefix:
 
-```text
-data/lakehouse/lakehouse/platform/exports/trips_by_vendor/data/*.parquet
+```bash
+bash compose/download-parquet.sh platform/exports/some_export/data/
 ```
 
-Managed tables are stored under catalog-specific paths, often with UUID
-directory names:
-
-```text
-data/lakehouse/lakehouse/platform/__unitystorage/catalogs/<catalog-id>/tables/<table-id>/data/*.parquet
-```
+!!! warning "This bypasses the catalog"
+    The downloaded file is one object at one point in time, not a table
+    snapshot. Reading it directly ignores Iceberg manifests, snapshot
+    isolation, partition pruning and governance. Use [Kyuubi](kyuubi.md) for
+    governed queries and snapshot-aware reads.
 
 ## Open in DBCode
 
-1. Open the DBCode panel.
-2. Add a **Parquet** connection or open the file directly.
-3. Select a `.parquet` file from the tree.
-4. Use the data grid or SQL editor to inspect it.
+1. Run `bash compose/download-parquet.sh`.
+2. Open the DBCode panel.
+3. Add a **Parquet** connection or open the file directly.
+4. Select the file under `data/lakehouse/dbcode/`.
+5. Use the data grid or SQL editor to inspect it.
 
 ## What you can and cannot conclude
 
 | You can | You cannot |
 | :--- | :--- |
-| Inspect the schema and sample rows of one file | Know which snapshot the file belongs to |
+| Inspect the schema and sample rows of one exported object | Know which Iceberg snapshot the object belongs to |
 | Check file metadata and compression | Query the table as of a transaction time |
-| Confirm data was written | Assume the file is the complete table |
+| Confirm an export was written | Assume the object is the complete table |
 
 For snapshot-aware and valid-time queries, use the bi-temporal serving API
 described in
 [DEC-DP-021](../../decisions.md#dec-dp-021-bi-temporal-serving-view-valid-time-vs-transaction-time)
 or the [query cookbook](../cookbook.md).
 
-## Cleanup
+## Do not edit the lakehouse tree
 
-Do not delete or move Parquet files to tidy the directory. Iceberg metadata
-references them; removing a file breaks the table. Use the platform's Iceberg
-maintenance job for cleanup.
+Do not delete, rename or edit files under `data/lakehouse/lakehouse/`.
+Iceberg and Silo metadata reference them; changing the tree breaks tables and
+objects. The download helper writes only to `data/lakehouse/dbcode/`, outside
+the bucket. Use the platform's Iceberg maintenance job for cleanup.

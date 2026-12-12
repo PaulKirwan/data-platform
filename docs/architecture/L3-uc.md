@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=f41b024ceaf2429d1369171ea3f9f78f735d820e4c0b4532bbd180a8183b06c7 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=4994eeb030b24e0048f17a0c85b96f64193e92677ecb022635105ebaa6ad1436 sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC`
@@ -117,7 +117,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | planned |
+| `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | active |
 | `[REL-AGENTS-UC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Read findings and telemetry for evaluation | Iceberg REST / HTTPS | sync | planned |
 | `[REL-CHAOS-UC-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Crash, back up and restore catalog state | Docker Compose API | sync | active |
 | `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=8af12ac4476998cb2e8d519eb5394c847e7eeb0451cf840a82491a7446a708af sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=2ce3e3fb260b1721c405071b1fb40a724dd50429b234d95508f08713907987a0 sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -25,7 +25,7 @@ flowchart TD
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect local Parquet data files (read-only) (Kafka wire protocol; Host filesystem / Parquet)"| SYS_DATA_PLATFORM
+  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect downloaded Parquet exports (read-only) (Kafka wire protocol; S3 API download / local Parquet)"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626

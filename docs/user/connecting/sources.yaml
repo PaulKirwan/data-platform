@@ -69,7 +69,7 @@ sources:
   - id: parquet
     name: "Local Parquet files"
     driver: "Parquet file"
-    endpoint: "data/lakehouse/..."
+    endpoint: "data/lakehouse/dbcode/"
     database: ""
     username: ""
     auth: "none"
@@ -77,11 +77,12 @@ sources:
     status: active
     tier: "file inspection"
     doc: "user/connecting/parquet.md"
-    summary: "Open individual Iceberg data files with DuckDB-backed Parquet support."
+    summary: "Download one Parquet export through the S3 API, then open the local copy with DuckDB-backed Parquet support."
     caveats:
+      - "Silo's bind-mounted objects are not directly readable Parquet; run compose/download-parquet.sh first."
       - "Bypasses the catalog and Iceberg manifests."
       - "One file is not a table snapshot; snapshot and governance semantics do not apply."
-      - "Do not delete or move data files."
+      - "Do not delete or move files under the lakehouse bucket tree."
 
   - id: spark-sts
     name: "Spark Thrift Server"

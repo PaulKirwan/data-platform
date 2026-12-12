@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=6ed14b4349f7e88608b106fbd667677816071b535111a9261e9b794ca8d590b2 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TRINO target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=6ed14b4349f7e88608b106fbd667677816071b535111a9261e9b794ca8d590b2 sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TRINO target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TRINO`

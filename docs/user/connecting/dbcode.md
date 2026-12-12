@@ -20,6 +20,7 @@ others only when you need them.
 | Kyuubi       | Apache Hive  | `127.0.0.1:10009` | **Plain** (SASL/PLAIN); user `anonymous`, no password      |
 | UC metastore | PostgreSQL   | `127.0.0.1:5432`  | `UCDB_USER` / `UCDB_PASSWORD`                              |
 | Kafka        | Apache Kafka | `127.0.0.1:9094`  | None                                                       |
+| Parquet      | Parquet file | `data/lakehouse/dbcode/` | None; run `bash compose/download-parquet.sh` first |
 
 Full recipes:
 
@@ -27,6 +28,15 @@ Full recipes:
 - [Unity Catalog PostgreSQL metastore](uc-postgres.md)
 - [Kafka](kafka.md)
 - [Local Parquet files](parquet.md)
+
+Verify the host ports and authentication paths with:
+
+```bash
+bash compose/verify-dbcode.sh
+```
+
+The script exercises the same drivers from the host; the DBCode UI itself is
+a manual check.
 
 ## Recommended connection settings
 
@@ -80,7 +90,8 @@ DBCode can write to every one of these systems. For this reference platform:
 - Treat the Unity Catalog PostgreSQL metastore as **read-only**. A direct write
   bypasses catalog invariants and can corrupt the catalog.
 - Kafka producing is allowed for test messages, but it feeds real pipelines.
-- Parquet files are host files; do not edit them in place.
+- Parquet downloads are local copies; do not edit files under the lakehouse
+  bucket tree.
 
 The platform does not yet enforce a read-only principal on these connections.
 That is a documented limitation, not a permission model.

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=953803c54ff735ce1378944825de4bb56bfd7d27eb94cc780a5291734cffa911 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=9edbf9988354e9aff3fc6d8e6c48be79a1634884253ac62c7ca3fa09cefbc3ba sidecar-sha256=176721060fe14fd346cb353eeadf5d1792fe66ce7b904f69103dbec4fb4b6fdc schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -58,7 +58,7 @@ Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-BI-SEMANTIC-01] 🔒 Fetch Oss
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)", "JDBC / Spark Thrift", $tags="cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-DBCODE-KAFKA-01] 🔒 Browse topics and inspect messages (Kafka wire protocol)", "Kafka wire protocol", $tags="async, cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
-Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect local Parquet data files (read-only) (Host filesystem / Parquet)", "Host filesystem / Parquet", $tags="async, cross_boundary")
+Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)", "S3 API download / local Parquet", $tags="async, cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_UC, "[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL", $tags="cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM_CNT_INGEST, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)", "HTTPS / JSON")

@@ -2415,7 +2415,8 @@ system:
       sync: true
       data_classification: "internal: derived data"
       resilience: "Reconnect after an engine restart; query timeouts and a read-only principal are the production posture"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-UC-01
       source: EXT-DBCODE
@@ -2425,7 +2426,8 @@ system:
       protocol: "PostgreSQL wire / SQL"
       sync: true
       data_classification: "internal: table metadata"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-KAFKA-01
       source: EXT-DBCODE
@@ -2436,17 +2438,19 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       resilience: "No TLS or SASL in the reference phase; loopback-only"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-LAKEHOUSE-01
       source: EXT-DBCODE
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
-      label: "Inspect local Parquet data files (read-only)"
-      description: "Host-only inspection of the bind-mounted Iceberg data files with DBCode's Parquet support. This path bypasses the catalog and manifests, so snapshot consistency, partition pruning and governance do not apply; use Kyuubi for governed queries."
-      protocol: "Host filesystem / Parquet"
+      label: "Inspect downloaded Parquet exports (read-only)"
+      description: "DBCode opens a Parquet object downloaded through the S3 API. Silo's bind-mounted objects are not directly readable Parquet (xl.meta plus part files), so compose/download-parquet.sh streams an export to data/lakehouse/dbcode/. The copy bypasses the catalog and manifests; snapshot consistency, partition pruning and governance do not apply. Use Kyuubi for governed queries."
+      protocol: "S3 API download / local Parquet"
       sync: false
       data_classification: "public: open data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01

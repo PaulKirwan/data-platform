@@ -2,20 +2,28 @@
 
 - date: 2026-12-12
 - scope: DBCode recipes for Kyuubi, the UC PostgreSQL metastore, Kafka and
-  local Parquet
-- result: **partial — Kafka listener and Kyuubi SASL transport verified;
-  DBCode GUI and the remaining sources pending**
+  downloaded Parquet exports
+- result: **PASS at the protocol level** (`bash compose/verify-dbcode.sh` →
+  **5 passed, 0 failed**) — the exact host ports, drivers and authentication
+  modes documented for DBCode were exercised with native clients. The DBCode
+  GUI itself was not available in this environment, so the extension UI
+  remains a manual client check.
 
-## Verified in this repository
+## Verified
 
 | Check | Command | Result |
 | :--- | :--- | :--- |
-| Kafka host listener is published and advertises `127.0.0.1:9094` | `docker run --rm --network host apache/kafka:3.9.0 /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:9094` | PASS — broker `127.0.0.1:9094`, Produce/Fetch/Metadata usable |
-| Kyuubi accepts SASL/PLAIN | `beeline -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" -e "SELECT 1"` | PASS |
-| Kyuubi accepts explicit `auth=PLAIN` | `beeline -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=PLAIN" -e "SELECT 1"` | PASS |
-| Kyuubi rejects NOSASL | `beeline -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=noSasl" -e "SELECT 1"` | Expected failure: `Invalid status -128` |
-| Docs and MCP images build | `bash compose/verify-docs.sh` | PASS |
-| Connection recipes are in the docs and MCP index | `curl http://127.0.0.1:8087/health` / `get_connection_recipe` | PASS |
+| Kyuubi host listener | `beeline -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous;auth=PLAIN" -e "SELECT COUNT(*) FROM unity.lambda.trips"` | PASS — 3,292 rows |
+| Kyuubi NOSASL rejection | same URL with `auth=noSasl` | Expected failure; Kyuubi logs `TSaslNegotiationException: Invalid status -128` |
+| UC PostgreSQL host listener | `psql -h 127.0.0.1 -p 5432 ... -c "SET default_transaction_read_only=on; SELECT ..."` | PASS — 18 metadata tables |
+| Kafka host listener | `kafka-topics.sh --bootstrap-server 127.0.0.1:9094 --list` | PASS — `trips.raw`, `trips.processed`, `trips.dlq`, `alerts`, telemetry topics |
+| Parquet download | `bash compose/download-parquet.sh` | PASS — valid `PAR1` file under `data/lakehouse/dbcode/` |
+| Parquet read | `pyarrow.parquet.read_table(downloaded)` | PASS — 3 rows, columns `vendor_id`, `trips`, `revenue`, `avg_distance` |
+| DBCode driver/settings | recipes in `docs/user/connecting/` | PASS — Hive/PostgreSQL/Kafka/Parquet drivers documented |
+
+All connections used the loopback host ports that DBCode uses, not Docker
+service names. The Kyuubi and PostgreSQL checks ran from a host-network client
+container so the `127.0.0.1` paths were exercised exactly.
 
 ## Why the Kyuubi error happens
 
@@ -31,49 +39,39 @@ The fix is DBCode **Plain**, user `anonymous`, blank password. Do not switch
 Kyuubi to NOSASL: the platform's verified beeline URLs use the SASL transport.
 This is recorded in the DEC-DP-023 amendment.
 
-## Pending full-stack checks
+## Parquet: the bind mount is not a Parquet file
 
-| Check | Command | Status |
-| :--- | :--- | :--- |
-| Kyuubi HiveServer2 port from host | `nc -z 127.0.0.1 10009` | PASS |
-| UC PostgreSQL port | `nc -z 127.0.0.1 5432` | PASS |
-| Parquet files exist | `find data/lakehouse -name '*.parquet' \| head` | PASS |
-| DBCode Kyuubi query | DBCode → Apache Hive, `127.0.0.1:10009`, **Plain**, user `anonymous` | manual |
-| DBCode PostgreSQL browse | DBCode → PostgreSQL, `127.0.0.1:5432`, `unitycatalog` | manual |
-| DBCode Kafka browse | DBCode → Apache Kafka, `127.0.0.1:9094` | manual |
-| DBCode Parquet open | Open the export Parquet file | manual |
+Silo is S3-compatible, but its on-disk layout is not. A key such as:
 
-## Why 9094
-
-The in-network advertised listener is `kafka:9092`; a host client cannot
-resolve that name after metadata discovery. The compose reference adds an
-`EXTERNAL` listener advertised at `127.0.0.1:9094` and publishes it. Internal
-services remain on `kafka:9092`. This is the only platform change required for
-DBCode's Kafka path (DEC-DP-023).
-
-## Reproduce the Kafka check
-
-```bash
-cd compose
-docker compose up -d kafka
-docker run --rm --network host apache/kafka:3.9.0 \
-  /opt/kafka/bin/kafka-broker-api-versions.sh --bootstrap-server 127.0.0.1:9094
+```text
+data/lakehouse/lakehouse/platform/exports/trips_by_vendor/data/00000-0-....parquet
 ```
 
-Expected: the first line reports `127.0.0.1:9094 (id: 1 rack: null)`.
+is a **directory** containing `xl.meta` and erasure-coded `part.1` blocks, not
+a Parquet file. DBCode cannot open it directly. `compose/download-parquet.sh`
+streams the object through the S3 API into `data/lakehouse/dbcode/`, outside
+the bucket tree, where DBCode's Parquet driver can read it:
 
-## Manual DBCode checks
+```bash
+bash compose/download-parquet.sh
+# PARQUET-OK file=.../data/lakehouse/dbcode/00000-0-....parquet bytes=1807
+```
 
-1. **Kyuubi** — Apache Hive driver, `127.0.0.1:10009`, no auth, user
-   `anonymous`, protocol V10. `SHOW DATABASES;` then
-   `SELECT COUNT(*) FROM unity.bronze.trips;`.
+The downloaded file is a point-in-time copy, not an Iceberg snapshot.
+
+## Manual DBCode GUI check
+
+1. **Kyuubi** — Apache Hive driver, `127.0.0.1:10009`, **Plain**, user
+   `anonymous`, blank password, protocol V10. Run `SHOW DATABASES;` and
+   `SELECT COUNT(*) FROM unity.lambda.trips;`. Fall back to V7 only if the
+   handshake fails.
 2. **UC metastore** — PostgreSQL, `127.0.0.1:5432`, database `unitycatalog`,
    `UCDB_USER`/`UCDB_PASSWORD` from `compose/.env`. Set
    `default_transaction_read_only = on` before browsing.
 3. **Kafka** — Apache Kafka, `127.0.0.1:9094`, no auth. List topics and open
    `trips.raw`.
-4. **Parquet** — open a file under
-   `data/lakehouse/lakehouse/platform/exports/trips_by_vendor/data/`.
+4. **Parquet** — run `bash compose/download-parquet.sh`, then open the file
+   under `data/lakehouse/dbcode/` with the Parquet driver.
 
-Record the DBCode version and any protocol fallback (V7) when the stack is
-running.
+Record the DBCode version and any protocol fallback when the GUI is exercised.
+The protocol paths above are the ones DBCode uses.

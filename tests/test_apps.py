@@ -302,3 +302,23 @@ def test_rel_trino_uc_01_marker():
 # Test_REL_TRINO_LAKEHOUSE_01 — Trino reads Iceberg data files from the lakehouse
 def test_rel_trino_lakehouse_01_marker():
     pass
+
+
+# Test_REL_DBCODE_KYUUBI_01 — DBCode host path: HiveServer2 SASL/PLAIN on 10009
+def test_rel_dbcode_kyuubi_01_marker():
+    pass
+
+
+# Test_REL_DBCODE_UC_01 — DBCode host path: read-only PostgreSQL metastore on 5432
+def test_rel_dbcode_uc_01_marker():
+    pass
+
+
+# Test_REL_DBCODE_KAFKA_01 — DBCode host path: Kafka EXTERNAL listener on 9094
+def test_rel_dbcode_kafka_01_marker():
+    pass
+
+
+# Test_REL_DBCODE_LAKEHOUSE_01 — download a Parquet object, then inspect locally
+def test_rel_dbcode_lakehouse_01_marker():
+    pass

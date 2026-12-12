@@ -111,9 +111,18 @@ Workbench Model Gateway AI provider. Evidence: `docs/spikes/cube-metabase.md`.
 
 DBCode connects from the host to the loopback listeners: Kyuubi
 `127.0.0.1:10009` (Apache Hive driver), UC PostgreSQL `127.0.0.1:5432`
-(read-only metadata), Kafka `127.0.0.1:9094` (host listener) and local Parquet
-files. The Spark Thrift Server on `:10000` is a smoke-test endpoint, not a
-catalog-configured data path. Full recipes: `docs/user/connecting/`.
+(read-only metadata), Kafka `127.0.0.1:9094` (host listener) and downloaded
+Parquet exports. The Spark Thrift Server on `:10000` is a smoke-test endpoint,
+not a catalog-configured data path. Full recipes: `docs/user/connecting/`.
+
+```bash
+bash verify-dbcode.sh       # Kyuubi, UC PostgreSQL, Kafka and Parquet paths
+bash download-parquet.sh    # stream an export to data/lakehouse/dbcode/
+```
+
+Silo's bind-mounted objects are not directly readable Parquet, so the helper
+downloads a real object through the S3 API first. Evidence:
+`docs/spikes/dbcode-connectivity.md`.
 
 
 ## Notes
