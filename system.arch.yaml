@@ -318,6 +318,26 @@ system:
       output: "docs/architecture/L3-metabase.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-METABASE"
+    - format: "mermaid"
+      output: "docs/architecture/L3-trino.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TRINO"
+    - format: "drawio"
+      output: "docs/architecture/L3-trino.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TRINO"
+    - format: "plantuml"
+      output: "docs/architecture/L3-trino.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TRINO"
+    - format: "structurizr"
+      output: "docs/architecture/L3-trino.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TRINO"
+    - format: "markdown"
+      output: "docs/architecture/L3-trino.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-TRINO"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -642,11 +662,35 @@ system:
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-TRINO
+      name: "Trino Query Engine"
+      description: "Trino 484 coordinator querying the Iceberg REST catalog directly. The Iceberg connector uses the Unity Catalog REST endpoint with vended credentials and the native S3 file system, restricted to READ_ONLY operations. Cube uses Trino as its direct lakehouse path; the container is loopback-only and has no authentication in the reference phase."
+      type: "gateway"
+      tech_stack: ["Trino 484", "Iceberg REST Catalog", "S3 file system"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR
+          name: "Trino Coordinator"
+          description: "Single-node Trino coordinator (coordinator + scheduler) serving SQL over HTTP on 127.0.0.1:8085. Example queries are executed through the coordinator's /v1/statement API."
+          type: "service"
+          tech_stack: ["Trino 484"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG
+          name: "Iceberg REST Catalog Connector"
+          description: "Iceberg connector configured with the Unity Catalog REST endpoint, warehouse platform, vended credentials and READ_ONLY security. Resolves namespaces and tables from the governed catalog."
+          type: "module"
+          tech_stack: ["Trino Iceberg connector", "Iceberg REST Catalog OpenAPI"]
+          status: active
+          plan_refs: ["docs/spikes/cube-metabase.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-CUBE
       name: "Cube Core Semantic Layer"
-      description: "Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025)."
+      description: "Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025)."
       type: "service"
-      tech_stack: ["Cube Core 1.8.39", "DuckDB/HTTPFS", "Postgres SQL API"]
+      tech_stack: ["Cube Core 1.8.39", "Trino driver", "Postgres SQL API"]
       owner: "data-platform-team"
       status: active
       plan_refs: ["docs/spikes/cube-metabase.md"]
@@ -667,7 +711,7 @@ system:
           plan_refs: ["docs/spikes/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
           name: "Cube Data Model"
-          description: "Versioned YAML cubes in apps/cube/model: a trip-level cube over the lambda BI snapshot (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over the governed export. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
+          description: "Versioned YAML cubes in apps/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
           type: "module"
           tech_stack: ["Cube YAML", "Git"]
           status: active
@@ -1858,27 +1902,60 @@ system:
       plan_refs: ["docs/spikes/kyuubi-exports.md"]
 
     # --- BI semantic layer and dashboards ---
+    - id: REL-CUBE-TRINO-01
+      source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR
+      label: "Query Iceberg tables through Trino"
+      description: "Cube's official Trino driver connects to the coordinator at trino:8080, catalog iceberg, schema lambda. Cube queries iceberg.lambda.trips and iceberg.exports.trips_by_vendor through the governed Iceberg REST catalog."
+      protocol: "Trino HTTP / SQL"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Retry on Trino/query errors; Cube's memory cache absorbs repeated queries"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-TRINO-UC-01
+      source: SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+      label: "Resolve catalog namespaces and tables"
+      description: "Trino's Iceberg REST connector loads the Unity Catalog warehouse 'platform', lists namespaces/tables and fetches table metadata with vended credentials."
+      protocol: "Iceberg REST / HTTP"
+      sync: true
+      data_classification: "internal: table metadata"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
+    - id: REL-TRINO-LAKEHOUSE-01
+      source: SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR
+      target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+      label: "Read Iceberg data files"
+      description: "Trino's native S3 file system reads Parquet data files from the S3-compatible lakehouse using path-style access and vended/static credentials. The catalog is READ_ONLY."
+      protocol: "S3 API"
+      sync: true
+      data_classification: "internal: derived data"
+      status: active
+      plan_refs: ["docs/spikes/cube-metabase.md"]
+
     - id: REL-CUBE-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
       target: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
-      label: "Query governed tables through Hive/SparkSQL (upgrade path)"
-      description: "Planned direct lakehouse path. Cube's Hive/SparkSQL driver was tested against Kyuubi and crashed while parsing the Thrift SASL frames (InputBufferUnderrunError); the reference uses the governed Parquet export via DuckDB instead. Direct Kyuubi access needs a fixed driver or Trino (DEC-DP-025)."
+      label: "Query governed tables through Hive/SparkSQL (retired)"
+      description: "Superseded by the Trino path. Cube's Hive/SparkSQL driver was tested against Kyuubi and crashed while parsing the Thrift SASL frames (InputBufferUnderrunError); it is no longer part of the reference path."
       protocol: "HiveServer2 / Thrift (SASL/PLAIN)"
       sync: true
       data_classification: "internal: derived data"
-      resilience: "Retry after a cold Kyuubi engine; per-query timeouts and cached results protect the warehouse"
-      status: planned
+      status: deprecated
+      plan_refs: ["docs/spikes/cube-metabase.md"]
 
     - id: REL-CUBE-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
-      label: "Read the governed Parquet export"
-      description: "Cube's DuckDB/HTTPFS driver reads the trip-level snapshot s3://lakehouse/platform/bi/trips/latest.parquet and the vendor-revenue export s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet over the S3 API with path-style access and static lakehouse credentials. Both are derived BI snapshots/contracts; Cube reads Parquet data, not Iceberg metadata."
+      label: "Read the governed Parquet snapshots (retired)"
+      description: "Superseded by the Trino path. Cube previously read the trip-level BI snapshot and vendor-revenue export directly through DuckDB/HTTPFS; the reference now queries the governed Iceberg tables through Trino."
       protocol: "S3 API / DuckDB HTTPFS"
       sync: true
       data_classification: "internal: derived data"
-      resilience: "Retry on object-store errors; Cube's memory cache absorbs repeated queries"
-      status: active
+      status: deprecated
       plan_refs: ["docs/spikes/cube-metabase.md"]
 
     - id: REL-CUBE-CUBE-01

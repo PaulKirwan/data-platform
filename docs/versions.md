@@ -9,7 +9,8 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | :--- | :--- | :--- |
 | Apache Iceberg | **1.11.0** for all UC REST clients (`iceberg-spark-runtime-3.5_2.12` and `4.1_2.13` both exist) / 1.7.1 only where unverified (Livy path until retest) | the earlier "3.5 cannot refresh vended credentials" limitation was the 1.7.1 client, not Spark 3.5 — see DEC-DP-019 amendment |
 | Apache Ossie | 0.3.x (incubating spec) | semantic model spec; converter versions tracked with the spec |
-| Cube Core | **1.8.39** (`cubejs/cube:v1.8.39`) | BI semantic layer over the governed Parquet export; Hive/SparkSQL driver incompatible with current Kyuubi (DEC-DP-025) |
+| Cube Core | **1.8.39** (`cubejs/cube:v1.8.39`) | BI semantic layer; connects to Trino with the official Trino driver (DEC-DP-025) |
+| Trino | **484** (`trinodb/trino:484`) | Single-node coordinator + Iceberg REST connector; Unity Catalog vended credentials, read-only, loopback-only |
 | Metabase | **0.65.9.4** | BI application; connects to Cube's Postgres-protocol SQL API; dedicated PostgreSQL app DB |
 | Workbench Model Gateway | `local-ai-tools` (external) | OpenAI-compatible LLM seam for agents and Metabase AI; started with `compose/start-llm-gateway.sh` |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |

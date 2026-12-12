@@ -1,0 +1,28 @@
+' d4-generated: model-sha256=b4bf4f931f652a2134292ee48131dbb795abd809fa2b75f816d8b0706eda2684 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TRINO target=plantuml generator=d4-compiler/1.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_TRINO, "[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine") {
+  Component(SYS_DATA_PLATFORM_CNT_TRINO_CMP_COORDINATOR, "[SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR] Trino Coordinator", "service; Trino 484", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_TRINO_CMP_ICEBERG, "[SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG] Iceberg REST Catalog Connector", "module; Trino Iceberg connector, Iceberg REST Catalog OpenAPI", $tags="d4_component")
+}
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
+
+Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_TRINO_CMP_COORDINATOR, "[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)", "Trino HTTP / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_TRINO_CMP_COORDINATOR, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)", "S3 API")
+Rel(SYS_DATA_PLATFORM_CNT_TRINO_CMP_ICEBERG, SYS_DATA_PLATFORM_CNT_UC, "[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)", "Iceberg REST / HTTP")

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=fed4f1e14d93a6468fffbbe4f56ba698f69612392e597f7c2c694926e1e54cd8 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=953803c54ff735ce1378944825de4bb56bfd7d27eb94cc780a5291734cffa911 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Container>
 
@@ -18,7 +18,7 @@ AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=D
 System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Platform") {
   Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
-  Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API", $tags="d4_container")
+  Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site", "ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications", "service; Python, Kafka Client", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)", "service; Apache Flink", $tags="d4_container")
@@ -39,6 +39,7 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
+  Container(SYS_DATA_PLATFORM_CNT_TRINO, "[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine", "gateway; Trino 484, Iceberg REST Catalog, S3 file system", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 }
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
@@ -93,9 +94,10 @@ Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-CHAOS-ORCH-01
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_UC, "[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)", "Docker Compose API")
-Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))", "HiveServer2 / Thrift (SASL/PLAIN)")
-Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet export (S3 API / DuckDB HTTPFS)", "S3 API / DuckDB HTTPFS")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))", "HiveServer2 / Thrift (SASL/PLAIN)", $tags="deprecated")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet snapshots (retired) (S3 API / DuckDB HTTPFS)", "S3 API / DuckDB HTTPFS", $tags="deprecated")
 Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)", "Git / review")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_TRINO, "[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)", "Trino HTTP / SQL")
 Rel(SYS_DATA_PLATFORM_CNT_EVENTAPPS, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-EVENTAPPS-KAFKA-01, REL-EVENTAPPS-KAFKA-02] Consume trip events and publish processed results; Consume alert topics and route notifications (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_EVENTAPPS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-EVENTAPPS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_FLINK, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-FLINK-KAFKA-01] Consume event streams (Flink kappa) (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
@@ -159,6 +161,8 @@ Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-SPARK-LA
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_UC, "[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_TELEMETRY, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_TRINO, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)", "S3 API")
+Rel(SYS_DATA_PLATFORM_CNT_TRINO, SYS_DATA_PLATFORM_CNT_UC, "[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)", "Iceberg REST / HTTP")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_IDP, "[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)", "OIDC / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)", "S3 API")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

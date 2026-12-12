@@ -17,6 +17,7 @@ step(){ echo "== $1"; }
 
 COMPOSE="docker compose -p data-platform -f docker-compose.yml --profile apps --profile compute"
 CUBE_URL="http://127.0.0.1:14000"
+TRINO_URL="http://127.0.0.1:8085"
 METABASE_URL="http://127.0.0.1:13001"
 CUBE_SQL_USER=${CUBE_SQL_USER:-cube}
 CUBE_SQL_PASSWORD=${CUBE_SQL_PASSWORD:-change-me-cube-sql}
@@ -27,6 +28,10 @@ step "start Cube and Metabase"
 $COMPOSE up -d metabase >/dev/null 2>&1 || bad "services failed to start"
 
 for _ in $(seq 1 90); do
+  curl -fsS "$TRINO_URL/v1/info" >/dev/null 2>&1 && break
+  sleep 2
+done
+for _ in $(seq 1 90); do
   curl -fsS "$CUBE_URL/livez" >/dev/null 2>&1 && break
   sleep 2
 done
@@ -35,6 +40,36 @@ for _ in $(seq 1 90); do
   sleep 2
 done
 
+curl -fsS "$TRINO_URL/v1/info" >/dev/null 2>&1 \
+  && ok "Trino coordinator is healthy" || bad "Trino coordinator is not healthy"
+TRINO_ROWS=$(python3 - <<'PY' 2>/dev/null
+import json, urllib.request
+
+url = "http://127.0.0.1:8085/v1/statement"
+req = urllib.request.Request(
+    url,
+    data=b"SELECT count(*) FROM iceberg.lambda.trips",
+    headers={
+        "X-Trino-User": "verify",
+        "X-Trino-Catalog": "iceberg",
+        "X-Trino-Schema": "lambda",
+        "Content-Type": "text/plain",
+    },
+    method="POST",
+)
+data = json.load(urllib.request.urlopen(req, timeout=60))
+rows = []
+while True:
+    rows.extend(data.get("data", []))
+    if not data.get("nextUri"):
+        break
+    data = json.load(urllib.request.urlopen(data["nextUri"], timeout=60))
+print(rows[0][0] if rows else 0)
+PY
+)
+[ "${TRINO_ROWS:-0}" -gt 0 ] 2>/dev/null \
+  && ok "Trino reads iceberg.lambda.trips ($TRINO_ROWS rows)" \
+  || bad "Trino lakehouse query returned '${TRINO_ROWS:-none}'"
 curl -fsS "$CUBE_URL/livez" >/dev/null 2>&1 \
   && ok "Cube API is live" || bad "Cube API is not live"
 curl -fsS "$METABASE_URL/api/health" 2>/dev/null | grep -q '"status":"ok"' \

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=74771e35b12018554ea3af654016ffadc105ddd7ca64dc13e89251e0dacc8f85 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=7bd8a5628e5594e96eff7b9b9ce8bcc08de7784524ea62ef4b1b9aaf3b0333f0 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -13,7 +13,7 @@ flowchart TD
   subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API]</i>"]:::container
+    SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
@@ -34,6 +34,7 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+    SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   end
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
@@ -99,9 +100,10 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet export (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet snapshots (retired) (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
   SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-01, REL-EVENTAPPS-KAFKA-02] Consume trip events and publish processed results; Consume alert topics and route notifications (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-KAFKA-01] Consume event streams (Flink kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
@@ -124,7 +126,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 67 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 68 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
@@ -166,6 +168,8 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_TELEMETRY -.->|"[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
   SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

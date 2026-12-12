@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=84bb5597873a73605f956ea22d72c103c1add9fcc17f4e36bda0694439fef09d sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=70a087d20a0f75ddf67be1656529d423ddac7ce67f31843b8516f5f4d61cbae7 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -33,6 +33,7 @@ Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Sema
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TRINO, "[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine", "gateway; Trino 484, Iceberg REST Catalog, S3 file system", $tags="d4_container")
 
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
@@ -44,6 +45,7 @@ Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_SERVING, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_TRINO, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)", "Iceberg REST / HTTP")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, SYS_DATA_PLATFORM_CNT_IDP, "[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)", "OIDC / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)", "S3 API")

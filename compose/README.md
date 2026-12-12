@@ -68,7 +68,10 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   server over the same docs (DEC-DP-024). Health at `/health`; client setup in
   `docs/user/agents/mcp.md`.
 - Cube semantic API: http://127.0.0.1:14000 - BI semantic layer over the
-  governed vendor-revenue export; SQL API on `127.0.0.1:15432` (DEC-DP-025).
+  governed Iceberg tables through Trino; SQL API on `127.0.0.1:15432`
+  (DEC-DP-025).
+- Trino: http://127.0.0.1:8085 - SQL query UI and Iceberg REST catalog path
+  for Cube; read-only, loopback-only.
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
   setup via `bash setup-metabase.sh`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,

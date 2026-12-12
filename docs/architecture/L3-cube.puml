@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=2280888cf313c68e2ecff77d48c25d1ba3d4dc2e36174989d128cc1401603d9d sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=51dfba2c15840bed07b5b7c9b14c8a24c8304d5b076acab757b0e48f53aead9f sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -27,12 +27,14 @@ Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Ic
 Container(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI", "ui; Metabase 0.65.9.4, PostgreSQL 16.9", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TRINO, "[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine", "gateway; Trino 484, Iceberg REST Catalog, S3 file system", $tags="d4_container")
 
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, "[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)", "HTTPS / JSON")
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL, "[REL-DEV-CUBE-01] Author Cube data models (Git)", "Git")
 Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL, "[REL-CUBE-CUBE-01] Load cube definitions (File / Cube model loader)", "File / Cube model loader")
-Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))", "HiveServer2 / Thrift (SASL/PLAIN)")
-Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet export (S3 API / DuckDB HTTPFS)", "S3 API / DuckDB HTTPFS")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))", "HiveServer2 / Thrift (SASL/PLAIN)", $tags="deprecated")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet snapshots (retired) (S3 API / DuckDB HTTPFS)", "S3 API / DuckDB HTTPFS", $tags="deprecated")
+Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_API, SYS_DATA_PLATFORM_CNT_TRINO, "[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)", "Trino HTTP / SQL")
 Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)", "Git / review")
 Rel(SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL, SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL, "[REL-CUBE-CUBE-02] Expose cubes as SQL tables (In-process / Cube SQL)", "In-process / Cube SQL")
 Rel(SYS_DATA_PLATFORM_CNT_METABASE, SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL, "[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")

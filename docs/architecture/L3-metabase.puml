@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=9eebc12224a0899632ef0837d12fab8e1fced5bb9aa4fd8ae8a251065f2b3268 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/1.0.0
+' d4-generated: model-sha256=287f5c5c16cb2a6153d78c4d9be6ad1173db0f62108f4993b9fa8b5bea46a030 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/1.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -21,7 +21,7 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METAB
 }
 System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
 
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)", "HTTPS")

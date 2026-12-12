@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=2d64910b0373cd7d6fe4a83e0b597416f423c0280b655e8c1340d7fed7f65f70 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-CUBE`
@@ -13,8 +13,8 @@ This component view focuses on **Cube Core Semantic Layer**. It shows the contai
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 11 — 6 containers, 3 components, 2 persons
-- **Relationships:** 9; **boundary crossings:** 0
+- **Nodes:** 12 — 7 containers, 3 components, 2 persons
+- **Relationships:** 10; **boundary crossings:** 0
 
 ## Diagram
 
@@ -42,12 +42,14 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_CUBE sysBoundary
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API
   PER_DEV -->|"[REL-DEV-CUBE-01] Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-CUBE-01] Load cube definitions (File / Cube model loader)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
-  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (upgrade path) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet export (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet snapshots (retired) (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL -->|"[REL-CUBE-CUBE-02] Expose cubes as SQL tables (In-process / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
@@ -60,7 +62,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API | active | — |
+| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, Trino driver, Postgres SQL API | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-API]` | Cube API | Component | service; Cube Core, Node.js | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]` | Cube Data Model | Component | module; Cube YAML, Git | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL]` | Cube SQL API | Component | gateway; Cube Core, PostgreSQL wire protocol | active | — |
@@ -69,20 +71,22 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
+| `[SYS-DATA-PLATFORM.CNT-TRINO]` | Trino Query Engine | Container | gateway; Trino 484, Iceberg REST Catalog, S3 file system | active | — |
 
 ### Node notes
 
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
 - **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
-- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025). Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API** — REST/GraphQL API for cube queries. Serves the semantic model over loopback HTTP; application and BI queries use the SQL API or this API.
-- **[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model** — Versioned YAML cubes in apps/cube/model: a trip-level cube over the lambda BI snapshot (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over the governed export. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes.
+- **[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model** — Versioned YAML cubes in apps/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes.
 - **[SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL] Cube SQL API** — Postgres-protocol SQL API on 127.0.0.1:15432. Exposes cubes and views as tables so Metabase and other Postgres-compatible BI tools can query the semantic layer.
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine** — Trino 484 coordinator querying the Iceberg REST catalog directly. The Iceberg connector uses the Unity Catalog REST endpoint with vended credentials and the native S3 file system, restricted to READ_ONLY operations. Cube uses Trino as its direct lakehouse path; the container is loopback-only and has no authentication in the reference phase. Owner: data-platform-team
 
 ## Relationships
 
@@ -91,8 +95,9 @@ flowchart TD
 | `[REL-ANALYST-CUBE-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | Explore cubes and metrics | HTTPS / JSON | sync | active |
 | `[REL-DEV-CUBE-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model | Author Cube data models | Git | sync | active |
 | `[REL-CUBE-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model | Load cube definitions | File / Cube model loader | sync | active |
-| `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables through Hive/SparkSQL (upgrade path) | HiveServer2 / Thrift (SASL/PLAIN) | sync | planned |
-| `[REL-CUBE-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read the governed Parquet export | S3 API / DuckDB HTTPFS | sync | active |
+| `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables through Hive/SparkSQL (retired) | HiveServer2 / Thrift (SASL/PLAIN) | sync | deprecated |
+| `[REL-CUBE-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read the governed Parquet snapshots (retired) | S3 API / DuckDB HTTPFS | sync | deprecated |
+| `[REL-CUBE-TRINO-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-API] Cube API | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | Query Iceberg tables through Trino | Trino HTTP / SQL | sync | active |
 | `[REL-CUBE-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Mirror governed metric definitions | Git / review | sync | active |
 | `[REL-CUBE-CUBE-02]` | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL] Cube SQL API | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL] Cube Data Model | Expose cubes as SQL tables | In-process / Cube SQL | sync | active |
 | `[REL-METABASE-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | [SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL] Cube SQL API | Query semantic cubes over the Postgres protocol | PostgreSQL wire / SQL | sync | active |

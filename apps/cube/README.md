@@ -1,17 +1,17 @@
 # Cube Core model
 
-Cube Core is the BI-serving semantic layer over the platform's governed BI
-snapshots. It connects through DuckDB/HTTPFS and exposes cubes through the REST
-API and the Postgres-protocol SQL API.
+Cube Core is the BI-serving semantic layer over the platform's governed Iceberg
+tables. It connects through Trino (official Cube Trino driver) and exposes cubes
+through the REST API and the Postgres-protocol SQL API.
 
 | Cube | Source | Purpose |
 | :--- | :--- | :--- |
-| `trips` | `s3://lakehouse/platform/bi/trips/latest.parquet` | Trip-level TLC analytics: volume, revenue, fare, distance, vendor/zones/time |
-| `vendor_revenue` | `s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet` | Governed vendor-revenue export with a data-product contract |
+| `trips` | `iceberg.lambda.trips` | Trip-level TLC analytics: volume, revenue, fare, distance, vendor/zones/time |
+| `vendor_revenue` | `iceberg.exports.trips_by_vendor` | Governed vendor-revenue export with a data-product contract |
 
-The trip snapshot is written by `apps/pipelines/exports.py` and overwritten in
-place on each run, so DuckDB reads exactly one current file. It is a disposable
-BI snapshot, not an Iceberg table.
+Trino uses the Unity Catalog Iceberg REST endpoint with vended credentials and
+is restricted to `READ_ONLY`. Cube no longer reads DuckDB/Parquet snapshots;
+the direct lakehouse path is the reference.
 
 ## Model conventions
 
@@ -19,8 +19,7 @@ BI snapshot, not an Iceberg table.
 - Measures that overlap an Ossie metric must use the same definition; review
   them against `apps/semantic/models/` (DEC-DP-025).
 - The Hive/SparkSQL driver is community-supported and currently incompatible
-  with Kyuubi. Keep the model SQL portable so the connection can move to Trino
-  or a fixed driver later.
+  with Kyuubi; Trino is the supported direct-lakehouse path.
 - No pre-aggregations in the reference: Cube uses the memory cache/queue and
   no Cube Store. Add a Cube Store if latency demands it.
 

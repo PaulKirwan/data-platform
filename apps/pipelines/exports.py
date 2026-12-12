@@ -30,26 +30,6 @@ REGION = os.environ.get("AWS_REGION", "us-east-1")
 EXPORT = "exports.trips_by_vendor"
 LOCATION = f"s3://{BUCKET}/platform/exports/trips_by_vendor"
 
-# Trip-level BI snapshot for Cube/Metabase. This is a disposable Parquet
-# snapshot, not an Iceberg table: it is overwritten in place on each export so
-# DuckDB's read_parquet() always sees exactly one current file.
-TRIPS_BI = f"s3://{BUCKET}/platform/bi/trips/latest.parquet"
-TRIPS_BI_KEY = f"{BUCKET}/platform/bi/trips/latest.parquet"
-
-TRIPS_ARROW_SCHEMA = pa.schema(
-    [
-        pa.field("vendor_id", pa.int32()),
-        pa.field("pickup_datetime", pa.timestamp("us")),
-        pa.field("dropoff_datetime", pa.timestamp("us")),
-        pa.field("passenger_count", pa.int32()),
-        pa.field("trip_distance", pa.float64()),
-        pa.field("pickup_location_id", pa.int32()),
-        pa.field("dropoff_location_id", pa.int32()),
-        pa.field("fare_amount", pa.float64()),
-        pa.field("trip_key", pa.string()),
-    ]
-)
-
 
 def catalog():
     return load_catalog(
@@ -107,19 +87,6 @@ def export_table():
         )
 
 
-def publish_trips_snapshot() -> int:
-    """Write a single Parquet snapshot of lambda.trips for Cube/DuckDB."""
-    source = catalog().load_table("lambda.trips").scan().to_arrow()
-    columns = [field.name for field in TRIPS_ARROW_SCHEMA]
-    missing = [name for name in columns if name not in source.column_names]
-    if missing:
-        raise RuntimeError(f"lambda.trips is missing columns: {missing}")
-    arrow = source.select(columns).cast(TRIPS_ARROW_SCHEMA)
-    with s3().open(TRIPS_BI_KEY, "wb") as handle:
-        pq.write_table(arrow, handle, compression="snappy")
-    print(f"TRIPS-BI-OK rows={arrow.num_rows} path={TRIPS_BI}")
-    return arrow.num_rows
-
 
 def main() -> None:
     table = catalog().load_table("kappa.trips")
@@ -147,10 +114,8 @@ def main() -> None:
 
     table = export_table()
     table.overwrite(grouped)
-    trips_rows = publish_trips_snapshot()
     print(
         f"EXPORTS-OK rows={table.scan().to_arrow().num_rows} "
-        f"trips={trips_rows} "
         f"vendors={grouped.column('vendor_id').to_pylist()} location={LOCATION}"
     )
 

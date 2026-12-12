@@ -1287,3 +1287,25 @@ gains six saved TLC reports plus the **TLC Trip Analytics** dashboard.
 Metabase's AI provider is the external Workbench Model Gateway, configured as a
 vLLM/OpenAI-compatible provider (`vllm/deepseek-v4.1-flash`); the gateway
 remains the only LLM seam (DEC-DP-004 amendment).
+
+### Amended 2026-12-12 (Trino direct-lakehouse path)
+
+The DuckDB/Parquet snapshot path is retired. Cube now queries the governed
+Iceberg catalog through **Trino 484**:
+
+- Add `CNT-TRINO` with a single coordinator (`CNT-TRINO.CMP-COORDINATOR`) and
+  an Iceberg REST connector (`CNT-TRINO.CMP-ICEBERG`). The connector uses the
+  Unity Catalog REST endpoint with warehouse `platform`, vended credentials,
+  the native S3 file system and `iceberg.security=READ_ONLY`.
+- Cube uses its official **Trino driver** against `trino:8080`, catalog
+  `iceberg`, schema `lambda`. Cubes query `iceberg.lambda.trips` and
+  `iceberg.exports.trips_by_vendor`.
+- `REL-CUBE-TRINO-01`, `REL-TRINO-UC-01` and `REL-TRINO-LAKEHOUSE-01` are
+  active. `REL-CUBE-KYUUBI-01` and `REL-CUBE-LAKEHOUSE-01` are deprecated.
+- Trino is loopback-only at `127.0.0.1:8085`; no authentication is enabled in
+  the reference phase.
+- `apps/pipelines/exports.py` stops writing the trip BI snapshot; the vendor
+  export remains for the data-product contract and other consumers.
+
+Evidence: `docs/spikes/cube-metabase.md`. The Hive/SparkSQL driver remains
+incompatible with Kyuubi and is not used by Cube.

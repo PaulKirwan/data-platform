@@ -4,18 +4,13 @@ Cube Core is the platform's BI semantic layer. Metabase is the BI application
 that queries Cube. The reference path is:
 
 ```text
-Metabase  →  Cube Postgres SQL API  →  DuckDB/HTTPFS  →  governed BI snapshots
+Metabase  →  Cube Postgres SQL API  →  Cube Trino driver  →  Trino  →  Iceberg REST / S3
 ```
 
-Cube does **not** connect directly to Kyuubi in the reference. The Cube
-Hive/SparkSQL driver was tested and is incompatible with the current Kyuubi
-Thrift stack (`InputBufferUnderrunError`); direct lakehouse access is the
-planned upgrade path (see DEC-DP-025). Cube reads two purpose-built BI
-snapshots instead:
-
-- `s3://lakehouse/platform/bi/trips/latest.parquet` — trip-level TLC snapshot
-- `s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet` — governed
-  vendor-revenue export
+Cube connects directly to the governed Iceberg catalog through Trino. The
+Cube Hive/SparkSQL driver is incompatible with Kyuubi and is retired; the
+DuckDB/Parquet snapshot path is also retired. Trino uses the Unity Catalog
+Iceberg REST endpoint with vended credentials and is read-only (DEC-DP-025).
 
 ## URLs and ports
 
@@ -23,18 +18,29 @@ snapshots instead:
 | :--- | :--- | :--- |
 | Cube API | <http://127.0.0.1:14000> | REST/GraphQL API |
 | Cube SQL API | `127.0.0.1:15432` | Postgres protocol; database `cube` |
+| Trino | <http://127.0.0.1:8085> | Query UI and `/v1/statement` API; read-only, loopback-only |
 | Metabase | <http://127.0.0.1:13001> | Reports and Metabot |
 
 ## Start
 
-Prerequisite: the BI snapshots must be populated. Run the platform app
-verification once (`bash verify-apps.sh`) or the export publisher.
+Prerequisite: the Iceberg tables must be populated. Run the platform app
+verification once (`bash verify-apps.sh`) or the seed/pipeline jobs.
 
 ```bash
 cd compose
-docker compose --profile apps --profile compute up -d metabase
+docker compose --profile apps --profile compute up -d trino cube metabase
 bash setup-metabase.sh
 bash setup-metabase-reports.sh
+```
+
+`trino` must be healthy before Cube starts; compose enforces this with
+`depends_on`. Test the lakehouse path directly:
+
+```bash
+curl -sS -X POST http://127.0.0.1:8085/v1/statement \
+  -H 'X-Trino-User: user' -H 'X-Trino-Catalog: iceberg' \
+  -H 'X-Trino-Schema: lambda' \
+  --data 'SELECT count(*) FROM iceberg.lambda.trips'
 ```
 
 `setup-metabase.sh` initialises Metabase, creates the admin account from
@@ -49,8 +55,8 @@ The model lives in [`apps/cube/model/`](https://github.com/PaulKirwan/data-platf
 
 | Cube | Source | Measures | Dimensions |
 | :--- | :--- | :--- | :--- |
-| `trips` | trip-level BI snapshot | count, revenue, average fare, average distance, total distance | vendor, pickup time, pickup/dropoff zone, passenger count, trip distance |
-| `vendor_revenue` | governed vendor export | trips, revenue, average distance | vendor |
+| `trips` | `iceberg.lambda.trips` | count, revenue, average fare, average distance, total distance | vendor, pickup time, pickup/dropoff zone, passenger count, trip distance |
+| `vendor_revenue` | `iceberg.exports.trips_by_vendor` | trips, revenue, average distance | vendor |
 
 Query them through the Cube SQL API:
 
@@ -137,18 +143,16 @@ Read these from `compose/.env`; placeholders live in `.env.example`.
 | `CUBE_SQL_USER` / `CUBE_SQL_PASSWORD` | Metabase → Cube SQL API |
 | `METABASE_DB_USER` / `METABASE_DB_PASSWORD` / `METABASE_DB_NAME` | Metabase application database |
 | `METABASE_ADMIN_EMAIL` / `METABASE_ADMIN_PASSWORD` | Metabase admin login |
-| `LAKEHOUSE_ROOT_USER` / `LAKEHOUSE_ROOT_PASSWORD` | Cube → S3-compatible snapshots |
+| `LAKEHOUSE_ROOT_USER` / `LAKEHOUSE_ROOT_PASSWORD` | Trino → S3-compatible lakehouse |
 | `LLM_GATEWAY_TOKEN` | Metabase → Workbench Model Gateway |
 | `LLM_GATEWAY_URL` / `METABASE_LLM_MODEL` | Gateway endpoint and model |
 
 ## Limits
 
-- Cube reads **BI snapshots**, not the full Iceberg catalog. Iceberg snapshot
-  and obsolete-file semantics do not apply to the DuckDB Parquet reads.
-- The trip snapshot is overwritten in place by the export publisher; it is not
-  a governed Iceberg table.
-- The Hive/SparkSQL driver is community-supported and currently incompatible
-  with Kyuubi; direct lakehouse access needs a fixed driver or Trino.
+- Cube queries the governed Iceberg tables through Trino; it does not connect
+  directly to Kyuubi or read Parquet snapshots.
+- Trino is single-node, loopback-only, read-only and has no authentication in
+  the reference phase.
 - No Cube Store or pre-aggregations: Cube uses the memory cache/queue.
 - Metabase setup and the TLC dashboard are automated; ad-hoc dashboards are
   created in the UI.

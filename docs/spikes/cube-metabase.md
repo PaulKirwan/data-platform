@@ -4,7 +4,7 @@
 - Cube: `cubejs/cube:v1.8.39`
 - Metabase: `metabase/metabase:v0.65.9.4`
 - Metabase app DB: `postgres:16.9`
-- Verification: `bash compose/verify-cube-metabase.sh` → **5 passed, 0 failed**
+- Verification: `bash compose/verify-cube-metabase.sh` → **7 passed, 0 failed**
 - AI verification: `bash compose/verify-metabase-ai.sh` → **4 passed, 0 failed**
 
 ## Cube + Metabase
@@ -29,7 +29,7 @@ ORDER BY revenue DESC;
 ```
 
 Metabase `/api/dataset` returns the same rows through the Cube Postgres SQL
-API. The trip-level snapshot contains 3,292 rows.
+API. The governed trip table contains 3,292 rows.
 
 ## TLC reports
 
@@ -49,18 +49,38 @@ Each card was executed through `/api/card/:id/query`; all returned rows.
 
 ## Data path
 
-Cube runs in production mode with the memory cache/queue and reads two BI
-snapshots through DuckDB/HTTPFS:
+Cube runs in production mode with the memory cache/queue and queries the
+governed Iceberg catalog through Trino:
 
 ```text
-s3://lakehouse/platform/bi/trips/latest.parquet
-s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet
+Cube Trino driver  →  trino:8080  →  iceberg.lambda.trips
+                                  →  iceberg.exports.trips_by_vendor
 ```
 
-S3 endpoint `lakehouse:9000`, path-style access, static lakehouse credentials
-from `compose/.env`. `apps/pipelines/exports.py` overwrites the trip snapshot
-on each export, so DuckDB always reads one current file. Cube reads Parquet
-data, not Iceberg metadata; Iceberg snapshot semantics do not apply.
+Trino 484 is a single-node coordinator in the `apps` profile. Its Iceberg
+connector uses the Unity Catalog REST endpoint
+(`http://unitycatalog:8080/api/2.1/unity-catalog/iceberg`) with warehouse
+`platform`, vended credentials, the native S3 file system
+(`http://lakehouse:9000`, path-style) and `iceberg.security=READ_ONLY`.
+The coordinator is loopback-only at `127.0.0.1:8085` and has no
+authentication in the reference phase.
+
+Verified directly through the coordinator's `/v1/statement` API:
+
+| Query | Result |
+| :--- | :--- |
+| `SHOW CATALOGS` | `iceberg`, `system` |
+| `SHOW SCHEMAS FROM iceberg` | `bronze`, `exports`, `information_schema`, `kappa`, `kappa_flink`, `lambda`, … |
+| `SELECT count(*) FROM iceberg.lambda.trips` | 3,292 |
+| Cube SQL `trips.count` | 3,286 (null vendor/timestamp rows excluded by the cube) |
+| Cube SQL `vendor_revenue.revenue` | 3 vendor rows |
+
+Cube's Trino driver connects to `trino:8080`, catalog `iceberg`, schema
+`lambda`. The model SQL uses fully qualified table names
+(`iceberg.lambda.trips`, `iceberg.exports.trips_by_vendor`). The previous
+DuckDB/Parquet snapshot path is retired; `apps/pipelines/exports.py` keeps
+publishing `exports.trips_by_vendor` for the governed contract and other
+consumers.
 
 ## Cube Hive driver finding
 
@@ -74,9 +94,9 @@ InputBufferUnderrunError
     at @cubejs-backend/hive-driver/src/TSaslTransport.js
 ```
 
-The driver is community-supported and deprecated. The reference uses the
-DuckDB/Parquet path; direct Kyuubi access remains the planned upgrade via a
-fixed driver or Trino (DEC-DP-025 amendment).
+The driver is community-supported and deprecated and is retired from the
+reference path. Trino is the supported direct-lakehouse path (DEC-DP-025
+amendment); Kyuubi remains the Spark SQL and DBCode endpoint.
 
 ## Metabase AI through the Workbench gateway
 
@@ -104,8 +124,8 @@ the connection. Metabot can now be used against the TLC dashboard.
 
 ## Known limits
 
-- Cube reads BI snapshots, not the full Iceberg catalog.
-- The trip snapshot is a disposable Parquet file, not a governed Iceberg table.
+- Trino is single-node, loopback-only, read-only and unauthenticated in the
+  reference phase; it is not a public endpoint.
 - No Cube Store or pre-aggregations; memory cache only.
 - Metabase setup and reports are automated with credentials from
   `compose/.env`; change the placeholders outside loopback.

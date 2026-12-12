@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=f6725e85315d08edc183edfe0397f61264395db76cfa275c53c0766f0adb5fef sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=f6725e85315d08edc183edfe0397f61264395db76cfa275c53c0766f0adb5fef sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -73,6 +73,7 @@ flowchart TD
 - [Component View — drawio](L3-semantic.drawio)
 - [Component View — drawio](L3-spark.drawio)
 - [Component View — drawio](L3-telemetry.drawio)
+- [Component View — drawio](L3-trino.drawio)
 - [Component View — drawio](L3-uc.drawio)
 - [Component View — markdown](L3-agents.md)
 - [Component View — markdown](L3-cube.md)
@@ -85,6 +86,7 @@ flowchart TD
 - [Component View — markdown](L3-semantic.md)
 - [Component View — markdown](L3-spark.md)
 - [Component View — markdown](L3-telemetry.md)
+- [Component View — markdown](L3-trino.md)
 - [Component View — markdown](L3-uc.md)
 - [Component View — mermaid](L3-agents.mmd)
 - [Component View — mermaid](L3-cube.mmd)
@@ -97,6 +99,7 @@ flowchart TD
 - [Component View — mermaid](L3-semantic.mmd)
 - [Component View — mermaid](L3-spark.mmd)
 - [Component View — mermaid](L3-telemetry.mmd)
+- [Component View — mermaid](L3-trino.mmd)
 - [Component View — mermaid](L3-uc.mmd)
 - [Component View — plantuml](L3-agents.puml)
 - [Component View — plantuml](L3-cube.puml)
@@ -109,6 +112,7 @@ flowchart TD
 - [Component View — plantuml](L3-semantic.puml)
 - [Component View — plantuml](L3-spark.puml)
 - [Component View — plantuml](L3-telemetry.puml)
+- [Component View — plantuml](L3-trino.puml)
 - [Component View — plantuml](L3-uc.puml)
 - [Component View — structurizr](L3-agents.dsl)
 - [Component View — structurizr](L3-cube.dsl)
@@ -121,4 +125,5 @@ flowchart TD
 - [Component View — structurizr](L3-semantic.dsl)
 - [Component View — structurizr](L3-spark.dsl)
 - [Component View — structurizr](L3-telemetry.dsl)
+- [Component View — structurizr](L3-trino.dsl)
 - [Component View — structurizr](L3-uc.dsl)

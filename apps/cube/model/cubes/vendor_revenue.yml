@@ -1,4 +1,4 @@
-# @arch-rel: REL-CUBE-LAKEHOUSE-01
+# @arch-rel: REL-CUBE-TRINO-01
 # @arch-rel: REL-CUBE-CUBE-01
 # @arch-rel: REL-CUBE-CUBE-02
 # @arch-rel: REL-CUBE-SEMANTIC-01
@@ -12,7 +12,7 @@
 cubes:
   - name: vendor_revenue
     sql: >
-      SELECT * FROM read_parquet('s3://lakehouse/platform/exports/trips_by_vendor/data/*.parquet')
+      SELECT * FROM iceberg.exports.trips_by_vendor
     description: Governed BI export with a DEC-DP-015 data-product contract.
     measures:
       - name: trips

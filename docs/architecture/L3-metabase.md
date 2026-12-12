@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=3eb79437ed44c44ff4fe7d50b42cfbf2ef8d4ce37ea44fcacfed91279dd8f4c3 sidecar-sha256=59edff67e029c4e148b3ed46c2469e9f472db8ec62efe54e8a9a9969aa7781f2 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
+<!-- d4-generated: model-sha256=8532350c8aa4ae77cce54be4d91f5fb463f0e12768040da5ead181bbdefdd353 sidecar-sha256=c00b4f0ea1d8f702be10ff2bbbfd658b1ba3d2cfca03f4f41d3711a0c28a1f71 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/1.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-METABASE`
@@ -36,7 +36,7 @@ flowchart TD
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_METABASE sysBoundary
   PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
@@ -53,7 +53,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-MODELGW]` | Workbench Model Gateway | External | external_system | — | — |
 | `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, DuckDB/HTTPFS, Postgres SQL API | active | — |
+| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, Trino driver, Postgres SQL API | active | — |
 | `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP]` | Metabase Application | Component | service; Metabase, Java | active | — |
 | `[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB]` | Metabase Application Database | Component | module; PostgreSQL | active | — |
@@ -63,7 +63,7 @@ flowchart TD
 
 - **[EXT-MODELGW] Workbench Model Gateway** — OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases. Owner: local-ai-tools / team-workbench
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
-- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed BI snapshots. Cube uses its built-in DuckDB/HTTPFS driver to read trip-level and vendor-revenue Parquet snapshots from the S3-compatible lakehouse and exposes cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). The Hive/SparkSQL driver was tested against Kyuubi and is incompatible with the current Thrift stack (InputBufferUnderrunError); direct Kyuubi access remains a planned upgrade path via Trino or a fixed driver (DEC-DP-025). Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application** — Metabase web application: questions, dashboards, collections and the SQL editor. Connects to Cube as a PostgreSQL database and stores its metadata in CMP-DB.
 - **[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database** — Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore.

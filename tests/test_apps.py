@@ -292,3 +292,13 @@ def test_rel_notebooks_examples_01_marker():
 # Test_REL_BITEMPORAL_LAKEHOUSE_01 — bitemporal API verifies with compose/verify-apps.sh
 def test_rel_bitemporal_lakehouse_01_marker():
     pass
+
+
+# Test_REL_TRINO_UC_01 — Trino resolves Iceberg tables via the UC REST catalog
+def test_rel_trino_uc_01_marker():
+    pass
+
+
+# Test_REL_TRINO_LAKEHOUSE_01 — Trino reads Iceberg data files from the lakehouse
+def test_rel_trino_lakehouse_01_marker():
+    pass

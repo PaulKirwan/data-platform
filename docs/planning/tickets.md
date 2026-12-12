@@ -217,20 +217,6 @@
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-677BEC33` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-38AD89F8 — [REL-CUBE-KYUUBI-01] Implement Query governed tables through Hive/SparkSQL (upgrade path)
-**Ticket ID:** `D4-T-38AD89F8`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-CUBE-KYUUBI-01`
-**Description:** Planned direct lakehouse path. Cube's Hive/SparkSQL driver was tested against Kyuubi and crashed while parsing the Thrift SASL frames (InputBufferUnderrunError); the reference uses the governed Parquet export via DuckDB instead. Direct Kyuubi access needs a fixed driver or Trino (DEC-DP-025).
-**Required annotation:** `@arch-rel: REL-CUBE-KYUUBI-01`
-**Required test name:** `Test_REL_CUBE_KYUUBI_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-CUBE-KYUUBI-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_CUBE_KYUUBI_01_Behaviour`.
-- [ ] Replace `D4-T-38AD89F8` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-F829C583 — [REL-DBCODE-KAFKA-01] Implement Browse topics and inspect messages
 **Ticket ID:** `D4-T-F829C583`
 **Type:** Integration Task
