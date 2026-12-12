@@ -1,0 +1,45 @@
+name: docs
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: read
+
+jobs:
+  docs-build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install docs dependencies
+        run: |
+          pip install "pyyaml>=6.0.1,<7" "zensical==0.1.6" "mcp==2.3.0" "pytest>=8"
+      - name: Check committed SVG exports exist
+        run: |
+          test -f docs/architecture/L1.svg
+          test -f docs/architecture/L3-cube.svg
+          test -f docs/architecture/L3-metabase.svg
+      - name: Prepare and build the docs site
+        run: |
+          python3 scripts/prepare-docs-site.py --source . --out build/docs-site
+          cd build/docs-site
+          zensical build --clean
+      - name: Test the docs index and MCP tools
+        run: |
+          pytest -q tests/test_docs_mcp.py
+
+  compose-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate compose with both application profiles
+        run: |
+          docker compose -f compose/docker-compose.yml \
+            --profile apps --profile compute config >/dev/null
