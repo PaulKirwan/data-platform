@@ -14,7 +14,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Metabase | **0.65.9.4** | BI application; connects to Cube's Postgres-protocol SQL API; dedicated PostgreSQL app DB |
 | Workbench Model Gateway | `local-ai-tools` (external) | OpenAI-compatible LLM seam for agents and Metabase AI; started with `compose/start-llm-gateway.sh` |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
-| Apicurio Registry | 2.6.x | Apache-2.0 schema registry (chosen over Confluent SR for licensing) |
+| Apicurio Registry | **2.6.13.Final** (`apicurio/apicurio-registry-sql:2.6.13.Final`) | Apache-2.0 schema registry (chosen over Confluent SR for licensing); trip-event JSON Schema with BACKWARD compatibility, PostgreSQL storage |
 | Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
 | Apache Livy | 0.9.0 (`apache-livy-0.9.0-incubating_2.11-bin`, Apache archive) | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017); binary is source-of-truth from archive.apache.org |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |

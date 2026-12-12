@@ -64,7 +64,8 @@ sources:
     caveats:
       - "Use 9094, not 9092; the broker advertises kafka:9092 to internal clients."
       - "No TLS or SASL in the reference phase."
-      - "Producing messages feeds real pipelines."
+      - "Producing messages feeds real pipelines; the ingest producer validates trip events against Apicurio first."
+      - "Registry: http://127.0.0.1:18081, group default, artifact trip-event."
 
   - id: parquet
     name: "Local Parquet files"

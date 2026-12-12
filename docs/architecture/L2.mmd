@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=0ba3140e99fe40aeb963bd2904689fa7da68aa434593d115faf61ccc86564a6c sidecar-sha256=cce28b3355d8b13f821230ee96d75ed3b2f78f0d71f36df76fb74ed625b68306 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
+%% d4-generated: model-sha256=a3905f543b14ca60f4bd2129c7c4af44ba81b6225abde3d7e47daf176ad77bb6 sidecar-sha256=836b56dc489f75752943817226f2f58f5f2c0aaea56977757d0150b137511065 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -116,7 +116,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-SERVING-01] Query live and replayed telemetry (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_IDP -.->|"[REL-IDP-TELEMETRY-01] Export OTLP logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03] Publish raw trip events; Consume dead-letter topic (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files; Write quarantine tables; Read Bronze to rebuild event windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

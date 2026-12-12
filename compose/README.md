@@ -72,6 +72,8 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   (DEC-DP-025).
 - Trino: http://127.0.0.1:8085 - SQL query UI and Iceberg REST catalog path
   for Cube; read-only, loopback-only.
+- Schema registry: http://127.0.0.1:18081 - Apicurio Registry 2.6.13 for the
+  trip-event contract; producer validation is enforced (DEC-DP-018).
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
   setup via `bash setup-metabase.sh`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
@@ -124,6 +126,16 @@ bash download-parquet.sh    # stream an export to data/lakehouse/dbcode/
 Silo's bind-mounted objects are not directly readable Parquet, so the helper
 downloads a real object through the S3 API first. Evidence:
 `docs/spikes/dbcode-connectivity.md`.
+
+### Schema registry verification
+
+```bash
+bash verify-registry.sh
+```
+
+Checks registry readiness, the registered `trip-event` schema, the BACKWARD
+compatibility rule and producer-side validation. Evidence:
+`docs/spikes/registry.md`.
 
 
 ## Notes

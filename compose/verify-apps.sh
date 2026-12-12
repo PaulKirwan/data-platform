@@ -23,10 +23,16 @@ docker run --rm -v "$ROOT/data:/d" alpine:latest sh -c 'mkdir -p /d/staging /d/c
 docker exec data-platform-kafka-1 sh -c 'for t in trips.processed telemetry.replay.logs; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic "$t" --partitions 1 --replication-factor 1 >/dev/null 2>&1; done' 2>/dev/null || true
 docker build -q -f "$ROOT/apps/Dockerfile.apps" -t "$APPS" "$ROOT/apps" >/dev/null 2>&1
 docker build -q -t data-platform/ingest:latest "$ROOT/apps/ingest" >/dev/null 2>&1
+$COMPOSE up -d registry >/dev/null 2>&1
+for _ in $(seq 1 60); do
+  curl -fsS http://127.0.0.1:18081/health/ready >/dev/null 2>&1 && break
+  sleep 2
+done
 
 step "lambda speed layer (kappa-parallel streaming view)"
 docker rm -f verify-producer >/dev/null 2>&1
 docker run -d --name verify-producer --network data-platform_default \
+  -e SCHEMA_REGISTRY_URL=http://registry:8080 \
   data-platform/ingest:latest --mode stream --count 60 --rate 10 >/dev/null 2>&1
 if docker run --rm --network data-platform_default \
   -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \

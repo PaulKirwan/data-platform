@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://data-platform.local/schemas/trip-event.json",
+  "title": "TLC trip event",
+  "description": "Producer contract for trips.raw. The Kafka payload is JSON; the registry enforces backward-compatible evolution.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "vendor_id",
+    "pickup_datetime",
+    "dropoff_datetime",
+    "passenger_count",
+    "trip_distance",
+    "pickup_location_id",
+    "dropoff_location_id",
+    "fare_amount",
+    "trip_key"
+  ],
+  "properties": {
+    "vendor_id": {
+      "type": "integer",
+      "enum": [1, 2, 4]
+    },
+    "pickup_datetime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?$"
+    },
+    "dropoff_datetime": {
+      "type": "string",
+      "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\\.[0-9]+)?$"
+    },
+    "passenger_count": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9
+    },
+    "trip_distance": {
+      "type": "number",
+      "minimum": 0
+    },
+    "pickup_location_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 265
+    },
+    "dropoff_location_id": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 265
+    },
+    "fare_amount": {
+      "type": "number"
+    },
+    "trip_key": {
+      "type": "string",
+      "minLength": 1
+    }
+  }
+}

@@ -139,6 +139,43 @@ services:
 
   # --- application workloads (profiles) -------------------------------------
 
+  registry-db:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY"
+    profiles: ["apps", "jobs"]
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${REGISTRY_DB_USER:-registry}
+      POSTGRES_PASSWORD: ${REGISTRY_DB_PASSWORD:-change-me-registry}
+      POSTGRES_DB: ${REGISTRY_DB_NAME:-registry}
+    volumes:
+      - ../data/registry-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${REGISTRY_DB_USER:-registry} -d ${REGISTRY_DB_NAME:-registry}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  registry:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY"
+    profiles: ["apps", "jobs"]
+    image: apicurio/apicurio-registry-sql:2.6.13.Final
+    environment:
+      QUARKUS_DATASOURCE_DB_KIND: postgresql
+      QUARKUS_DATASOURCE_JDBC_URL: jdbc:postgresql://registry-db:5432/${REGISTRY_DB_NAME:-registry}
+      QUARKUS_DATASOURCE_USERNAME: ${REGISTRY_DB_USER:-registry}
+      QUARKUS_DATASOURCE_PASSWORD: ${REGISTRY_DB_PASSWORD:-change-me-registry}
+      REGISTRY_AUTH_ENABLED: "false"
+    depends_on:
+      registry-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:18081:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:8080/health/ready >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+
   ingest:
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
     profiles: ["jobs"]
@@ -146,10 +183,13 @@ services:
     depends_on:
       kafka:
         condition: service_healthy
+      registry:
+        condition: service_healthy
     volumes:
       - ../data/staging:/data
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
+      SCHEMA_REGISTRY_URL: http://registry:8080
 
   semantic-api:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC"

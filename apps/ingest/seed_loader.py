@@ -8,20 +8,31 @@ Two modes:
 
 Synthetic stand-in for the TLC public datasets: same schema shape, documented
 in docs/data-domain.md. Real TLC parquet can be dropped in with --replay.
+
+@arch-rel: REL-INGEST-REGISTRY-01
+@arch-rel: REL-INGEST-REGISTRY-02
 """
 from __future__ import annotations
 
 import argparse
 import json
+import os
 import random
 import time
 from datetime import datetime, timedelta
+from pathlib import Path
+from urllib import error, request
 
 import pyarrow as pa
 import pyarrow.parquet as pq
+from jsonschema import Draft202012Validator
 
 VENDORS = [1, 2, 4]  # TLC vendor ids
 LOCATIONS = list(range(1, 266))  # TLC taxi zones
+SCHEMA_PATH = Path(__file__).with_name("trip_event.schema.json")
+REGISTRY_URL = os.environ.get("SCHEMA_REGISTRY_URL", "").rstrip("/")
+REGISTRY_GROUP = os.environ.get("SCHEMA_REGISTRY_GROUP", "default")
+REGISTRY_ARTIFACT = os.environ.get("SCHEMA_REGISTRY_ARTIFACT", "trip-event")
 
 SCHEMA = pa.schema(
     [
@@ -69,13 +80,71 @@ def write_batch(path: str, count: int) -> None:
     print(f"BATCH-OK rows={count} path={path}")
 
 
+def local_schema() -> dict:
+    return json.loads(SCHEMA_PATH.read_text())
+
+
+def _registry_request(method: str, path: str, body=None, headers=None):
+    payload = json.dumps(body).encode() if body is not None else None
+    req = request.Request(
+        f"{REGISTRY_URL}/apis/registry/v2{path}",
+        data=payload,
+        method=method,
+        headers={"Content-Type": "application/json", **(headers or {})},
+    )
+    with request.urlopen(req, timeout=15) as response:
+        return response.status, response.read()
+
+
+def ensure_registry_schema() -> dict:
+    """Register the trip schema if absent and require the registry copy to match.
+
+    Validation is fail-closed when SCHEMA_REGISTRY_URL is set: the producer
+    refuses to start if the registry is unavailable or the schema drifted.
+    """
+    local = local_schema()
+    Draft202012Validator.check_schema(local)
+    try:
+        _, body = _registry_request(
+            "GET", f"/groups/{REGISTRY_GROUP}/artifacts/{REGISTRY_ARTIFACT}"
+        )
+        remote = json.loads(body)
+    except error.HTTPError as exc:
+        if exc.code != 404:
+            raise
+        _registry_request(
+            "POST",
+            f"/groups/{REGISTRY_GROUP}/artifacts",
+            local,
+            {"X-Registry-ArtifactId": REGISTRY_ARTIFACT},
+        )
+        remote = local
+    if remote != local:
+        raise RuntimeError(
+            f"registry schema {REGISTRY_ARTIFACT} differs from {SCHEMA_PATH}"
+        )
+    try:
+        _registry_request(
+            "POST",
+            f"/groups/{REGISTRY_GROUP}/artifacts/{REGISTRY_ARTIFACT}/rules",
+            {"type": "COMPATIBILITY", "config": "BACKWARD"},
+        )
+    except error.HTTPError as exc:
+        if exc.code != 409:
+            raise
+    return remote
+
+
 def stream(bootstrap: str, topic: str, count: int, rate: float) -> None:
     from confluent_kafka import Producer
 
+    schema = ensure_registry_schema() if REGISTRY_URL else local_schema()
+    validator = Draft202012Validator(schema)
     start = datetime(2024, 5, 1, 8, 0, 0)
     trips = make_trips(count, start)
     producer = Producer({"bootstrap.servers": bootstrap})
     delivered = 0
+    rejected = 0
 
     def on_delivery(err, _msg):
         nonlocal delivered
@@ -88,11 +157,24 @@ def stream(bootstrap: str, topic: str, count: int, rate: float) -> None:
             "pickup_datetime": trip["pickup_datetime"].isoformat(),
             "dropoff_datetime": trip["dropoff_datetime"].isoformat(),
         }
+        errors = sorted(validator.iter_errors(payload), key=lambda e: list(e.path))
+        if errors:
+            rejected += 1
+            producer.produce(
+                "trips.dlq",
+                json.dumps(
+                    {"payload": payload, "reason": errors[0].message}
+                ).encode(),
+            )
+            producer.poll(0)
+            continue
         producer.produce(topic, json.dumps(payload).encode(), callback=on_delivery)
         producer.poll(0)
         time.sleep(1.0 / rate)
     producer.flush(30)
-    print(f"STREAM-OK produced={delivered}/{count} topic={topic}")
+    print(
+        f"STREAM-OK produced={delivered}/{count} rejected={rejected} topic={topic}"
+    )
 
 
 def main() -> None:

@@ -34,11 +34,12 @@
   authorization requires token provisioning across every client (Spark REST,
   PyIceberg, serving, agents) — a dedicated phase, not a toggle. The Dex-based
   design and audit story stay in DEC-DP-014.
-- **Apicurio registry enforcement** (`CMP-REGISTRY`): producer schema
-  registration refactor plus registry HA; registered as the next governance item.
 - **Dagster orchestration** (`CNT-ORCH`): scheduling currently runs through
   the verification/workload scripts; Dagster is the adopted runtime for the
   next phase (heavyweight image + job definitions).
+
+The registry increment is enabled: Apicurio Registry 2.6.13 enforces the
+trip-event JSON Schema for producers (`docs/spikes/registry.md`).
 
 ## Grafana datasource decision
 

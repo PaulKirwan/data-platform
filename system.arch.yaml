@@ -367,10 +367,11 @@ system:
           plan_refs: ["docs/spikes/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
           name: "Apicurio Registry"
-          description: "Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md)."
+          description: "Apicurio Registry 2.6.13 with PostgreSQL storage, enforcing the trip-event JSON Schema for producers with a BACKWARD compatibility rule. The compose ingest service fails closed when the registry is unavailable or the checked-in contract drifts. Consumer-side enforcement and telemetry-envelope registration remain upgrade paths."
           type: "module"
-          tech_stack: ["Apicurio Registry", "Apache Avro"]
-          status: planned
+          tech_stack: ["Apicurio Registry", "JSON Schema", "PostgreSQL"]
+          status: active
+          plan_refs: ["docs/spikes/registry.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-UC
       name: "Unity Catalog"
@@ -514,9 +515,9 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
-          description: "Produces raw trip events to Kafka. Schema validation against Apicurio is the deferred enforcement path (DEC-DP-018); the registry contract is not yet enforced."
+          description: "Produces raw trip events to Kafka after validating each payload against the registered trip-event JSON Schema. The registry is the compatibility gate; invalid payloads go to trips.dlq with the validation message (DEC-DP-018 registry increment)."
           type: "service"
-          tech_stack: ["Python", "Kafka Client", "Apache Avro"]
+          tech_stack: ["Python", "Kafka Client", "JSON Schema"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1106,19 +1107,21 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
       label: "Validate against registered schemas"
-      description: "Trip event schemas are the domain contract; incompatible payloads go to the dead-letter topic."
-      protocol: "Apicurio REST / HTTPS"
+      description: "The producer loads the registered trip-event JSON Schema, requires it to match apps/ingest/trip_event.schema.json, validates every payload and sends invalid records to trips.dlq."
+      protocol: "Apicurio REST / HTTP"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/registry.md"]
 
     - id: REL-INGEST-REGISTRY-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
       label: "Resolve trip schemas"
-      description: "The seed loader validates replayed trips against the same registry before feeding the producer."
-      protocol: "Apicurio REST / HTTPS"
+      description: "The seed loader registers the trip-event contract if absent, verifies the registry copy matches the checked-in schema and applies the BACKWARD compatibility rule before streaming."
+      protocol: "Apicurio REST / HTTP"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/registry.md"]
 
     - id: REL-INGEST-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER

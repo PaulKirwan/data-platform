@@ -39,19 +39,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-B83B13F0` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-E38FE218 — [SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY] Implement Apicurio Registry
-**Ticket ID:** `D4-T-E38FE218`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY`
-**Description:** Schema registry (Apicurio, Apache-2.0) enforcing trip-event schema compatibility for producers. Consumer-side enforcement and registration of the JSON telemetry envelope are the upgrade path (the telemetry envelope is JSON per docs/telemetry-schema.md).
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-E38FE218` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-262CDDA0 — [SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER] Implement Job Scheduler
 **Ticket ID:** `D4-T-262CDDA0`
 **Type:** Story
@@ -370,34 +357,6 @@
 - [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-03` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`.
 - [ ] Replace `D4-T-B2D53F06` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-13194EEC — [REL-INGEST-REGISTRY-01] Implement Validate against registered schemas
-**Ticket ID:** `D4-T-13194EEC`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-REGISTRY-01`
-**Description:** Trip event schemas are the domain contract; incompatible payloads go to the dead-letter topic.
-**Required annotation:** `@arch-rel: REL-INGEST-REGISTRY-01`
-**Required test name:** `Test_REL_INGEST_REGISTRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-REGISTRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_REGISTRY_01_Behaviour`.
-- [ ] Replace `D4-T-13194EEC` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-5CAEECFB — [REL-INGEST-REGISTRY-02] Implement Resolve trip schemas
-**Ticket ID:** `D4-T-5CAEECFB`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-REGISTRY-02`
-**Description:** The seed loader validates replayed trips against the same registry before feeding the producer.
-**Required annotation:** `@arch-rel: REL-INGEST-REGISTRY-02`
-**Required test name:** `Test_REL_INGEST_REGISTRY_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-REGISTRY-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_REGISTRY_02_Behaviour`.
-- [ ] Replace `D4-T-5CAEECFB` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-7BC95DEB — [REL-INGEST-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-7BC95DEB`

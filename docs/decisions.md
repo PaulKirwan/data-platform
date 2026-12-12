@@ -736,6 +736,21 @@ OIDC enablement with token provisioning, then Dagster adoption.
   server (documented limitation until the IdP phase).
 - **Follow-ups:** the three tickets remain open with this decision linked.
 
+### Amended 2026-12-12 (registry increment)
+
+The first increment is enabled. Apicurio Registry **2.6.13.Final** runs with
+PostgreSQL storage (`data/registry-db/`) and registers the trip-event JSON
+Schema in group `default` as artifact `trip-event` with a `BACKWARD`
+compatibility rule. The compose ingest producer and `verify-apps.sh` set
+`SCHEMA_REGISTRY_URL`; `seed_loader.py` fetches the schema, fails closed on
+drift or registry unavailability, validates every payload and routes invalid
+records to `trips.dlq`. Evidence: `docs/spikes/registry.md`
+(`compose/verify-registry.sh`, 5/5).
+
+The IdP/UC-authorization and Dagster increments remain sequenced behind this
+one. UC authorization stays disabled until every client has a provisioned
+identity and token path; do not enable it half-way.
+
 
 ---
 

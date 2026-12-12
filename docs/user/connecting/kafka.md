@@ -60,6 +60,18 @@ to consume it; the ingest path and the reconciliation jobs will see it.
 Messages are JSON in the platform's trip-event shape. If you are testing a
 consumer, prefer a dedicated test topic and clean it up afterwards.
 
+## Schema registry
+
+Producers validate trip events against the Apicurio Registry before publishing.
+The registry is at <http://127.0.0.1:18081> (API base
+`/apis/registry/v2`), with group `default` and artifact `trip-event`. The
+checked-in contract is `apps/ingest/trip_event.schema.json`; the registry
+enforces a `BACKWARD` compatibility rule. Invalid payloads go to `trips.dlq`.
+
+```bash
+bash compose/verify-registry.sh
+```
+
 ## Retention
 
 Kafka retention is finite and configured per topic. The durable replay log for
