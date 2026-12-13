@@ -177,14 +177,16 @@ def parse_drawio(path: str | Path) -> Tuple[Dict[str, Vertex],
         if element.get("value") is None:
             continue
         geometry = element.find("mxGeometry")
-        position = 0.5
+        position = 0.0
         offset_x = offset_y = 0.0
         if geometry is not None:
-            position = float(geometry.get("x", 0.5) or 0.5)
+            position = float(geometry.get("x", 0.0) or 0.0)
             for point in geometry.findall("mxPoint"):
                 if point.get("as") == "offset":
                     offset_x = round(float(point.get("x", 0) or 0), 1)
                     offset_y = round(float(point.get("y", 0) or 0), 1)
+        # mxGraph edge labels use x in [-1, 1], where 0 is the path midpoint.
+        position = max(0.0, min(1.0, (position + 1) / 2))
         labels[parent] = (element.get("value", ""), position,
                           (offset_x, offset_y))
 

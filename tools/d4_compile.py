@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.2.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.3.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -700,12 +700,13 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             if family:
                 label_style += f"fontFamily={','.join(family)};"
             label_style += f"fontSize={_num(theme['typography']['body_size'])};"
+        label_x = 2 * label_position - 1
         cells.append(
             f'        <mxCell id="{eid}-label" value="{label}" '
             f'tooltip="{esc_attr(full_label)}" '
             f'style="{label_style}" vertex="1" connectable="0" '
             f'parent="{eid}">'
-            f'<mxGeometry x="{label_position:.4f}" relative="1" as="geometry">'
+            f'<mxGeometry x="{label_x:.4f}" relative="1" as="geometry">'
             f'<mxPoint x="{offset_x:.1f}" y="{offset_y:.1f}" as="offset"/>'
             f'</mxGeometry></mxCell>')
 
