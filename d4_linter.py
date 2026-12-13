@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.4.0.
+"""D4 Traceability & Drift Linter — v1.4.1.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -25,6 +25,7 @@ and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 - D4-L058 label is wider than its box or overlaps a node (warning)
 - D4-L059 edge route passes through a non-incident node or view has excessive crossings (error/warning)
 - D4-L060 view definition references a sidecar that is not loaded (error)
+- D4-L061 label placement overlaps a node or another label (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -51,7 +52,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "1.4.0"
+VERSION = "1.4.1"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.1.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -17,7 +17,7 @@ import os
 import sys
 from collections import Counter
 import xml.sax.saxutils as saxutils
-from typing import Any, Dict, List, Optional, Tuple
+from typing import Any, Dict, List, Optional, Sequence, Tuple
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -39,7 +39,7 @@ from d4_views import (  # noqa: E402
     filter_model,
     load_views,
 )
-from d4_layout import layout_diagram  # noqa: E402
+from d4_layout import Box, layout_diagram  # noqa: E402
 from d4_theme import (  # noqa: E402
     DEFAULT_THEME,
     ThemeError,
@@ -396,7 +396,8 @@ def _rel_prefix_lines(rel_ids: Sequence[str], max_chars: int) -> List[str]:
 
 
 def drawio_edge_label(edge: Dict[str, Any], max_chars: int = 36,
-                      max_lines: int = 5) -> str:
+                      max_lines: int = 3,
+                      max_action_chars: int = 72) -> str:
     prefix = _rel_prefix_lines(edge["rel_ids"], max_chars)
     parts: List[str] = []
     if edge["cross_boundary"]:
@@ -405,9 +406,22 @@ def drawio_edge_label(edge: Dict[str, Any], max_chars: int = 36,
     if edge["protocols"]:
         parts.append(f"({'; '.join(edge['protocols'])})")
     suffix = " ".join(part for part in parts if part)
+    if max_action_chars and len(suffix) > max_action_chars:
+        suffix = suffix[:max_action_chars - 1].rstrip() + "…"
     remaining = max(1, max_lines - len(prefix))
     body = _wrap_words(suffix, max_chars, remaining)
     return "<br>".join(prefix + body)
+
+
+def drawio_full_label(edge: Dict[str, Any]) -> str:
+    """Full label for the Draw.io tooltip; never truncated."""
+    parts = ["[" + ",".join(edge["rel_ids"]) + "]"]
+    if edge["cross_boundary"]:
+        parts.append("🔒")
+    parts.append("; ".join(edge["labels"]))
+    if edge["protocols"]:
+        parts.append(f"({'; '.join(edge['protocols'])})")
+    return " ".join(part for part in parts if part)
 
 
 def _path_point(points: Sequence[Tuple[int, int]], ratio: float) -> Tuple[float, float]:
@@ -431,26 +445,73 @@ def _path_point(points: Sequence[Tuple[int, int]], ratio: float) -> Tuple[float,
     return float(points[-1][0]), float(points[-1][1])
 
 
-def choose_label_position(route, layout, width: float,
-                          height: float) -> float:
-    """Pick a relative point on the route whose label box clears all nodes."""
+def _path_segment(points: Sequence[Tuple[int, int]],
+                  ratio: float) -> Tuple[float, float, int, int]:
+    if len(points) < 2:
+        point = _path_point(points, ratio)
+        return point[0], point[1], 1, 0
+    lengths = [abs(b[0] - a[0]) + abs(b[1] - a[1])
+               for a, b in zip(points, points[1:])]
+    total = sum(lengths)
+    if total == 0:
+        return float(points[0][0]), float(points[0][1]), 1, 0
+    target = total * ratio
+    walked = 0.0
+    for (start, end), length in zip(zip(points, points[1:]), lengths):
+        if walked + length >= target and length:
+            part = (target - walked) / length
+            x = start[0] + (end[0] - start[0]) * part
+            y = start[1] + (end[1] - start[1]) * part
+            dx = 1 if end[0] > start[0] else -1 if end[0] < start[0] else 0
+            dy = 1 if end[1] > start[1] else -1 if end[1] < start[1] else 0
+            return x, y, dx, dy
+        walked += length
+    return float(points[-1][0]), float(points[-1][1]), 1, 0
+
+
+def _label_clears(cx: float, cy: float, width: float, height: float,
+                  obstacles: Sequence[Any]) -> bool:
+    left, top = cx - width / 2, cy - height / 2
+    right, bottom = left + width, top + height
+    return all(
+        not (left < box.right and box.x < right
+             and top < box.bottom and box.y < bottom)
+        for box in obstacles
+    )
+
+
+def choose_label_position(route, layout, width: float, height: float,
+                          placed: Sequence[Any] = ()) -> Tuple[float, float, float]:
+    """Pick a path point and perpendicular offset that clears all obstacles."""
     points = [route.source_port, *route.points, route.target_port]
     obstacles = [node.box for node in layout.nodes.values()
-                 if node.role != "boundary"]
+                 if node.role != "boundary"] + list(placed)
     candidates = [0.5]
-    for step in range(1, 10):
-        candidates.extend([0.5 - step * 0.05, 0.5 + step * 0.05])
+    for index in range(1, 51):
+        candidates.extend([0.5 - index * 0.01, 0.5 + index * 0.01])
+    offset_step = height / 2 + 6
+    offsets = [0.0]
+    for index in range(1, 9):
+        offsets.extend([-index * offset_step, index * offset_step])
     for ratio in candidates:
         if not 0.0 <= ratio <= 1.0:
             continue
-        x, y = _path_point(points, ratio)
-        left, top = x - width / 2, y - height / 2
-        right, bottom = left + width, top + height
-        if all(not (left < box.right and box.x < right
-                    and top < box.bottom and box.y < bottom)
-               for box in obstacles):
-            return ratio
-    return 0.5
+        x, y, dx, dy = _path_segment(points, ratio)
+        if dy == 0 and dx != 0:
+            for offset in offsets:
+                if _label_clears(x, y + offset, width, height, obstacles):
+                    return ratio, 0.0, offset
+        elif dx == 0 and dy != 0:
+            for offset in offsets:
+                if _label_clears(x + offset, y, width, height, obstacles):
+                    return ratio, offset, 0.0
+        else:
+            for offset in offsets:
+                if _label_clears(x + offset, y, width, height, obstacles):
+                    return ratio, offset, 0.0
+                if _label_clears(x, y + offset, width, height, obstacles):
+                    return ratio, 0.0, offset
+    return 0.5, 0.0, 0.0
 
 
 def _port_style_exact(box, point: Tuple[int, int], side: str,
@@ -465,7 +526,7 @@ def _port_style_exact(box, point: Tuple[int, int], side: str,
         x, y = 1.0, (point[1] - box.y) / box.height
     x = min(1.0, max(0.0, x))
     y = min(1.0, max(0.0, y))
-    return f"{prefix}X={x:.4f};{prefix}Y={y:.4f};"
+    return f"{prefix}X={x:.6f};{prefix}Y={y:.6f};"
 
 
 def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
@@ -552,6 +613,7 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         (route.source, route.target, route.rel_ids): route
         for route in layout.edges
     }
+    placed_labels: List[Box] = []
     for edge in edges:
         eid = "e-" + "-".join(edge["rel_ids"]).lower()
         routing = "orthogonalEdgeStyle" if theme["edges"]["routing"] == "orthogonal" else "none"
@@ -593,16 +655,29 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         label_html = drawio_edge_label(
             edge,
             max_chars=int(theme["layout"].get("label_max_chars", 36)),
-            max_lines=int(theme["layout"].get("label_max_lines", 5)),
+            max_lines=int(theme["layout"].get("label_max_lines", 3)),
+            max_action_chars=int(
+                theme["layout"].get("label_max_action_chars", 72)),
         )
+        full_label = drawio_full_label(edge)
         label = esc_attr(label_html)
         label_lines = label_html.split("<br>")
-        label_width = max(len(line) for line in label_lines) * 7
+        label_width = max(len(line) for line in label_lines) * 6.5
         label_height = len(label_lines) * 16
         label_position = 0.5
+        offset_x = offset_y = 0.0
         if route is not None:
-            label_position = choose_label_position(
-                route, layout, label_width, label_height)
+            label_position, offset_x, offset_y = choose_label_position(
+                route, layout, label_width, label_height, placed_labels)
+            path_points = [route.source_port, *route.points,
+                           route.target_port]
+            center_x, center_y = _path_point(path_points, label_position)
+            placed_labels.append(Box(
+                x=center_x + offset_x - label_width / 2 - 4,
+                y=center_y + offset_y - label_height / 2 - 4,
+                width=label_width + 8,
+                height=label_height + 8,
+            ))
         geometry = '<mxGeometry relative="1" as="geometry"/>'
         if route is not None and route.points:
             points = "".join(
@@ -627,10 +702,12 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             label_style += f"fontSize={_num(theme['typography']['body_size'])};"
         cells.append(
             f'        <mxCell id="{eid}-label" value="{label}" '
+            f'tooltip="{esc_attr(full_label)}" '
             f'style="{label_style}" vertex="1" connectable="0" '
             f'parent="{eid}">'
-            f'<mxGeometry x="{label_position:.2f}" relative="1" as="geometry">'
-            f'<mxPoint as="offset"/></mxGeometry></mxCell>')
+            f'<mxGeometry x="{label_position:.4f}" relative="1" as="geometry">'
+            f'<mxPoint x="{offset_x:.1f}" y="{offset_y:.1f}" as="offset"/>'
+            f'</mxGeometry></mxCell>')
 
     background_attr = ""
     if not is_default_theme(theme):

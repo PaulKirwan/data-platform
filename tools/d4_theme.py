@@ -98,7 +98,8 @@ DEFAULT_THEME: dict[str, Any] = {
         "max_layer_width": 1600,
         "outer_max_height": 1200,
         "label_max_chars": 36,
-        "label_max_lines": 5,
+        "label_max_lines": 3,
+        "label_max_action_chars": 72,
     },
     "edges": {
         "routing": "orthogonal",

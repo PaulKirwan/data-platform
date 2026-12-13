@@ -56,6 +56,7 @@ class EdgeGeometry:
     value: str
     label: str = ""
     label_position: float = 0.5
+    label_offset: Point = (0.0, 0.0)
 
 
 def _style_map(style: str) -> Dict[str, str]:
@@ -72,10 +73,10 @@ def _geometry(element: ET.Element) -> Tuple[float, float, float, float]:
     if geometry is None:
         return 0.0, 0.0, 0.0, 0.0
     return (
-        round(float(geometry.get("x", 0) or 0), 3),
-        round(float(geometry.get("y", 0) or 0), 3),
-        round(float(geometry.get("width", 0) or 0), 3),
-        round(float(geometry.get("height", 0) or 0), 3),
+        round(float(geometry.get("x", 0) or 0), 1),
+        round(float(geometry.get("y", 0) or 0), 1),
+        round(float(geometry.get("width", 0) or 0), 1),
+        round(float(geometry.get("height", 0) or 0), 1),
     )
 
 
@@ -145,8 +146,8 @@ def parse_drawio(path: str | Path) -> Tuple[Dict[str, Vertex],
             if x_attr is None or y_attr is None:
                 return None
             return (
-                round(vertex.box.x + float(x_attr) * vertex.box.width, 3),
-                round(vertex.box.y + float(y_attr) * vertex.box.height, 3),
+                round(vertex.box.x + float(x_attr) * vertex.box.width, 1),
+                round(vertex.box.y + float(y_attr) * vertex.box.height, 1),
             )
 
         source_port = port(source, "exit")
@@ -157,8 +158,8 @@ def parse_drawio(path: str | Path) -> Tuple[Dict[str, Vertex],
                 if array.get("as") != "points":
                     continue
                 for point in array.findall("mxPoint"):
-                    points.append((round(float(point.get("x", 0) or 0), 3),
-                                   round(float(point.get("y", 0) or 0), 3)))
+                    points.append((round(float(point.get("x", 0) or 0), 1),
+                                   round(float(point.get("y", 0) or 0), 1)))
         if source_port is not None:
             points.insert(0, source_port)
         if target_port is not None:
@@ -168,7 +169,7 @@ def parse_drawio(path: str | Path) -> Tuple[Dict[str, Vertex],
             points=tuple(points), value=element.get("value", ""),
         ))
 
-    labels: Dict[str, Tuple[str, float]] = {}
+    labels: Dict[str, Tuple[str, float, Point]] = {}
     for cell_id, element in cells.items():
         parent = element.get("parent")
         if parent is None or element.get("vertex") != "1":
@@ -177,17 +178,24 @@ def parse_drawio(path: str | Path) -> Tuple[Dict[str, Vertex],
             continue
         geometry = element.find("mxGeometry")
         position = 0.5
+        offset_x = offset_y = 0.0
         if geometry is not None:
             position = float(geometry.get("x", 0.5) or 0.5)
-        labels[parent] = (element.get("value", ""), position)
+            for point in geometry.findall("mxPoint"):
+                if point.get("as") == "offset":
+                    offset_x = round(float(point.get("x", 0) or 0), 1)
+                    offset_y = round(float(point.get("y", 0) or 0), 1)
+        labels[parent] = (element.get("value", ""), position,
+                          (offset_x, offset_y))
 
     if labels:
         edges = [
             EdgeGeometry(
                 id=edge.id, source=edge.source, target=edge.target,
                 points=edge.points, value=edge.value,
-                label=labels.get(edge.id, ("", 0.5))[0],
-                label_position=labels.get(edge.id, ("", 0.5))[1],
+                label=labels.get(edge.id, ("", 0.5, (0.0, 0.0)))[0],
+                label_position=labels.get(edge.id, ("", 0.5, (0.0, 0.0)))[1],
+                label_offset=labels.get(edge.id, ("", 0.5, (0.0, 0.0)))[2],
             )
             for edge in edges
         ]
@@ -289,11 +297,12 @@ def geometry_findings(path: str | Path,
                 f"({widest} chars vs {int(vertex.box.width)} px)",
             ))
 
+    label_boxes: List[Tuple[str, Box]] = []
     for edge in edges:
         if len(edge.points) < 2:
             continue
         for start, end in zip(edge.points, edge.points[1:]):
-            if abs(start[0] - end[0]) > 0.01 and abs(start[1] - end[1]) > 0.01:
+            if abs(start[0] - end[0]) > 0.1 and abs(start[1] - end[1]) > 0.1:
                 findings.append((
                     "D4-L059", "error",
                     f"{edge.id}: non-orthogonal segment "
@@ -315,11 +324,14 @@ def geometry_findings(path: str | Path,
         lines = _plain_text(edge.label or edge.value)
         if lines:
             midpoint = _path_point(edge.points, edge.label_position)
+            midpoint = (midpoint[0] + edge.label_offset[0],
+                        midpoint[1] + edge.label_offset[1])
             width = max(len(line) for line in lines) * char_width
             height = len(lines) * 16.0
             left = midpoint[0] - width / 2
             top = midpoint[1] - height / 2
             label_box = Box(left, top, width, height)
+            label_boxes.append((edge.id, label_box))
             for vertex in vertices.values():
                 if vertex.id in (edge.source, edge.target):
                     continue
@@ -330,10 +342,21 @@ def geometry_findings(path: str | Path,
                         and label_box.y < box.bottom
                         and box.y < label_box.bottom):
                     findings.append((
-                        "D4-L058", "warning",
+                        "D4-L061", "error",
                         f"{edge.id}: label overlaps {vertex.id}",
                     ))
                     break
+
+    for index, (first_id, first_box) in enumerate(label_boxes):
+        for second_id, second_box in label_boxes[index + 1:]:
+            if (first_box.x < second_box.right
+                    and second_box.x < first_box.right
+                    and first_box.y < second_box.bottom
+                    and second_box.y < first_box.bottom):
+                findings.append((
+                    "D4-L061", "error",
+                    f"{first_id} and {second_id}: labels overlap",
+                ))
 
     crossings = 0
     for index, first in enumerate(edges):
