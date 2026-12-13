@@ -72,6 +72,10 @@ bash compose/start-llm-gateway.sh
 bash compose/verify-metabase-ai.sh
 # validate before declaring work done
 python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets
+# validate governed-intent artifacts (contracts, EWP, evidence)
+python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
+python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
+python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
 ```
 
 ## Running the platform foundation

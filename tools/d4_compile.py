@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.3.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.0.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars

@@ -106,7 +106,51 @@ Use the generated Epic/Story/Integration Task list to create real tickets. Each
 ticket carries a stable local `D4-T-<8 hex>` ID; write tracker IDs (or the local
 IDs until filed) back into `plan_refs` in the sidecar.
 
-### 5. Add traceability annotations
+### 5. Define governed intent
+
+Use a separate `*.ewp.yaml` for bounded work. Do not add EWP fields to the
+sidecar. A package references stable architecture and contract IDs, states its
+acceptance criteria and evidence requirements, and declares permissions without
+enforcing them:
+
+```yaml
+ewp_version: "1.0"
+packages:
+  - id: EWP-PAY-API-01
+    title: Harden payment authorization idempotency
+    status: approved
+    owner: payments-team
+    created: 2026-12-13
+    updated: 2026-12-13
+    intent: Make authorization idempotent without changing the public API.
+    architecture:
+      containers: [SYS-PAY.CNT-API]
+      relationships: [REL-API-LEDGER-01]
+    contracts: [CONTRACT-PAYMENTS-OPENAPI]
+    acceptance_criteria:
+      - id: AC-01
+        text: Duplicate requests are idempotent.
+        verification: test
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: Duplicate-request tests.
+```
+
+Declare contract references in `d4.contracts.yaml` and evidence records in
+`*.evidence.yaml`. Validate all three:
+
+```bash
+python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
+python3 tools/d4.py ewp validate --ewp docs/planning/payment.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml
+python3 tools/d4.py evidence validate --evidence docs/planning/payment.evidence.yaml --arch system.arch.yaml --ewp docs/planning/payment.ewp.yaml --contracts d4.contracts.yaml
+```
+
+Use `python3 tools/d4.py diff --before <base> --after <sidecar>` to review
+semantic architecture changes. v1.4 validates these artifacts; it does not scan
+source or enforce permissions.
+
+### 6. Add traceability annotations
 
 Code:
 
@@ -129,7 +173,7 @@ Test_REL_<SRC>_<TGT>_<NN>_<Behaviour>
 
 Only `active` entities require annotations.
 
-### 6. Run the linter
+### 7. Run the linter
 
 ```bash
 python3 d4_linter.py \
@@ -148,7 +192,7 @@ Fix diagnostics before declaring the work done:
 - `D4-E005`/`L006` — level/focus mismatch.
 - `D4-L030` — cross-boundary change needs security review.
 
-### 7. Record the documentation
+### 8. Record the documentation
 
 For non-trivial work, update:
 

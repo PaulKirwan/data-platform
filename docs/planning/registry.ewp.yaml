@@ -1,0 +1,78 @@
+ewp_version: "1.0"
+
+packages:
+  - id: EWP-DP-REGISTRY-01
+    title: Enforce the trip-event schema with Apicurio
+    status: completed
+    owner: data-platform-team
+    created: "2026-12-13"
+    updated: "2026-12-13"
+    intent: |
+      Make the producer-side trip-event contract enforceable without changing the
+      JSON payload shape or the Kafka topic contract. The bounded change adds the
+      registry, the checked-in JSON Schema, producer validation, and a repeatable
+      verification command.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-KAFKA
+        - SYS-DATA-PLATFORM.CNT-INGEST
+      components:
+        - SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
+        - SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
+        - SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+      relationships:
+        - REL-INGEST-REGISTRY-01
+        - REL-INGEST-REGISTRY-02
+    constraints:
+      - The trips.raw payload remains JSON; no Avro wire-format migration.
+      - Producer validation is fail-closed when the registry is unavailable.
+      - Credentials and registry secrets stay in git-ignored files.
+    contracts:
+      - CONTRACT-DP-TRIP-EVENT-JSON
+    tasks:
+      - id: T-01
+        title: Add Apicurio Registry with PostgreSQL storage
+        status: done
+        acceptance: Registry is healthy and the schema is registered.
+      - id: T-02
+        title: Enforce the contract in the seed loader
+        status: done
+        acceptance: Producer validates each payload and routes invalid records to trips.dlq.
+      - id: T-03
+        title: Add repeatable verification
+        status: done
+        acceptance: verify-registry.sh passes all checks.
+    acceptance_criteria:
+      - id: AC-01
+        text: The trip-event schema is registered with a BACKWARD compatibility rule.
+        verification: contract
+      - id: AC-02
+        text: The producer rejects invalid payloads to trips.dlq.
+        verification: test
+      - id: AC-03
+        text: Registry verification passes end to end.
+        verification: test
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: compose/verify-registry.sh passes.
+        required: true
+    permissions:
+      repositories:
+        - data-platform
+      paths:
+        allow:
+          - "apps/ingest/**"
+          - "compose/**"
+          - "docs/**"
+          - "tests/**"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete]
+    plan_refs:
+      - "docs/spikes/registry.md"

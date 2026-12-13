@@ -1,0 +1,49 @@
+# D4 contract references (contracts_version 1.0).
+#
+# Data-platform contracts remain owned by their existing files; this index
+# records identity, ownership and the architecture elements they apply to.
+contracts_version: "1.0"
+
+contracts:
+  - id: CONTRACT-DP-TRIP-EVENT-JSON
+    kind: json-schema
+    path: apps/ingest/trip_event.schema.json
+    version: "2026-12-12"
+    owner: data-platform-team
+    description: Producer contract for trips.raw; registered in Apicurio with BACKWARD compatibility.
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
+      - SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
+      - SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+      - REL-INGEST-REGISTRY-01
+      - REL-INGEST-REGISTRY-02
+
+  - id: CONTRACT-DP-TRIPS-BY-VENDOR
+    kind: other
+    path: apps/semantic/contracts/exports.trips_by_vendor.yaml
+    version: "1"
+    owner: data-platform-team
+    description: DEC-DP-015 data-product contract for the vendor-revenue BI export.
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
+      - REL-PIPELINES-UC-10
+
+  - id: CONTRACT-DP-TELEMETRY-ENVELOPE
+    kind: other
+    path: docs/telemetry-schema.md
+    version: "0.1"
+    owner: data-platform-team
+    description: JSON envelope and topic contract for platform telemetry.
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
+      - REL-TELEMETRY-KAFKA-01
+
+  - id: CONTRACT-DP-OSSIE-TRIPS
+    kind: other
+    path: apps/semantic/models/trips.ossie.yaml
+    version: "0.3.0.dev0"
+    owner: data-platform-team
+    description: Ossie semantic model for TLC trip metrics and dimensions.
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
+      - REL-DEV-SEMANTIC-01
