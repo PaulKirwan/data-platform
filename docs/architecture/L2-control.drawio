@@ -1,5 +1,5 @@
-<mxfile host="d4" agent="d4-compiler/1.4.3" version="24.0.0">
-  <!-- d4-generated: model-sha256=fa7574e0eaa0e70bbee645c1f05b9480fa6553576189b34ef9d3ceae30020be0 sidecar-sha256=3d98c21842bea00288ec903b2d1f8f3cb0a9021a317e08a8a58e1930434c522a theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=drawio generator=d4-compiler/1.4.3 -->
+<mxfile host="d4" agent="d4-compiler/1.4.4" version="24.0.0">
+  <!-- d4-generated: model-sha256=fa7574e0eaa0e70bbee645c1f05b9480fa6553576189b34ef9d3ceae30020be0 sidecar-sha256=3d98c21842bea00288ec903b2d1f8f3cb0a9021a317e08a8a58e1930434c522a theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=drawio generator=d4-compiler/1.4.4 -->
   <diagram id="d4" name="[SYS-DATA-PLATFORM] L2">
     <mxGraphModel dx="1200" dy="800" background="#FFFFFF" grid="1" gridSize="10" guides="1"
                   tooltips="1" connect="1" arrows="1" fold="1" page="1"
@@ -7,7 +7,7 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="b-SYS_DATA_PLATFORM" value="[SYS-DATA-PLATFORM] Open Standards Data Platform" style="rounded=1;dashed=1;dashPattern=4 4;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontSize=12;html=1;whiteSpace=wrap;" vertex="1" parent="1"><mxGeometry x="440" y="40" width="1560" height="1336" as="geometry"/></mxCell>
+        <mxCell id="b-SYS_DATA_PLATFORM" value="[SYS-DATA-PLATFORM] Open Standards Data Platform" style="rounded=1;dashed=1;dashPattern=4 4;fillColor=#F8FAFC;strokeColor=#64748B;fontColor=#334155;fontSize=12;html=1;whiteSpace=wrap;verticalAlign=top;" vertex="1" parent="1"><mxGeometry x="440" y="40" width="1560" height="1336" as="geometry"/></mxCell>
         <mxCell id="n-SYS_DATA_PLATFORM_CNT_AGENTS" value="&lt;code&gt;[SYS-DATA-PLATFORM.CNT-AGENTS]&lt;/code&gt;&lt;br&gt;&lt;b&gt;Agent Runtime&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Container: service; Python, HTTP APIs, Model Gateway Client]&lt;/i&gt;" style="rounded=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;html=1;whiteSpace=wrap;" vertex="1" parent="b-SYS_DATA_PLATFORM"><mxGeometry x="40" y="76" width="340" height="100" as="geometry"/></mxCell>
         <mxCell id="n-SYS_DATA_PLATFORM_CNT_CHAOS" value="&lt;code&gt;[SYS-DATA-PLATFORM.CNT-CHAOS]&lt;/code&gt;&lt;br&gt;&lt;b&gt;Chaos Harness&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Container: service; Docker Compose, Python]&lt;/i&gt;" style="rounded=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;html=1;whiteSpace=wrap;" vertex="1" parent="b-SYS_DATA_PLATFORM"><mxGeometry x="800" y="396" width="340" height="100" as="geometry"/></mxCell>
         <mxCell id="n-SYS_DATA_PLATFORM_CNT_CUBE" value="&lt;code&gt;[SYS-DATA-PLATFORM.CNT-CUBE]&lt;/code&gt;&lt;br&gt;&lt;b&gt;Cube Core Semantic Layer&lt;/b&gt;&lt;br&gt;&lt;i&gt;[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]&lt;/i&gt;" style="rounded=1;fillColor=#DBEAFE;strokeColor=#1D4ED8;strokeWidth=2;fontColor=#1E3A8A;fontSize=12;html=1;whiteSpace=wrap;" vertex="1" parent="b-SYS_DATA_PLATFORM"><mxGeometry x="1180" y="396" width="340" height="100" as="geometry"/></mxCell>

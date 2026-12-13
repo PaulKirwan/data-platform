@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.4.3.
+"""D4 Traceability & Drift Linter — v1.4.4.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -52,7 +52,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "1.4.3"
+VERSION = "1.4.4"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 

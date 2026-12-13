@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.3.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.4.4.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -560,7 +560,8 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
                        else "sysBoundary"]
         cells.append(
             f'        <mxCell id="{boundary_id}" value="{esc_attr(label)}" '
-            f'style="{style}html=1;whiteSpace=wrap;" vertex="1" parent="1">'
+            f'style="{style}html=1;whiteSpace=wrap;verticalAlign=top;" '
+            f'vertex="1" parent="1">'
             f'<mxGeometry x="{box.x}" y="{box.y}" width="{box.width}" '
             f'height="{box.height}" as="geometry"/></mxCell>')
 

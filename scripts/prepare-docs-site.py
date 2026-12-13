@@ -48,9 +48,10 @@ def figure(stem: str, alt: str) -> str:
     return f"""<figure class="architecture-figure">
   <img class="architecture-diagram" src="/architecture/{stem}.svg" alt="{alt}">
   <figcaption>
-    Diagram: <a href="/architecture/{stem}.svg">SVG</a> ·
-    <a href="/architecture/{stem}.drawio">Draw.io</a> ·
-    <a href="/architecture/{stem}.mmd">Mermaid source</a>
+    Click the diagram to open it; click again to zoom and drag to pan. Open the
+    <a href="/architecture/{stem}.svg">SVG</a> directly for the full-size view.
+    Sources: <a href="/architecture/{stem}.drawio">Draw.io</a> ·
+    <a href="/architecture/{stem}.mmd">Mermaid</a>
   </figcaption>
 </figure>"""
 

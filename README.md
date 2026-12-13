@@ -46,7 +46,7 @@ A chaos harness crashes components and disks to demonstrate recovery.
 
 ## Working with the D4 tooling
 
-D4 **1.4.3** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **1.4.4** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
 `docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`.
 
 ```bash

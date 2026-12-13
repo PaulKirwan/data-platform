@@ -7,6 +7,10 @@
 #
 # Requires draw.io desktop's CLI. Set DRAWIO to the executable if it is not on
 # PATH (for example ~/.local/bin/drawio).
+#
+# The export deliberately keeps Draw.io's plain-text fallback (fonts are not
+# embedded) so the same file is readable in browsers and in SVG tools that do
+# not implement foreignObject/HTML labels.
 set -euo pipefail
 
 ROOT=$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)
@@ -22,9 +26,14 @@ for source in "$ROOT"/docs/architecture/*.drawio; do
   [ -e "$source" ] || continue
   output="${source%.drawio}.svg"
   echo "SVG  $(basename "$source") -> $(basename "$output")"
+  # Keep the plain-text <text>/<tspan> fallback that Draw.io emits when fonts
+  # are not embedded. --optimize-svg removes that fallback, so the SVG shows
+  # empty boxes in Inkscape, Office, librsvg and other non-browser viewers.
   "$DRAWIO" --no-sandbox \
-    --export --format svg --theme light --border 10 --size diagram --optimize-svg \
+    --export --format svg --theme light --border 10 --size diagram \
+    --embed-svg-fonts false \
     --output "$output" "$source" >/dev/null 2>&1
+  python3 "$ROOT/scripts/finalize-architecture-svg.py" "$output" >/dev/null
   count=$((count + 1))
 done
 

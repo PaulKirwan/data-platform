@@ -1,6 +1,31 @@
 /* Architecture diagrams are draw.io SVG exports rendered as responsive images. */
 .architecture-figure {
+  position: relative;
   margin: 1.5rem 0;
+}
+
+.architecture-figure a.glightbox {
+  display: block;
+  position: relative;
+}
+
+.architecture-figure a.glightbox::after {
+  content: "Click to zoom";
+  position: absolute;
+  top: 0.5rem;
+  right: 0.5rem;
+  padding: 0.15rem 0.45rem;
+  border-radius: 0.25rem;
+  background: rgb(15 23 42 / 78%);
+  color: #fff;
+  font-size: 0.65rem;
+  letter-spacing: 0.02em;
+  pointer-events: none;
+}
+
+.architecture-diagram,
+a.glightbox {
+  cursor: zoom-in;
 }
 
 .architecture-diagram {
