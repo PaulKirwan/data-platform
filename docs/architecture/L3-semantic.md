@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=503c5261a968e80cc3c30efcd6707fccfa281e59dc6f9667656f207f3eaa8114 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.1.0 -->
+<!-- d4-generated: model-sha256=a2d2fc5261b86d23ebc5cc4b0fc5c3b4248b2173b2ce3d1ce331d14c192bea26 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -107,9 +107,9 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-AGENT-SEMANTIC-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch AI-ready semantic context | HTTPS / JSON | sync | planned |
+| `[REL-AGENT-SEMANTIC-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch AI-ready semantic context | HTTPS / JSON | sync | active |
 | `[REL-BI-SEMANTIC-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch Ossie semantic models | HTTPS / JSON | sync | active |
-| `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | planned |
+| `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | active |
 | `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | Fetch metric definitions | HTTPS / JSON | sync | active |
 | `[REL-CUBE-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Mirror governed metric definitions | Git / review | sync | active |
 | `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Ingest Ossie semantic models | File / HTTPS | sync | active |
@@ -120,7 +120,7 @@ flowchart TD
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | planned |
 | `[REL-SEMANTIC-UC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables | Iceberg REST / UC APIs | sync | active |
 | `[REL-SEMANTIC-VALIDATOR-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Validate Ossie models in CI | File | sync | active |
-| `[REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Verify bound tables exist | Iceberg REST / HTTPS | sync | planned |
+| `[REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Verify bound tables exist | Iceberg REST / HTTPS | sync | active |
 
 ## Boundary crossings
 

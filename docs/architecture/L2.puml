@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=41b65ec07e8330e1c2a85edbdd9050e7f26e43a57494a4d652b0e5ce62f999a2 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.1.0
+' d4-generated: model-sha256=9298223da5fa36724c00c5e500a0162b3b20d4ec9186fd085d7dca649caeb820 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/1.1.0
 @startuml
 !include <C4/C4_Container>
 
@@ -60,7 +60,7 @@ Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-DBCODE-KAFKA-01] 🔒 Browse 
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_KYUUBI, "[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)", "S3 API download / local Parquet", $tags="async, cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_UC, "[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL", $tags="cross_boundary")
-Rel(EXT_TLC, SYS_DATA_PLATFORM_CNT_INGEST, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
+Rel(EXT_TLC, SYS_DATA_PLATFORM_CNT_INGEST, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (planned real download) (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)", "HTTPS / JSON")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)", "HTTPS")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)", "HTTPS")
@@ -76,7 +76,7 @@ Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-DEV-SEMANTIC-01] Author Ossie
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)", "HTTPS")
-Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-ENG-ONTOLOGY-01] Curate ontology relations (Git)", "Git")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-ENG-ONTOLOGY-01] Curate ontology relations (planned manual surface) (Git)", "Git")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)", "Livy REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
@@ -112,9 +112,9 @@ Rel(SYS_DATA_PLATFORM_CNT_GRAFANA, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-GRAFAN
 Rel(SYS_DATA_PLATFORM_CNT_IDP, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-IDP-TELEMETRY-01] Export OTLP logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)", "Apicurio REST / HTTP")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03] Publish raw trip events; Consume dead-letter topic (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files; Write quarantine tables; Read Bronze to rebuild event windows (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows (planned) (S3 API)", "S3 API", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-INGEST-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC, "[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads; Commit quarantine tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC, "[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads (superseded); Commit quarantine tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_KAFKA, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-KAFKA-TELEMETRY-01] Export broker logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_FLINK, "[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)", "Flink SQL Gateway / REST")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)", "spark-submit / internal RPC")

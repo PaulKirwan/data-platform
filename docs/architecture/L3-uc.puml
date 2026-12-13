@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=fa0033f2cc075c0c06e62ade44ffb93bb54a31cb1b796ccc77c3c78e0ac065b0 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.1.0
+' d4-generated: model-sha256=fa0033f2cc075c0c06e62ade44ffb93bb54a31cb1b796ccc77c3c78e0ac065b0 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.1.0
 @startuml
 !include <C4/C4_Component>
 
@@ -39,7 +39,7 @@ Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[REL-DBCODE-UC-01] 🔒 Inspec
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_UC, "[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_FLINK, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads; Commit quarantine tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads (superseded); Commit quarantine tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-ONTOLOGY-UC-01] Harvest catalog metadata (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-08, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Resolve observability tables via catalog; Publish comparison metrics table; Register external export tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)", "Iceberg REST / UC APIs")

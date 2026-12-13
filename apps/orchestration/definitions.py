@@ -12,7 +12,6 @@ ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
 ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
 @arch-rel: REL-ORCH-SPARK-01
 @arch-rel: REL-ORCH-SERVING-01
-@arch-rel: REL-ORCH-ONTOLOGY-01
 """
 from __future__ import annotations
 

@@ -1,3 +1,4 @@
+# @arch-rel: REL-DEV-SEMANTIC-01
 version: "0.3.0.dev0"
 name: trips_analytics
 description: NYC TLC trip analytics for the data platform reference implementation

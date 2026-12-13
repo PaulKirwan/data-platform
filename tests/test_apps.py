@@ -327,3 +327,8 @@ def test_rel_dbcode_lakehouse_01_marker():
 # Test_REL_CHAOS_METABASE_01 — chaos drill 7 dumps and restores the Metabase app DB
 def test_rel_chaos_metabase_01_marker():
     pass
+
+
+# Test_REL_ENG_CHAOS_01 — engineers run chaos/drill.sh; evidence in workload-verification.
+def test_rel_eng_chaos_01_marker():
+    pass

@@ -11,6 +11,7 @@ in docs/data-domain.md. Real TLC parquet can be dropped in with --replay.
 
 @arch-rel: REL-INGEST-REGISTRY-01
 @arch-rel: REL-INGEST-REGISTRY-02
+@arch-rel: REL-INGEST-KAFKA-02
 """
 from __future__ import annotations
 

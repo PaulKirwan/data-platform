@@ -13,20 +13,6 @@
 - [ ] Add a test referencing the ID.
 - [ ] Replace `D4-T-C9D662F4` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-64384CAB — [REL-AGENT-SEMANTIC-01] Implement Fetch AI-ready semantic context
-**Ticket ID:** `D4-T-64384CAB`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-AGENT-SEMANTIC-01`
-**Description:** Fetch AI-ready semantic context from EXT-AGENT to SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE; via HTTPS / JSON; synchronous; classification: public: semantic definitions; resilience: Retry with exponential backoff; cached model fallback
-**Required annotation:** `@arch-rel: REL-AGENT-SEMANTIC-01`
-**Required test name:** `Test_REL_AGENT_SEMANTIC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-AGENT-SEMANTIC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_AGENT_SEMANTIC_01_Behaviour`.
-- [ ] Replace `D4-T-64384CAB` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-F010D8D2 — [REL-AGENTS-DOCS-01] Implement Ground tool use in platform documentation
 **Ticket ID:** `D4-T-F010D8D2`
 **Type:** Integration Task
@@ -139,40 +125,12 @@
 - [ ] Add a contract/integration test named `Test_REL_CHAOS_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-677BEC33` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-D5B8014F — [REL-DEV-SEMANTIC-01] Implement Author Ossie semantic models
-**Ticket ID:** `D4-T-D5B8014F`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-DEV-SEMANTIC-01`
-**Description:** Author Ossie semantic models from PER-DEV to SYS-DATA-PLATFORM.CNT-SEMANTIC; via Git; synchronous
-**Required annotation:** `@arch-rel: REL-DEV-SEMANTIC-01`
-**Required test name:** `Test_REL_DEV_SEMANTIC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-DEV-SEMANTIC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_DEV_SEMANTIC_01_Behaviour`.
-- [ ] Replace `D4-T-D5B8014F` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-6200F3AC — [REL-ENG-CHAOS-01] Implement Trigger recovery drills
-**Ticket ID:** `D4-T-6200F3AC`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ENG-CHAOS-01`
-**Description:** Trigger recovery drills from PER-ENG to SYS-DATA-PLATFORM.CNT-CHAOS; via HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-ENG-CHAOS-01`
-**Required test name:** `Test_REL_ENG_CHAOS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ENG-CHAOS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ENG_CHAOS_01_Behaviour`.
-- [ ] Replace `D4-T-6200F3AC` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-D1D9491A — [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations
+## D4-T-D1D9491A — [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations (planned manual surface)
 **Ticket ID:** `D4-T-D1D9491A`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-ENG-ONTOLOGY-01`
-**Description:** Curate ontology relations from PER-ENG to SYS-DATA-PLATFORM.CNT-ONTOLOGY; via Git; synchronous
+**Description:** The current ontology builder derives catalog and semantic relations automatically; a manual Git-based curation surface is not implemented.
 **Required annotation:** `@arch-rel: REL-ENG-ONTOLOGY-01`
 **Required test name:** `Test_REL_ENG_ONTOLOGY_01_Behaviour`
 **Acceptance criteria:**
@@ -209,12 +167,12 @@
 - [ ] Add a contract/integration test named `Test_REL_FLINK_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-9D2CD440` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-4C1E5962 — [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge
+## D4-T-4C1E5962 — [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge (planned rule)
 **Ticket ID:** `D4-T-4C1E5962`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-GRAFANA-GRAFANA-01`
-**Description:** Fire alert webhooks at the bridge from SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS to SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE; via HTTPS / webhook; synchronous; classification: internal: alerts
+**Description:** Planned Grafana alerting rule. The bridge and webhook path are verified by direct post, but Grafana does not yet fire the rule.
 **Required annotation:** `@arch-rel: REL-GRAFANA-GRAFANA-01`
 **Required test name:** `Test_REL_GRAFANA_GRAFANA_01_Behaviour`
 **Acceptance criteria:**
@@ -251,40 +209,12 @@
 - [ ] Add a contract/integration test named `Test_REL_IDP_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-7512EAAF` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-C80D59E2 — [REL-INGEST-KAFKA-02] Implement Feed replayed trips to the producer
-**Ticket ID:** `D4-T-C80D59E2`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-KAFKA-02`
-**Description:** The producer is the single publication path into Kafka; the seed loader is its input.
-**Required annotation:** `@arch-rel: REL-INGEST-KAFKA-02`
-**Required test name:** `Test_REL_INGEST_KAFKA_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-KAFKA-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_KAFKA_02_Behaviour`.
-- [ ] Replace `D4-T-C80D59E2` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-3E0751B6 — [REL-INGEST-LAKEHOUSE-01] Implement Write Bronze trip files
-**Ticket ID:** `D4-T-3E0751B6`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-LAKEHOUSE-01`
-**Description:** Write Bronze trip files from SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER to SYS-DATA-PLATFORM.CNT-LAKEHOUSE; via S3 API; asynchronous; classification: public: open data
-**Required annotation:** `@arch-rel: REL-INGEST-LAKEHOUSE-01`
-**Required test name:** `Test_REL_INGEST_LAKEHOUSE_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_01_Behaviour`.
-- [ ] Replace `D4-T-3E0751B6` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-B2D53F06 — [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows
+## D4-T-B2D53F06 — [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows (planned)
 **Ticket ID:** `D4-T-B2D53F06`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-INGEST-LAKEHOUSE-03`
-**Description:** The hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader re-streams any window onto Kafka.
+**Description:** Planned hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader would re-stream a selected window onto Kafka. The current seed loader generates synthetic trips and does not read Bronze.
 **Required annotation:** `@arch-rel: REL-INGEST-LAKEHOUSE-03`
 **Required test name:** `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`
 **Acceptance criteria:**
@@ -306,20 +236,6 @@
 - [ ] Add `@arch-rel: REL-INGEST-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_INGEST_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-7BC95DEB` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-00F2A99C — [REL-INGEST-UC-01] Implement Commit Bronze batch loads
-**Ticket ID:** `D4-T-00F2A99C`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-UC-01`
-**Description:** Commit Bronze batch loads from SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous; classification: public: open data
-**Required annotation:** `@arch-rel: REL-INGEST-UC-01`
-**Required test name:** `Test_REL_INGEST_UC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-UC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_UC_01_Behaviour`.
-- [ ] Replace `D4-T-00F2A99C` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-605C9C45 — [REL-KAFKA-TELEMETRY-01] Implement Export broker logs and metrics
 **Ticket ID:** `D4-T-605C9C45`
@@ -517,20 +433,6 @@
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-CAE6AEF0` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-171824E1 — [REL-SEMANTIC-UC-02] Implement Verify bound tables exist
-**Ticket ID:** `D4-T-171824E1`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-SEMANTIC-UC-02`
-**Description:** Verify bound tables exist from SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR to SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI; via Iceberg REST / HTTPS; synchronous
-**Required annotation:** `@arch-rel: REL-SEMANTIC-UC-02`
-**Required test name:** `Test_REL_SEMANTIC_UC_02_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-SEMANTIC-UC-02` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_SEMANTIC_UC_02_Behaviour`.
-- [ ] Replace `D4-T-171824E1` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-65D99F05 — [REL-SERVING-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
 **Ticket ID:** `D4-T-65D99F05`
 **Type:** Integration Task
@@ -559,12 +461,12 @@
 - [ ] Add a contract/integration test named `Test_REL_SPARK_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-245EBE05` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-ABA26BD9 — [REL-TLC-INGEST-01] Implement Provide public trip datasets
+## D4-T-ABA26BD9 — [REL-TLC-INGEST-01] Implement Provide public trip datasets (planned real download)
 **Ticket ID:** `D4-T-ABA26BD9`
 **Type:** Integration Task
 **Status:** planned
 **Traceability:** `REL-TLC-INGEST-01`
-**Description:** The single upstream source: TLC parquet batch history and the replayed live-trip feed defined in DEC-DP-006.
+**Description:** Planned real TLC ingestion: batch parquet history and the replayed live-trip feed defined in DEC-DP-006. The current loader uses a synthetic TLC-shaped stand-in; no TLC download is implemented.
 **Required annotation:** `@arch-rel: REL-TLC-INGEST-01`
 **Required test name:** `Test_REL_TLC_INGEST_01_Behaviour`
 **Acceptance criteria:**

@@ -45,7 +45,7 @@ python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
 bash scripts/export-architecture-svg.sh   # after sidecar changes (draw.io CLI)
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
-python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
 ```
 
 `d4.config.yaml` is the source of the default source, test, IaC and docs roots;

@@ -63,7 +63,10 @@ nav = [
     "telemetry-schema.md",
     "versions.md",
   ] },
-  { "Planning" = "planning/tickets.md" },
+  { "Planning" = [
+    "planning/status.md",
+    "planning/tickets.md",
+  ] },
   { "Evidence" = [
     "spikes/foundation-verification.md",
     "spikes/workload-verification.md",

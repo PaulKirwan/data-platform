@@ -524,10 +524,10 @@ system:
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
-          name: "TLC Public Data Loader"
-          description: "Downloads NYC TLC trip datasets, batch-loads Bronze Iceberg tables via PyIceberg, and streams replayed historical trips as a simulated live feed: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing, and can rebuild any event window from Bronze back onto Kafka (the hybrid replay path, DEC-DP-010)."
+          name: "TLC Seed Loader"
+          description: "Generates a synthetic NYC-TLC-shaped parquet batch and a deterministic synthetic live feed to trips.raw: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing. Real TLC download and replay-from-Bronze are planned; Bronze loading and commit are performed by the pipeline batch job."
           type: "job"
-          tech_stack: ["Python", "PyIceberg", "Kafka Client"]
+          tech_stack: ["Python", "pyarrow", "Kafka Client"]
           status: active
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -1089,8 +1089,8 @@ system:
     - id: REL-TLC-INGEST-01
       source: EXT-TLC
       target: SYS-DATA-PLATFORM.CNT-INGEST
-      label: "Provide public trip datasets"
-      description: "The single upstream source: TLC parquet batch history and the replayed live-trip feed defined in DEC-DP-006."
+      label: "Provide public trip datasets (planned real download)"
+      description: "Planned real TLC ingestion: batch parquet history and the replayed live-trip feed defined in DEC-DP-006. The current loader uses a synthetic TLC-shaped stand-in; no TLC download is implemented."
       protocol: "HTTPS / Parquet"
       sync: false
       data_classification: "public: open data"
@@ -1131,30 +1131,35 @@ system:
     - id: REL-INGEST-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
-      label: "Feed replayed trips to the producer"
-      description: "The producer is the single publication path into Kafka; the seed loader is its input."
+      label: "Feed seed trips to the producer"
+      description: "The seed loader's stream mode feeds synthetic TLC trips to the producer path, which validates each payload against the registry before publishing to trips.raw. Real TLC download/replay remains REL-TLC-INGEST-01/REL-INGEST-LAKEHOUSE-03."
       protocol: "In-process / queue"
       sync: false
       data_classification: "public: open data replayed"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-INGEST-UC-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
-      label: "Commit Bronze batch loads"
+      label: "Commit Bronze batch loads (superseded)"
+      description: "Superseded by REL-PIPELINES-UC-02. The seed loader writes staging parquet only; the Spark batch pipeline loads and commits Bronze through Unity Catalog."
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "public: open data"
-      status: planned
+      status: deprecated
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
-      label: "Write Bronze trip files"
+      label: "Write Bronze trip files (superseded)"
+      description: "Superseded by REL-PIPELINES-LAKEHOUSE-02. The seed loader writes the staging parquet on the host; the Spark batch pipeline writes Bronze Iceberg files to the lakehouse."
       protocol: "S3 API"
       sync: false
       data_classification: "public: open data"
-      status: planned
+      status: deprecated
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-INGEST-KAFKA-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -1191,8 +1196,8 @@ system:
     - id: REL-INGEST-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
-      label: "Read Bronze to rebuild event windows"
-      description: "The hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader re-streams any window onto Kafka."
+      label: "Read Bronze to rebuild event windows (planned)"
+      description: "Planned hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader would re-stream a selected window onto Kafka. The current seed loader generates synthetic trips and does not read Bronze."
       protocol: "S3 API"
       sync: false
       data_classification: "public: open data"
@@ -1560,7 +1565,8 @@ system:
       label: "Trigger recovery drills"
       protocol: "HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-DEV-SEMANTIC-01
       source: PER-DEV
@@ -1568,12 +1574,14 @@ system:
       label: "Author Ossie semantic models"
       protocol: "Git"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-ENG-ONTOLOGY-01
       source: PER-ENG
       target: SYS-DATA-PLATFORM.CNT-ONTOLOGY
-      label: "Curate ontology relations"
+      label: "Curate ontology relations (planned manual surface)"
+      description: "The current ontology builder derives catalog and semantic relations automatically; a manual Git-based curation surface is not implemented."
       protocol: "Git"
       sync: true
       status: planned
@@ -1676,7 +1684,8 @@ system:
       sync: true
       data_classification: "public: semantic definitions"
       resilience: "Retry with exponential backoff; cached model fallback"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/apps-verification.md"]
 
     # --- Unity Catalog internals ---
     - id: REL-UC-UC-01
@@ -1890,7 +1899,8 @@ system:
     - id: REL-GRAFANA-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
       target: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
-      label: "Fire alert webhooks at the bridge"
+      label: "Fire alert webhooks at the bridge (planned rule)"
+      description: "Planned Grafana alerting rule. The bridge and webhook path are verified by direct post, but Grafana does not yet fire the rule."
       protocol: "HTTPS / webhook"
       sync: true
       data_classification: "internal: alerts"
@@ -2651,7 +2661,8 @@ system:
       label: "Verify bound tables exist"
       protocol: "Iceberg REST / HTTPS"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/workload-verification.md"]
 
     - id: REL-SEMANTIC-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE

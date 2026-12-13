@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=fcf0783be983aa593e12ee31924ca358a860ae023817da756cedf9707a7da427 sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.1.0 -->
+<!-- d4-generated: model-sha256=fcf0783be983aa593e12ee31924ca358a860ae023817da756cedf9707a7da427 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.1.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -36,11 +36,11 @@ flowchart TD
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect downloaded Parquet exports (read-only) (Kafka wire protocol; S3 API download / local Parquet)"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
+  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (planned real download) (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations (planned manual surface); Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```

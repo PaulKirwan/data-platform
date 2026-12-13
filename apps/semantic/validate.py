@@ -4,6 +4,7 @@ Validates each *.ossie.yaml against the essential Ossie shape and verifies
 every dataset source table exists in Unity Catalog. Exit non-zero on failure.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR"
+@arch-rel: REL-SEMANTIC-UC-02
 """
 from __future__ import annotations
 

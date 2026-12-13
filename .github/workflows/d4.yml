@@ -40,9 +40,9 @@ jobs:
             --arch system.arch.yaml \
             --config d4.config.yaml \
             --base-ref "${{ github.event.pull_request.base.sha }}" \
-            --fail-on-boundary --security-label security-reviewed
+            --fail-on-boundary --security-label security-reviewed --strict-tickets
         env:
           D4_PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
       - name: Lint the model
         if: github.event_name != 'pull_request'
-        run: python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
+        run: python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets

@@ -5,6 +5,7 @@ definitions (semantic API), ontology lookup, and data-product summaries
 (serving API). Read-only by construction; no arbitrary query execution.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS"
+@arch-rel: REL-AGENT-SEMANTIC-01
 """
 from __future__ import annotations
 

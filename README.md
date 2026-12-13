@@ -38,7 +38,8 @@ A chaos harness crashes components and disks to demonstrate recovery.
 | [`docs/user/analytics/cube-metabase.md`](docs/user/analytics/cube-metabase.md) | Cube semantic layer + Metabase BI guide |
 | [`docs/architecture/index.md`](docs/architecture/index.md) | Generated architecture landing page |
 | [`docs/architecture/`](docs/architecture/overview.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
-| [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown |
+| [`docs/planning/status.md`](docs/planning/status.md) | Reconciled status and remaining workstreams |
+| [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown (generated) |
 | [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…025) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
@@ -70,7 +71,7 @@ bash compose/setup-metabase-reports.sh
 bash compose/start-llm-gateway.sh
 bash compose/verify-metabase-ai.sh
 # validate before declaring work done
-python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
 ```
 
 ## Running the platform foundation

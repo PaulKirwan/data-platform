@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=b6dcffd8ae2f83c72620cad7d2da8d27d4e1293907f393d10850a27fbde3efff sidecar-sha256=fee87549d875e31184666adb899661db41b7937e07d48e83318133fa5d469d28 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.1.0 -->
+<!-- d4-generated: model-sha256=b6dcffd8ae2f83c72620cad7d2da8d27d4e1293907f393d10850a27fbde3efff sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/1.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL`
