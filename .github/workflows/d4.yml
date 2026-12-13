@@ -26,7 +26,7 @@ jobs:
       - name: D4 preflight
         run: python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
       - name: Compile all declared views (drift check)
-        run: python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --check
+        run: python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check
       - name: Tickets are fresh
         run: |
           python3 tools/d4_compile.py tickets --arch system.arch.yaml --out /tmp/tickets.md
@@ -38,11 +38,11 @@ jobs:
         run: |
           python3 d4_linter.py \
             --arch system.arch.yaml \
-            --config d4.config.yaml \
+            --config d4.config.yaml --views d4.views.yaml \
             --base-ref "${{ github.event.pull_request.base.sha }}" \
             --fail-on-boundary --security-label security-reviewed --strict-tickets
         env:
           D4_PR_LABELS: ${{ join(github.event.pull_request.labels.*.name, ',') }}
       - name: Lint the model
         if: github.event_name != 'pull_request'
-        run: python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
+        run: python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets

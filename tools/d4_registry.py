@@ -13,7 +13,7 @@ Shape:
         version: "1.0.0"
       - id: SYS-BILLING
         sidecar: systems/billing/system.arch.yaml
-        version: "1.2.0"
+        version: "1.3.0"
 
 Paths resolve relative to the registry file. The registry never fetches remote
 sidecars; CI materialises local paths before linting.

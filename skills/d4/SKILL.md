@@ -70,6 +70,30 @@ python3 tools/d4_compile.py render \
 Repeat for the required targets/levels. Each artifact must carry the provenance
 header with `model-sha256`; never edit it by hand.
 
+Draw.io output uses a deterministic layered layout with orthogonal waypoints
+and wrapped edge labels. If a view is too dense, define a named view in
+`d4.views.yaml` and compile it instead of duplicating the sidecar:
+
+```yaml
+view_version: "1.0"
+views:
+  - id: VIEW-L2-DATAFLOW
+    sidecar: system.arch.yaml
+    level: 2
+    format: drawio
+    output: docs/architecture/L2-dataflow.drawio
+    include:
+      protocols: [Kafka, JDBC]
+```
+
+```bash
+python3 scripts/compile-all.py --arch system.arch.yaml --views d4.views.yaml
+```
+
+A 14-node L3 view should have no overlapping labels. A 25-container/100+-edge
+L2 view should be split or accepted only if it remains legible. The linter
+reports `D4-L057` density, `D4-L058` label overlap, and `D4-L059` edge routing.
+
 ### 4. Generate the work breakdown
 
 ```bash

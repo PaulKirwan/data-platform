@@ -141,27 +141,36 @@ def main(argv: list[str] | None = None) -> int:
                       src_roots, test_roots, iac_roots, args.json, fatal=True)
 
     declared_rels: set[str] = set()
-    active_nodes: list[str] = []
-    active_rels: list[str] = []
+    active_nodes: list[tuple[str, str]] = []
+    active_rels: list[tuple[str, str]] = []
     for _, model in sidecars:
+        system_id = model.get("system", {}).get("id", "")
         sys_model = model.get("system", {})
         for cnt in sys_model.get("containers", []) or []:
             if cnt.get("status", "active") == "active":
-                active_nodes.append(cnt["id"])
+                active_nodes.append((system_id, cnt["id"]))
             for cmp_ in cnt.get("components", []) or []:
                 if cmp_.get("status", "active") == "active":
-                    active_nodes.append(cmp_["id"])
+                    active_nodes.append((system_id, cmp_["id"]))
         for rel in sys_model.get("relationships", []) or []:
             declared_rels.add(rel["id"])
             if rel.get("status", "active") == "active":
-                active_rels.append(rel["id"])
+                active_rels.append((system_id, rel["id"]))
 
     annotated_nodes = d4_linter.scan_annotations(src_roots, iac_roots)
     annotated_rels = d4_linter.scan_rel_annotations(
         src_roots, test_roots, declared_rels
     )
-    missing_nodes = [node for node in active_nodes if node not in annotated_nodes]
-    missing_rels = [rel for rel in active_rels if rel not in annotated_rels]
+    missing_nodes = [
+        (system_id, node) for system_id, node in active_nodes
+        if node not in annotated_nodes
+        and f"{system_id}/{node}" not in annotated_nodes
+    ]
+    missing_rels = [
+        (system_id, rel) for system_id, rel in active_rels
+        if rel not in annotated_rels
+        and f"{system_id}/{rel}" not in annotated_rels
+    ]
 
     for label, roots in (("src", src_roots), ("tests", test_roots),
                          ("iac", iac_roots)):
@@ -185,9 +194,9 @@ def main(argv: list[str] | None = None) -> int:
             "no annotations were found under the configured roots; check that "
             "every source/IaC root is listed (for example apps/ and compose/)"
         )
-    for node in missing_nodes[:5]:
+    for _system_id, node in missing_nodes[:5]:
         issues.append(f"active entity has no annotation: {node}")
-    for rel in missing_rels[:5]:
+    for _system_id, rel in missing_rels[:5]:
         issues.append(f"active relationship has no annotation: {rel}")
     if len(missing_nodes) > 5:
         hints.append(f"{len(missing_nodes) - 5} more missing node annotations")

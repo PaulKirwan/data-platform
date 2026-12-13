@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=fcf0783be983aa593e12ee31924ca358a860ae023817da756cedf9707a7da427 sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.1.0 -->
+<!-- d4-generated: model-sha256=fcf0783be983aa593e12ee31924ca358a860ae023817da756cedf9707a7da427 sidecar-sha256=f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83 theme-name=default theme-sha256=1d8cc8c375b886d25a66bae1b18f79f554c879581a7b281f2f6f88f9f2aa4a2f schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.3.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -53,13 +53,6 @@ flowchart TD
 - [System Context — mermaid](L1.mmd)
 - [System Context — plantuml](L1.puml)
 - [System Context — structurizr](L1.dsl)
-
-### L2 — Container View
-- [Container View — drawio](L2.drawio)
-- [Container View — markdown](L2.md)
-- [Container View — mermaid](L2.mmd)
-- [Container View — plantuml](L2.puml)
-- [Container View — structurizr](L2.dsl)
 
 ### L3 — Component View
 - [Component View — drawio](L3-agents.drawio)

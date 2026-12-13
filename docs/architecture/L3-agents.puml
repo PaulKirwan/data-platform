@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=75485ded8f0f78738925dc815fa6886f77c54c5746d0b505cde6e6629d74e2a8 sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.1.0
+' d4-generated: model-sha256=75485ded8f0f78738925dc815fa6886f77c54c5746d0b505cde6e6629d74e2a8 sidecar-sha256=f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83 theme-name=default theme-sha256=1d8cc8c375b886d25a66bae1b18f79f554c879581a7b281f2f6f88f9f2aa4a2f schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.3.0
 @startuml
 !include <C4/C4_Component>
 
@@ -14,6 +14,8 @@ AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $font
 AddRelTag("async", $lineStyle=DashedLine())
 AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+skinparam defaultFontSize 12
+skinparam backgroundColor #FFFFFF
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime") {
   Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools", "module; Python, HTTP APIs", $tags="d4_component")

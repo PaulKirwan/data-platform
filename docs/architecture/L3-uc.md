@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=6355a75184b9b6f34b372a42942336663f0132a8c60872a72b73edc5aa4995fb sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.1.0 -->
+<!-- d4-generated: model-sha256=6355a75184b9b6f34b372a42942336663f0132a8c60872a72b73edc5aa4995fb sidecar-sha256=f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83 theme-name=default theme-sha256=1d8cc8c375b886d25a66bae1b18f79f554c879581a7b281f2f6f88f9f2aa4a2f schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.3.0 -->
 # [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC`

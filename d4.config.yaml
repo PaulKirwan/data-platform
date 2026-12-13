@@ -8,9 +8,8 @@ config_version: "1.0"
 # Root for generated documentation pages. Render targets use the {docs} token.
 docs_dir: docs
 
-# Diagram theme: the built-in `default` theme is used when this is unset.
-# Copy templates/project/themes/default.yaml to themes/ and set
-# `theme: ./themes/default.yaml` to customize the palette.
+# Local theme: the default palette with wider nodes for long D4 IDs.
+theme: ./themes/default.yaml
 
 src:
   - src

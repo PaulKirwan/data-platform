@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.1.0.
+"""D4 Traceability & Drift Linter — v1.3.0.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -19,6 +19,12 @@ and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 - D4-L050 Draw.io edge endpoint references a missing cell (error)
 - D4-L051 Draw.io cell has a missing parent (error)
 - D4-L052 duplicate Draw.io cell ID (error)
+- D4-L053 artifact theme provenance missing or mismatched (error)
+- D4-L054 short annotation is ambiguous across systems (error)
+- D4-L057 view exceeds readability density budget (warning/error)
+- D4-L058 label is wider than its box or overlaps a node (warning)
+- D4-L059 edge route passes through a non-incident node or view has excessive crossings (error/warning)
+- D4-L060 view definition references a sidecar that is not loaded (error)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -45,7 +51,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "1.1.0"
+VERSION = "1.3.0"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 
@@ -79,6 +85,7 @@ from d4_registry import (  # noqa: E402
     RegistryError,
     discover_registry,
     load_registry,
+    system_of,
 )
 from d4_theme import (  # noqa: E402
     ThemeError,
@@ -87,14 +94,23 @@ from d4_theme import (  # noqa: E402
     theme_name,
     theme_sha256,
 )
+from d4_system_map import build_system_map, registry_sha256  # noqa: E402
+from d4_readability import density_findings  # noqa: E402
+from d4_views import (  # noqa: E402
+    ViewError,
+    discover_views,
+    filter_model,
+    load_views,
+)
+from d4_geometry import canvas_size, geometry_findings  # noqa: E402
 
 DEFAULT_SCHEMA = "schema/d4-arch.schema.json"
 
 SKIP_DIRS = {".git", "node_modules", "vendor", "dist", "build", "__pycache__"}
 
-NODE_ANN_RE = re.compile(r"@arch-id:\s*([A-Za-z0-9.\-]+)")
-REL_ANN_RE = re.compile(r"@arch-rel:\s*([A-Za-z0-9\-]+)")
-IAC_NODE_RE = re.compile(r"\b(?:ArchID|arch_id)\s*=\s*\"([A-Za-z0-9.\-]+)\"")
+NODE_ANN_RE = re.compile(r"@arch-id:\s*([A-Za-z0-9.\-/]+)")
+REL_ANN_RE = re.compile(r"@arch-rel:\s*([A-Za-z0-9\-/]+)")
+IAC_NODE_RE = re.compile(r"\b(?:ArchID|arch_id)\s*=\s*\"([A-Za-z0-9.\-/]+)\"")
 
 NODE_ID_RE = re.compile(r"\[((?:SYS|EXT|PER)-[A-Za-z0-9.\-]+)\]")
 REL_ID_RE = re.compile(r"\[(REL-[A-Za-z0-9\-]+(?:\s*,\s*REL-[A-Za-z0-9\-]+)*)\]")
@@ -252,6 +268,51 @@ def test_name_prefix(rel_id: str) -> str:
     return "Test_" + rel_id.replace("-", "_")
 
 
+def scan_test_names(test_roots: List[str],
+                    declared_rels: Set[str]) -> Dict[str, str]:
+    """Relationship ID -> test path from Test_REL_* names."""
+    found: Dict[str, str] = {}
+    if not test_roots:
+        return found
+    blobs = [(p, read_text(p)) for p in walk_files(test_roots)
+             if not is_documentation(p)]
+    for rel_id in declared_rels:
+        prefix = test_name_prefix(rel_id)
+        for path, text in blobs:
+            if text is not None and prefix in text:
+                found.setdefault(rel_id, path)
+                break
+    return found
+
+
+def split_qualified(value: str) -> Tuple[Optional[str], str]:
+    """Split `SYS-ID/ID` into (SYS-ID, ID); short IDs have system None."""
+    if "/" in value:
+        system, local = value.split("/", 1)
+        if system.startswith("SYS-") and local:
+            return system, local
+    return None, value
+
+
+def owner_for_path(path: str,
+                   root_owner: Dict[str, Set[str]]) -> Optional[str]:
+    """Return the unique system owning the longest matching root, if any."""
+    normalized = os.path.normpath(os.path.abspath(path))
+    matches: List[Tuple[int, Set[str]]] = []
+    for root, systems in root_owner.items():
+        norm_root = os.path.normpath(os.path.abspath(root))
+        if normalized == norm_root or normalized.startswith(norm_root + os.sep):
+            matches.append((len(norm_root), systems))
+    if not matches:
+        return None
+    longest = max(length for length, _ in matches)
+    systems: Set[str] = set()
+    for length, owners in matches:
+        if length == longest:
+            systems.update(owners)
+    return next(iter(systems)) if len(systems) == 1 else None
+
+
 # --------------------------------------------------------- diagram parsing
 
 
@@ -344,6 +405,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                         help="path to d4.registry.yaml for cross-sidecar checks")
     parser.add_argument("--no-registry", action="store_true",
                         help="ignore an auto-discovered d4.registry.yaml")
+    parser.add_argument("--system-map", default=None,
+                        help="validate a registry-level system-map artifact")
+    parser.add_argument("--views", default=None,
+                        help="path to d4.views.yaml (default: next to sidecar)")
     parser.add_argument("--json", action="store_true")
     args = parser.parse_args(argv)
 
@@ -383,6 +448,9 @@ def main(argv: Optional[List[str]] = None) -> int:
     except ConfigError as exc:
         print(f"error: {exc}", file=sys.stderr)
         return 2
+    cli_src = list(args.src)
+    cli_tests = list(args.tests)
+    cli_iac = list(args.iac)
     if config is not None:
         args.src = resolve_roots(args.src, config, "src", arch_paths)
         args.tests = resolve_roots(args.tests, config, "tests", arch_paths)
@@ -395,6 +463,15 @@ def main(argv: Optional[List[str]] = None) -> int:
         return 2
     docs_dir = config.docs_dir if config is not None else DEFAULT_DOCS_DIR
     project_root = os.path.dirname(config.path) if config is not None else None
+
+    try:
+        views_path = args.views
+        if views_path is None:
+            views_path = discover_views(arch_paths)
+        views = load_views(views_path) if views_path else None
+    except ViewError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
 
     if args.registry and args.no_registry:
         print("error: --registry and --no-registry are mutually exclusive",
@@ -488,7 +565,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     for path, model in sidecars:
         system_id = model.get("system", {}).get("id", "")
         for eid, kind in collect_ids(model):
-            key = f"{system_id}/{eid}" if kind == "REL" else eid
+            key = (f"{system_id}/{eid}"
+                   if kind in ("REL", "EXT", "PER") else eid)
             if key in id_registry and id_registry[key][0] != path:
                 add(DIAG_CODES["lint_dup"], "error",
                     f"{kind} id {key!r} is declared in both "
@@ -529,18 +607,42 @@ def main(argv: Optional[List[str]] = None) -> int:
     if any(d["severity"] == "error" for d in diagnostics):
         return fatal_exit()
 
-    # 7. scan annotations
+    # 7. annotations and per-system resolution
     declared_nodes: Set[str] = set()
+    declared_nodes_by_system: Dict[str, Set[str]] = {}
     declared_rels: Set[str] = set()
+    declared_rels_by_system: Dict[str, Set[str]] = {}
+    node_owners: Dict[str, Set[str]] = {}
     rel_owners: Dict[str, Set[str]] = {}
-    for _, model in sidecars:
+    path_to_system: Dict[str, str] = {}
+    sidecar_roots: Dict[str, Dict[str, List[str]]] = {}
+    root_owner: Dict[str, Set[str]] = {}
+
+    for path, model in sidecars:
         system_id = model.get("system", {}).get("id", "")
-        for eid, kind in collect_ids(model):
-            if kind != "REL":
-                declared_nodes.add(eid)
-        for rel in model.get("system", {}).get("relationships", []) or []:
-            declared_rels.add(rel["id"])
-            rel_owners.setdefault(rel["id"], set()).add(system_id)
+        path_to_system[path] = system_id
+        nodes = {eid for eid, kind in collect_ids(model) if kind != "REL"}
+        rels = {rel["id"]
+                for rel in model.get("system", {}).get("relationships", []) or []}
+        declared_nodes.update(nodes)
+        declared_nodes_by_system[system_id] = nodes
+        declared_rels.update(rels)
+        declared_rels_by_system[system_id] = rels
+        for eid in nodes:
+            node_owners.setdefault(eid, set()).add(system_id)
+        for rel_id in rels:
+            rel_owners.setdefault(rel_id, set()).add(system_id)
+        roots = {
+            "src": cli_src or (config.roots_for(path, "src") if config else []),
+            "tests": cli_tests or (config.roots_for(path, "tests") if config else []),
+            "iac": cli_iac or (config.roots_for(path, "iac") if config else []),
+        }
+        sidecar_roots[path] = roots
+        for category in ("src", "iac"):
+            for root in roots[category]:
+                key = os.path.normpath(os.path.abspath(root))
+                root_owner.setdefault(key, set()).add(system_id)
+
     for rel_id, owners in sorted(rel_owners.items()):
         if len(owners) > 1:
             add("D4-L049", "warning",
@@ -548,40 +650,111 @@ def main(argv: Optional[List[str]] = None) -> int:
                 f"({', '.join(sorted(owners))}); use a qualified annotation",
                 "", rel_id)
 
-    annotated_nodes = scan_annotations(args.src, args.iac)
-    annotated_rels = scan_rel_annotations(args.src, args.tests, declared_rels)
+    all_src = list(dict.fromkeys(
+        root for roots in sidecar_roots.values() for root in roots["src"]
+    ))
+    all_iac = list(dict.fromkeys(
+        root for roots in sidecar_roots.values() for root in roots["iac"]
+    ))
+    raw_nodes = scan_annotations(all_src, all_iac)
+    raw_rels = scan_rel_annotations(all_src, [], declared_rels)
+
+    annotated_nodes: Dict[str, Set[str]] = {
+        system_id: set() for system_id in declared_nodes_by_system
+    }
+    annotated_rels: Dict[str, Set[str]] = {
+        system_id: set() for system_id in declared_rels_by_system
+    }
+
+    for raw, source in sorted(raw_nodes.items()):
+        system, local = split_qualified(raw)
+        if system is not None:
+            if system not in declared_nodes_by_system:
+                add(DIAG_CODES["lint_ghost_node"], "error",
+                    f"@arch-id {raw!r} references unknown system {system!r}",
+                    source, raw)
+            elif local not in declared_nodes_by_system[system]:
+                add(DIAG_CODES["lint_ghost_node"], "error",
+                    f"@arch-id {raw!r} is not declared in {system}",
+                    source, raw)
+            else:
+                annotated_nodes[system].add(local)
+            continue
+        preferred = owner_for_path(source, root_owner)
+        owners = node_owners.get(raw, set())
+        if preferred and raw in declared_nodes_by_system.get(preferred, set()):
+            annotated_nodes[preferred].add(raw)
+        elif not owners:
+            # Keep the v1.0 rule for short EXT/PER annotations: they are known
+            # IDs even when the local model does not declare them.
+            if raw.startswith(("EXT-", "PER-")):
+                continue
+            if raw.startswith("SYS-") and "." not in raw:
+                continue
+            add(DIAG_CODES["lint_ghost_node"], "error",
+                f"@arch-id {raw!r} is not declared in any sidecar",
+                source, raw)
+        elif len(owners) == 1:
+            annotated_nodes[next(iter(owners))].add(raw)
+        else:
+            add("D4-L054", "error",
+                f"annotation {raw!r} is ambiguous across systems "
+                f"{', '.join(sorted(owners))}; use SYS-ID/{raw}",
+                source, raw)
+            for owner in owners:
+                annotated_nodes[owner].add(raw)
+
+    for raw, source in sorted(raw_rels.items()):
+        system, local = split_qualified(raw)
+        if system is not None:
+            if local not in declared_rels_by_system.get(system, set()):
+                add(DIAG_CODES["lint_ghost_rel"], "error",
+                    f"@arch-rel {raw!r} is not declared in {system}", source, raw)
+            else:
+                annotated_rels[system].add(local)
+            continue
+        preferred = owner_for_path(source, root_owner)
+        owners = rel_owners.get(raw, set())
+        if preferred and raw in declared_rels_by_system.get(preferred, set()):
+            annotated_rels[preferred].add(raw)
+        elif not owners:
+            add(DIAG_CODES["lint_ghost_rel"], "error",
+                f"@arch-rel {raw!r} is not declared in any sidecar", source, raw)
+        elif len(owners) == 1:
+            annotated_rels[next(iter(owners))].add(raw)
+        else:
+            add("D4-L054", "error",
+                f"annotation {raw!r} is ambiguous across systems "
+                f"{', '.join(sorted(owners))}; use SYS-ID/{raw}",
+                source, raw)
+            for owner in owners:
+                annotated_rels[owner].add(raw)
+
+    # Test names belong to the sidecar whose test root contains them.
+    for path, _model in sidecars:
+        system_id = path_to_system[path]
+        found = scan_test_names(
+            sidecar_roots[path]["tests"], declared_rels_by_system[system_id]
+        )
+        for rel_id in found:
+            annotated_rels[system_id].add(rel_id)
 
     # 8. orphan/ghost and status checks
     for path, model in sidecars:
+        system_id = path_to_system[path]
         sys_model = model.get("system", {})
         for cnt in sys_model.get("containers", []) or []:
-            orphan_check(cnt, path, annotated_nodes, annotated_rels, add,
-                         args, test_roots=args.tests)
+            orphan_check(cnt, path, annotated_nodes[system_id],
+                         annotated_rels[system_id], add, args,
+                         test_roots=sidecar_roots[path]["tests"])
             for cmp_ in cnt.get("components", []) or []:
-                orphan_check(cmp_, path, annotated_nodes, annotated_rels, add,
-                             args, test_roots=args.tests)
+                orphan_check(cmp_, path, annotated_nodes[system_id],
+                             annotated_rels[system_id], add, args,
+                             test_roots=sidecar_roots[path]["tests"])
         for rel in sys_model.get("relationships", []) or []:
-            orphan_check(rel, path, annotated_nodes, annotated_rels, add,
-                         args, test_roots=args.tests)
-
-    for annotated_id in sorted(annotated_nodes):
-        if annotated_id in declared_nodes:
-            continue
-        # EXT-*/PER-* are known IDs; a SYS-* root is allowed but not required.
-        # Any other SYS-prefixed id (containers/components) is a ghost.
-        if annotated_id.startswith(("EXT-", "PER-")):
-            continue
-        if annotated_id.startswith("SYS-") and "." not in annotated_id:
-            continue
-        add(DIAG_CODES["lint_ghost_node"], "error",
-            f"@arch-id {annotated_id!r} is not declared in any sidecar",
-            annotated_nodes.get(annotated_id, id_registry.get(annotated_id, ("",))[0]),
-            annotated_id)
-    for annotated_id in sorted(annotated_rels):
-        if annotated_id not in declared_rels:
-            add(DIAG_CODES["lint_ghost_rel"], "error",
-                f"@arch-rel {annotated_id!r} is not declared in any sidecar", "",
-                annotated_id)
+            orphan_check(rel, path, annotated_nodes[system_id],
+                         annotated_rels[system_id], add, args,
+                         test_roots=sidecar_roots[path]["tests"])
 
     # 9-10. diagram validation + provenance drift per declared render target
     for path, model in sidecars:
@@ -589,8 +762,33 @@ def main(argv: Optional[List[str]] = None) -> int:
             validate_target(model, target, path, add, args, theme,
                             docs_dir, project_root)
 
+    if views is not None:
+        model_by_path = {
+            os.path.abspath(path): model for path, model in sidecars
+        }
+        for view in views.views.values():
+            sidecar_key = os.path.abspath(str(view.sidecar))
+            model = model_by_path.get(sidecar_key)
+            if model is None:
+                add("D4-L060", "error",
+                    f"view {view.id!r} references a sidecar that is not "
+                    f"loaded: {view.sidecar}", str(view.sidecar))
+                continue
+            filtered = filter_model(model, view)
+            target = {
+                "format": view.format,
+                "output": view.output,
+                "zoom_level": view.level,
+                "focus": view.focus,
+            }
+            validate_target(filtered, target, str(view.sidecar), add, args,
+                            theme, docs_dir, project_root, view.budget)
+
+    if args.system_map:
+        validate_system_map(args.system_map, registry, sidecars, add)
+
     # 11. boundary audit
-    boundary_audit(sidecars, args, add)
+    boundary_audit(sidecars, args, add, registry)
 
     # mtime fallback warnings (content hash is authoritative)
     for path, model in sidecars:
@@ -698,7 +896,8 @@ def check_drawio_structure(artifact_path: str, out_path: str, path: str,
 def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
                     add, args, theme: Dict[str, Any],
                     docs_dir: str = DEFAULT_DOCS_DIR,
-                    project_root: Optional[str] = None) -> None:
+                    project_root: Optional[str] = None,
+                    budget_override: Optional[Dict[str, Any]] = None) -> None:
     out_path = target.get("output", "")
     fmt = target.get("format", "")
     level = target.get("zoom_level")
@@ -723,6 +922,20 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
     for edge in edges:
         expected_rels.update(edge["rel_ids"])
 
+    canvas_width = canvas_height = None
+    if fmt == "drawio":
+        try:
+            canvas_width, canvas_height = canvas_size(artifact_path)
+        except (OSError, ET.ParseError):
+            canvas_width = canvas_height = None
+    for severity, message in density_findings(
+        int(level) if level in (1, 2, 3) else 2,
+        len(expected_nodes), len(expected_rels),
+        canvas_width, canvas_height,
+        override=budget_override,
+    ):
+        add("D4-L057", severity, f"{out_path}: {message}", path)
+
     try:
         text = artifact_text(artifact_path)
     except (OSError, ET.ParseError) as exc:
@@ -737,6 +950,8 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
 
     if fmt == "drawio":
         check_drawio_structure(artifact_path, out_path, path, add)
+        for code, severity, message in geometry_findings(artifact_path):
+            add(code, severity, f"{out_path}: {message}", artifact_path)
 
     if fmt == "structurizr":
         for identifier in duplicate_dsl_declarations(text):
@@ -883,16 +1098,74 @@ def diff_changed_rel_ids(base_ref: str, sidecar_path: str, cwd: str) -> Optional
     return changed
 
 
-def boundary_audit(sidecars: List[Tuple[str, Dict[str, Any]]], args, add) -> None:
-    """Spec §5.7: report/fail changed cross-boundary flows.
+def validate_system_map(path: str, registry, sidecars, add) -> None:
+    if registry is None:
+        add("D4-L020", "error",
+            "--system-map requires --registry or an auto-discovered registry",
+            path)
+        return
+    if not os.path.exists(path):
+        add(DIAG_CODES["lint_header"], "error",
+            f"system-map artifact missing: {path}", path)
+        return
+    try:
+        text = raw_text(path)
+    except OSError as exc:
+        add(DIAG_CODES["lint_header"], "error",
+            f"cannot read system-map artifact {path}: {exc}", path)
+        return
+    header = text.splitlines()[0] if text.splitlines() else ""
+    if "d4-generated:" not in header or "registry-sha256=" not in header:
+        add(DIAG_CODES["lint_header"], "error",
+            f"missing or malformed system-map header in {path}", path)
+        return
+    expected_hash = registry_sha256(registry)
+    if f"registry-sha256={expected_hash}" not in header:
+        add(DIAG_CODES["lint_header"], "error",
+            f"{path}: registry-sha256 does not match the registry "
+            "(recompile the system map)", path)
 
-    A flow counts as changed when its sidecar changed in the diff and — when a
-    base ref is available — its id appears in a changed hunk. With only a
-    changed-file list, every declared cross-boundary flow of a changed sidecar
-    is reported.
+    models = {
+        model.get("system", {}).get("id", ""): model
+        for _, model in sidecars
+    }
+    expected = build_system_map(registry, models)
+    expected_systems = {system["id"] for system in expected["systems"]}
+    expected_rels = {
+        rel_id for edge in expected["edges"] for rel_id in edge["rel_ids"]
+    }
+    found_systems = set(re.findall(r"\[(SYS-[A-Z0-9-]+)\]", text))
+    found_rels = set(re.findall(
+        r"\b(SYS-[A-Z0-9-]+/REL-[A-Z0-9-]+)\b", text
+    ))
+    for system_id in sorted(expected_systems - found_systems):
+        add("D4-L040", "error",
+            f"{path}: expected system {system_id} is not rendered", path, system_id)
+    for rel_id in sorted(expected_rels - found_rels):
+        add("D4-L041", "error",
+            f"{path}: expected cross-system relation {rel_id} is not rendered",
+            path, rel_id)
+    for system_id in sorted(found_systems - expected_systems):
+        add("D4-L042", "error",
+            f"{path}: unexpected system {system_id} for this registry",
+            path, system_id)
+    for rel_id in sorted(found_rels - expected_rels):
+        add("D4-L043", "error",
+            f"{path}: unexpected cross-system relation {rel_id}",
+            path, rel_id)
+
+
+def boundary_audit(sidecars: List[Tuple[str, Dict[str, Any]]], args, add,
+                   registry=None) -> None:
+    """Spec §5.7: report/fail changed external and cross-system flows.
+
+    External flows cross an `EXT-*` trust boundary. Cross-system flows cross a
+    governance/ownership boundary between registered systems. Both use the same
+    diff semantics.
     """
-    flows: List[Tuple[str, Dict[str, Any]]] = []
+    flows: List[Tuple[str, Dict[str, Any], str]] = []
     for path, model in sidecars:
+        system_id = model.get("system", {}).get("id", "")
         for rel in model.get("system", {}).get("relationships", []) or []:
             def kind(endpoint: str) -> str:
                 for name, pattern in ID_PATTERNS.items():
@@ -901,7 +1174,13 @@ def boundary_audit(sidecars: List[Tuple[str, Dict[str, Any]]], args, add) -> Non
                 return "?"
             kinds = {kind(rel["source"]), kind(rel["target"])}
             if "EXT" in kinds and ("CNT" in kinds or "CMP" in kinds) and len(kinds) == 2:
-                flows.append((path, rel))
+                flows.append((path, rel, "external"))
+                continue
+            target_system = system_of(rel.get("target", ""))
+            if (registry is not None and target_system
+                    and target_system != system_id
+                    and target_system in registry.systems):
+                flows.append((path, rel, "cross-system"))
 
     if not flows:
         return
@@ -925,7 +1204,7 @@ def boundary_audit(sidecars: List[Tuple[str, Dict[str, Any]]], args, add) -> Non
     labels = {part.strip() for part in labels_env.split(",") if part.strip()}
     approved = args.security_label in labels
 
-    for sidecar_path, rel in flows:
+    for sidecar_path, rel, scope in flows:
         if changed_paths is not None:
             changed_resolved = {
                 os.path.normpath(os.path.join(git_cwd, p)) if not os.path.isabs(p) else
@@ -939,6 +1218,18 @@ def boundary_audit(sidecars: List[Tuple[str, Dict[str, Any]]], args, add) -> Non
                 continue
         classification = rel.get("data_classification", "unclassified")
         resilience = rel.get("resilience", "none declared")
+        if scope == "cross-system":
+            message = (f"cross-system flow {rel['id']} ({rel['source']} → "
+                       f"{rel['target']}) changed: classification="
+                       f"{classification}, resilience={resilience}")
+            if args.fail_on_boundary and not approved:
+                add("D4-L056", "error",
+                    message + f" — cross-system review required (label "
+                    f"{args.security_label!r} not present in CI metadata)",
+                    sidecar_path, rel["id"])
+            else:
+                add("D4-L055", "warning", message, sidecar_path, rel["id"])
+            continue
         message = (f"cross-boundary flow {rel['id']} ({rel['source']} → "
                    f"{rel['target']}) changed: classification={classification}, "
                    f"resilience={resilience}")

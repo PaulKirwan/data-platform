@@ -52,9 +52,6 @@ system:
       output: "docs/architecture/L1.mmd"
       zoom_level: 1
     - format: "mermaid"
-      output: "docs/architecture/L2.mmd"
-      zoom_level: 2
-    - format: "mermaid"
       output: "docs/architecture/L3-spark.mmd"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-SPARK"
@@ -81,9 +78,6 @@ system:
     - format: "drawio"
       output: "docs/architecture/L1.drawio"
       zoom_level: 1
-    - format: "drawio"
-      output: "docs/architecture/L2.drawio"
-      zoom_level: 2
     - format: "drawio"
       output: "docs/architecture/L3-spark.drawio"
       zoom_level: 3
@@ -112,9 +106,6 @@ system:
       output: "docs/architecture/L1.puml"
       zoom_level: 1
     - format: "plantuml"
-      output: "docs/architecture/L2.puml"
-      zoom_level: 2
-    - format: "plantuml"
       output: "docs/architecture/L3-spark.puml"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-SPARK"
@@ -142,9 +133,6 @@ system:
       output: "docs/architecture/L1.dsl"
       zoom_level: 1
     - format: "structurizr"
-      output: "docs/architecture/L2.dsl"
-      zoom_level: 2
-    - format: "structurizr"
       output: "docs/architecture/L3-spark.dsl"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-SPARK"
@@ -171,9 +159,6 @@ system:
     - format: "markdown"
       output: "docs/architecture/L1.md"
       zoom_level: 1
-    - format: "markdown"
-      output: "docs/architecture/L2.md"
-      zoom_level: 2
     - format: "markdown"
       output: "docs/architecture/L3-spark.md"
       zoom_level: 3

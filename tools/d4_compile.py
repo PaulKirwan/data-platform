@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.1.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.3.0.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -28,6 +28,18 @@ from d4_config import (  # noqa: E402
     load_config,
     resolve_output_path,
 )
+from d4_registry import RegistryError, load_registry  # noqa: E402
+from d4_system_map import (  # noqa: E402
+    build_system_map,
+    render_system_map_mermaid,
+)
+from d4_views import (  # noqa: E402
+    ViewError,
+    discover_views,
+    filter_model,
+    load_views,
+)
+from d4_layout import layout_diagram  # noqa: E402
 from d4_theme import (  # noqa: E402
     DEFAULT_THEME,
     ThemeError,
@@ -338,75 +350,193 @@ def drawio_styles(theme: Dict[str, Any]) -> Dict[str, str]:
     return styles
 
 
+def _wrap_words(text: str, max_chars: int, max_lines: int) -> List[str]:
+    words = text.split()
+    lines: List[str] = []
+    current = ""
+    index = 0
+    while index < len(words):
+        word = words[index]
+        if not current:
+            current = word
+            index += 1
+        elif len(current) + 1 + len(word) <= max_chars:
+            current += " " + word
+            index += 1
+        else:
+            lines.append(current)
+            current = ""
+            if len(lines) == max_lines:
+                break
+    if current and len(lines) < max_lines:
+        lines.append(current)
+        index = len(words)
+    if index < len(words) and lines:
+        last = lines[-1]
+        if len(last) >= max_chars:
+            last = last[:max_chars - 1].rstrip()
+        lines[-1] = last + "…"
+    return lines
+
+
+def _rel_prefix_lines(rel_ids: Sequence[str], max_chars: int) -> List[str]:
+    groups: List[str] = []
+    current: List[str] = []
+    for rel_id in rel_ids:
+        candidate = current + [rel_id]
+        text = "[" + ",".join(candidate) + "]"
+        if current and len(text) > max_chars:
+            groups.append("[" + ",".join(current) + "]")
+            current = [rel_id]
+        else:
+            current = candidate
+    if current:
+        groups.append("[" + ",".join(current) + "]")
+    return groups
+
+
+def drawio_edge_label(edge: Dict[str, Any], max_chars: int = 36,
+                      max_lines: int = 5) -> str:
+    prefix = _rel_prefix_lines(edge["rel_ids"], max_chars)
+    parts: List[str] = []
+    if edge["cross_boundary"]:
+        parts.append("🔒")
+    parts.append("; ".join(edge["labels"]))
+    if edge["protocols"]:
+        parts.append(f"({'; '.join(edge['protocols'])})")
+    suffix = " ".join(part for part in parts if part)
+    remaining = max(1, max_lines - len(prefix))
+    body = _wrap_words(suffix, max_chars, remaining)
+    return "<br>".join(prefix + body)
+
+
+def _path_point(points: Sequence[Tuple[int, int]], ratio: float) -> Tuple[float, float]:
+    if not points:
+        return 0.0, 0.0
+    if len(points) == 1:
+        return float(points[0][0]), float(points[0][1])
+    lengths = [abs(b[0] - a[0]) + abs(b[1] - a[1])
+               for a, b in zip(points, points[1:])]
+    total = sum(lengths)
+    if total == 0:
+        return float(points[0][0]), float(points[0][1])
+    target = total * ratio
+    walked = 0.0
+    for (start, end), length in zip(zip(points, points[1:]), lengths):
+        if walked + length >= target and length:
+            part = (target - walked) / length
+            return (start[0] + (end[0] - start[0]) * part,
+                    start[1] + (end[1] - start[1]) * part)
+        walked += length
+    return float(points[-1][0]), float(points[-1][1])
+
+
+def choose_label_position(route, layout, width: float,
+                          height: float) -> float:
+    """Pick a relative point on the route whose label box clears all nodes."""
+    points = [route.source_port, *route.points, route.target_port]
+    obstacles = [node.box for node in layout.nodes.values()
+                 if node.role != "boundary"]
+    candidates = [0.5]
+    for step in range(1, 10):
+        candidates.extend([0.5 - step * 0.05, 0.5 + step * 0.05])
+    for ratio in candidates:
+        if not 0.0 <= ratio <= 1.0:
+            continue
+        x, y = _path_point(points, ratio)
+        left, top = x - width / 2, y - height / 2
+        right, bottom = left + width, top + height
+        if all(not (left < box.right and box.x < right
+                    and top < box.bottom and box.y < bottom)
+               for box in obstacles):
+            return ratio
+    return 0.5
+
+
+def _port_style_exact(box, point: Tuple[int, int], side: str,
+                      prefix: str) -> str:
+    if side == "top":
+        x, y = (point[0] - box.x) / box.width, 0.0
+    elif side == "bottom":
+        x, y = (point[0] - box.x) / box.width, 1.0
+    elif side == "left":
+        x, y = 0.0, (point[1] - box.y) / box.height
+    else:
+        x, y = 1.0, (point[1] - box.y) / box.height
+    x = min(1.0, max(0.0, x))
+    y = min(1.0, max(0.0, y))
+    return f"{prefix}X={x:.4f};{prefix}Y={y:.4f};"
+
+
 def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
                   model: Dict[str, Any], level: int, focus: Optional[str],
                   theme: Optional[Dict[str, Any]] = None) -> str:
     theme = theme or DEFAULT_THEME
     styles = drawio_styles(theme)
     sys_id = model["system"]["id"]
-    aliases = assign_aliases([n["id"] for n in nodes])
     header = provenance_header(model, "drawio", level, focus, theme=theme)
     sys_node = next((n for n in nodes if n["kind"] == "SYS"), None)
     if level == 3:
         boundary_id = f"b-{sanitize_alias(focus)}"
         boundary_entity = next(n for n in nodes if n["id"] == focus)
-    else:
+    elif level == 2:
         boundary_id = f"b-{sanitize_alias(sys_id)}"
         boundary_entity = sys_node
-
-    if level == 1:
-        contained: List[Dict[str, Any]] = [sys_node]
-        outside: List[Dict[str, Any]] = [n for n in nodes if n["kind"] != "SYS"]
     else:
-        if level == 2:
-            contained = [n for n in nodes if n["kind"] == "CNT"]
-        else:
-            contained = [n for n in nodes if n["kind"] == "CMP"]
-        boundary_alias = sys_id if level == 2 else focus
-        outside = [n for n in nodes if n["kind"] != "SYS"
-                   and n["id"] not in {c["id"] for c in contained}
-                   and n["id"] != boundary_alias]
+        boundary_id = None
+        boundary_entity = None
+
+    layout = layout_diagram(nodes, edges, level, focus, theme)
 
     cells: List[str] = []
     cells.append('        <mxCell id="0"/>')
     cells.append('        <mxCell id="1" parent="0"/>')
 
-    if level in (2, 3):
+    if layout.boundary is not None and boundary_entity is not None:
+        box = layout.boundary
         label = f"[{boundary_entity['id']}] {boundary_entity.get('name', '')}"
         style = styles["deprecated" if boundary_entity.get("status") == "deprecated"
                        else "sysBoundary"]
         cells.append(
             f'        <mxCell id="{boundary_id}" value="{esc_attr(label)}" '
             f'style="{style}html=1;whiteSpace=wrap;" vertex="1" parent="1">'
-            f'<mxGeometry x="40" y="40" width="560" height="400" as="geometry"/></mxCell>')
+            f'<mxGeometry x="{box.x}" y="{box.y}" width="{box.width}" '
+            f'height="{box.height}" as="geometry"/></mxCell>')
 
-    layout = theme["layout"]
-    node_width = layout["node_width"]
-    node_height = layout["node_height"]
-    gap_x = layout["gap_x"]
-    gap_y = layout["gap_y"]
-    padding = layout["boundary_padding"]
-
-    def add_node(entity: Dict[str, Any], x: float, y: float, parent: str) -> None:
+    def add_node(entity: Dict[str, Any], parent: str) -> None:
+        node = layout.nodes[entity["id"]]
+        box = node.box
+        if parent != "1" and layout.boundary is not None:
+            x = box.x - layout.boundary.x
+            y = box.y - layout.boundary.y
+        else:
+            x, y = box.x, box.y
         cid = f"n-{sanitize_alias(entity['id'])}"
         style = styles[visual_class(entity)] + "html=1;whiteSpace=wrap;"
         label = esc_attr(html_label(entity, escape=False).replace("<br/>", "<br>"))
         cells.append(
             f'        <mxCell id="{cid}" value="{label}" style="{style}" '
             f'vertex="1" parent="{parent}">'
-            f'<mxGeometry x="{int(x)}" y="{int(y)}" '
-            f'width="{int(node_width)}" height="{int(node_height)}" as="geometry"/>'
+            f'<mxGeometry x="{x}" y="{y}" '
+            f'width="{box.width}" height="{box.height}" as="geometry"/>'
             f"</mxCell>")
 
-    for i, node in enumerate(contained):
-        col, row = i % 2, i // 2
-        x = 40 + padding + col * (node_width + gap_x)
-        y = 40 + padding + row * (node_height + gap_y)
-        add_node(node, x, y, "1" if level == 1 else boundary_id)
+    contained: List[Dict[str, Any]] = []
+    outside: List[Dict[str, Any]] = []
+    for node in nodes:
+        if boundary_entity is not None and node["id"] == boundary_entity["id"]:
+            continue
+        if level == 1:
+            contained.append(node)
+        elif node["kind"] == ("CNT" if level == 2 else "CMP"):
+            contained.append(node)
+        else:
+            outside.append(node)
 
-    for i, node in enumerate(outside):
-        y = 40 + i * layout["outside_gap"]
-        add_node(node, layout["outside_x"], y, "1")
+    for node in contained:
+        add_node(node, "1" if level == 1 else boundary_id)
+    for node in outside:
+        add_node(node, "1")
 
     def cell_ref(endpoint: str) -> str:
         # The L3 focus container is rendered as a boundary cell (`b-`), not a
@@ -418,11 +548,31 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             return boundary_id
         return f"n-{sanitize_alias(endpoint)}"
 
-    for i, edge in enumerate(edges):
+    routes = {
+        (route.source, route.target, route.rel_ids): route
+        for route in layout.edges
+    }
+    for edge in edges:
         eid = "e-" + "-".join(edge["rel_ids"]).lower()
         routing = "orthogonalEdgeStyle" if theme["edges"]["routing"] == "orthogonal" else "none"
         rounded = 1 if theme["edges"]["rounded"] else 0
-        style = f"edgeStyle={routing};rounded={rounded};"
+        style = f"edgeStyle={routing};rounded={rounded};html=1;whiteSpace=wrap;"
+        style += "labelBackgroundColor=#FFFFFF;"
+        if not is_default_theme(theme):
+            family = theme["typography"].get("font_family") or []
+            if family:
+                style += f"fontFamily={','.join(family)};"
+            style += f"fontSize={_num(theme['typography']['body_size'])};"
+        route = routes.get((edge["source"], edge["target"],
+                            tuple(edge["rel_ids"])))
+        if route is not None:
+            source_box = layout.nodes[edge["source"]].box
+            target_box = layout.nodes[edge["target"]].box
+            style += _port_style_exact(
+                source_box, route.source_port, route.source_side, "exit")
+            style += _port_style_exact(
+                target_box, route.target_port, route.target_side, "entry")
+            style += "exitPerimeter=0;entryPerimeter=0;"
         if edge["sync"]:
             if theme["edges"]["sync_arrow"] == "filled":
                 style += "endArrow=block;endFill=1;"
@@ -440,12 +590,47 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             dep = theme["palette"]["deprecated"]
             style += (f"dashed=1;strokeColor={dep['stroke']};"
                       f"fontColor={dep['text']};")
-        label = esc_attr(edge_label(edge))
+        label_html = drawio_edge_label(
+            edge,
+            max_chars=int(theme["layout"].get("label_max_chars", 36)),
+            max_lines=int(theme["layout"].get("label_max_lines", 5)),
+        )
+        label = esc_attr(label_html)
+        label_lines = label_html.split("<br>")
+        label_width = max(len(line) for line in label_lines) * 7
+        label_height = len(label_lines) * 16
+        label_position = 0.5
+        if route is not None:
+            label_position = choose_label_position(
+                route, layout, label_width, label_height)
+        geometry = '<mxGeometry relative="1" as="geometry"/>'
+        if route is not None and route.points:
+            points = "".join(
+                f'<mxPoint x="{x}" y="{y}"/>' for x, y in route.points
+            )
+            geometry = (
+                '<mxGeometry relative="1" as="geometry">'
+                f'<Array as="points">{points}</Array>'
+                "</mxGeometry>"
+            )
         cells.append(
-            f'        <mxCell id="{eid}" value="{label}" style="{style}" '
+            f'        <mxCell id="{eid}" value="" style="{style}" '
             f'edge="1" parent="1" source="{cell_ref(edge["source"])}" '
             f'target="{cell_ref(edge["target"])}">'
-            f'<mxGeometry relative="1" as="geometry"/></mxCell>')
+            f'{geometry}</mxCell>')
+        label_style = ("edgeLabel;html=1;align=center;verticalAlign=middle;"
+                       "resizable=0;points=[];labelBackgroundColor=#FFFFFF;")
+        if not is_default_theme(theme):
+            family = theme["typography"].get("font_family") or []
+            if family:
+                label_style += f"fontFamily={','.join(family)};"
+            label_style += f"fontSize={_num(theme['typography']['body_size'])};"
+        cells.append(
+            f'        <mxCell id="{eid}-label" value="{label}" '
+            f'style="{label_style}" vertex="1" connectable="0" '
+            f'parent="{eid}">'
+            f'<mxGeometry x="{label_position:.2f}" relative="1" as="geometry">'
+            f'<mxPoint as="offset"/></mxGeometry></mxCell>')
 
     background_attr = ""
     if not is_default_theme(theme):
@@ -1203,6 +1388,50 @@ def write_out(path: str, content: str) -> None:
         fh.write(content)
 
 
+def run_system_map(args) -> int:
+    try:
+        registry = load_registry(args.registry)
+    except RegistryError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    models: Dict[str, Any] = {}
+    for entry in registry.systems.values():
+        try:
+            model, _warnings = load_and_validate(str(entry.sidecar), None)
+        except ModelError as exc:
+            print(f"error: {exc.diag.message}", file=sys.stderr)
+            return 2
+        actual = model.get("system", {}).get("id")
+        if actual != entry.system_id:
+            print(
+                f"error: registry entry {entry.system_id!r} points at "
+                f"{entry.sidecar}, which declares {actual!r}",
+                file=sys.stderr,
+            )
+            return 2
+        models[entry.system_id] = model
+    try:
+        theme = load_resolved_theme(None, args.theme)
+    except ThemeError as exc:
+        print(f"error: {exc}", file=sys.stderr)
+        return 2
+    map_data = build_system_map(registry, models)
+    content = render_system_map_mermaid(registry, map_data, theme)
+    try:
+        write_out(args.out, content)
+    except OSError as exc:
+        print(f"error: I/O error: {exc}", file=sys.stderr)
+        return 4
+    if args.json:
+        print(json.dumps({
+            "status": "ok",
+            "systems": len(map_data["systems"]),
+            "edges": len(map_data["edges"]),
+            "out": args.out,
+        }))
+    return 0
+
+
 def main(argv: Optional[List[str]] = None) -> int:
     parser = argparse.ArgumentParser(prog="d4_compile.py",
                                      description=f"D4 deterministic compiler v{VERSION}")
@@ -1223,6 +1452,10 @@ def main(argv: Optional[List[str]] = None) -> int:
                           help="ignore an auto-discovered d4.config.yaml")
     p_render.add_argument("--theme", default=None,
                           help="path to a d4.theme.yaml; overrides the config theme")
+    p_render.add_argument("--view", default=None,
+                          help="named view ID from d4.views.yaml")
+    p_render.add_argument("--views", default=None,
+                          help="path to d4.views.yaml (default: next to sidecar)")
     p_render.add_argument("--json", action="store_true")
 
     p_tickets = sub.add_parser("tickets", help="generate work breakdown")
@@ -1231,10 +1464,21 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_tickets.add_argument("--schema", default=None)
     p_tickets.add_argument("--json", action="store_true")
 
+    p_system = sub.add_parser("system-map", help="render a registry-level system map")
+    p_system.add_argument("--registry", required=True)
+    p_system.add_argument("--target", default="mermaid",
+                          choices=["mermaid"])
+    p_system.add_argument("--out", required=True)
+    p_system.add_argument("--theme", default=None,
+                          help="path to a d4.theme.yaml")
+    p_system.add_argument("--json", action="store_true")
+
     args = parser.parse_args(argv)
     if not args.command:
         parser.print_help(sys.stderr)
         return 2
+    if args.command == "system-map":
+        return run_system_map(args)
 
     theme = None
     theme_warnings: List[str] = []
@@ -1319,6 +1563,36 @@ def main(argv: Optional[List[str]] = None) -> int:
         print(msg, file=sys.stderr)
         return 3
 
+    view = None
+    if args.view:
+        try:
+            views_path = args.views
+            if views_path is None:
+                views_path = discover_views([args.arch])
+            if not views_path:
+                print("error: --view requires --views or d4.views.yaml next to "
+                      "the sidecar", file=sys.stderr)
+                return 2
+            views = load_views(views_path)
+            view = views.views.get(args.view)
+            if view is None:
+                print(f"error: view {args.view!r} not found in {views_path}",
+                      file=sys.stderr)
+                return 2
+            if os.path.abspath(str(view.sidecar)) != os.path.abspath(args.arch):
+                print("error: view sidecar does not match --arch",
+                      file=sys.stderr)
+                return 2
+            if (view.level != args.level or view.format != args.target
+                    or (view.focus or None) != (args.focus or None)):
+                print("error: view level/format/focus do not match the render "
+                      "arguments", file=sys.stderr)
+                return 2
+            model = filter_model(model, view)
+        except ViewError as exc:
+            print(f"error: {exc}", file=sys.stderr)
+            return 2
+
     try:
         nodes, edges = render_view(model, args.level, args.focus)
     except ModelError as exc:
@@ -1371,6 +1645,7 @@ def main(argv: Optional[List[str]] = None) -> int:
             "edges": len(edges),
             "model_sha256": model_sha256(model, args.target, args.level, args.focus),
             "theme": theme["name"] if theme else "default",
+            "view": view.id if view else None,
             "warnings": theme_warnings,
             "out": args.out,
         }))

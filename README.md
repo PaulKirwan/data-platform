@@ -46,14 +46,14 @@ A chaos harness crashes components and disks to demonstrate recovery.
 
 ## Working with the D4 tooling
 
-D4 **1.1.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
-`docs_dir` and the optional theme live in `d4.config.yaml`.
+D4 **1.3.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+`docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`.
 
 ```bash
 # preflight: config, roots, annotations, themes and artifacts
 python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
 # after changing system.arch.yaml: compile every declared target
-python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 # export the static SVG diagrams used by the docs site (draw.io CLI)
 bash scripts/export-architecture-svg.sh
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
@@ -71,7 +71,7 @@ bash compose/setup-metabase-reports.sh
 bash compose/start-llm-gateway.sh
 bash compose/verify-metabase-ai.sh
 # validate before declaring work done
-python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets
 ```
 
 ## Running the platform foundation

@@ -17,7 +17,7 @@ here for review:
 | :--- | :--- | :--- | :--- |
 | Landing page | — | — | [`index.md`](index.md) |
 | System context | L1 | — | [`L1.md`](L1.md) |
-| Containers | L2 | — | [`L2.md`](L2.md) |
+| Container views | L2 | — | [`L2.md`](L2.md) — data, control and telemetry |
 | Spark Compute | L3 | `CNT-SPARK` | [`L3-spark.md`](L3-spark.md) |
 | Flink | L3 | `CNT-FLINK` | [`L3-flink.md`](L3-flink.md) |
 | Kyuubi SQL Gateway | L3 | `CNT-KYUUBI` | [`L3-kyuubi.md`](L3-kyuubi.md) |
@@ -57,8 +57,11 @@ committed D4 Markdown remains deterministic.
 
 ## Compiled artifacts
 
-Every view is compiled to four diagram formats: Mermaid (`.mmd`),
-Draw.io (`.drawio`), PlantUML C4 (`.puml`), and Structurizr (`.dsl`).
+L1 and L3 views compile to four diagram formats: Mermaid (`.mmd`),
+Draw.io (`.drawio`), PlantUML C4 (`.puml`), and Structurizr (`.dsl`). The L2
+container view is split into **data**, **control/access** and **telemetry**
+views (`L2-data`, `L2-control`, `L2-telemetry`) with Draw.io, Markdown and
+Mermaid outputs, so no single diagram carries the full model density.
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 [`../planning/tickets.md`](../planning/tickets.md). The telemetry flow
@@ -67,26 +70,32 @@ contract is [`../telemetry-schema.md`](../telemetry-schema.md).
 ## Generate views
 
 ```bash
-# one target at a time
-python3 tools/d4_compile.py render --arch system.arch.yaml --target mermaid --level 2 --out docs/architecture/L2.mmd
-python3 tools/d4_compile.py render --arch system.arch.yaml --target drawio --level 2 --out docs/architecture/L2.drawio
-python3 tools/d4_compile.py render --arch system.arch.yaml --target plantuml --level 2 --out docs/architecture/L2.puml
-python3 tools/d4_compile.py render --arch system.arch.yaml --target structurizr --level 2 --out docs/architecture/L2.dsl
-python3 tools/d4_compile.py render --arch system.arch.yaml --target markdown --level 2 --out docs/architecture/L2.md
-python3 tools/d4_compile.py render --arch system.arch.yaml --level 3 --focus SYS-DATA-PLATFORM.CNT-SPARK --target mermaid --out docs/architecture/L3-spark.mmd
+# compile every sidecar target and every named L2 view
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
+
+# one named view at a time
+python3 tools/d4_compile.py render --arch system.arch.yaml \
+  --target drawio --level 2 --view VIEW-L2-DATA-DRAWIO \
+  --views d4.views.yaml --out docs/architecture/L2-data.drawio
+
+# one L3 target at a time
+python3 tools/d4_compile.py render --arch system.arch.yaml \
+  --level 3 --focus SYS-DATA-PLATFORM.CNT-SPARK --target mermaid \
+  --out docs/architecture/L3-spark.mmd
+
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 ```
 
 Project roots and `docs_dir` come from `d4.config.yaml`; `compile-all.py` and
 the linter discover it next to the sidecar.
 
-All targets are declared in the sidecar's `render_targets`; compile every
-declared target after any sidecar change.
+All targets are declared in the sidecar's `render_targets` or in
+`d4.views.yaml`; compile both after any sidecar change.
 
 ## Validation
 
 ```bash
-python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 ```
 
 Cross-boundary `EXT-*` flows are reported as `D4-L031` advisories for security

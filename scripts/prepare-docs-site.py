@@ -26,7 +26,9 @@ TITLE_RE = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
 DIAGRAMS = {
     "index.md": ("L1", "System context"),
     "L1.md": ("L1", "System context"),
-    "L2.md": ("L2", "Container view"),
+    "L2-data.md": ("L2-data", "Container view — data plane"),
+    "L2-control.md": ("L2-control", "Container view — control and access"),
+    "L2-telemetry.md": ("L2-telemetry", "Container view — telemetry and alerts"),
     "L3-agents.md": ("L3-agents", "Agent Runtime component view"),
     "L3-cube.md": ("L3-cube", "Cube Core component view"),
     "L3-docs.md": ("L3-docs", "Documentation Site component view"),

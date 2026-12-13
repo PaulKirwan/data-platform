@@ -28,9 +28,10 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v1.1 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
-  architecture indexes, project config, themes, a cross-sidecar registry, and
-  docs publishing checks. The sidecar schema remains `1.0`.
+- D4 v1.3 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+  architecture indexes, layered Draw.io layout, named/filtered views, themes,
+  a cross-sidecar registry, and docs publishing checks. The sidecar schema
+  remains `1.0`.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
 - Run the compiler after sidecar changes and the linter before declaring work
@@ -41,11 +42,11 @@ capabilities; do not assume a planned capability exists.
 
 ```bash
 python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
-python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 bash scripts/export-architecture-svg.sh   # after sidecar changes (draw.io CLI)
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
-python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
+python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets
 ```
 
 `d4.config.yaml` is the source of the default source, test, IaC and docs roots;
