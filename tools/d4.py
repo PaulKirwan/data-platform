@@ -45,6 +45,7 @@ Usage:
   d4 ewp list --ewp <ewp> [--json]
   d4 contracts validate --contracts <file> [--arch <sidecar>]
   d4 evidence validate --evidence <file> [--arch <sidecar>]
+  d4 evidence record --evidence <file> --id <id> ... [--append]
   d4 --version
 
 Run `d4 <command> --help` for command-specific options.

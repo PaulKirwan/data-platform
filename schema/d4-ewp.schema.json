@@ -4,7 +4,10 @@
   "title": "D4 Engineering Work Packages (ewp_version 1.0)",
   "description": "Bounded, traceable engineering work referencing stable D4 architecture and contract identities. EWPs are a separate artifact; the .arch.yaml sidecar schema is unchanged.",
   "type": "object",
-  "required": ["ewp_version", "packages"],
+  "required": [
+    "ewp_version",
+    "packages"
+  ],
   "additionalProperties": false,
   "properties": {
     "ewp_version": {
@@ -14,7 +17,9 @@
     "packages": {
       "type": "array",
       "minItems": 1,
-      "items": {"$ref": "#/$defs/package"}
+      "items": {
+        "$ref": "#/$defs/package"
+      }
     }
   },
   "$defs": {
@@ -36,43 +41,96 @@
     },
     "task": {
       "type": "object",
-      "required": ["id", "title", "status"],
+      "required": [
+        "id",
+        "title",
+        "status"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^T-[0-9]{2}$"},
-        "title": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "pattern": "^T-[0-9]{2}$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "status": {
           "type": "string",
-          "enum": ["todo", "in-progress", "done", "blocked"]
+          "enum": [
+            "todo",
+            "in-progress",
+            "done",
+            "blocked"
+          ]
         },
-        "acceptance": {"type": "string"}
+        "acceptance": {
+          "type": "string"
+        }
       }
     },
     "criterion": {
       "type": "object",
-      "required": ["id", "text", "verification"],
+      "required": [
+        "id",
+        "text",
+        "verification"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^AC-[0-9]{2}$"},
-        "text": {"type": "string", "minLength": 1},
+        "id": {
+          "type": "string",
+          "pattern": "^AC-[0-9]{2}$"
+        },
+        "text": {
+          "type": "string",
+          "minLength": 1
+        },
         "verification": {
           "type": "string",
-          "enum": ["test", "lint", "contract", "manual", "ci"]
+          "enum": [
+            "test",
+            "lint",
+            "contract",
+            "manual",
+            "ci"
+          ]
         }
       }
     },
     "evidenceRequirement": {
       "type": "object",
-      "required": ["id", "type", "description"],
+      "required": [
+        "id",
+        "type",
+        "description"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"type": "string", "pattern": "^EVR-[0-9]{2}$"},
+        "id": {
+          "type": "string",
+          "pattern": "^EVR-[0-9]{2}$"
+        },
         "type": {
           "type": "string",
-          "enum": ["test", "lint", "contract", "scan", "manual", "ci"]
+          "enum": [
+            "test",
+            "lint",
+            "contract",
+            "scan",
+            "manual",
+            "ci"
+          ]
         },
-        "description": {"type": "string", "minLength": 1},
-        "required": {"type": "boolean", "default": true}
+        "description": {
+          "type": "string",
+          "minLength": 1
+        },
+        "required": {
+          "type": "boolean",
+          "default": true
+        }
       }
     },
     "permissions": {
@@ -81,7 +139,10 @@
       "properties": {
         "repositories": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1}
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "paths": {
           "type": "object",
@@ -89,11 +150,17 @@
           "properties": {
             "allow": {
               "type": "array",
-              "items": {"type": "string", "minLength": 1}
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
             },
             "deny": {
               "type": "array",
-              "items": {"type": "string", "minLength": 1}
+              "items": {
+                "type": "string",
+                "minLength": 1
+              }
             }
           }
         },
@@ -105,19 +172,41 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["read", "write", "run-tests", "run-lint",
-                         "deploy", "delete", "network"]
+                "enum": [
+                  "read",
+                  "write",
+                  "run-tests",
+                  "run-lint",
+                  "deploy",
+                  "delete",
+                  "network"
+                ]
               }
             },
             "deny": {
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["read", "write", "run-tests", "run-lint",
-                         "deploy", "delete", "network"]
+                "enum": [
+                  "read",
+                  "write",
+                  "run-tests",
+                  "run-lint",
+                  "deploy",
+                  "delete",
+                  "network"
+                ]
               }
             }
           }
+        },
+        "enforcement": {
+          "type": "string",
+          "enum": [
+            "declarative"
+          ],
+          "default": "declarative",
+          "description": "Declarative only in v1.4; execution enforcement is v1.6."
         }
       }
     },
@@ -127,84 +216,161 @@
       "properties": {
         "systems": {
           "type": "array",
-          "items": {"$ref": "#/$defs/architectureId"},
+          "items": {
+            "$ref": "#/$defs/architectureId"
+          },
           "uniqueItems": true
         },
         "containers": {
           "type": "array",
-          "items": {"$ref": "#/$defs/architectureId"},
+          "items": {
+            "$ref": "#/$defs/architectureId"
+          },
           "uniqueItems": true
         },
         "components": {
           "type": "array",
-          "items": {"$ref": "#/$defs/architectureId"},
+          "items": {
+            "$ref": "#/$defs/architectureId"
+          },
           "uniqueItems": true
         },
         "relationships": {
           "type": "array",
-          "items": {"$ref": "#/$defs/architectureId"},
+          "items": {
+            "$ref": "#/$defs/architectureId"
+          },
           "uniqueItems": true
         }
       }
     },
     "package": {
       "type": "object",
-      "required": ["id", "title", "status", "owner", "created", "updated",
-                   "intent", "architecture"],
+      "required": [
+        "id",
+        "title",
+        "status",
+        "owner",
+        "created",
+        "updated",
+        "intent",
+        "architecture"
+      ],
       "additionalProperties": false,
       "properties": {
-        "id": {"$ref": "#/$defs/id"},
-        "title": {"type": "string", "minLength": 1},
+        "id": {
+          "$ref": "#/$defs/id"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1
+        },
         "status": {
           "type": "string",
-          "enum": ["draft", "approved", "in-progress", "completed", "rejected"]
+          "enum": [
+            "draft",
+            "approved",
+            "in-progress",
+            "completed",
+            "rejected"
+          ]
         },
-        "owner": {"type": "string", "minLength": 1},
-        "created": {"$ref": "#/$defs/date"},
-        "updated": {"$ref": "#/$defs/date"},
-        "intent": {"type": "string", "minLength": 1},
-        "architecture": {"$ref": "#/$defs/architecture"},
+        "owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "created": {
+          "$ref": "#/$defs/date"
+        },
+        "updated": {
+          "$ref": "#/$defs/date"
+        },
+        "intent": {
+          "type": "string",
+          "minLength": 1
+        },
+        "architecture": {
+          "$ref": "#/$defs/architecture"
+        },
         "constraints": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1}
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
         "contracts": {
           "type": "array",
-          "items": {"$ref": "#/$defs/contractId"},
+          "items": {
+            "$ref": "#/$defs/contractId"
+          },
           "uniqueItems": true
         },
         "tasks": {
           "type": "array",
-          "items": {"$ref": "#/$defs/task"}
+          "items": {
+            "$ref": "#/$defs/task"
+          }
         },
         "acceptance_criteria": {
           "type": "array",
-          "items": {"$ref": "#/$defs/criterion"}
+          "items": {
+            "$ref": "#/$defs/criterion"
+          }
         },
         "evidence_requirements": {
           "type": "array",
-          "items": {"$ref": "#/$defs/evidenceRequirement"}
+          "items": {
+            "$ref": "#/$defs/evidenceRequirement"
+          }
         },
-        "permissions": {"$ref": "#/$defs/permissions"},
+        "permissions": {
+          "$ref": "#/$defs/permissions"
+        },
         "plan_refs": {
           "type": "array",
-          "items": {"type": "string", "minLength": 1}
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
         },
-        "rejection_reason": {"type": "string", "minLength": 1}
+        "rejection_reason": {
+          "type": "string",
+          "minLength": 1
+        }
       },
       "allOf": [
         {
-          "if": {"properties": {"status": {"const": "rejected"}}},
-          "then": {"required": ["rejection_reason"]}
+          "if": {
+            "properties": {
+              "status": {
+                "const": "rejected"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "rejection_reason"
+            ]
+          }
         },
         {
           "if": {
             "properties": {
-              "status": {"enum": ["approved", "in-progress", "completed"]}
+              "status": {
+                "enum": [
+                  "approved",
+                  "in-progress",
+                  "completed"
+                ]
+              }
             }
           },
           "then": {
-            "required": ["acceptance_criteria", "evidence_requirements"]
+            "required": [
+              "acceptance_criteria",
+              "evidence_requirements"
+            ]
           }
         }
       ]

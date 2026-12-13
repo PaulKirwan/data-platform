@@ -1,30 +1,49 @@
-evidence_version: "1.0"
-
+evidence_version: '1.0'
 records:
-  - id: EVD-DP-REGISTRY-01
-    type: test
-    status: pass
-    subject:
-      architecture:
-        - SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
-        - REL-INGEST-REGISTRY-01
-        - REL-INGEST-REGISTRY-02
-      ewp:
-        - EWP-DP-REGISTRY-01
-      contracts:
-        - CONTRACT-DP-TRIP-EVENT-JSON
-    command: "bash compose/verify-registry.sh"
-    result: "5 passed, 0 failed"
-    provenance:
-      tool: "compose/verify-registry.sh"
-      tool_version: "1.4.0"
-      generated_at: "2026-12-13T16:36:34Z"
-      sidecar_sha256: "501a6c21020b194214ef1d90e821c1b25e12a92dc30ff3c2eeadeabd25c37aae"
-    artifacts:
-      - path: "../spikes/registry.md"
-        sha256: "92a0264e6b3beb832ef81454ce9bc314289e9c5edff7101c5de82430f112abc3"
-        description: "Registry implementation evidence and limits."
-      - path: "../../apps/ingest/trip_event.schema.json"
-        sha256: "b946d323c749142fbe2d8ca0ece12994890f64eca441f6f25c8452d10521c1e7"
-        description: "Checked-in producer contract registered in Apicurio."
-    notes: "Registry and producer checks passed against the running compose stack."
+- id: EVD-DP-REGISTRY-01
+  type: test
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
+    - REL-INGEST-REGISTRY-01
+    - REL-INGEST-REGISTRY-02
+    ewp:
+    - EWP-DP-REGISTRY-01
+    contracts:
+    - CONTRACT-DP-TRIP-EVENT-JSON
+  command: bash compose/verify-registry.sh
+  result: 5 passed, 0 failed
+  provenance:
+    tool: compose/verify-registry.sh
+    tool_version: 1.4.0
+    generated_at: '2026-12-13T16:36:34Z'
+    sidecar_sha256: f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83
+  artifacts:
+  - path: ../spikes/registry.md
+    sha256: 92a0264e6b3beb832ef81454ce9bc314289e9c5edff7101c5de82430f112abc3
+    description: Registry implementation evidence and limits.
+  - path: ../../apps/ingest/trip_event.schema.json
+    sha256: b946d323c749142fbe2d8ca0ece12994890f64eca441f6f25c8452d10521c1e7
+    description: Checked-in producer contract registered in Apicurio.
+  notes: Registry and producer checks passed against the running compose stack.
+- id: EVD-DP-REGISTRY-02
+  type: contract
+  status: pass
+  subject:
+    contracts:
+    - CONTRACT-DP-TRIP-EVENT-JSON
+  result: 4 contracts, 0 errors
+  provenance:
+    tool: tools/d4.py
+    tool_version: git:8328927
+    generated_at: '2026-12-13T19:34:04.797182Z'
+    sidecar_sha256: f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83
+  command: python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch
+    system.arch.yaml
+  artifacts:
+  - path: ../spikes/registry.md
+    sha256: 92a0264e6b3beb832ef81454ce9bc314289e9c5edff7101c5de82430f112abc3
+  - path: ../../apps/ingest/trip_event.schema.json
+    sha256: b946d323c749142fbe2d8ca0ece12994890f64eca441f6f25c8452d10521c1e7
+  notes: Contract index validation.

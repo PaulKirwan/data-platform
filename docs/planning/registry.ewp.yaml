@@ -60,6 +60,7 @@ packages:
         description: compose/verify-registry.sh passes.
         required: true
     permissions:
+      enforcement: declarative
       repositories:
         - data-platform
       paths:

@@ -146,6 +146,16 @@ python3 tools/d4.py ewp validate --ewp docs/planning/payment.ewp.yaml --arch sys
 python3 tools/d4.py evidence validate --evidence docs/planning/payment.evidence.yaml --arch system.arch.yaml --ewp docs/planning/payment.ewp.yaml --contracts d4.contracts.yaml
 ```
 
+`d4 evidence record` fills the timestamp, sidecar hash, artifact paths relative
+to the evidence file, and artifact hashes. Use `--append` to write the record:
+
+```bash
+python3 tools/d4.py evidence record --evidence docs/planning/payment.evidence.yaml \
+  --id EVD-PAY-API-01 --type test --status pass --result "12 passed" \
+  --tool pytest --tool-version 8.3.0 --arch system.arch.yaml \
+  --subject-arch SYS-PAY.CNT-API --artifact artifacts/pytest-summary.txt --append
+```
+
 Use `python3 tools/d4.py diff --before <base> --after <sidecar>` to review
 semantic architecture changes. v1.4 validates these artifacts; it does not scan
 source or enforce permissions.

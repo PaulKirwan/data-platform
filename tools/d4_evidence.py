@@ -1,8 +1,9 @@
 """D4 evidence record validation (v1.4).
 
 Validates `*.evidence.yaml`: record identity, type, status, subject references,
-provenance, local artifact existence, and SHA-256 hashes. v1.4 does not scan
-source or generate evidence.
+provenance, local artifact existence, and SHA-256 hashes. The `record` helper
+builds a record with a timestamp, sidecar hash, relative artifact paths, and
+artifact hashes. v1.4 does not scan source or generate evidence.
 """
 
 from __future__ import annotations
@@ -15,6 +16,8 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
 
+import yaml
+
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from d4_governed import (  # noqa: E402
@@ -24,11 +27,13 @@ from d4_governed import (  # noqa: E402
     collect_architecture,
     emit_json,
     findings_summary,
+    load_architecture,
     load_yaml,
     print_findings,
     sha256_file,
     validate_artifact,
 )
+from d4_model import sidecar_sha256  # noqa: E402
 
 EVIDENCE_VERSION = "1.0"
 EVIDENCE_SUFFIX = ".evidence.yaml"
@@ -235,6 +240,85 @@ def _load_ids(path: str, collection: str, key: str) -> set[str]:
     return result
 
 
+def _build_record(args: argparse.Namespace) -> Dict[str, Any]:
+    subject: Dict[str, Any] = {}
+    if args.subject_arch:
+        subject["architecture"] = list(args.subject_arch)
+    if args.subject_ewp:
+        subject["ewp"] = list(args.subject_ewp)
+    if args.subject_contract:
+        subject["contracts"] = list(args.subject_contract)
+    if not subject:
+        raise GovernedError(
+            "D4-G021",
+            "record requires at least one --subject-arch/--subject-ewp/"
+            "--subject-contract",
+        )
+    generated_at = args.generated_at
+    if not generated_at:
+        generated_at = dt.datetime.now(dt.timezone.utc).isoformat().replace(
+            "+00:00", "Z")
+    provenance: Dict[str, Any] = {
+        "tool": args.tool,
+        "tool_version": args.tool_version,
+        "generated_at": generated_at,
+    }
+    if args.arch:
+        provenance["sidecar_sha256"] = sidecar_sha256(
+            load_architecture(args.arch))
+    base = Path(args.evidence).expanduser().resolve().parent
+    artifacts: List[Dict[str, str]] = []
+    for raw in args.artifact:
+        artifact_path = Path(raw).expanduser()
+        if not artifact_path.is_absolute():
+            artifact_path = Path.cwd() / artifact_path
+        artifact_path = artifact_path.resolve()
+        if not artifact_path.is_file():
+            raise GovernedError(
+                "D4-G022", f"artifact not found: {artifact_path}",
+                str(artifact_path))
+        display = os.path.relpath(artifact_path, base)
+        artifacts.append({
+            "path": display,
+            "sha256": sha256_file(artifact_path),
+        })
+    record: Dict[str, Any] = {
+        "id": args.id,
+        "type": args.type,
+        "status": args.status,
+        "subject": subject,
+        "result": args.result,
+        "provenance": provenance,
+    }
+    if args.result_command:
+        record["command"] = args.result_command
+    if artifacts:
+        record["artifacts"] = artifacts
+    if args.notes:
+        record["notes"] = args.notes
+    return record
+
+
+def _append_record(path: str | Path, record: Dict[str, Any]) -> Path:
+    resolved = Path(path).expanduser().resolve()
+    if resolved.is_file():
+        load_evidence(resolved)
+        data = load_yaml(resolved, code="D4-G020")
+    else:
+        data = {"evidence_version": "1.0", "records": []}
+    data.setdefault("records", []).append(record)
+    findings = validate_artifact(
+        data, "d4-evidence.schema.json", resolved, "D4-G020")
+    errors = [finding for finding in findings if finding.severity == "error"]
+    if errors:
+        raise GovernedError(errors[0].code, errors[0].message, str(resolved))
+    resolved.parent.mkdir(parents=True, exist_ok=True)
+    resolved.write_text(yaml.safe_dump(data, sort_keys=False),
+                        encoding="utf-8")
+    load_evidence(resolved)
+    return resolved
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="d4_evidence.py",
@@ -251,12 +335,51 @@ def _parser() -> argparse.ArgumentParser:
     validate.add_argument("--strict", action="store_true")
     validate.add_argument("--json", action="store_true")
     validate.add_argument("--out", default=None)
+
+    record = sub.add_parser(
+        "record", help="build or append an evidence record with hashes")
+    record.add_argument("--evidence", required=True,
+                        help="evidence file; artifact paths are relative to it")
+    record.add_argument("--id", required=True)
+    record.add_argument("--type", required=True,
+                        choices=["test", "lint", "contract", "scan",
+                                 "manual", "ci"])
+    record.add_argument("--status", required=True,
+                        choices=["pass", "fail", "partial",
+                                 "not-applicable"])
+    record.add_argument("--result", required=True)
+    record.add_argument("--command", dest="result_command", metavar="COMMAND", default=None)
+    record.add_argument("--tool", required=True)
+    record.add_argument("--tool-version", required=True)
+    record.add_argument("--generated-at", default=None)
+    record.add_argument("--arch", default=None,
+                        help="sidecar for sidecar_sha256")
+    record.add_argument("--subject-arch", action="append", default=[])
+    record.add_argument("--subject-ewp", action="append", default=[])
+    record.add_argument("--subject-contract", action="append", default=[])
+    record.add_argument("--artifact", action="append", default=[],
+                        help="artifact path; repeat for each file")
+    record.add_argument("--notes", default=None)
+    record.add_argument("--append", action="store_true",
+                        help="append to the evidence file instead of printing")
     return parser
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.command == "record":
+        try:
+            record = _build_record(args)
+            if args.append:
+                path = _append_record(args.evidence, record)
+                print(f"recorded {record['id']} in {path}")
+            else:
+                print(yaml.safe_dump([record], sort_keys=False), end="")
+        except GovernedError as exc:
+            print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+            return 2
+        return 0
     if args.command != "validate":
         parser.print_help(sys.stderr)
         return 2
