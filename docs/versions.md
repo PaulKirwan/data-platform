@@ -16,7 +16,7 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Workbench Model Gateway | `local-ai-tools` (external) | OpenAI-compatible LLM seam for agents and Metabase AI; started with `compose/start-llm-gateway.sh` |
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | **2.6.13.Final** (`apicurio/apicurio-registry-sql:2.6.13.Final`) | Apache-2.0 schema registry (chosen over Confluent SR for licensing); trip-event JSON Schema with BACKWARD compatibility, PostgreSQL storage |
-| Dex | **2.46.1** (`dexidp/dex:v2.46.1-alpine`) | OIDC provider in the optional governance profile; client-credentials service tokens; UC authorization remains gated |
+| Dex | **2.46.1** (`dexidp/dex:v2.46.1-alpine`) | OIDC provider; client-credentials service tokens exchanged for UC tokens; UC authorization enabled |
 | Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
 | Apache Livy | 0.9.0 (`apache-livy-0.9.0-incubating_2.11-bin`, Apache archive) | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017); binary is source-of-truth from archive.apache.org |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
@@ -33,7 +33,6 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | draw.io desktop | **32.8.0** | build-time SVG export of the D4 `.drawio` views (`scripts/export-architecture-svg.sh`); not a runtime dependency |
 | MCP Python SDK | **2.3.0** | documentation MCP server (`CNT-DOCS.CMP-MCP`, DEC-DP-024); Streamable HTTP, protocol 2026-07-28 |
 | nginx | **1.29.8-alpine** | static docs runtime (CNT-DOCS.CMP-WEB) |
-| Dex | 2.39.x | OIDC provider; prerequisite for UC authorization (DEC-DP-014) |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |
 
 ## Known integration risks (spike checklist)

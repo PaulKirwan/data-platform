@@ -15,6 +15,8 @@ semantic API and the other documented paths.
 The agent runtime (`apps/agents/`) is a set of read-only Python tools and
 rule-based scripts, not a persistent autonomous service. It can:
 
+- authenticate as the read-only `svc-agents` Unity Catalog identity through
+  Dex → UC token exchange;
 - list catalog tables through the Unity Catalog REST API;
 - fetch metric definitions from the semantic API;
 - resolve ontology entities and relations;
@@ -22,9 +24,10 @@ rule-based scripts, not a persistent autonomous service. It can:
 - run rule-based monitoring checks and publish findings to Kafka;
 - call the external Model Gateway for chat completions.
 
-It **cannot** yet run ad-hoc Spark SQL, enforce a read-only principal or
-per-query limits, or maintain a persistent tool loop. Those are planned under
-DEC-DP-012. The documentation MCP is the shared knowledge surface designed for
+It **cannot** yet run ad-hoc Spark SQL, enforce per-query row/time/cost
+limits, or maintain a persistent tool loop. Those are planned under
+DEC-DP-012. The read-only principal is now real: `svc-agents` has only
+catalog/schema/table `SELECT` grants. The documentation MCP is the shared knowledge surface designed for
 both the platform's tools and external MCP-capable agents; the platform's own
 tools adopt it as a planned edge (`REL-AGENTS-DOCS-01`).
 

@@ -1,75 +1,100 @@
-# Governance readiness: Dex OIDC and the UC authorization gate
+# Governance: Dex OIDC and enforced Unity Catalog authorization
 
-- date: 2026-12-12
-- Dex: `dexidp/dex:v2.46.1-alpine` (optional `governance` profile)
-- Unity Catalog: OSS 0.7.0, authorization **disabled** on the reference stack
-- Verification: `bash compose/verify-idp.sh` → **5 passed, 0 failed**
+- date: 2026-12-13
+- Dex: `dexidp/dex:v2.46.1-alpine` (core service)
+- Unity Catalog: OSS 0.7.0, **authorization enabled**
+- Verification: `bash compose/verify-idp.sh` → **7 passed, 0 failed**
+- Full stack: foundation **7/7**, workloads **10/10**, apps **45/45**,
+  Cube/Metabase **7/7**, DBCode **5/5**, orchestration **4/4**
 
-## What is ready
+## What is enabled
 
-Dex runs as `CNT-IDP` in the `governance` profile on
-`127.0.0.1:5556`. It advertises a local issuer (`http://dex:5556`), supports
-the `client_credentials` grant and issues audienced service tokens for the
-`unitycatalog` and `platform-services` clients. The mock callback connector is
-for governance tests only; the reference phase is service-identity oriented
-(DEC-DP-014).
+UC now enforces privileges on every request. Anonymous catalog access returns
+`401 UNAUTHENTICATED`; a valid UC token is required.
 
-The UC entrypoint now renders the OIDC properties from environment variables:
+Dex issues client-credentials service tokens. The flow is:
 
-| Property | Default |
-| :--- | :--- |
-| `server.authorization` | `disable` (`UC_AUTHORIZATION`) |
-| `server.authorization-url` | `http://dex:5556/auth` (`DEX_ISSUER`) |
-| `server.token-url` | `http://dex:5556/token` (`DEX_ISSUER`) |
-| `server.client-id` | `unitycatalog` (`UC_SERVER_CLIENT_ID`) |
-| `server.allowed-issuers` | `http://dex:5556` (`DEX_ISSUER`) |
-| `server.audiences` | `*` (service tokens have per-client audiences) |
+```text
+Dex /token (client_credentials)
+  → UC /api/1.0/unity-control/auth/tokens (RFC 8693 exchange)
+  → UC-issued access token
+  → UC REST / Iceberg REST / catalog clients
+```
 
-`verify-idp.sh` confirms Dex discovery, the client-credentials grant, the
-issued token audience and that UC authorization is still gated off.
+Three service identities are provisioned:
 
-## Why authorization is not enabled yet
-
-Flipping `UC_AUTHORIZATION=enable` makes UC accept only tokens it issued and
-enforces grants on every request. Every client must then be migrated in the
-same change:
-
-| Client | Current token | Required migration |
+| Dex client | UC user name | UC grants |
 | :--- | :--- | :--- |
-| Spark pipelines / Spark Connect / Livy | `token=not-used` | OAuth provider with `exchangeForUcToken=true`, per-service client ID/secret, UC user with matching `externalId` |
-| Kyuubi (Spark 3.5) | `token=not-used` | same OAuth config in `spark-defaults.conf` |
-| PyIceberg (exports, DLQ, serving) | `token=not-used` | fetch/exchange a UC token at startup and pass it as `token` |
-| Trino Iceberg REST | static lakehouse keys | OAuth2 client credentials + UC token exchange, or short-lived token injection |
-| Flink Iceberg REST | static lakehouse keys | same OAuth migration |
-| Agents / notebooks | static front-door | inherit the front-door service identity |
-| DBCode / Kyuubi users | anonymous | per-person or per-service UC user with grants |
+| `svc-platform` | Svc Platform | `USE CATALOG`, `SELECT`, `MODIFY`, `CREATE SCHEMA`; `USE SCHEMA`, `CREATE TABLE`, `SELECT`, `MODIFY` on every platform schema; table-level `SELECT`/`MODIFY` on existing tables |
+| `svc-serving` | Svc Serving | `USE CATALOG`, `SELECT`; per-schema `USE SCHEMA`, `SELECT`; table-level `SELECT` |
+| `svc-agents` | Svc Agents | `USE CATALOG`, `SELECT`; per-schema `USE SCHEMA`, `SELECT`; table-level `SELECT` |
 
-Enabling without that migration returns `401 UNAUTHENTICATED` on the catalog,
-Spark, PyIceberg, Trino and Cube paths. The verified stack would break, which
-DEC-DP-018 explicitly forbids.
+`compose/provision-uc-authz.sh` is idempotent. It obtains each Dex subject,
+creates/keeps the UC user, and applies the grants through the UC CLI with the
+bootstrap admin token from `etc/conf/token.txt`.
 
-## Enablement checklist
+## Client migration
 
-1. Create one Dex static client and one UC user (`externalId` = client ID) per
-   service.
-2. Grant `USE CATALOG`, `USE SCHEMA` and `SELECT`/`MODIFY` on the governed
-   objects to each service user; keep admin only for bootstrap.
-3. Migrate Spark clients to `auth.type=oauth` with
-   `oauth.exchangeForUcToken=true`.
-4. Add a token helper for PyIceberg/Trino/Flink that exchanges the Dex token at
-   `/api/1.0/unity-control/auth/tokens` and refreshes before expiry.
-5. Set `UC_AUTHORIZATION=enable`, recreate UC, and run the full verification
-   suite (`verify-foundation`, `verify-apps`, `verify-cube-metabase`,
-   `verify-dbcode`, `verify-registry`).
-6. Keep the admin token out of source; rotate it after provisioning.
+`apps/pipelines/uc_auth.py` exchanges Dex tokens for UC tokens and caches them.
+`compose` runs `uc-token-init`, which writes:
 
-Until steps 1–5 land, keep `UC_AUTHORIZATION=disable` and the loopback-only
-network boundary.
+```text
+data/uc-tokens/platform.token
+data/uc-tokens/serving.token
+data/uc-tokens/agents.token
+```
 
-## Commands
+- Spark pipelines, Spark Connect, Kyuubi, Livy and Flink consume
+  `platform.token`.
+- Serving, semantic API and ontology use `serving.token`.
+- Agent tools and monitor use `agents.token`.
+- Trino uses `serving.token` as `iceberg.rest-catalog.oauth2.token`.
+- PyIceberg clients read the token file through `uc_auth.uc_token()`.
+- Dagster overrides `UC_TOKEN_FILE=/tokens/platform.token` for the export job,
+  because the export publisher writes through the serving container.
+
+The UC token-signing key is persisted with the rest of UC's config at
+`data/uc/conf/`. Tokens remain valid across UC restarts, which the foundation
+drill exercises.
+
+## Findings from the migration
+
+1. **Dex client-credentials tokens have no `azp`/`client_id` claim.** UC 0.7
+   resolves service exchange tokens by `email` fallback to the opaque Dex
+   `sub`. The service UC users therefore use `email=<dex-sub>` and
+   `externalId=<client-id>`. The provisioning script derives the subject from
+   the token.
+2. **Table metadata checks need table-level grants.** Schema/catalog `SELECT`
+   was not sufficient for `GET /tables/...` in this UC build; the provisioning
+   script enumerates tables and grants table-level `SELECT`/`MODIFY`.
+3. **Policy is loaded at startup.** Grants made after UC starts are visible
+   after a restart (or with policy refresh enabled). VM restarts during the
+   migration were followed by a UC recreate.
+4. **Token files are bootstrapped once.** UC tokens expire after 24 hours;
+   `uc-token-init` and the clients that cached a token at startup must be
+   restarted after expiry until a refresh sidecar is added.
+
+## Verification
 
 ```bash
 cd compose
-docker compose --profile governance up -d dex
+bash provision-uc-authz.sh
 bash verify-idp.sh
+bash verify-foundation.sh
+bash verify-workloads.sh
+bash verify-apps.sh
+bash verify-cube-metabase.sh
+bash verify-dbcode.sh
+bash verify-orchestration.sh
 ```
+
+`verify-idp.sh` checks Dex discovery, client credentials, the UC token
+exchange, the 401 anonymous path and an authenticated table read.
+
+## Limits
+
+- Service identities are shared by service, not per person. Per-person
+  propagation remains the DEC-DP-014 upgrade path.
+- No TLS in the reference phase; listeners remain loopback-only.
+- The UC bootstrap admin token is still required for provisioning. It is
+  stored only in the UC container/config tree and never committed.

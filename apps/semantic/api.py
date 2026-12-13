@@ -17,6 +17,8 @@ import requests
 import yaml
 from fastapi import FastAPI, HTTPException
 
+from apps.pipelines.uc_auth import uc_headers
+
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", "/models"))
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 KYUUBI_HOST = os.environ.get("KYUUBI_HOST", "kyuubi")
@@ -34,7 +36,7 @@ def load_models() -> list[dict]:
 
 def table_exists(full_name: str) -> bool:
     try:
-        response = requests.get(f"{UC_BASE}/tables/{full_name}", timeout=3)
+        response = requests.get(f"{UC_BASE}/tables/{full_name}", headers=uc_headers(), timeout=3)
         return response.ok
     except requests.RequestException:
         return False

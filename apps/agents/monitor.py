@@ -22,6 +22,8 @@ from datetime import datetime, timezone
 
 import requests
 
+from apps.pipelines.uc_auth import uc_headers
+
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 SEMANTIC = os.environ.get("SEMANTIC_URL", "http://semantic-api:8000")
 KAFKA = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
@@ -30,7 +32,7 @@ TOPIC = os.environ.get("ALERT_TOPIC", "alerts")
 
 def check_catalog() -> dict:
     try:
-        response = requests.get(f"{UC_BASE}/catalogs", timeout=5)
+        response = requests.get(f"{UC_BASE}/catalogs", headers=uc_headers(), timeout=5)
         ok = response.ok
         return {
             "check": "catalog_reachable",

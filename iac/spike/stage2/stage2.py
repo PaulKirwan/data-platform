@@ -3,6 +3,8 @@
 # Iceberg REST Catalog protocol (UC 0.7's /iceberg surface), not the UC
 # Spark connector (which exists only for Spark 4.x).
 import os
+import time
+from pathlib import Path
 import sys
 
 from pyspark.sql import SparkSession
@@ -24,7 +26,7 @@ spark = (
         "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg",
     )
     .config("spark.sql.catalog.unity.warehouse", UC_CATALOG)
-    .config("spark.sql.catalog.unity.token", "not-used")
+    .config("spark.sql.catalog.unity.token", Path(os.environ.get("UC_TOKEN_FILE", "/tokens/platform.token")).read_text().strip())
     # S3 object store (Silo) with path-style addressing
     .config("spark.sql.catalog.unity.s3.endpoint", "http://lakehouse:9000")
     .config("spark.sql.catalog.unity.s3.path-style-access", "true")
@@ -47,9 +49,10 @@ try:
     spark.sql("CREATE NAMESPACE IF NOT EXISTS stage2")
     print("STAGE2: namespace stage2 ready", flush=True)
 
+    table = f"stage2.trips_{int(time.time())}"
     spark.sql(
-        """
-        CREATE TABLE IF NOT EXISTS stage2.trips (
+        f"""
+        CREATE TABLE {table} (
             vendor_id INT NOT NULL,
             pickup_ts TIMESTAMP NOT NULL,
             fare_amount DOUBLE
@@ -59,26 +62,26 @@ try:
     print("STAGE2: table created", flush=True)
 
     spark.sql(
-        """
-        INSERT INTO stage2.trips
+        f"""
+        INSERT INTO {table}
         VALUES (1, TIMESTAMP '2024-05-01 08:30:00', 12.5),
                (2, TIMESTAMP '2024-05-01 09:15:00', 23.75),
                (1, TIMESTAMP '2024-05-02 18:45:00', 8.0)
         """
     )
-    count = spark.sql("SELECT COUNT(*) AS c FROM stage2.trips").collect()[0]["c"]
+    count = spark.sql(f"SELECT COUNT(*) AS c FROM {table}").collect()[0]["c"]
     print(f"STAGE2: rows after insert: {count}", flush=True)
     if count != 3:
         fail(f"expected 3 rows, got {count}")
 
-    spark.sql("DELETE FROM stage2.trips WHERE fare_amount > 20.0")
-    count = spark.sql("SELECT COUNT(*) AS c FROM stage2.trips").collect()[0]["c"]
+    spark.sql(f"DELETE FROM {table} WHERE fare_amount > 20.0")
+    count = spark.sql(f"SELECT COUNT(*) AS c FROM {table}").collect()[0]["c"]
     print(f"STAGE2: rows after delete: {count}", flush=True)
     if count != 2:
         fail(f"expected 2 rows after delete, got {count}")
 
     rows = spark.sql(
-        "SELECT vendor_id, fare_amount FROM stage2.trips ORDER BY vendor_id, fare_amount"
+        f"SELECT vendor_id, fare_amount FROM {table} ORDER BY vendor_id, fare_amount"
     ).collect()
     got = [(r["vendor_id"], r["fare_amount"]) for r in rows]
     print(f"STAGE2: data round-trip: {got}", flush=True)

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=2d64324073a1e482f121da6520925f2fc0fa707c8a444b2ae15df72aac6cf0e0 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.1.0
+%% d4-generated: model-sha256=b54ede5a5ba213efd3b205e95891d78c12e603279735f23899e06301b4db6c0a sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.1.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,7 +11,7 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_UC["[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog"]
-    SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ]</code><br/><b>Governance and ACLs (planned)</b><br/><i>[Component: module; Unity Catalog OSS, Dex OIDC]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ]</code><br/><b>Governance and ACLs</b><br/><i>[Component: module; Unity Catalog OSS, Dex OIDC]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-DB]</code><br/><b>Catalog Metastore</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end

@@ -14,12 +14,14 @@ if [ -f ./.env ]; then
 fi
 
 COMPOSE="docker compose -p data-platform -f docker-compose.yml"
+UC_ADMIN_TOKEN=$(docker exec data-platform-unitycatalog-1 cat etc/conf/token.txt 2>/dev/null)
+AUTH=(-H "Authorization: Bearer $UC_ADMIN_TOKEN")
 PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
 
 wait_http() { # url, seconds
-  for _ in $(seq 1 "$2"); do curl -fsS "$1" >/dev/null 2>&1 && return 0; sleep 1; done
+  for _ in $(seq 1 "$2"); do curl -fsS "${AUTH[@]}" "$1" >/dev/null 2>&1 && return 0; sleep 1; done
   return 1
 }
 
@@ -37,7 +39,7 @@ if wait_http "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs" 60; then
 else
   bad "UC did not recover"
 fi
-if curl -fsS "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/foundation_spike" >/dev/null 2>&1; then
+if curl -fsS "${AUTH[@]}" "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/foundation_spike" >/dev/null 2>&1; then
   ok "catalog metadata survived the crash (PostgreSQL)"
 else
   bad "catalog metadata missing after crash"

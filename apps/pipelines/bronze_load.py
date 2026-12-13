@@ -10,6 +10,8 @@ from __future__ import annotations
 
 import os
 
+from uc_auth import uc_token
+
 from pyspark.sql import SparkSession
 
 CATALOG = os.environ["UC_CATALOG"]
@@ -26,7 +28,7 @@ def main() -> None:
             "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg",
         )
         .config("spark.sql.catalog.unity.warehouse", CATALOG)
-        .config("spark.sql.catalog.unity.token", "not-used")
+        .config("spark.sql.catalog.unity.token", uc_token())
         .config("spark.sql.catalog.unity.s3.endpoint", "http://lakehouse:9000")
         .config("spark.sql.catalog.unity.s3.path-style-access", "true")
         .config("spark.sql.catalog.unity.s3.region", "us-east-1")
@@ -40,8 +42,7 @@ def main() -> None:
     )
     try:
         spark.sql("CREATE NAMESPACE IF NOT EXISTS bronze")
-        # Deterministic rebuild: the batch layer recomputes the Bronze view.
-        spark.sql("DROP TABLE IF EXISTS bronze.trips")
+        # Deterministic rebuild without dropping the governed table.
         trips = spark.read.parquet(SOURCE)
         spark.sql(
             """
@@ -58,6 +59,7 @@ def main() -> None:
             )
             """
         )
+        spark.sql("DELETE FROM bronze.trips")
         trips.writeTo("bronze.trips").append()
         count = spark.sql("SELECT COUNT(*) AS c FROM bronze.trips").collect()[0]["c"]
         print(f"BRONZE-OK rows={count}")

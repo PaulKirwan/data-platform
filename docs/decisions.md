@@ -779,9 +779,34 @@ and the webserver has no authentication, so it belongs behind the IdP phase
 before any shared deployment.
 
 All three DEC-DP-018 items now have an explicit state: registry enforced,
-Dex ready with UC authorization gated off, Dagster active. The remaining
-governance work is the client-token migration and the authz switch, not a new
-component.
+Dex active, Dagster active.
+
+### Amended 2026-12-13 (authorization enabled)
+
+UC authorization is **enabled** (`UC_AUTHORIZATION=enable`). Anonymous
+catalog access returns 401 and every catalog request is privilege-checked.
+Dex client credentials are exchanged for UC tokens at
+`/api/1.0/unity-control/auth/tokens`; `compose/uc-token-init` writes service
+token files for `svc-platform`, `svc-serving` and `svc-agents`, and the
+clients consume them through `apps/pipelines/uc_auth.py`.
+
+Implementation details that matter:
+
+- UC 0.7 client-credentials tokens carry no `azp`/`client_id`; UC resolves the
+  opaque Dex `sub` as the user email. Service users therefore use
+  `email=<dex-sub>` with `externalId=<client-id>`.
+- Table metadata requires table-level grants in this UC build;
+  `compose/provision-uc-authz.sh` grants `SELECT`/`MODIFY` on every existing
+  table in addition to catalog/schema privileges.
+- The UC signing key is persisted at `data/uc/conf/`, so tokens survive UC
+  restarts (the foundation drill restarts UC).
+- Tokens expire after 24 hours. `uc-token-init` and clients that cached a
+  token need a restart after expiry until a refresh sidecar is added.
+
+Evidence: `docs/spikes/governance.md`, `compose/verify-idp.sh` 7/7,
+foundation 7/7, workloads 10/10, apps 45/45, Cube/Metabase 7/7, DBCode 5/5,
+orchestration 4/4. The remaining governance gap is per-person context
+propagation (DEC-DP-014), not service authentication.
 
 
 ---

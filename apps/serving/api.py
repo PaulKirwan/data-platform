@@ -25,6 +25,8 @@ import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
 
+from apps.pipelines.uc_auth import uc_headers, uc_token
+
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 ICEBERG_URI = os.environ.get(
     "ICEBERG_URI", "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg"
@@ -49,7 +51,7 @@ def catalog():
                 "type": "rest",
                 "uri": ICEBERG_URI,
                 "warehouse": UC_CATALOG,
-                "token": "not-used",
+                "token": uc_token(),
                 "s3.endpoint": os.environ.get("S3_ENDPOINT", "http://lakehouse:9000"),
                 "s3.path-style-access": "true",
                 "s3.access-key-id": os.environ.get("LAKEHOUSE_ROOT_USER", ""),
@@ -169,14 +171,14 @@ def health() -> dict:
 @app.get("/catalog/tables")
 def tables() -> dict:
     out = []
-    for catalog in requests.get(f"{UC_BASE}/catalogs", timeout=5).json().get("catalogs", []):
+    for catalog in requests.get(f"{UC_BASE}/catalogs", headers=uc_headers(), timeout=5).json().get("catalogs", []):
         name = catalog["name"]
         schemas = requests.get(
-            f"{UC_BASE}/schemas?catalog_name={name}", timeout=5
+            f"{UC_BASE}/schemas?catalog_name={name}", headers=uc_headers(), timeout=5
         ).json().get("schemas", [])
         for schema in schemas:
             found = requests.get(
-                f"{UC_BASE}/tables?catalog_name={name}&schema_name={schema['name']}", timeout=5
+                f"{UC_BASE}/tables?catalog_name={name}&schema_name={schema['name']}", headers=uc_headers(), timeout=5
             ).json().get("tables", [])
             out.extend(found)
     return {"tables": out}

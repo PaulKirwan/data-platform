@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import os
+from pathlib import Path
 import urllib.error
 import urllib.request
 
@@ -21,11 +22,20 @@ import pytest
 BASE = os.environ.get(
     "UC_BASE", "http://127.0.0.1:18080/api/2.1/unity-catalog"
 )
+TOKEN_FILE = os.environ.get("UC_TOKEN_FILE", "data/uc-tokens/serving.token")
+
+
+def _auth_headers() -> dict:
+    try:
+        token = Path(TOKEN_FILE).read_text().strip()
+    except OSError:
+        pytest.skip("UC service token is not provisioned")
+    return {"Authorization": f"Bearer {token}"}
 
 
 def _get(path: str):
     try:
-        with urllib.request.urlopen(BASE + path, timeout=3) as response:
+        with urllib.request.urlopen(urllib.request.Request(BASE + path, headers=_auth_headers()), timeout=3) as response:
             return json.load(response)
     except (urllib.error.URLError, TimeoutError):
         pytest.skip("foundation stack is not running")
@@ -49,7 +59,7 @@ def test_rel_uc_lakehouse_01_vends_storage_credentials():
     request = urllib.request.Request(
         BASE + "/temporary-path-credentials",
         data=body,
-        headers={"Content-Type": "application/json"},
+        headers={"Content-Type": "application/json", **_auth_headers()},
         method="POST",
     )
     try:

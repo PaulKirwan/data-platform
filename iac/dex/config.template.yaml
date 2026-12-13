@@ -25,3 +25,12 @@ staticClients:
   - id: platform-services
     name: Platform services
     secret: ${DEX_SERVICES_CLIENT_SECRET}
+  - id: svc-platform
+    name: Platform pipelines
+    secret: ${DEX_PLATFORM_CLIENT_SECRET}
+  - id: svc-serving
+    name: Serving and BI
+    secret: ${DEX_SERVING_CLIENT_SECRET}
+  - id: svc-agents
+    name: Agents
+    secret: ${DEX_AGENTS_CLIENT_SECRET}

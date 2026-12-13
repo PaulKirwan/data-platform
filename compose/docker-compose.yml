@@ -70,6 +70,7 @@ services:
   unitycatalog:
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC"
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ"
     image: unitycatalog/unitycatalog:latest
     depends_on:
       ucdb:
@@ -87,9 +88,8 @@ services:
       AWS_REGION: ${AWS_REGION}
       AWS_ENDPOINT_URL_S3: http://${LAKEHOUSE_HOST}:9000
       AWS_ENDPOINT_URL: http://${LAKEHOUSE_HOST}:9000
-      # Authorization stays disabled on the reference stack. The OIDC values
-      # are rendered for the governance migration; see DEC-DP-018.
-      UC_AUTHORIZATION: ${UC_AUTHORIZATION:-disable}
+      # Authorization is enabled; every catalog client uses a service token.
+      UC_AUTHORIZATION: ${UC_AUTHORIZATION:-enable}
       DEX_ISSUER: ${DEX_ISSUER:-http://dex:5556}
       UC_SERVER_CLIENT_ID: ${UC_SERVER_CLIENT_ID:-unitycatalog}
     working_dir: /home/unitycatalog
@@ -98,6 +98,7 @@ services:
       - ./uc/classpath:/home/unitycatalog/target/classpath:ro
       - ./uc/extensions:/opt/ucext:ro
       - ./uc/entrypoint.sh:/opt/uc-entrypoint.sh:ro
+      - ../data/uc/conf:/home/unitycatalog/etc/conf
     ports:
       - "127.0.0.1:18080:8080"
 
@@ -184,11 +185,13 @@ services:
   dex:
     # ArchID = "SYS-DATA-PLATFORM.CNT-IDP"
     # ArchID = "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC"
-    profiles: ["governance"]
     image: dexidp/dex:v2.46.1-alpine
     environment:
       DEX_UC_CLIENT_SECRET: ${DEX_UC_CLIENT_SECRET:-change-me-dex-uc}
       DEX_SERVICES_CLIENT_SECRET: ${DEX_SERVICES_CLIENT_SECRET:-change-me-dex-services}
+      DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET:-change-me-dex-platform}
+      DEX_SERVING_CLIENT_SECRET: ${DEX_SERVING_CLIENT_SECRET:-change-me-dex-serving}
+      DEX_AGENTS_CLIENT_SECRET: ${DEX_AGENTS_CLIENT_SECRET:-change-me-dex-agents}
       DEX_CLIENT_CREDENTIAL_GRANT_ENABLED_BY_DEFAULT: "true"
     volumes:
       - ../iac/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
@@ -202,6 +205,33 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+
+  uc-token-init:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC"
+    image: python:3.12-slim
+    command:
+      - /bin/sh
+      - -c
+      - |
+        mkdir -p /tokens
+        retry() { i=0; until "$@"; do i=$$((i+1)); [ "$$i" -ge 30 ] && return 1; sleep 2; done; }
+        retry python /opt/pipelines/uc_auth.py --write /tokens/platform.token --client svc-platform --secret "$$DEX_PLATFORM_CLIENT_SECRET"
+        retry python /opt/pipelines/uc_auth.py --write /tokens/serving.token --client svc-serving --secret "$$DEX_SERVING_CLIENT_SECRET"
+        retry python /opt/pipelines/uc_auth.py --write /tokens/agents.token --client svc-agents --secret "$$DEX_AGENTS_CLIENT_SECRET"
+    environment:
+      DEX_URL: http://dex:5556
+      UC_AUTH_URL: http://unitycatalog:8080/api/1.0/unity-control/auth/tokens
+      DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET}
+      DEX_SERVING_CLIENT_SECRET: ${DEX_SERVING_CLIENT_SECRET}
+      DEX_AGENTS_CLIENT_SECRET: ${DEX_AGENTS_CLIENT_SECRET}
+    volumes:
+      - ../apps/pipelines:/opt/pipelines:ro
+      - ../data/uc-tokens:/tokens
+    depends_on:
+      dex:
+        condition: service_healthy
+      unitycatalog:
+        condition: service_started
 
   dagster:
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
@@ -266,9 +296,15 @@ services:
     working_dir: /app
     volumes:
       - ../apps:/app/apps:ro
+      - ../data/uc-tokens:/tokens:ro
     environment:
       MODELS_DIR: /app/apps/semantic/models
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
+      UC_TOKEN_FILE: /tokens/serving.token
+      PYTHONPATH: /app
+    depends_on:
+      uc-token-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8001:8000"
 
@@ -282,15 +318,19 @@ services:
       LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
       LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
       AWS_REGION: ${AWS_REGION}
+      UC_TOKEN_FILE: /tokens/serving.token
     volumes:
       - ../iac/trino/etc:/etc/trino
       - ../iac/trino/entrypoint.sh:/opt/trino-entrypoint.sh:ro
       - ../iac/trino/iceberg.properties.template:/opt/trino-template/iceberg.properties:ro
       - ../data/trino-runtime:/data
+      - ../data/uc-tokens:/tokens:ro
     entrypoint: ["/bin/bash", "/opt/trino-entrypoint.sh"]
     depends_on:
       unitycatalog:
         condition: service_started
+      uc-token-init:
+        condition: service_completed_successfully
       lakehouse:
         condition: service_healthy
     ports:
@@ -345,10 +385,13 @@ services:
     working_dir: /app
     volumes:
       - ../apps:/app/apps:ro
+      - ../data/uc-tokens:/tokens:ro
     environment:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       ICEBERG_URI: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
       UC_CATALOG: platform
+      UC_TOKEN_FILE: /tokens/serving.token
+      PYTHONPATH: /app
       TRIPS_TABLE: kappa.trips
       S3_ENDPOINT: http://lakehouse:9000
       LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
@@ -357,6 +400,8 @@ services:
     depends_on:
       unitycatalog:
         condition: service_started
+      uc-token-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8002:8002"
 
@@ -378,24 +423,18 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT"
     profiles: ["compute"]
     image: apache/spark:4.1.4-python3
-    command: >
-      /bin/bash -c "/opt/spark/sbin/start-connect-server.sh --master local[*]
-      --conf spark.sql.catalog.unity=org.apache.iceberg.spark.SparkCatalog
-      --conf spark.sql.catalog.unity.type=rest
-      --conf spark.sql.catalog.unity.uri=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
-      --conf spark.sql.catalog.unity.warehouse=platform
-      --conf spark.sql.catalog.unity.token=not-used
-      --conf spark.sql.catalog.unity.s3.endpoint=http://lakehouse:9000
-      --conf spark.sql.catalog.unity.s3.path-style-access=true
-      --conf spark.sql.catalog.unity.credentials.uri=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
-      --conf spark.sql.defaultCatalog=unity
-      --jars /opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,/opt/jars/iceberg-aws-bundle-1.11.0.jar
-      && sleep infinity"
+    entrypoint: ["/bin/bash", "/opt/spark-connect-entrypoint.sh"]
     volumes:
       - ../iac/spike/jars:/opt/jars:ro
       - ../apps/pipelines:/opt/pipelines:ro
+      - ../data/uc-tokens:/tokens:ro
+      - ../iac/spark/connect-entrypoint.sh:/opt/spark-connect-entrypoint.sh:ro
     environment:
       UC_CATALOG: platform
+      UC_TOKEN_FILE: /tokens/platform.token
+    depends_on:
+      uc-token-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:15002:15002"
 
@@ -408,9 +447,11 @@ services:
     environment:
       SPARK_HOME: /opt/spark
       LIVY_CONF_DIR: /opt/livy/conf
+      UC_TOKEN_FILE: /tokens/platform.token
     volumes:
       - ../iac/spike/livy:/opt/livy
       - ../apps/pipelines:/opt/pipelines:ro
+      - ../data/uc-tokens:/tokens:ro
     ports:
       - "127.0.0.1:8998:8998"
 
@@ -419,15 +460,20 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER"
     profiles: ["compute"]
     image: apache/spark:3.5.10-java17
-    command: ["/bin/bash", "-c", "/opt/kyuubi/apache-kyuubi-1.9.0-bin/bin/kyuubi run"]
+    entrypoint: ["/bin/bash", "/opt/kyuubi-entrypoint.sh"]
     environment:
       SPARK_HOME: /opt/spark
       KYUUBI_CONF_DIR: /opt/kyuubi/apache-kyuubi-1.9.0-bin/conf
+      UC_TOKEN_FILE: /tokens/platform.token
     volumes:
       - ../iac/spike/kyuubi:/opt/kyuubi
-      - ../iac/spike/kyuubi/conf/spark-defaults.conf:/opt/spark/conf/spark-defaults.conf:ro
+      - ../iac/spike/kyuubi/conf:/opt/kyuubi-conf:ro
       - ../iac/spike/jars:/opt/jars:ro
+      - ../data/uc-tokens:/tokens:ro
+      - ../compose/kyuubi/entrypoint.sh:/opt/kyuubi-entrypoint.sh:ro
     depends_on:
+      uc-token-init:
+        condition: service_completed_successfully
       unitycatalog:
         condition: service_started
     ports:
@@ -703,7 +749,14 @@ services:
     volumes:
       - ../apps:/app/apps:ro
       - ../data/ontology:/data
+      - ../data/uc-tokens:/tokens:ro
     environment:
       ONTOLOGY_DB: /data/ontology.db
+      UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
+      UC_TOKEN_FILE: /tokens/serving.token
+      PYTHONPATH: /app
+    depends_on:
+      uc-token-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:8004:8004"

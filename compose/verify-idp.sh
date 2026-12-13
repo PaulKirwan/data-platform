@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# Verify the Dex OIDC provider and the UC authorization gate.
-# UC authorization is intentionally disabled on the reference stack; this
-# script proves the IdP issues service tokens and that the gate is closed.
+# Verify Dex service tokens, UC token exchange and enforced UC authorization.
 set -uo pipefail
 cd "$(dirname "$0")"
 
@@ -15,6 +13,7 @@ fi
 DEX_URL=${DEX_URL:-http://127.0.0.1:5556}
 UC_URL=${UC_URL:-http://127.0.0.1:18080}
 UC_ISSUER=${DEX_ISSUER:-http://dex:5556}
+UC_AUTH_URL=${UC_AUTH_URL:-http://127.0.0.1:18080/api/1.0/unity-control/auth/tokens}
 PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
@@ -31,32 +30,48 @@ else
   bad "client_credentials grant is not enabled"
 fi
 
-TOKEN_RESPONSE=$(curl -fsS -X POST "$DEX_URL/token" \
+DEX_RESPONSE=$(curl -fsS -X POST "$DEX_URL/token" \
   -H 'Content-Type: application/x-www-form-urlencoded' \
-  -d "grant_type=client_credentials&client_id=unitycatalog&client_secret=${DEX_UC_CLIENT_SECRET:-}&scope=openid" \
+  -d "grant_type=client_credentials&client_id=svc-serving&client_secret=${DEX_SERVING_CLIENT_SECRET:-}&scope=openid" \
   2>/dev/null)
-if printf '%s' "$TOKEN_RESPONSE" | jq -e '.access_token | length > 20' >/dev/null 2>&1; then
-  ok "service token issued for the unitycatalog client"
+if printf '%s' "$DEX_RESPONSE" | jq -e '.access_token | length > 20' >/dev/null 2>&1; then
+  ok "service token issued for svc-serving"
 else
   bad "service token exchange failed"
 fi
 
-AUDIENCE=$(printf '%s' "$TOKEN_RESPONSE" | python3 -c '
+AUDIENCE=$(printf '%s' "$DEX_RESPONSE" | python3 -c '
 import base64, json, sys
 token = json.load(sys.stdin).get("access_token", "")
 payload = token.split(".")[1]
 payload += "=" * (-len(payload) % 4)
-claims = json.loads(base64.urlsafe_b64decode(payload))
-print(claims.get("aud", ""))
+print(json.loads(base64.urlsafe_b64decode(payload)).get("aud", ""))
 ' 2>/dev/null)
-[ "$AUDIENCE" = "unitycatalog" ] \
-  && ok "token audience is unitycatalog" || bad "unexpected audience: $AUDIENCE"
+[ "$AUDIENCE" = "svc-serving" ] \
+  && ok "token audience is svc-serving" || bad "unexpected audience: $AUDIENCE"
 
 AUTHZ=$(docker exec data-platform-unitycatalog-1 \
   sh -c 'grep "^server.authorization=" etc/conf/server.properties' 2>/dev/null)
-[ "$AUTHZ" = "server.authorization=disable" ] \
-  && ok "UC authorization is gated off (migration pending)" \
-  || bad "UC authorization state is not the expected gate: $AUTHZ"
+[ "$AUTHZ" = "server.authorization=enable" ] \
+  && ok "UC authorization is enabled" \
+  || bad "UC authorization is not enabled: $AUTHZ"
+
+ANON=$(curl -sS -o /dev/null -w '%{http_code}' "$UC_URL/api/2.1/unity-catalog/catalogs")
+[ "$ANON" = "401" ] \
+  && ok "anonymous catalog access is rejected (401)" \
+  || bad "anonymous catalog access returned $ANON"
+
+DEX_TOKEN=$(printf '%s' "$DEX_RESPONSE" | jq -r .access_token)
+UC_TOKEN=$(curl -fsS -X POST "$UC_AUTH_URL" \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  -d "grant_type=urn:ietf:params:oauth:grant-type:token-exchange&subject_token=$DEX_TOKEN&subject_token_type=urn:ietf:params:oauth:token-type:jwt&requested_token_type=urn:ietf:params:oauth:token-type:access_token" \
+  2>/dev/null | jq -r .access_token)
+TABLE_CODE=$(curl -sS -o /dev/null -w '%{http_code}' \
+  "$UC_URL/api/2.1/unity-catalog/tables/platform.kappa.trips" \
+  -H "Authorization: Bearer ${UC_TOKEN:-}")
+[ "$TABLE_CODE" = "200" ] \
+  && ok "exchanged UC token reads kappa.trips metadata" \
+  || bad "exchanged UC token table read returned $TABLE_CODE"
 
 echo
 echo "idp verification: $PASS passed, $FAIL failed"

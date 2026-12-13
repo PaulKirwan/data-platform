@@ -28,10 +28,11 @@ SPARK_JARS = (
 )
 
 
-def _exec(container_name: str, command: list[str]) -> str:
+def _exec(container_name: str, command: list[str],
+          environment: dict[str, str] | None = None) -> str:
     client = docker.from_env()
     container = client.containers.get(container_name)
-    result = container.exec_run(command, demux=True)
+    result = container.exec_run(command, demux=True, environment=environment)
     stdout, stderr = result.output
     text = (stdout or b"").decode(errors="replace")
     errors = (stderr or b"").decode(errors="replace")
@@ -77,6 +78,7 @@ def publish_exports() -> str:
     output = _exec(
         SERVING_CONTAINER,
         ["python", "/app/apps/pipelines/exports.py"],
+        environment={"UC_TOKEN_FILE": "/tokens/platform.token"},
     )
     get_dagster_logger().info(output[-2000:])
     return output

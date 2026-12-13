@@ -14,7 +14,7 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 37 open tickets. CI now runs the linter with
+closed the stale items and left 34 open tickets. CI now runs the linter with
 `--strict-tickets`, so an active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
@@ -28,6 +28,9 @@ Activated and linked to evidence:
 | `REL-SEMANTIC-UC-02` | `apps/semantic/validate.py` checks every bound table |
 | `REL-DEV-SEMANTIC-01` | `apps/semantic/models/*.ossie.yaml`; workload verification |
 | `REL-ENG-CHAOS-01` | `chaos/drill.sh`; workload verification |
+| `REL-UC-IDP-01` | Dex → UC token exchange; `compose/verify-idp.sh` |
+| `REL-UC-UC-01` | UC authorization enabled; anonymous 401; grants enforced |
+| `REL-AGENTS-IDP-01` | `svc-agents` read-only UC identity; agent tools pass |
 
 Retired because the model pointed at the wrong component:
 
@@ -40,18 +43,14 @@ Also corrected the loader description: it generates a synthetic TLC-shaped
 batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
 the premature Dagster ontology annotation; that edge has no job yet.
 
-## Remaining work — 37 tickets
+## Remaining work — 34 tickets
 
-### 1. Authorization migration — 3 tickets
-
-`REL-UC-IDP-01`, `REL-UC-UC-01`, `REL-AGENTS-IDP-01`.
-
-This is the critical path and is gated deliberately. Dex and the UC OIDC
-properties are ready; every Spark, PyIceberg, Trino, Flink, Kyuubi and agent
-client must move to token exchange before `UC_AUTHORIZATION=enable`. Checklist:
+The authorization migration is complete: UC enforces privileges, service
+tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
+all use per-service token files. See
 [`../spikes/governance.md`](../spikes/governance.md).
 
-### 2. Telemetry instrumentation — 19 tickets
+### 1. Telemetry instrumentation — 19 tickets
 
 `REL-{AGENTS,CHAOS,EVENTAPPS,FLINK,GRAFANA,IDP,INGEST,KAFKA,KYUUBI,LAKEHOUSE,METRICS,NOTEBOOKS,ONTOLOGY,ORCH,PIPELINES,SEMANTIC,SERVING,SPARK,UC}-TELEMETRY-01`.
 
@@ -60,7 +59,7 @@ OTLP SDK, point it at the collector, and add a per-component telemetry test.
 The collector and Iceberg landing tables already exist; the producers do not
 emit yet.
 
-### 3. Agent capabilities — 4 tickets
+### 2. Agent capabilities — 4 tickets
 
 `REL-AGENTS-DOCS-01`, `REL-AGENTS-KAFKA-02`, `REL-AGENTS-SPARK-01`,
 `REL-AGENTS-UC-01`.
@@ -69,7 +68,7 @@ Current agent tools cover catalog, semantic, ontology and serving metadata.
 Still missing: docs-MCP grounding, consuming the findings stream, read-only
 Spark SQL with limits/audit, and evaluation against recorded incidents.
 
-### 4. Orchestration and control plane — 5 tickets
+### 3. Orchestration and control plane — 5 tickets
 
 `CNT-PORTAL.CMP-CONTROL`, `REL-CHAOS-ORCH-01`, `REL-ORCH-ONTOLOGY-01`,
 `REL-PORTAL-CHAOS-01`, `REL-PORTAL-ORCH-01`.
@@ -78,14 +77,14 @@ Dagster runs export, reconcile and maintenance on a schedule. Still missing:
 ontology rebuild job, chaos drill for the scheduler, and portal actions to
 trigger jobs/drills behind IdP/RBAC.
 
-### 5. Data/ingest gaps — 2 tickets
+### 4. Data/ingest gaps — 2 tickets
 
 `REL-TLC-INGEST-01`, `REL-INGEST-LAKEHOUSE-03`.
 
 The reference uses a synthetic TLC stand-in. Real TLC download and
 replay-from-Bronze onto Kafka are not implemented.
 
-### 6. Smaller gaps — 4 tickets
+### 5. Smaller gaps — 4 tickets
 
 `REL-GRAFANA-GRAFANA-01` (provision the Grafana alert rule that fires the
 verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
@@ -94,11 +93,10 @@ verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
 
 ## Recommended order
 
-1. Authorization migration (unblocks agent identity and the control plane).
-2. Telemetry sweep (largest backlog reduction; one shared implementation).
-3. Agent capabilities, starting with read-only Spark SQL and docs grounding.
-4. Orchestration/control-plane completion.
-5. Data/ingest and smaller gaps.
+1. Telemetry sweep (largest backlog reduction; one shared implementation).
+2. Agent capabilities, starting with read-only Spark SQL and docs grounding.
+3. Orchestration/control-plane completion.
+4. Data/ingest and smaller gaps.
 
 Regenerate the ticket file after sidecar changes:
 

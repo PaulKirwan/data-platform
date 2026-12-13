@@ -15,6 +15,8 @@ from pathlib import Path
 import requests
 import yaml
 
+from apps.pipelines.uc_auth import uc_headers
+
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", "/models"))
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 
@@ -37,7 +39,7 @@ def validate(path: Path) -> list[str]:
         source = dataset.get("source")
         if source:
             try:
-                response = requests.get(f"{UC_BASE}/tables/{source}", timeout=5)
+                response = requests.get(f"{UC_BASE}/tables/{source}", headers=uc_headers(), timeout=5)
                 if not response.ok:
                     errors.append(f"{path.name}: bound table not in catalog: {source}")
                 else:

@@ -27,20 +27,6 @@
 - [ ] Add a contract/integration test named `Test_REL_AGENTS_DOCS_01_Behaviour`.
 - [ ] Replace `D4-T-F010D8D2` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-79302981 — [REL-AGENTS-IDP-01] Implement Obtain read-only service identity
-**Ticket ID:** `D4-T-79302981`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-AGENTS-IDP-01`
-**Description:** Agents authenticate as a distinct read-only UC user via OIDC (DEC-DP-014).
-**Required annotation:** `@arch-rel: REL-AGENTS-IDP-01`
-**Required test name:** `Test_REL_AGENTS_IDP_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-AGENTS-IDP-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_AGENTS_IDP_01_Behaviour`.
-- [ ] Replace `D4-T-79302981` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-99703624 — [REL-AGENTS-KAFKA-02] Implement Consume findings stream
 **Ticket ID:** `D4-T-99703624`
 **Type:** Integration Task
@@ -475,20 +461,6 @@
 - [ ] Add a contract/integration test named `Test_REL_TLC_INGEST_01_Behaviour`.
 - [ ] Replace `D4-T-ABA26BD9` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-70C19FB6 — [REL-UC-IDP-01] Implement Exchange and verify identity tokens
-**Ticket ID:** `D4-T-70C19FB6`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-UC-IDP-01`
-**Description:** UC authenticates users against the OIDC provider as the prerequisite for enabling authorization (DEC-DP-014).
-**Required annotation:** `@arch-rel: REL-UC-IDP-01`
-**Required test name:** `Test_REL_UC_IDP_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-UC-IDP-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_UC_IDP_01_Behaviour`.
-- [ ] Replace `D4-T-70C19FB6` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-6A6FA75D — [REL-UC-TELEMETRY-01] Implement Export logs and metrics
 **Ticket ID:** `D4-T-6A6FA75D`
 **Type:** Integration Task
@@ -502,18 +474,4 @@
 - [ ] Add `@arch-rel: REL-UC-TELEMETRY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_UC_TELEMETRY_01_Behaviour`.
 - [ ] Replace `D4-T-6A6FA75D` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-9C54EE3A — [REL-UC-UC-01] Implement Enforce privileges on every request
-**Ticket ID:** `D4-T-9C54EE3A`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-UC-UC-01`
-**Description:** Enforce privileges on every request from SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI to SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ; via In-process; synchronous
-**Required annotation:** `@arch-rel: REL-UC-UC-01`
-**Required test name:** `Test_REL_UC_UC_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-UC-UC-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_UC_UC_01_Behaviour`.
-- [ ] Replace `D4-T-9C54EE3A` with the tracker ticket ID in `plan_refs` when filed.
 

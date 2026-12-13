@@ -14,6 +14,8 @@ import sqlite3
 from pathlib import Path
 
 import requests
+
+from apps.pipelines.uc_auth import uc_headers
 import yaml
 
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
@@ -40,12 +42,12 @@ def init(db: sqlite3.Connection) -> None:
 
 def entities_from_catalog() -> tuple[list[tuple], list[tuple]]:
     entities, relations = [], []
-    for catalog in requests.get(f"{UC_BASE}/catalogs", timeout=5).json().get("catalogs", []):
+    for catalog in requests.get(f"{UC_BASE}/catalogs", headers=uc_headers(), timeout=5).json().get("catalogs", []):
         name = catalog["name"]
         entities.append((f"catalog:{name}", "catalog", name, catalog.get("owner"), "{}"))
         try:
             schemas = requests.get(
-                f"{UC_BASE}/schemas?catalog_name={name}", timeout=5
+                f"{UC_BASE}/schemas?catalog_name={name}", headers=uc_headers(), timeout=5
             ).json().get("schemas", [])
         except requests.RequestException:
             schemas = []
@@ -55,7 +57,7 @@ def entities_from_catalog() -> tuple[list[tuple], list[tuple]]:
             relations.append((f"catalog:{name}", sid, "contains"))
             tables = requests.get(
                 f"{UC_BASE}/tables?catalog_name={name}&schema_name={schema['name']}",
-                timeout=5,
+                headers=uc_headers(), timeout=5,
             ).json().get("tables", [])
             for table in tables:
                 full = f"{name}.{schema['name']}.{table['name']}"

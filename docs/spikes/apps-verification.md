@@ -30,11 +30,9 @@
 
 ## Deferred with rationale (DEC-DP-018)
 
-- **OIDC authorization enablement** (`CNT-IDP`, `CMP-AUTHZ`): enabling UC
-  authorization requires token provisioning across every client (Spark REST,
-  PyIceberg, serving, agents) — a dedicated phase, not a toggle. The Dex-based
-  design and audit story stay in DEC-DP-014; Dex is ready and the switch is
-  gated off (`docs/spikes/governance.md`).
+- **OIDC authorization enablement** (`CNT-IDP`, `CMP-AUTHZ`): **enabled**
+  2026-12-13 with per-service Dex/UC identities (`docs/spikes/governance.md`).
+  Remaining governance work is per-person context propagation (DEC-DP-014).
 
 The registry increment is enabled: Apicurio Registry 2.6.13 enforces the
 trip-event JSON Schema for producers (`docs/spikes/registry.md`). Dagster

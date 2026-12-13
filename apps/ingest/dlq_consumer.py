@@ -12,6 +12,8 @@ import time
 from confluent_kafka import Consumer
 from pyiceberg.catalog import load_catalog
 
+from apps.pipelines.uc_auth import uc_token
+
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
 CATALOG = os.environ.get("UC_CATALOG", "platform")
 
@@ -26,7 +28,7 @@ def get_catalog():
                 "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg",
             ),
             "warehouse": CATALOG,
-            "token": "not-used",
+            "token": uc_token(),
             "s3.endpoint": os.environ.get("S3_ENDPOINT", "http://lakehouse:9000"),
             "s3.path-style-access": "true",
             "s3.access-key-id": os.environ.get("LAKEHOUSE_ROOT_USER", ""),

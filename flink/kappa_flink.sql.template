@@ -12,7 +12,7 @@ CREATE CATALOG iceberg_catalog WITH (
   'catalog-type' = 'rest',
   'uri' = 'http://unitycatalog:8080/api/2.1/unity-catalog/iceberg',
   'warehouse' = 'platform',
-  'token' = 'not-used',
+  'token' = '${UC_TOKEN}',
   'io-impl' = 'org.apache.iceberg.aws.s3.S3FileIO',
   's3.endpoint' = 'http://lakehouse:9000',
   's3.path-style-access' = 'true',

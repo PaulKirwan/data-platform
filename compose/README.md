@@ -72,6 +72,8 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   (DEC-DP-025).
 - Trino: http://127.0.0.1:8085 - SQL query UI and Iceberg REST catalog path
   for Cube; read-only, loopback-only.
+- Dex: http://127.0.0.1:5556 - OIDC issuer for service identities; UC
+  authorization is enabled (DEC-DP-018).
 - Schema registry: http://127.0.0.1:18081 - Apicurio Registry 2.6.13 for the
   trip-event contract; producer validation is enforced (DEC-DP-018).
 - Dagster: http://127.0.0.1:13002 - orchestration webserver for export,
@@ -139,16 +141,23 @@ Checks registry readiness, the registered `trip-event` schema, the BACKWARD
 compatibility rule and producer-side validation. Evidence:
 `docs/spikes/registry.md`.
 
-### Identity-provider readiness
+### Identity provider and authorization
 
 ```bash
-docker compose --profile governance up -d dex
+docker compose up -d dex uc-token-init
+bash provision-uc-authz.sh
 bash verify-idp.sh
 ```
 
-Dex issues client-credentials service tokens and UC is configured for OIDC,
-but `UC_AUTHORIZATION` stays `disable` until every catalog client is migrated
-to token exchange. Evidence and checklist: `docs/spikes/governance.md`.
+Dex issues client-credentials service tokens; `uc-token-init` exchanges them
+for UC tokens at `data/uc-tokens/`. UC authorization is enabled, anonymous
+catalog access is rejected, and the platform/serving/agent identities have
+least-privilege grants. The UC signing key and config persist under
+`data/uc/conf/`, so tokens survive UC restarts. Evidence:
+`docs/spikes/governance.md`.
+
+Tokens expire after 24 hours; rerun `uc-token-init` and restart clients that
+cached a token at startup after expiry until a refresh sidecar lands.
 
 ### Orchestration verification
 

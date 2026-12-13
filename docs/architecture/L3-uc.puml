@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=fa0033f2cc075c0c06e62ade44ffb93bb54a31cb1b796ccc77c3c78e0ac065b0 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.1.0
+' d4-generated: model-sha256=ce371b964f0df5d2e7201d07ca50d9834e7abc57dcf5b9f7ba288c9fc6ea389b sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.1.0
 @startuml
 !include <C4/C4_Component>
 
@@ -16,7 +16,7 @@ AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
 AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog") {
-  Component(SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs (planned)", "module; Unity Catalog OSS, Dex OIDC", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ, "[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs", "module; Unity Catalog OSS, Dex OIDC", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore", "module; PostgreSQL", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API", "gateway; Iceberg REST Catalog OpenAPI", $tags="d4_component")
 }

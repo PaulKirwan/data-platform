@@ -1,5 +1,5 @@
 <mxfile host="d4" agent="d4-compiler/1.1.0" version="24.0.0">
-  <!-- d4-generated: model-sha256=e04110d68c3c2618923417b7db7dbbc0e04ed7a6f5dc87a15f3d52ef39483283 sidecar-sha256=f2c93e1530603357bd3567e04c01ba0dbaa9835cc14342c34cf5c1c5d80958c4 schema_version=1.0 level=2 focus=- target=drawio generator=d4-compiler/1.1.0 -->
+  <!-- d4-generated: model-sha256=379f3ddb5cbb1054e49b9639604c3623f677ce3a7a752fdd281a363788896219 sidecar-sha256=91c66d11573d326b155f5ce1c732433bfc218d0073ae322f49cb45631a3bd12c schema_version=1.0 level=2 focus=- target=drawio generator=d4-compiler/1.1.0 -->
   <diagram id="d4" name="[SYS-DATA-PLATFORM] L2">
     <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1"
                   tooltips="1" connect="1" arrows="1" fold="1" page="1"

@@ -8,6 +8,9 @@
 #   5. Spark 4.1 + Iceberg REST write/read through UC with vended credentials
 set -uo pipefail
 cd "$(dirname "$0")"
+ROOT="$(cd .. && pwd)"
+TOKEN_MOUNT="-v $ROOT/data/uc-tokens:/tokens:ro"
+TOKEN_ENV="-e UC_TOKEN_FILE=/tokens/platform.token -e PYTHONPATH=/app"
 
 COMPOSE="docker compose -p data-platform -f docker-compose.yml"
 BASE="http://127.0.0.1:18080/api/2.1/unity-catalog"
@@ -26,23 +29,31 @@ chmod 777 ../data/kafka ../data/lakehouse 2>/dev/null || true
 
 step "bring the stack up"
 $COMPOSE up -d >/dev/null 2>&1 || { echo "compose up failed"; exit 1; }
+UC_ADMIN_TOKEN=""
 for _ in $(seq 1 60); do
-  curl -fsS "$BASE/catalogs" >/dev/null 2>&1 && break; sleep 2
+  UC_ADMIN_TOKEN=$(docker exec data-platform-unitycatalog-1 cat etc/conf/token.txt 2>/dev/null)
+  AUTH=(-H "Authorization: Bearer $UC_ADMIN_TOKEN")
+  curl -fsS "${AUTH[@]}" "$BASE/catalogs" >/dev/null 2>&1 && break; sleep 2
 done
-curl -fsS "$BASE/catalogs" >/dev/null 2>&1 && ok "UC REST API live" || bad "UC not reachable"
+curl -fsS "${AUTH[@]}" "$BASE/catalogs" >/dev/null 2>&1 && ok "UC REST API live" || bad "UC not reachable"
 
 step "catalog round-trip + persistence"
 CAT="foundation_spike"
-curl -fsS -X POST "$BASE/catalogs" -H 'Content-Type: application/json' \
+curl -fsS -X POST "$BASE/catalogs" "${AUTH[@]}" -H 'Content-Type: application/json' \
   -d "{\"name\": \"$CAT\", \"storage_root\": \"s3://${LAKEHOUSE_BUCKET}/spike/$CAT\"}" \
   >/dev/null 2>&1 || true
-curl -fsS "$BASE/catalogs/$CAT" >/dev/null 2>&1 && ok "catalog $CAT present" || bad "catalog missing"
+PLATFORM_SUB=$(cat ../data/uc-tokens/platform.token | python3 -c 'import base64,json,sys; t=sys.stdin.read().strip(); p=t.split(".")[1]; p+="="*(-len(p)%4); print(json.loads(base64.urlsafe_b64decode(p))["sub"])')
+for privilege in 'USE CATALOG' 'CREATE SCHEMA' 'SELECT' 'MODIFY'; do
+  docker exec data-platform-unitycatalog-1 sh -c \
+    "TOKEN=\"$UC_ADMIN_TOKEN\"; bin/uc --auth_token \"\$TOKEN\" permission create --securable_type catalog --name '$CAT' --principal '$PLATFORM_SUB' --privilege '$privilege'" >/dev/null 2>&1 || true
+done
+curl -fsS "${AUTH[@]}" "$BASE/catalogs/$CAT" >/dev/null 2>&1 && ok "catalog $CAT present" || bad "catalog missing"
 $COMPOSE restart unitycatalog >/dev/null 2>&1
-for _ in $(seq 1 40); do curl -fsS "$BASE/catalogs" >/dev/null 2>&1 && break; sleep 2; done
-curl -fsS "$BASE/catalogs/$CAT" >/dev/null 2>&1 && ok "catalog survives UC restart (PostgreSQL)" || bad "catalog lost after restart"
+for _ in $(seq 1 40); do curl -fsS "${AUTH[@]}" "$BASE/catalogs" >/dev/null 2>&1 && break; sleep 2; done
+curl -fsS "${AUTH[@]}" "$BASE/catalogs/$CAT" >/dev/null 2>&1 && ok "catalog survives UC restart (PostgreSQL)" || bad "catalog lost after restart"
 
 step "S3 write+read (lakehouse)"
-if docker run --rm --network data-platform_default --env-file .env \
+if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default --env-file .env \
   docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z \
   sh -c 'mc alias set chk http://lakehouse:9000 "$LAKEHOUSE_ROOT_USER" "$LAKEHOUSE_ROOT_PASSWORD" >/dev/null 2>&1 &&
          echo foundation-marker | mc pipe "chk/$LAKEHOUSE_BUCKET/.spike/marker" >/dev/null 2>&1 &&
@@ -64,7 +75,7 @@ if [ "$CONSUMED" = "trip-1" ]; then ok "consumed from trips.raw: $CONSUMED"; els
 
 step "Spark 4.1 + Iceberg REST through UC (managed table, vended creds)"
 SJ="$(cd .. && pwd)/iac/spike"
-if docker run --rm --network data-platform_default \
+if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   -v "$SJ/jars:/opt/jars:ro" -v "$SJ/stage2:/opt/stage2:ro" \
   -e UC_CATALOG="$CAT" \
   apache/spark:4.1.4-python3 /opt/spark/bin/spark-submit --master "local[*]" \

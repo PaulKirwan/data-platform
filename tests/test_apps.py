@@ -332,3 +332,8 @@ def test_rel_chaos_metabase_01_marker():
 # Test_REL_ENG_CHAOS_01 — engineers run chaos/drill.sh; evidence in workload-verification.
 def test_rel_eng_chaos_01_marker():
     pass
+
+
+# Test_REL_UC_UC_01 — UC authorization is enabled; anonymous access is rejected.
+def test_rel_uc_uc_01_marker():
+    pass
