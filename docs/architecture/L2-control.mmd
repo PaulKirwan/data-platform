@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=b01b9e79033da9f841e6b38055dd0eb07600552f235054a9a781b65f8ad5d53a sidecar-sha256=3d98c21842bea00288ec903b2d1f8f3cb0a9021a317e08a8a58e1930434c522a theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.4.4
+%% d4-generated: model-sha256=93f9760c656ba539ae84bc224437aed0a4e85e2afd113910679e61a935735ef7 sidecar-sha256=42977514edd166f9c560ea05caabfb38c9511f965fb8dac0630189b9f7a92582 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.4.4
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,85 +11,32 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
-    SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider</b><br/><i>[Container: service; Dex]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
     SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
     SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_ONTOLOGY["<code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code><br/><b>Semantic Ontology Layer</b><br/><i>[Container: service; Python, SQLite]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration</b><br/><i>[Container: service; Dagster]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
-    SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   end
-  EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
-  EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
-  EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
-  PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
-  EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
-  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE
-  PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
-  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)"| SYS_DATA_PLATFORM_CNT_GRAFANA
-  PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE
-  PER_ANALYST -->|"[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  PER_ANALYST -->|"[REL-ANALYST-SERVING-01] Consume curated data products (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
-  PER_DEV -->|"[REL-DEV-CUBE-01] Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE
-  PER_DEV -->|"[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
   PER_DEV -->|"[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)"| SYS_DATA_PLATFORM_CNT_EVENTAPPS
-  PER_DEV -->|"[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  PER_ENG -->|"[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
-  PER_ENG -->|"[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (planned manual surface) (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  PER_ENG -->|"[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-ONTOLOGY-01] Trigger ontology rebuilds (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01] Run the Gold Export Publisher (Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP

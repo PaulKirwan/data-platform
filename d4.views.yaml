@@ -127,8 +127,112 @@ views:
         - "active"
         - "planned"
 
+  # Access: people, agents, docs, portal navigation and semantic/catalog authoring.
+  - id: VIEW-L2-ACCESS-DRAWIO
+    name: L2 access and documentation
+    sidecar: system.arch.yaml
+    level: 2
+    format: drawio
+    output: "{docs}/architecture/L2-access.drawio"
+    include:
+      protocols:
+        - "File / HTTPS"
+        - "Git"
+        - "Git / review"
+        - "HTTPS"
+        - "HTTPS (navigation)"
+        - "HTTPS / JSON"
+        - "HTTPS / OpenAI-compatible JSON"
+        - "In-process"
+        - "MCP / Streamable HTTP"
+        - "Markdown + sidecar / build"
+        - "Markdown / build"
+        - "OIDC / HTTPS"
+        - "S3 API download / local Parquet"
+        - "SQLite"
+        - "SQLite (read-only)"
+        - "in-process (HTML/CSS)"
+        - "read-only bind mount"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-ACCESS-MARKDOWN
+    name: L2 access and documentation
+    sidecar: system.arch.yaml
+    level: 2
+    format: markdown
+    output: "{docs}/architecture/L2-access.md"
+    include:
+      protocols:
+        - "File / HTTPS"
+        - "Git"
+        - "Git / review"
+        - "HTTPS"
+        - "HTTPS (navigation)"
+        - "HTTPS / JSON"
+        - "HTTPS / OpenAI-compatible JSON"
+        - "In-process"
+        - "MCP / Streamable HTTP"
+        - "Markdown + sidecar / build"
+        - "Markdown / build"
+        - "OIDC / HTTPS"
+        - "S3 API download / local Parquet"
+        - "SQLite"
+        - "SQLite (read-only)"
+        - "in-process (HTML/CSS)"
+        - "read-only bind mount"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-ACCESS-MERMAID
+    name: L2 access and documentation
+    sidecar: system.arch.yaml
+    level: 2
+    format: mermaid
+    output: "{docs}/architecture/L2-access.mmd"
+    include:
+      protocols:
+        - "File / HTTPS"
+        - "Git"
+        - "Git / review"
+        - "HTTPS"
+        - "HTTPS (navigation)"
+        - "HTTPS / JSON"
+        - "HTTPS / OpenAI-compatible JSON"
+        - "In-process"
+        - "MCP / Streamable HTTP"
+        - "Markdown + sidecar / build"
+        - "Markdown / build"
+        - "OIDC / HTTPS"
+        - "S3 API download / local Parquet"
+        - "SQLite"
+        - "SQLite (read-only)"
+        - "in-process (HTML/CSS)"
+        - "read-only bind mount"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  # Control/delivery: orchestration, execution, ingest, CI/CD and recovery drills.
   - id: VIEW-L2-CONTROL-DRAWIO
-    name: L2 control and access
+    name: L2 control and delivery
     sidecar: system.arch.yaml
     level: 2
     format: drawio
@@ -140,33 +244,16 @@ views:
         - "Docker Compose API"
         - "Docker exec / Python"
         - "Docker exec / Spark submit"
-        - "File / HTTPS"
         - "Flink SQL Gateway / REST"
-        - "Git"
-        - "Git / review"
         - "HTTP / Prometheus text"
-        - "HTTPS"
-        - "HTTPS (navigation)"
-        - "HTTPS / JSON"
-        - "HTTPS / OpenAI-compatible JSON"
         - "HTTPS / chaos API"
         - "HTTPS / orchestrator API"
         - "HTTPS / webhook"
-        - "In-process"
         - "In-process / YARN-style pool"
         - "In-process / webhook"
-        - "MCP / Streamable HTTP"
-        - "Markdown + sidecar / build"
-        - "Markdown / build"
-        - "OIDC / HTTPS"
         - "OTLP/gRPC"
         - "Prometheus HTTP API"
-        - "S3 API download / local Parquet"
-        - "SQLite"
-        - "SQLite (read-only)"
-        - "in-process (HTML/CSS)"
         - "pg_dump / pg_restore"
-        - "read-only bind mount"
     exclude:
       classifications:
         - "internal: telemetry"
@@ -177,7 +264,7 @@ views:
         - "planned"
 
   - id: VIEW-L2-CONTROL-MARKDOWN
-    name: L2 control and access
+    name: L2 control and delivery
     sidecar: system.arch.yaml
     level: 2
     format: markdown
@@ -189,33 +276,16 @@ views:
         - "Docker Compose API"
         - "Docker exec / Python"
         - "Docker exec / Spark submit"
-        - "File / HTTPS"
         - "Flink SQL Gateway / REST"
-        - "Git"
-        - "Git / review"
         - "HTTP / Prometheus text"
-        - "HTTPS"
-        - "HTTPS (navigation)"
-        - "HTTPS / JSON"
-        - "HTTPS / OpenAI-compatible JSON"
         - "HTTPS / chaos API"
         - "HTTPS / orchestrator API"
         - "HTTPS / webhook"
-        - "In-process"
         - "In-process / YARN-style pool"
         - "In-process / webhook"
-        - "MCP / Streamable HTTP"
-        - "Markdown + sidecar / build"
-        - "Markdown / build"
-        - "OIDC / HTTPS"
         - "OTLP/gRPC"
         - "Prometheus HTTP API"
-        - "S3 API download / local Parquet"
-        - "SQLite"
-        - "SQLite (read-only)"
-        - "in-process (HTML/CSS)"
         - "pg_dump / pg_restore"
-        - "read-only bind mount"
     exclude:
       classifications:
         - "internal: telemetry"
@@ -226,7 +296,7 @@ views:
         - "planned"
 
   - id: VIEW-L2-CONTROL-MERMAID
-    name: L2 control and access
+    name: L2 control and delivery
     sidecar: system.arch.yaml
     level: 2
     format: mermaid
@@ -238,33 +308,16 @@ views:
         - "Docker Compose API"
         - "Docker exec / Python"
         - "Docker exec / Spark submit"
-        - "File / HTTPS"
         - "Flink SQL Gateway / REST"
-        - "Git"
-        - "Git / review"
         - "HTTP / Prometheus text"
-        - "HTTPS"
-        - "HTTPS (navigation)"
-        - "HTTPS / JSON"
-        - "HTTPS / OpenAI-compatible JSON"
         - "HTTPS / chaos API"
         - "HTTPS / orchestrator API"
         - "HTTPS / webhook"
-        - "In-process"
         - "In-process / YARN-style pool"
         - "In-process / webhook"
-        - "MCP / Streamable HTTP"
-        - "Markdown + sidecar / build"
-        - "Markdown / build"
-        - "OIDC / HTTPS"
         - "OTLP/gRPC"
         - "Prometheus HTTP API"
-        - "S3 API download / local Parquet"
-        - "SQLite"
-        - "SQLite (read-only)"
-        - "in-process (HTML/CSS)"
         - "pg_dump / pg_restore"
-        - "read-only bind mount"
     exclude:
       classifications:
         - "internal: telemetry"

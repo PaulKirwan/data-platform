@@ -42,9 +42,10 @@ nav = [
     "architecture/index.md",
     "architecture/L1.md",
     "architecture/L2.md",
-    "architecture/L2-data.md",
-    "architecture/L2-control.md",
-    "architecture/L2-telemetry.md",
+    { "L2 data plane" = "architecture/L2-data.md" },
+    { "L2 access and docs" = "architecture/L2-access.md" },
+    { "L2 control and delivery" = "architecture/L2-control.md" },
+    { "L2 telemetry" = "architecture/L2-telemetry.md" },
     { "Component views" = [
       "architecture/L3-agents.md",
       "architecture/L3-cube.md",
