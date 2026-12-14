@@ -27,6 +27,12 @@ from d4_governed import (  # noqa: E402
     print_findings,
     validate_artifact,
 )
+from d4_contract_adapters import (  # noqa: E402
+    SUPPORTED_CONTENT_KINDS,
+    compatibility_findings,
+    load_document,
+    validate_content,
+)
 
 CONTRACTS_VERSION = "1.0"
 CONTRACTS_FILENAME = "d4.contracts.yaml"
@@ -99,7 +105,8 @@ def load_contracts(path: str | Path) -> ContractsFile:
 
 
 def validate_contracts(contracts: ContractsFile,
-                       context: Optional[ArchitectureContext]) -> List[Finding]:
+                       context: Optional[ArchitectureContext],
+                       check_content: bool = False) -> List[Finding]:
     findings: List[Finding] = []
     seen_paths: Dict[Path, str] = {}
     for contract in contracts.contracts.values():
@@ -123,6 +130,23 @@ def validate_contracts(contracts: ContractsFile,
                 ))
             else:
                 seen_paths[contract.path] = contract.id
+            if check_content and contract.kind in SUPPORTED_CONTENT_KINDS:
+                try:
+                    document = load_document(contract.path, contract.kind)
+                    findings.extend(validate_content(document))
+                except GovernedError as exc:
+                    findings.append(Finding(
+                        exc.code, "error",
+                        f"{contract.id}: {exc.message}", str(contracts.path),
+                        contract.id,
+                    ))
+            elif check_content and contract.kind not in SUPPORTED_CONTENT_KINDS:
+                findings.append(Finding(
+                    "D4-G077", "warning",
+                    f"{contract.id}: content validation is not available for "
+                    f"kind {contract.kind!r}", str(contracts.path),
+                    contract.id,
+                ))
         if contract.uri is not None and not contract.uri.startswith(
                 ("http://", "https://")):
             findings.append(Finding(
@@ -161,22 +185,60 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate D4 contract references (v1.4)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-contracts/1.4.0")
+                        version="d4-contracts/1.5.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate d4.contracts.yaml")
     validate.add_argument("--contracts", required=True)
     validate.add_argument("--arch", action="append", default=[],
                           help="architecture sidecar; repeat for each system")
+    validate.add_argument("--check-content", action="store_true",
+                          help="parse local contract files and validate basic content")
     validate.add_argument("--strict", action="store_true",
                           help="fail on warnings")
     validate.add_argument("--json", action="store_true")
     validate.add_argument("--out", default=None)
+
+    compat = sub.add_parser(
+        "compat", help="compare two contract files for basic breaking changes")
+    compat.add_argument("--before", required=True)
+    compat.add_argument("--after", required=True)
+    compat.add_argument("--kind", required=True,
+                        choices=sorted(SUPPORTED_CONTENT_KINDS) + ["other"])
+    compat.add_argument("--json", action="store_true")
+    compat.add_argument("--out", default=None)
     return parser
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.command == "compat":
+        try:
+            before = load_document(args.before, args.kind)
+            after = load_document(args.after, args.kind)
+        except GovernedError as exc:
+            print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+            return 2
+        findings = compatibility_findings(before, after)
+        summary = findings_summary(findings)
+        failed = summary["errors"] > 0
+        payload = {
+            "status": "breaking" if failed else "compatible",
+            "kind": args.kind,
+            "before": str(args.before),
+            "after": str(args.after),
+            "findings": [finding.to_dict() for finding in findings],
+            "summary": summary,
+        }
+        if args.json:
+            emit_json(payload, args.out)
+        else:
+            print(f"kind: {args.kind}")
+            print(f"before: {args.before}")
+            print(f"after:  {args.after}")
+            print(f"errors: {summary['errors']}  warnings: {summary['warnings']}")
+            print_findings(findings)
+        return 1 if failed else 0
     if args.command != "validate":
         parser.print_help(sys.stderr)
         return 2
@@ -187,7 +249,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         print(f"[{exc.code}] {exc.message}", file=sys.stderr)
         return 2
 
-    findings = validate_contracts(contracts, context)
+    findings = validate_contracts(contracts, context, args.check_content)
     summary = findings_summary(findings)
     failed = summary["errors"] > 0 or (args.strict and summary["warnings"] > 0)
     payload = {

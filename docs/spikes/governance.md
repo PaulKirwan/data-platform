@@ -98,3 +98,27 @@ exchange, the 401 anonymous path and an authenticated table read.
 - No TLS in the reference phase; listeners remain loopback-only.
 - The UC bootstrap admin token is still required for provisioning. It is
   stored only in the UC container/config tree and never committed.
+
+## D4 v1.5 assurance
+
+D4 1.5.0 adds the annotation-aware scan and the unified `assure` report. The
+CI workflow runs both and uploads `build/d4/scan.json` and
+`build/d4/assure.json` as the `d4-assurance` artifact.
+
+Local result on 2026-12-14:
+
+| Check | Result |
+| :--- | :--- |
+| Declared | 89 nodes / 169 relationships (88 active nodes / 132 active relationships) |
+| Annotated | 88 nodes / 132 relationships; 105 test references |
+| Missing / ghost | 0 / 0 |
+| IaC linkage | 53 linked; 35 unlinked active elements (`D4-G054` warnings) |
+| `d4 assure` | pass; 4 sections, 0 errors, 38 warnings |
+| Contracts content | 4 contracts; 1 JSON Schema validated; 3 `other` contracts are reference-only (`D4-G077`) |
+
+The 35 IaC-unlinked elements are real — mostly code-only components whose
+runtime is covered by a parent container, plus services that do not yet carry
+a Compose `ArchID` tag. They are warnings, not errors; tag them incrementally
+or record time-bounded exceptions. `d4 contracts compat` detects a new
+required property as `D4-G072` (exit `1`) when comparing the trip-event JSON
+Schema, so the compatibility check covers forward-breaking producer changes.

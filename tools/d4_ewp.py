@@ -299,7 +299,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate and list D4 Engineering Work Packages (v1.4)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-ewp/1.4.0")
+                        version="d4-ewp/1.5.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate an EWP file")
     validate.add_argument("--ewp", required=True)

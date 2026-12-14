@@ -299,6 +299,11 @@ def _build_record(args: argparse.Namespace) -> Dict[str, Any]:
     return record
 
 
+def append_record(path: str | Path, record: Dict[str, Any]) -> Path:
+    """Public helper used by the scan and assurance tools."""
+    return _append_record(path, record)
+
+
 def _append_record(path: str | Path, record: Dict[str, Any]) -> Path:
     resolved = Path(path).expanduser().resolve()
     if resolved.is_file():
@@ -325,7 +330,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate D4 evidence records (v1.4)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-evidence/1.4.0")
+                        version="d4-evidence/1.5.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate an evidence file")
     validate.add_argument("--evidence", required=True)
@@ -362,12 +367,53 @@ def _parser() -> argparse.ArgumentParser:
     record.add_argument("--notes", default=None)
     record.add_argument("--append", action="store_true",
                         help="append to the evidence file instead of printing")
+
+    index = sub.add_parser("index", help="summarize evidence records")
+    index.add_argument("--evidence", action="append", required=True)
+    index.add_argument("--json", action="store_true")
+    index.add_argument("--out", default=None)
     return parser
 
 
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.command == "index":
+        try:
+            files = [load_evidence(path) for path in args.evidence]
+        except GovernedError as exc:
+            print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+            return 2
+        by_status: Dict[str, int] = {}
+        by_type: Dict[str, int] = {}
+        subjects = {"architecture": 0, "ewp": 0, "contracts": 0}
+        for evidence in files:
+            for record in evidence.records.values():
+                by_status[record.status] = by_status.get(record.status, 0) + 1
+                by_type[record.type] = by_type.get(record.type, 0) + 1
+                subjects["architecture"] += len(record.architecture)
+                subjects["ewp"] += len(record.ewp)
+                subjects["contracts"] += len(record.contracts)
+        payload = {
+            "index_version": "1.0",
+            "status": "ok",
+            "files": [str(evidence.path) for evidence in files],
+            "records": sum(len(evidence.records) for evidence in files),
+            "by_status": dict(sorted(by_status.items())),
+            "by_type": dict(sorted(by_type.items())),
+            "subjects": subjects,
+        }
+        if args.json:
+            emit_json(payload, args.out)
+        else:
+            print(f"evidence records: {payload['records']}")
+            print("by status: " + ", ".join(
+                f"{key}={value}" for key, value in payload["by_status"].items()))
+            print("by type: " + ", ".join(
+                f"{key}={value}" for key, value in payload["by_type"].items()))
+            print("subjects: " + ", ".join(
+                f"{key}={value}" for key, value in subjects.items()))
+        return 0
     if args.command == "record":
         try:
             record = _build_record(args)

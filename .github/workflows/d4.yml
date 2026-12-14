@@ -36,8 +36,27 @@ jobs:
       - name: Governed Intent artifacts
         run: |
           python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
+          python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content
           python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
           python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
+      - name: Annotation scan and assurance report
+        run: |
+          mkdir -p build/d4
+          python3 tools/d4.py scan --arch system.arch.yaml \
+            --src src --src apps --tests tests --iac iac --iac compose \
+            --report-out build/d4/scan.json --json >/dev/null
+          python3 tools/d4.py assure --arch system.arch.yaml \
+            --src src --src apps --tests tests --iac iac --iac compose \
+            --contracts d4.contracts.yaml \
+            --ewp docs/planning/registry.ewp.yaml \
+            --evidence docs/planning/registry.evidence.yaml \
+            --out build/d4/assure.json --json >/dev/null
+      - name: Upload assurance artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: d4-assurance
+          path: build/d4/
+          if-no-files-found: error
       - name: Semantic sidecar diff (pull request)
         if: github.event_name == 'pull_request'
         run: |

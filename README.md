@@ -46,7 +46,7 @@ A chaos harness crashes components and disks to demonstrate recovery.
 
 ## Working with the D4 tooling
 
-D4 **1.4.4** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **1.5.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
 `docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`.
 
 ```bash
@@ -74,8 +74,13 @@ bash compose/verify-metabase-ai.sh
 python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets
 # validate governed-intent artifacts (contracts, EWP, evidence)
 python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
+python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content
 python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
 python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
+# annotation scan and unified assurance report (D4 v1.5+)
+mkdir -p build/d4
+python3 tools/d4.py scan --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --report-out build/d4/scan.json --json
+python3 tools/d4.py assure --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --contracts d4.contracts.yaml --ewp docs/planning/registry.ewp.yaml --evidence docs/planning/registry.evidence.yaml --out build/d4/assure.json --json
 ```
 
 ## Running the platform foundation

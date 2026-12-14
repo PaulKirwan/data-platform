@@ -23,13 +23,16 @@ from typing import List, Optional, Sequence
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
+import d4_assure  # noqa: E402
 import d4_compile  # noqa: E402
 import d4_contracts  # noqa: E402
 import d4_diff  # noqa: E402
 import d4_evidence  # noqa: E402
 import d4_ewp  # noqa: E402
+import d4_exceptions  # noqa: E402
 import d4_linter  # noqa: E402
 import d4_registry_verify  # noqa: E402
+import d4_scan  # noqa: E402
 from d4_model import GENERATOR  # noqa: E402
 
 HELP = """D4 — Decomposable Diagram-Driven Documentation
@@ -46,6 +49,12 @@ Usage:
   d4 contracts validate --contracts <file> [--arch <sidecar>]
   d4 evidence validate --evidence <file> [--arch <sidecar>]
   d4 evidence record --evidence <file> --id <id> ... [--append]
+  d4 evidence index --evidence <file> [--json]
+  d4 evidence scan --arch <sidecar> --src <root> ...
+  d4 scan --arch <sidecar> --src <root> ...
+  d4 assure --arch <sidecar> [--src <root>] ... [--json]
+  d4 contracts compat --before <file> --after <file> --kind <kind>
+  d4 exceptions validate --exceptions <file>
   d4 --version
 
 Run `d4 <command> --help` for command-specific options.
@@ -85,7 +94,15 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     if command == "contracts":
         return d4_contracts.main(rest)
     if command == "evidence":
+        if rest and rest[0] == "scan":
+            return d4_scan.main(rest[1:])
         return d4_evidence.main(rest)
+    if command == "scan":
+        return d4_scan.main(rest)
+    if command == "assure":
+        return d4_assure.main(rest)
+    if command == "exceptions":
+        return d4_exceptions.main(rest)
 
     print(f"error: unknown command {command!r}", file=sys.stderr)
     print(HELP, file=sys.stderr)
