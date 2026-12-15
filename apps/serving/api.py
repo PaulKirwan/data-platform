@@ -12,6 +12,7 @@ Bi-temporal semantics:
 
 ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI"
 ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL"
+@arch-rel: REL-SERVING-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -25,6 +26,8 @@ import requests
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import PlainTextResponse
 
+from apps.telemetry import install_fastapi
+
 from apps.pipelines.uc_auth import uc_headers, uc_token
 
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
@@ -36,6 +39,7 @@ TABLE = os.environ.get("TRIPS_TABLE", "kappa.trips")
 BITEMPORAL_FIELDS = ("pickup_datetime", "fare_amount", "trip_distance", "vendor_id")
 
 app = FastAPI(title="Curated Data API")
+install_fastapi(app, "serving", "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI")
 
 _catalog = None
 

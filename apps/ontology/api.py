@@ -4,6 +4,7 @@ Serves ontology entities and relations from the SQLite graph for agent
 resolution queries.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH"
+@arch-rel: REL-ONTOLOGY-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -12,9 +13,12 @@ import sqlite3
 
 from fastapi import FastAPI, HTTPException
 
+from apps.telemetry import install_fastapi
+
 DB = os.environ.get("ONTOLOGY_DB", "/data/ontology.db")
 
 app = FastAPI(title="Ontology Graph API")
+install_fastapi(app, "ontology", "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH")
 
 
 def query(sql: str, args: tuple = ()):

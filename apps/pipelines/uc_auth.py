@@ -146,10 +146,23 @@ def uc_headers(client_id: Optional[str] = None) -> dict[str, str]:
     return {"Authorization": f"Bearer {get_uc_token(client_id)}"}
 
 
-def write_token(path: str, client_id: str, secret: str) -> None:
-    token = get_uc_token(client_id=client_id, secret=secret, token_file="")
+def write_token(path: str, client_id: str, secret: str,
+                force: bool = False) -> None:
+    """Write a UC token, keeping an existing unexpired token.
+
+    Re-running ``docker compose up`` must not rotate every service token:
+    long-running clients (Kyuubi, Flink, Trino) cache the file at startup.
+    Use ``--force`` for an explicit rotation.
+    """
     target = Path(path)
     target.parent.mkdir(parents=True, exist_ok=True)
+    existing = _read_file(str(target))
+    if existing and not force:
+        target.write_text(existing + "\n")
+        target.chmod(0o644)
+        print(f"TOKEN-KEEP client={client_id} file={path} bytes={len(existing)}")
+        return
+    token = get_uc_token(client_id=client_id, secret=secret, token_file="")
     target.write_text(token + "\n")
     target.chmod(0o644)
     print(f"TOKEN-OK client={client_id} file={path} bytes={len(token)}")
@@ -158,11 +171,14 @@ def write_token(path: str, client_id: str, secret: str) -> None:
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--write", help="write a UC token to this path")
+    parser.add_argument("--force", action="store_true",
+                        help="rotate an existing unexpired token")
     parser.add_argument("--client", default=os.environ.get("UC_CLIENT_ID", "svc-platform"))
     parser.add_argument("--secret", default=None)
     args = parser.parse_args()
     if args.write:
-        write_token(args.write, args.client, args.secret or _secret_for(args.client))
+        write_token(args.write, args.client,
+                    args.secret or _secret_for(args.client), force=args.force)
     else:
         print(get_uc_token(client_id=args.client, secret=args.secret))
     return 0

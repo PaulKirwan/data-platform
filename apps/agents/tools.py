@@ -7,19 +7,23 @@ definitions (semantic API), ontology lookup, and data-product summaries
 ArchID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS"
 @arch-rel: REL-AGENTS-IDP-01
 @arch-rel: REL-AGENT-SEMANTIC-01
+@arch-rel: REL-AGENTS-TELEMETRY-01
 """
 from __future__ import annotations
 
 import json
 import os
+import time
 import urllib.request
 
 from apps.pipelines.uc_auth import uc_headers
+from apps.telemetry import emit_log, emit_metric, emit_trace, flush
 
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 SEMANTIC = os.environ.get("SEMANTIC_URL", "http://semantic-api:8000")
 ONTOLOGY = os.environ.get("ONTOLOGY_URL", "http://ontology-api:8004")
 SERVING = os.environ.get("SERVING_URL", "http://serving:8002")
+ARCH_ID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS"
 
 
 def _get(url: str, headers: dict | None = None) -> dict:
@@ -55,10 +59,19 @@ def summary() -> dict:
 
 
 def main() -> None:
+    started = time.time_ns()
     tables = list_tables()
     revenue = metric("revenue")
     entity = ontology_entity("table:platform.kappa.trips")
     view = summary()
+    emit_metric("agents", ARCH_ID, "agent.tool_calls", 4,
+                attributes={"surface": "data-tools"})
+    emit_log("agents", ARCH_ID, "tool calls completed",
+             attributes={"tables": len(tables), "rows": view["rows"]})
+    emit_trace("agents", ARCH_ID, "tools.run", start_ns=started,
+               end_ns=time.time_ns(),
+               attributes={"tables": len(tables), "rows": view["rows"]})
+    flush(3.0)
     print(
         "TOOLS-OK "
         f"tables={len(tables)} metric_sql={revenue['sql']!r} "

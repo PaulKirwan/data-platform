@@ -126,3 +126,9 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-FLINK-LAKEHOUSE-01
 
 # @arch-rel: REL-SEMANTIC-KYUUBI-01
+
+# Telemetry producers (first batch): OTLP logs, metrics, traces and audit.
+# @arch-rel: REL-SERVING-TELEMETRY-01
+# @arch-rel: REL-SEMANTIC-TELEMETRY-01
+# @arch-rel: REL-ONTOLOGY-TELEMETRY-01
+# @arch-rel: REL-AGENTS-TELEMETRY-01

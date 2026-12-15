@@ -64,6 +64,8 @@ bash scripts/build-docs.sh
 # SVG diagram export requires draw.io desktop on PATH (scripts/export-architecture-svg.sh)
 # build and verify the docs site + MCP server
 bash compose/verify-docs.sh
+# verify producer OTLP -> collector -> Kafka for logs, metrics, traces and audit
+bash compose/verify-telemetry.sh
 # verify Cube Core + Metabase end to end
 bash compose/verify-cube-metabase.sh
 # create the TLC reports/dashboard and verify the AI gateway connection

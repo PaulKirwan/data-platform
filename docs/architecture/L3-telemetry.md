@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=125e2a5fa37cc6ae418523eb8e4815cc2600a10e79dc42bd2be3e37fd727923a sidecar-sha256=f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=ad60b9b4f9b13be45c8c7467686c166ba77e6af6c6bfd872bbb6820f1e8d7a95 sidecar-sha256=63dfdbffce3d03f1cd9290abf2d06786fd7ccc45f962b724e2bc7e4c8aab1ab7 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TELEMETRY`
@@ -133,7 +133,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | planned |
+| `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | active |
 | `[REL-CHAOS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP drill evidence | OTLP/gRPC | async | planned |
 | `[REL-EVENTAPPS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-FLINK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
@@ -145,12 +145,12 @@ flowchart TD
 | `[REL-LAKEHOUSE-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export object-store logs and metrics | OTLP/gRPC | async | planned |
 | `[REL-METRICS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-NOTEBOOKS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
-| `[REL-ONTOLOGY-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-ONTOLOGY-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-ORCH-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-PIPELINES-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-PORTAL-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
-| `[REL-SERVING-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
+| `[REL-SERVING-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
 | `[REL-TELEMETRY-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR] OpenTelemetry Collector | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Export telemetry envelopes | Kafka wire protocol | async | active |
 | `[REL-UC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export logs and metrics | OTLP/gRPC | async | planned |

@@ -20,7 +20,16 @@ Replay topics are name-isolated; every replayed record carries
 `replay_id`/`is_replay` (DEC-DP-008). The Telemetry Pipeline consumes
 `telemetry.live.*` only.
 
-## Envelope (JSON over Kafka, one record per message)
+## Wire format (current implementation)
+
+The collector's Kafka exporter uses `otlp_json`, so `telemetry.live.*`
+currently carries the OTLP JSON resource/scope/record structure and the
+`obs.*.envelope` landing column stores that JSON. The flat envelope below is
+the logical contract and the target for the collector flattening transform;
+producers already carry the required `service.name`, `d4.arch_id`, `kind`,
+severity and attributes in OTLP resource/record fields.
+
+## Envelope (logical JSON contract)
 
 ```json
 {

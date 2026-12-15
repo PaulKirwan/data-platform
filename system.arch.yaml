@@ -1738,7 +1738,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-EVENTAPPS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS
@@ -1756,7 +1757,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-SPARK-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SPARK
@@ -1802,7 +1804,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-ONTOLOGY-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY
@@ -1811,7 +1814,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-NOTEBOOKS-EXAMPLES-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
@@ -2320,7 +2324,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/spikes/portal.md", "docs/spikes/governance.md"]
 
     # --- documentation site ---
     - id: REL-DOCS-DOCS-01

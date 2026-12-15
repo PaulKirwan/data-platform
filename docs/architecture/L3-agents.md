@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7652c32863ccfc205cad038e728f50bd7a7458faacd4b6f5c3847de236c2bb12 sidecar-sha256=f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=8182bacf1c1fb14bf3e95031c4e78ba9c1679c1fd0b4af712aea23f2e3c4c46a sidecar-sha256=63dfdbffce3d03f1cd9290abf2d06786fd7ccc45f962b724e2bc7e4c8aab1ab7 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-AGENTS`
@@ -100,7 +100,7 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-AGENTS-IDP-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Obtain read-only service identity | OIDC / HTTPS | sync | active |
-| `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | planned |
+| `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | active |
 | `[REL-AGENTS-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Ground tool use in platform documentation | MCP / Streamable HTTP | sync | planned |
 | `[REL-AGENTS-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Resolve entities and ownership | HTTPS / JSON | sync | active |
 | `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch metric definitions | HTTPS / JSON | sync | active |

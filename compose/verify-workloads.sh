@@ -119,11 +119,11 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROO
 
 step "OTel collector -> Kafka"
 docker rm -f verify-otel >/dev/null 2>&1
-docker run $TOKEN_MOUNT $TOKEN_ENV -d --name verify-otel --network data-platform_default -p 127.0.0.1:4318:4318 \
+docker run $TOKEN_MOUNT $TOKEN_ENV -d --name verify-otel --network data-platform_default -p 127.0.0.1:14318:4318 \
   -v "$ROOT/otel/collector-config.yaml:/etc/otel/config.yaml:ro" \
   otel/opentelemetry-collector-contrib:0.120.0 --config=/etc/otel/config.yaml >/dev/null 2>&1
 sleep 6
-curl -fsS -X POST http://127.0.0.1:4318/v1/logs -H 'Content-Type: application/json' \
+curl -fsS -X POST http://127.0.0.1:14318/v1/logs -H 'Content-Type: application/json' \
   -d '{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"verify"}}]},"scopeLogs":[{"logRecords":[{"timeUnixNano":"'$(date +%s)000000000'","severityText":"INFO","body":{"stringValue":"otel-verify-marker"}}]}]}]}' >/dev/null 2>&1
 sleep 4
 docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic telemetry.live.logs --from-beginning --timeout-ms 8000 2>/dev/null" | grep -E "otel-verify-marker" >/dev/null \

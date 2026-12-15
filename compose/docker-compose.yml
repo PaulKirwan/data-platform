@@ -302,6 +302,7 @@ services:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       UC_TOKEN_FILE: /tokens/serving.token
       PYTHONPATH: /app
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       uc-token-init:
         condition: service_completed_successfully
@@ -392,6 +393,7 @@ services:
       UC_CATALOG: platform
       UC_TOKEN_FILE: /tokens/serving.token
       PYTHONPATH: /app
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       TRIPS_TABLE: kappa.trips
       S3_ENDPOINT: http://lakehouse:9000
       LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
@@ -407,7 +409,7 @@ services:
 
   otel-collector:
     # ArchID = "SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR"
-    profiles: ["observability"]
+    profiles: ["observability", "apps", "jobs"]
     image: otel/opentelemetry-collector-contrib:0.120.0
     command: ["--config=/etc/otel/config.yaml"]
     volumes:
@@ -584,6 +586,7 @@ services:
       SEMANTIC_URL: http://127.0.0.1:8001/docs
       ONTOLOGY_URL: http://127.0.0.1:8004/docs
       LIVY_URL: http://127.0.0.1:8998
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       UC_URL: http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs
     ports:
       - "127.0.0.1:8005:8005"
@@ -755,6 +758,7 @@ services:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       UC_TOKEN_FILE: /tokens/serving.token
       PYTHONPATH: /app
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       uc-token-init:
         condition: service_completed_successfully

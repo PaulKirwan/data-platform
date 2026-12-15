@@ -7,6 +7,7 @@ through Unity Catalog. Metric execution belongs to the query engine
 metric so callers run it against governed tables.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE"
+@arch-rel: REL-SEMANTIC-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -18,6 +19,7 @@ import yaml
 from fastapi import FastAPI, HTTPException
 
 from apps.pipelines.uc_auth import uc_headers
+from apps.telemetry import install_fastapi
 
 MODELS_DIR = Path(os.environ.get("MODELS_DIR", "/models"))
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
@@ -25,6 +27,7 @@ KYUUBI_HOST = os.environ.get("KYUUBI_HOST", "kyuubi")
 KYUUBI_PORT = int(os.environ.get("KYUUBI_PORT", "10009"))
 
 app = FastAPI(title="Ossie Semantic API")
+install_fastapi(app, "semantic", "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE")
 
 
 def load_models() -> list[dict]:

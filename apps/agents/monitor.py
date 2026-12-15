@@ -11,6 +11,7 @@ the monitoring claims are verifiable without an LLM.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR"
 ArchID = "SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL"
+@arch-rel: REL-AGENTS-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -23,11 +24,13 @@ from datetime import datetime, timezone
 import requests
 
 from apps.pipelines.uc_auth import uc_headers
+from apps.telemetry import emit_audit, emit_log, emit_metric, emit_trace, flush
 
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 SEMANTIC = os.environ.get("SEMANTIC_URL", "http://semantic-api:8000")
 KAFKA = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
 TOPIC = os.environ.get("ALERT_TOPIC", "alerts")
+ARCH_ID = "SYS-DATA-PLATFORM.CNT-AGENTS"
 
 
 def check_catalog() -> dict:
@@ -115,6 +118,7 @@ def main() -> None:
     parser.add_argument("--out", default="/tmp/monitor-report.json")
     args = parser.parse_args()
 
+    started = time.time_ns()
     findings = [check_catalog(), check_semantic(), check_stream_freshness()]
     sent = publish(findings)
     report = {
@@ -125,6 +129,17 @@ def main() -> None:
     with open(args.out, "w") as fh:
         json.dump(report, fh, indent=2)
     failing = [f["check"] for f in findings if f["status"] == "FAIL"]
+    emit_metric("agents", ARCH_ID, "agent.findings.count", len(findings),
+                attributes={"agent": "monitor"})
+    emit_log("agents", ARCH_ID, "monitor completed",
+             attributes={"findings": len(findings), "alerts": sent,
+                         "failing": ",".join(failing)})
+    emit_audit("agents", ARCH_ID, "monitor.publish",
+               attributes={"topic": TOPIC, "alerts": sent})
+    emit_trace("agents", ARCH_ID, "monitor.run", start_ns=started,
+               end_ns=time.time_ns(),
+               attributes={"findings": len(findings), "alerts": sent})
+    flush(3.0)
     print(f"AGENT-OK findings={len(findings)} failing={failing} alerts={sent} report={args.out}")
 
 

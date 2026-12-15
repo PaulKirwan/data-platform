@@ -1,4 +1,4 @@
-# Planning status — reconciled 2026-12-13
+# Planning status — reconciled 2026-12-15
 
 This page is the hand-maintained status layer over the generated
 [`tickets.md`](tickets.md). The generated file is not edited by hand.
@@ -14,7 +14,7 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 34 open tickets. CI now runs the linter with
+closed the stale items and left 30 open tickets. CI now runs the linter with
 `--strict-tickets`, so an active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
@@ -43,21 +43,27 @@ Also corrected the loader description: it generates a synthetic TLC-shaped
 batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
 the premature Dagster ontology annotation; that edge has no job yet.
 
-## Remaining work — 34 tickets
+## Remaining work — 30 tickets
 
 The authorization migration is complete: UC enforces privileges, service
 tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
 all use per-service token files. See
 [`../spikes/governance.md`](../spikes/governance.md).
 
-### 1. Telemetry instrumentation — 19 tickets
+### 1. Telemetry instrumentation — 15 tickets
 
-`REL-{AGENTS,CHAOS,EVENTAPPS,FLINK,GRAFANA,IDP,INGEST,KAFKA,KYUUBI,LAKEHOUSE,METRICS,NOTEBOOKS,ONTOLOGY,ORCH,PIPELINES,SEMANTIC,SERVING,SPARK,UC}-TELEMETRY-01`.
+`REL-{CHAOS,EVENTAPPS,FLINK,GRAFANA,IDP,INGEST,KAFKA,KYUUBI,LAKEHOUSE,METRICS,NOTEBOOKS,ORCH,PIPELINES,SPARK,UC}-TELEMETRY-01`.
 
-This is one workstream, not 19 projects: instrument each producer with the
-OTLP SDK, point it at the collector, and add a per-component telemetry test.
-The collector and Iceberg landing tables already exist; the producers do not
-emit yet.
+The first batch is implemented: `apps/telemetry.py` emits OTLP logs, metrics,
+traces and audit records; the collector has log/audit/metric/trace pipelines;
+serving, semantic, ontology, portal and the agents are instrumented and
+verified. See [`../spikes/governance.md`](../spikes/governance.md) under
+"Telemetry instrumentation (first batch)".
+
+The remaining 15 producers need separate receivers or SDK hookups (Kafka,
+Spark, Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics, Chaos, notebooks
+plus the ingest/event/orchestration/pipeline jobs), each with a per-component
+telemetry test.
 
 ### 2. Agent capabilities — 4 tickets
 

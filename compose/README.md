@@ -47,6 +47,7 @@ the chaos drill. Evidence: `docs/spikes/workload-verification.md`.
 
 ```bash
 bash verify-apps.sh   # extended: UIs, event apps, agents, streaming extras
+bash verify-telemetry.sh  # OTLP producer -> collector -> Kafka
 ```
 
 Extended layer (19/19): lambda speed layer, telemetry landing/rollup/replay,

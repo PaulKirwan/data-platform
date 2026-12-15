@@ -70,9 +70,12 @@ drill exercises.
 3. **Policy is loaded at startup.** Grants made after UC starts are visible
    after a restart (or with policy refresh enabled). VM restarts during the
    migration were followed by a UC recreate.
-4. **Token files are bootstrapped once.** UC tokens expire after 24 hours;
-   `uc-token-init` and the clients that cached a token at startup must be
-   restarted after expiry until a refresh sidecar is added.
+4. **Token files are bootstrapped once and kept while valid.** `uc-token-init`
+   now reuses an unexpired file instead of rotating on every compose run
+   (`--force` is available for an explicit rotation). UC tokens still expire
+   after 24 hours; the init container refreshes them when the file is expired,
+   and clients that cached a token at startup must be restarted after expiry
+   until a refresh sidecar is added.
 
 ## Verification
 
@@ -105,12 +108,12 @@ D4 1.5.0 adds the annotation-aware scan and the unified `assure` report. The
 CI workflow runs both and uploads `build/d4/scan.json` and
 `build/d4/assure.json` as the `d4-assurance` artifact.
 
-Local result on 2026-12-14:
+Local result on 2026-12-15:
 
 | Check | Result |
 | :--- | :--- |
-| Declared | 89 nodes / 169 relationships (88 active nodes / 132 active relationships) |
-| Annotated | 88 nodes / 132 relationships; 105 test references |
+| Declared | 89 nodes / 169 relationships (88 active nodes / 136 active relationships) |
+| Annotated | 88 nodes / 136 relationships; 109 test references |
 | Missing / ghost | 0 / 0 |
 | IaC linkage | 53 linked; 35 unlinked active elements (`D4-G054` warnings) |
 | `d4 assure` | pass; 4 sections, 0 errors, 38 warnings |
@@ -122,3 +125,56 @@ a Compose `ArchID` tag. They are warnings, not errors; tag them incrementally
 or record time-bounded exceptions. `d4 contracts compat` detects a new
 required property as `D4-G072` (exit `1`) when comparing the trip-event JSON
 Schema, so the compatibility check covers forward-breaking producer changes.
+
+## Telemetry instrumentation (first batch)
+
+`apps/telemetry.py` is a dependency-free OTLP/HTTP producer. It builds OTLP
+JSON log, metric, trace and audit payloads, posts them to the collector on a
+bounded background queue, and fails open when the collector is absent. The
+FastAPI services use a common request middleware; the agent monitor/tools emit
+job metrics, run spans and an audit record.
+
+The collector now has four pipelines:
+
+| Pipeline | Topic | Notes |
+| :--- | :--- | :--- |
+| `logs` | `telemetry.live.logs` | all non-audit log records |
+| `logs/audit` | `telemetry.live.audit` | records with `kind=audit` |
+| `metrics` | `telemetry.live.metrics` | OTLP gauges |
+| `traces` | `telemetry.live.traces` | OTLP spans |
+
+The collector's Kafka exporter uses `otlp_json`; the landing `envelope` column
+stores that JSON. The flat envelope in
+[`../telemetry-schema.md`](../telemetry-schema.md) remains the logical
+contract, but the collector-side flattening transform is still future work.
+
+Instrumented in this batch:
+
+- `CNT-SERVING.CMP-RESTAPI` — FastAPI request logs, metrics and spans.
+- `CNT-SEMANTIC.CMP-SERVICE` — FastAPI request logs, metrics and spans.
+- `CNT-ONTOLOGY.CMP-GRAPH` — FastAPI request logs, metrics and spans.
+- `CNT-PORTAL` — FastAPI request logs, metrics and spans.
+- `CNT-AGENTS` — monitor/tools logs, metrics, spans and `kind=audit` records.
+
+`REL-{SERVING,SEMANTIC,ONTOLOGY,AGENTS}-TELEMETRY-01` are now active with this
+page as their plan reference; the portal relationship already had
+`docs/spikes/portal.md` and now also references this page.
+
+## Verification
+
+```bash
+python3 -m pytest -q tests/test_telemetry.py
+bash compose/verify-telemetry.sh
+```
+
+`tests/test_telemetry.py` covers payload shape, correlation and fail-open
+behaviour. `compose/verify-telemetry.sh` starts a standalone collector and
+checks the four `telemetry.live.*` topics receive the matching signal. Live
+requests to serving, semantic, ontology and portal produced log, metric and
+trace records in Kafka; the agent monitor produced logs, metrics, traces and
+an audit record.
+
+The remaining telemetry tickets cover the non-Python producers (Kafka, Spark,
+Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics, Chaos, notebooks) plus
+the ingest/event/orchestration/pipeline jobs. Those need separate receivers or
+SDK hookups and their own evidence.

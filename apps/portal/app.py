@@ -17,6 +17,7 @@ ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
+@arch-rel: REL-PORTAL-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -29,6 +30,8 @@ import yaml
 from fastapi import FastAPI
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
+
+from apps.telemetry import install_fastapi
 
 ARCH = Path(os.environ.get("ARCH_FILE", "/config/system.arch.yaml"))
 COMPOSE = Path(os.environ.get("COMPOSE_FILE", "/config/docker-compose.yml"))
@@ -109,6 +112,7 @@ ICON_RULES = (
 )
 
 app = FastAPI(title="Platform Portal")
+install_fastapi(app, "portal", "SYS-DATA-PLATFORM.CNT-PORTAL")
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
