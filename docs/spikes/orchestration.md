@@ -4,7 +4,7 @@
 - Dagster: **1.13.33** (`dagster` + `dagster-webserver`)
 - Webserver: <http://127.0.0.1:13002>
 - State: `data/orch/` (SQLite, bind-mounted)
-- Verification: `bash compose/verify-orchestration.sh` → **4 passed, 0 failed**
+- Verification: `bash compose/verify-orchestration.sh` → **6 passed, 0 failed**
 
 ## Jobs verified
 
@@ -14,10 +14,16 @@
 | `export_job` | `EXPORTS-OK rows=3 vendors=[1, 2, 4]`; `RUN_SUCCESS` |
 | `reconcile_job` | `RECONCILE-OK bronze=500 lambda=3292 kappa=3232 flink=7830`; `RUN_SUCCESS` |
 | `maintenance_job` | `MAINT-OK tables=7`; `RUN_SUCCESS` |
-| `daily_platform` | exports → reconcile → maintenance; schedule registered |
+| `ontology_rebuild_job` | `ONTOLOGY-OK entities=… relations=…` via authenticated `POST /rebuild`; `RUN_SUCCESS` |
+| `daily_platform` | exports → reconcile → maintenance → ontology rebuild; schedule registered |
 
 `daily_platform_schedule` is a cron schedule (`0 2 * * *`, UTC) executed by
 `dagster-daemon`.
+
+`chaos/drill.sh` drill 8 and the `chaos-api` `dagster` drill kill the
+webserver and daemon, then verify `/server_info`, `daily_platform_schedule`
+and job registration recover. The portal control plane launches allow-listed
+jobs through GraphQL; see [`control-plane.md`](control-plane.md).
 
 ## Design
 
@@ -35,9 +41,10 @@ durable-state inventory. Telemetry is disabled in `iac/dagster/dagster.yaml`.
 
 ## Limits
 
-- The webserver has no authentication and the container has Docker socket
-  access; keep both loopback-only. This is the same pre-IdP posture as the
-  rest of the reference stack.
+- The Dagster webserver itself has no authentication and the container has
+  Docker socket access; keep both loopback-only. Operator access to Dagster
+  from the portal is gated by the portal's Dex/RBAC control plane; direct
+  GraphQL access remains a loopback-only reference-host limit.
 - The jobs assume the compose project name `data-platform`; override
   `SPARK_CONTAINER`/`SERVING_CONTAINER` if you rename it.
 - Dagster orchestrates the existing jobs; it does not replace their Spark or

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=93f9760c656ba539ae84bc224437aed0a4e85e2afd113910679e61a935735ef7 sidecar-sha256=42977514edd166f9c560ea05caabfb38c9511f965fb8dac0630189b9f7a92582 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.7.0
+%% d4-generated: model-sha256=0c945c4a5ad53103093eae8db8b3c2c449ddfafe4609155a19fd345733803563 sidecar-sha256=545b4a185040986bda67e1c385a6635c1bf17ee6a835f3903fca3692d46c25a1 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.7.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -11,7 +11,7 @@ flowchart TD
   classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
-    SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
+    SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
@@ -38,5 +38,5 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01] Run the Gold Export Publisher (Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH

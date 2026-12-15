@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=326e2efc7a231079005f88ea7ab60b5efc2aaa2a23864a6701f399cc6dbeba2a sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=mermaid generator=d4-compiler/1.7.0
+%% d4-generated: model-sha256=19195905d8f7e0343a2859e207433735971559769cac7e44804784468d60eee2 sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=mermaid generator=d4-compiler/1.7.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -16,7 +16,7 @@ flowchart TD
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_METABASE sysBoundary

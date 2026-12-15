@@ -23,10 +23,12 @@ Dagster state (SQLite runs, schedules and event logs) is bind-mounted at
 | `export_job` | Gold Export Publisher in the serving container | seconds |
 | `reconcile_job` | three-way reconciliation Spark job | ~30–60 s |
 | `maintenance_job` | Iceberg maintenance Spark job | ~15–30 s |
-| `daily_platform` | exports → reconcile → maintenance | minutes |
+| `ontology_rebuild_job` | authenticated `POST /rebuild` to the ontology API | seconds |
+| `daily_platform` | exports → reconcile → maintenance → ontology rebuild | minutes |
 
 `daily_platform_schedule` runs at **02:00 UTC** every day. The daemon must be
-running for schedules to fire.
+running for schedules to fire. Jobs can also be launched through the Portal
+control plane; see [`control-plane.md`](control-plane.md).
 
 ## Run a job manually
 
@@ -48,9 +50,9 @@ runtime dependencies:
 The Dagster container mounts `/var/run/docker.sock`, so it can control the
 local Docker daemon. That is acceptable only on the loopback reference host;
 do not expose port 13002 or the socket beyond it. The webserver has no
-authentication in the reference phase. Authentication and per-user
-authorization follow the IdP/UC-authorization migration
-(`docs/spikes/governance.md`).
+authentication of its own; the Portal control plane authenticates Dex bearer
+tokens before launching jobs. The ontology rebuild endpoint requires an
+operator token and is called by Dagster with the platform service identity.
 
 Dagster does not replace the verification scripts; it orchestrates the same
 commands and records runs, retries and schedule state.

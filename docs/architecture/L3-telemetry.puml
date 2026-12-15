@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=eff820bee580ed64ca0e7fdcc7c94623216fb287e7f69945fdcd6883aafd781d sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=249c0fcd95799398a5903afb855821b4b95826fa69bfe812c4b08e192fa1b1ec sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.7.0
 @startuml
 !include <C4/C4_Component>
 
@@ -21,7 +21,7 @@ Container_Boundary(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELE
   Component(SYS_DATA_PLATFORM_CNT_TELEMETRY_CMP_COLLECTOR, "[SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR] OpenTelemetry Collector", "gateway; OpenTelemetry Collector, OTLP/gRPC", $tags="d4_component")
 }
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", "service; Python, HTTP APIs, Model Gateway Client", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications", "service; Python, Kafka Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)", "service; Apache Flink", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards", "ui; Grafana", $tags="d4_container")

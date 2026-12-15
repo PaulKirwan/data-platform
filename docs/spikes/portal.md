@@ -34,9 +34,12 @@
   container never renders a broken icon.
 - **Role summaries** are sentence-bounded to 42 words for the tile back; the
   full text is never lost (API + sidecar).
-- Read-only by construction: no Docker socket, no write endpoints. The
-  control plane (`CMP-CONTROL`) remains planned and gated by the IdP/RBAC
-  phase (DEC-DP-018/020).
+- The read-only landing/registry core has no Docker socket. The control plane
+  (`CMP-CONTROL`) is now active: `/api/control/*` requires a Dex bearer token,
+  maps viewers/operators, launches allow-listed Dagster jobs and proxies chaos
+  drills/service actions to the `chaos-api` container over the compose network.
+  It remains loopback-only; no Docker socket is mounted into the portal. See
+  [`control-plane.md`](control-plane.md).
 - **Mount scope:** the repo is mounted read-only for live sidecar updates;
   `compose/.env` is masked and the app opens only the three configured input
   files plus its icon directory. The residual surface (any future secret file

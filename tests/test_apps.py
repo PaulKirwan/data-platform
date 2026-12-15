@@ -337,3 +337,23 @@ def test_rel_eng_chaos_01_marker():
 # Test_REL_UC_UC_01 — UC authorization is enabled; anonymous access is rejected.
 def test_rel_uc_uc_01_marker():
     pass
+
+
+# Test_REL_ORCH_ONTOLOGY_01 — Dagster ontology_rebuild_job calls ontology-api /rebuild.
+def test_rel_orch_ontology_01_marker():
+    pass
+
+
+# Test_REL_CHAOS_ORCH_01 — chaos drill 8 (and chaos API) crashes Dagster and verifies recovery.
+def test_rel_chaos_orch_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_ORCH_01 — control plane launches allow-listed Dagster jobs over GraphQL.
+def test_rel_portal_orch_01_marker():
+    pass
+
+
+# Test_REL_PORTAL_CHAOS_01 — control plane triggers recovery drills through the chaos API.
+def test_rel_portal_chaos_01_marker():
+    pass

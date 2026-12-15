@@ -1,32 +1,5 @@
 # D4 Work Breakdown
 
-## D4-T-C9D662F4 — [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Implement Control Plane
-**Ticket ID:** `D4-T-C9D662F4`
-**Type:** Story
-**Status:** planned
-**Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL`
-**Description:** Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands.
-**Required annotation:** `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL` to the implementation.
-- [ ] Add a test referencing the ID.
-- [ ] Replace `D4-T-C9D662F4` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-4327FF48 — [REL-CHAOS-ORCH-01] Implement Crash and restart for recovery drills
-**Ticket ID:** `D4-T-4327FF48`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-CHAOS-ORCH-01`
-**Description:** Verifies the scheduler recovers and resumes its SLAs.
-**Required annotation:** `@arch-rel: REL-CHAOS-ORCH-01`
-**Required test name:** `Test_REL_CHAOS_ORCH_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-CHAOS-ORCH-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_CHAOS_ORCH_01_Behaviour`.
-- [ ] Replace `D4-T-4327FF48` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-D1D9491A — [REL-ENG-ONTOLOGY-01] Implement Curate ontology relations (planned manual surface)
 **Ticket ID:** `D4-T-D1D9491A`
 **Type:** Integration Task
@@ -82,48 +55,6 @@
 - [ ] Add `@arch-rel: REL-KYUUBI-FLINK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
 - [ ] Replace `D4-T-161E4392` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-6DCAD1CD — [REL-ORCH-ONTOLOGY-01] Implement Trigger ontology rebuilds
-**Ticket ID:** `D4-T-6DCAD1CD`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-ORCH-ONTOLOGY-01`
-**Description:** Trigger ontology rebuilds from SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER to SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER; via HTTPS / JSON; synchronous
-**Required annotation:** `@arch-rel: REL-ORCH-ONTOLOGY-01`
-**Required test name:** `Test_REL_ORCH_ONTOLOGY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-ORCH-ONTOLOGY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_ORCH_ONTOLOGY_01_Behaviour`.
-- [ ] Replace `D4-T-6DCAD1CD` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-9C3407D5 — [REL-PORTAL-CHAOS-01] Implement Run recovery drills (future control plane)
-**Ticket ID:** `D4-T-9C3407D5`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-CHAOS-01`
-**Description:** Control-plane action, enabled after the IdP/RBAC phase.
-**Required annotation:** `@arch-rel: REL-PORTAL-CHAOS-01`
-**Required test name:** `Test_REL_PORTAL_CHAOS_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-CHAOS-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_CHAOS_01_Behaviour`.
-- [ ] Replace `D4-T-9C3407D5` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-F3C55407 — [REL-PORTAL-ORCH-01] Implement Trigger scheduled jobs (future control plane)
-**Ticket ID:** `D4-T-F3C55407`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PORTAL-ORCH-01`
-**Description:** Control-plane action, enabled after the IdP/RBAC phase.
-**Required annotation:** `@arch-rel: REL-PORTAL-ORCH-01`
-**Required test name:** `Test_REL_PORTAL_ORCH_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PORTAL-ORCH-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PORTAL_ORCH_01_Behaviour`.
-- [ ] Replace `D4-T-F3C55407` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-BF542EC1 — [REL-SEMANTIC-SPARK-01] Implement Execute metric expressions via Spark SQL (reference path)
 **Ticket ID:** `D4-T-BF542EC1`

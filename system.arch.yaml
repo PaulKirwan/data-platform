@@ -477,7 +477,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
-      description: "Dagster 1.13.33 scheduler and dependency manager for batch and maintenance workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving and reconciliation/maintenance in Spark Connect. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
+      description: "Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
       type: "service"
       tech_stack: ["Dagster"]
       owner: "data-platform-team"
@@ -486,7 +486,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
           name: "Job Scheduler"
-          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance and daily_platform jobs. The daily_platform_schedule cron is 02:00 UTC; runs and retries are recorded in data/orch/."
+          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance, ontology_rebuild and daily_platform jobs. The daily_platform_schedule cron is 02:00 UTC and includes the ontology rebuild; runs and retries are recorded in data/orch/."
           type: "service"
           tech_stack: ["Dagster"]
           status: active
@@ -748,7 +748,7 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
           name: "Ontology Builder"
-          description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator."
+          description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator; the ontology API exposes POST /rebuild for authenticated operator-triggered rebuilds."
           type: "job"
           tech_stack: ["Python"]
           status: active
@@ -862,7 +862,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
-      description: "Unified, loopback-only landing page and read-only configuration registry. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. Designed to grow into a control plane: the CONTROL component will trigger jobs and drills once RBAC (IdP phase, DEC-DP-018) exists."
+      description: "Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020)."
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -892,10 +892,11 @@ system:
           plan_refs: ["docs/spikes/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
           name: "Control Plane"
-          description: "Future capability: start/stop services, trigger pipeline runs and chaos drills through the orchestrator and chaos harness APIs, gated by IdP/RBAC (DEC-DP-018). Read-only until that phase lands."
+          description: "Dex-authenticated control plane: viewer/operator role mapping, allow-listed Dagster job launches through the orchestrator GraphQL API, and chaos recovery drill/service actions through the chaos API. Emits audit telemetry for every action; unauthenticated or viewer mutation attempts are rejected with 401/403."
           type: "service"
-          tech_stack: ["Python"]
-          status: planned
+          tech_stack: ["Python", "FastAPI"]
+          status: active
+          plan_refs: ["docs/spikes/control-plane.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-DOCS
       name: "Documentation Site"
@@ -989,20 +990,20 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-CHAOS
       name: "Chaos Harness"
-      description: "Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Recovery claims per component are in DEC-DP-009."
+      description: "Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009."
       type: "service"
-      tech_stack: ["Docker Compose", "Python"]
+      tech_stack: ["Docker Compose", "Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
           name: "Component Roller"
-          description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry."
-          type: "job"
-          tech_stack: ["Docker Compose CLI"]
+          description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry. The chaos-api exposes Dex-authenticated drill and service start/stop/restart actions; chaos/drill.sh covers the full durable-store suite including Dagster scheduler recovery."
+          type: "service"
+          tech_stack: ["Docker Compose CLI", "Docker Engine API", "Python", "FastAPI"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
@@ -1512,9 +1513,11 @@ system:
       source: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
       target: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
       label: "Trigger ontology rebuilds"
+      description: "Dagster ontology_rebuild_job (also part of daily_platform) obtains a Dex service token and calls ontology-api POST /rebuild over HTTPS/JSON; the operator-gated builder rebuilds the SQLite graph from UC metadata and Ossie models."
       protocol: "HTTPS / JSON"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/control-plane.md"]
 
     # --- interactive and serving access paths ---
     - id: REL-ENG-SPARK-01
@@ -2315,20 +2318,22 @@ system:
     - id: REL-PORTAL-ORCH-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
       target: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
-      label: "Trigger scheduled jobs (future control plane)"
-      description: "Control-plane action, enabled after the IdP/RBAC phase."
+      label: "Trigger scheduled jobs"
+      description: "Operator-authenticated POST /api/control/jobs/{job} validates the Dex bearer token and launches an allow-listed Dagster job via the GraphQL launchRun mutation; every launch emits portal audit telemetry."
       protocol: "HTTPS / orchestrator API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/control-plane.md"]
 
     - id: REL-PORTAL-CHAOS-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
       target: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
-      label: "Run recovery drills (future control plane)"
-      description: "Control-plane action, enabled after the IdP/RBAC phase."
+      label: "Run recovery drills"
+      description: "Operator-authenticated POST /api/control/drills/{drill} forwards the Dex token to chaos-api, starts an asynchronous recovery drill and exposes run status; service start/stop/restart actions use the same gate."
       protocol: "HTTPS / chaos API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/control-plane.md"]
 
     - id: REL-PORTAL-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL
@@ -2768,10 +2773,11 @@ system:
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       target: SYS-DATA-PLATFORM.CNT-ORCH
       label: "Crash and restart for recovery drills"
-      description: "Verifies the scheduler recovers and resumes its SLAs."
+      description: "chaos/drill.sh drill 8 and the chaos-api dagster drill kill the Dagster webserver and daemon, restart them, verify the webserver health endpoint, job/schedule registration and daemon state."
       protocol: "Docker Compose API"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/control-plane.md"]
 
     - id: REL-CHAOS-METABASE-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER

@@ -30,7 +30,7 @@ server. The `compute` profile includes Spark Connect, Livy, Kyuubi and Flink.
 
 | Service | URL | Notes |
 | :--- | :--- | :--- |
-| Platform Portal | <http://127.0.0.1:8005> | Start here for links and configuration |
+| Platform Portal | <http://127.0.0.1:8005> | Start here for links, configuration and the Dex/RBAC control plane |
 | Documentation site | <http://127.0.0.1:8086> | This guide and the architecture views |
 | Documentation MCP | <http://127.0.0.1:8087/mcp> | For agents; see [MCP client setup](agents/mcp.md) |
 | Cube semantic API | <http://127.0.0.1:14000> | BI semantic layer; SQL API `127.0.0.1:15432` |

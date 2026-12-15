@@ -11,9 +11,11 @@ from __future__ import annotations
 import os
 import sqlite3
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 
-from apps.telemetry import install_fastapi
+from apps.authz import AuthError, authenticate_header, require_role
+from apps.ontology import build as ontology_build
+from apps.telemetry import emit_audit, install_fastapi
 
 DB = os.environ.get("ONTOLOGY_DB", "/data/ontology.db")
 
@@ -60,3 +62,32 @@ def relations(kind: str | None = None) -> dict:
     if kind:
         return {"relations": query("SELECT * FROM relations WHERE kind = ?", (kind,))}
     return {"relations": query("SELECT * FROM relations")}
+
+
+@app.post("/rebuild")
+def rebuild(request: Request) -> dict:
+    """Rebuild the ontology graph on behalf of an authenticated operator."""
+    try:
+        principal = authenticate_header(request.headers.get("authorization"))
+        require_role(principal, "operator")
+    except AuthError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    try:
+        result = ontology_build.rebuild()
+    except Exception as exc:  # noqa: BLE001 - surface rebuild failures to the orchestrator
+        raise HTTPException(status_code=500, detail=f"ontology rebuild failed: {exc}") from exc
+    emit_audit(
+        "ontology",
+        "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER",
+        "ontology rebuild",
+        attributes={
+            "actor": principal.audience or principal.subject,
+            "entities": result["entities"],
+            "relations": result["relations"],
+        },
+    )
+    message = (
+        f"ONTOLOGY-OK entities={result['entities']} relations={result['relations']} "
+        f"db={result['db']}"
+    )
+    return {"status": "ok", "message": message, **result}

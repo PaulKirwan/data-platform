@@ -243,11 +243,14 @@ services:
       DAGSTER_HOME: /data/orch
       SPARK_CONTAINER: data-platform-spark-connect-1
       SERVING_CONTAINER: data-platform-serving-1
+      ONTOLOGY_URL: http://ontology-api:8004
+      DEX_URL: http://dex:5556
+      DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
       - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
-      - ../apps/telemetry.py:/opt/dagster/app/telemetry.py:ro
+      - ../apps/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - "127.0.0.1:13002:3000"
@@ -266,11 +269,14 @@ services:
       DAGSTER_HOME: /data/orch
       SPARK_CONTAINER: data-platform-spark-connect-1
       SERVING_CONTAINER: data-platform-serving-1
+      ONTOLOGY_URL: http://ontology-api:8004
+      DEX_URL: http://dex:5556
+      DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
       - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
-      - ../apps/telemetry.py:/opt/dagster/app/telemetry.py:ro
+      - ../apps/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       dagster:
@@ -583,7 +589,9 @@ services:
   portal:
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY"
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL"
     profiles: ["apps"]
     image: data-platform/apps:latest
     command: ["uvicorn", "apps.portal.app:app", "--host", "0.0.0.0", "--port", "8005"]
@@ -610,10 +618,41 @@ services:
       SEMANTIC_URL: http://127.0.0.1:8001/docs
       ONTOLOGY_URL: http://127.0.0.1:8004/docs
       LIVY_URL: http://127.0.0.1:8998
+      DAGSTER_GRAPHQL_URL: http://dagster:3000/graphql
+      DAGSTER_REPOSITORY_LOCATION: definitions.py
+      DAGSTER_REPOSITORY_NAME: __repository__
+      CHAOS_API_URL: http://chaos-api:8010
+      DEX_USERINFO_URL: http://dex:5556/userinfo
+      DEX_ISSUER: http://dex:5556
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       UC_URL: http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs
     ports:
       - "127.0.0.1:8005:8005"
+
+  chaos-api:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CHAOS"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER"
+    profiles: ["apps"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.chaos.api:app", "--host", "0.0.0.0", "--port", "8010"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../data/uc-tokens:/tokens:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      PYTHONPATH: /app
+      COMPOSE_PROJECT_NAME: data-platform
+      DEX_USERINFO_URL: http://dex:5556/userinfo
+      DEX_ISSUER: http://dex:5556
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    ports:
+      - "127.0.0.1:8010:8010"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/health')\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
   docs:
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS"
@@ -780,8 +819,11 @@ services:
       - ../data/uc-tokens:/tokens:ro
     environment:
       ONTOLOGY_DB: /data/ontology.db
+      MODELS_DIR: /app/apps/semantic/models
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       UC_TOKEN_FILE: /tokens/serving.token
+      DEX_USERINFO_URL: http://dex:5556/userinfo
+      DEX_ISSUER: http://dex:5556
       PYTHONPATH: /app
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:

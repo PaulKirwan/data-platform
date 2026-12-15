@@ -9,34 +9,57 @@ Unified landing page and read-only configuration registry:
                         redacted), sidecar metadata and the version matrix
   * GET /api/versions   parsed version matrix
   * GET /static/icons/  vendored technology icons used by the gallery
+  * /api/control/*      Dex-authenticated control plane actions: trigger
+                        allow-listed Dagster jobs, start/inspect chaos drills and
+                        start/stop/restart compose services through the chaos API
 
-Loopback-only. The control plane (CMP-CONTROL) is designed but not enabled:
-actions stay read-only until the IdP/RBAC phase (DEC-DP-018/020).
+Loopback-only. Control plane changes require a Dex bearer token with the
+operator role (`svc-platform` in phase 1); read-only status is available to
+viewer clients. See DEC-DP-018/020 and docs/spikes/control-plane.md.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY"
 ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG"
+ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL"
 @arch-rel: REL-PORTAL-TELEMETRY-01
 """
 from __future__ import annotations
 
 import os
 import re
+import time
 from html import escape
 from pathlib import Path
+from typing import Any
 
+import requests
 import yaml
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.responses import HTMLResponse
 from fastapi.staticfiles import StaticFiles
 
-from apps.telemetry import install_fastapi
+from apps.authz import AuthError, Principal, authenticate_header, require_role
+from apps.telemetry import emit_audit, install_fastapi
 
 ARCH = Path(os.environ.get("ARCH_FILE", "/config/system.arch.yaml"))
 COMPOSE = Path(os.environ.get("COMPOSE_FILE", "/config/docker-compose.yml"))
 VERSIONS = Path(os.environ.get("VERSIONS_FILE", "/config/versions.md"))
 STATIC = Path(__file__).resolve().parent / "static"
+DAGSTER_GRAPHQL_URL = os.environ.get("DAGSTER_GRAPHQL_URL", "http://dagster:3000/graphql")
+DAGSTER_REPOSITORY_LOCATION = os.environ.get("DAGSTER_REPOSITORY_LOCATION", "definitions.py")
+DAGSTER_REPOSITORY_NAME = os.environ.get("DAGSTER_REPOSITORY_NAME", "__repository__")
+CHAOS_API_URL = os.environ.get("CHAOS_API_URL", "http://chaos-api:8010").rstrip("/")
+CONTROL_JOBS = tuple(
+    item.strip()
+    for item in os.environ.get(
+        "CONTROL_JOBS",
+        "smoke_job,export_job,reconcile_job,maintenance_job,ontology_rebuild_job,daily_platform",
+    ).split(",")
+    if item.strip()
+)
+CONTROL_DRILLS = ("uc", "kafka", "lakehouse", "spark-connect", "dagster")
+CONTROL_SERVICE_ACTIONS = ("start", "stop", "restart")
 
 LINKS = {
     "Documentation site": os.environ.get("DOCS_URL", "http://127.0.0.1:8086"),
@@ -56,6 +79,9 @@ LINKS = {
     "Livy job server": os.environ.get("LIVY_URL", "http://127.0.0.1:8998"),
     "Unity Catalog API": os.environ.get(
         "UC_URL", "http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs"
+    ),
+    "Control plane API docs": os.environ.get(
+        "CONTROL_DOCS_URL", "http://127.0.0.1:8005/docs"
     ),
 }
 
@@ -260,6 +286,187 @@ def config_registry() -> dict:
     return {"services": out, "versions": parse_versions()}
 
 
+DAGSTER_STATUS_QUERY = """
+query ControlStatus {
+  repositoriesOrError {
+    __typename
+    ... on RepositoryConnection {
+      nodes {
+        name
+        location { name }
+        jobs { name }
+        schedules { name cronSchedule executionTimezone }
+      }
+    }
+    ... on PythonError { message }
+  }
+}
+"""
+
+DAGSTER_LAUNCH_MUTATION = """
+mutation LaunchRun($executionParams: ExecutionParams!) {
+  launchRun(executionParams: $executionParams) {
+    __typename
+    ... on LaunchRunSuccess { run { runId status } }
+    ... on PythonError { message }
+    ... on PipelineNotFoundError { message }
+    ... on InvalidSubsetError { message }
+  }
+}
+"""
+
+
+def _control_principal(request: Request) -> Principal:
+    try:
+        return authenticate_header(request.headers.get("authorization"))
+    except AuthError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+
+
+def _control_operator(request: Request) -> Principal:
+    principal = _control_principal(request)
+    try:
+        require_role(principal, "operator")
+    except AuthError as exc:
+        raise HTTPException(status_code=exc.status_code, detail=exc.detail) from exc
+    return principal
+
+
+def _dagster_graphql(query: str, variables: dict | None = None) -> dict:
+    try:
+        response = requests.post(
+            DAGSTER_GRAPHQL_URL,
+            json={"query": query, "variables": variables or {}},
+            timeout=5,
+        )
+        response.raise_for_status()
+        payload = response.json()
+    except (requests.RequestException, ValueError) as exc:
+        raise RuntimeError(f"Dagster GraphQL unavailable: {exc}") from exc
+    if payload.get("errors"):
+        messages = "; ".join(str(err.get("message", err)) for err in payload["errors"])
+        raise RuntimeError(f"Dagster GraphQL errors: {messages}")
+    return payload.get("data") or {}
+
+
+def _control_orchestrator_status() -> dict:
+    try:
+        data = _dagster_graphql(DAGSTER_STATUS_QUERY)
+    except RuntimeError as exc:
+        return {"reachable": False, "error": str(exc)}
+    repositories = data.get("repositoriesOrError", {})
+    if repositories.get("__typename") != "RepositoryConnection":
+        return {"reachable": False, "error": repositories.get("message", "repository unavailable")}
+    nodes = repositories.get("nodes", []) or []
+    jobs = sorted({job["name"] for node in nodes for job in node.get("jobs", [])})
+    schedules = [
+        {
+            "name": schedule["name"],
+            "cron": schedule.get("cronSchedule"),
+            "timezone": schedule.get("executionTimezone"),
+        }
+        for node in nodes
+        for schedule in node.get("schedules", [])
+    ]
+    return {"reachable": True, "jobs": jobs, "schedules": schedules}
+
+
+def _chaos_status(principal: Principal) -> dict:
+    try:
+        response = requests.get(
+            f"{CHAOS_API_URL}/drills",
+            headers={"Authorization": f"Bearer {principal.token}"},
+            timeout=3,
+        )
+        if response.status_code != 200:
+            return {"reachable": False, "status": response.status_code}
+        body = response.json()
+    except (requests.RequestException, ValueError) as exc:
+        return {"reachable": False, "error": str(exc)}
+    return {"reachable": True, "drills": body.get("drills", []), "runs": body.get("runs", [])}
+
+
+def _chaos_call(
+    method: str, path: str, principal: Principal, *, status_code: int = 200
+) -> tuple[dict, int]:
+    try:
+        response = requests.request(
+            method,
+            f"{CHAOS_API_URL}{path}",
+            headers={"Authorization": f"Bearer {principal.token}"},
+            timeout=15,
+        )
+    except requests.RequestException as exc:
+        raise HTTPException(status_code=502, detail=f"chaos API unavailable: {exc}") from exc
+    try:
+        body: Any = response.json()
+    except ValueError:
+        body = {"detail": response.text[:500]}
+    if response.status_code not in (200, 202):
+        detail = body.get("detail") if isinstance(body, dict) else body
+        raise HTTPException(status_code=response.status_code, detail=detail)
+    return body, status_code
+
+
+def _launch_orchestrator_job(job_name: str, principal: Principal) -> dict:
+    variables = {
+        "executionParams": {
+            "selector": {
+                "repositoryLocationName": DAGSTER_REPOSITORY_LOCATION,
+                "repositoryName": DAGSTER_REPOSITORY_NAME,
+                "jobName": job_name,
+            },
+            "runConfigData": {},
+        }
+    }
+    try:
+        data = _dagster_graphql(DAGSTER_LAUNCH_MUTATION, variables)
+    except RuntimeError as exc:
+        raise HTTPException(status_code=502, detail=str(exc)) from exc
+    result = data.get("launchRun")
+    if not isinstance(result, dict):
+        raise HTTPException(status_code=502, detail="orchestrator returned no launch result")
+    if result.get("__typename") != "LaunchRunSuccess":
+        raise HTTPException(
+            status_code=502,
+            detail=result.get("message") or f"orchestrator rejected run ({result.get('__typename')})",
+        )
+    run = result.get("run") or {}
+    emit_audit(
+        "portal",
+        "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL",
+        "control job launch",
+        attributes={
+            "actor": principal.audience or principal.subject,
+            "job": job_name,
+            "run_id": run.get("runId", ""),
+        },
+    )
+    return {
+        "job": job_name,
+        "run_id": run.get("runId"),
+        "status": run.get("status"),
+        "launched_by": principal.audience or principal.subject,
+    }
+
+
+def _proxy_chaos_post(
+    path: str, principal: Principal, *, action: str, target: str
+) -> dict:
+    body, _ = _chaos_call("POST", path, principal, status_code=202)
+    emit_audit(
+        "portal",
+        "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL",
+        action,
+        attributes={
+            "actor": principal.audience or principal.subject,
+            "target": target,
+            "run_id": body.get("id", "") if isinstance(body, dict) else "",
+        },
+    )
+    return body
+
+
 def tile_html(tile: dict) -> str:
     tech = " · ".join(tile["tech_stack"]) or "Platform component"
     planned = tile["status"] != "active"
@@ -359,6 +566,75 @@ def api_config() -> dict:
 @app.get("/api/versions")
 def api_versions() -> dict:
     return {"versions": parse_versions()}
+
+
+@app.get("/api/control/status")
+def api_control_status(request: Request) -> dict:
+    principal = _control_principal(request)
+    return {
+        "principal": {
+            "subject": principal.subject,
+            "audience": principal.audience,
+            "role": principal.role,
+        },
+        "jobs": list(CONTROL_JOBS),
+        "drills": list(CONTROL_DRILLS),
+        "service_actions": list(CONTROL_SERVICE_ACTIONS),
+        "orchestrator": _control_orchestrator_status(),
+        "chaos_api": _chaos_status(principal),
+    }
+
+
+@app.post("/api/control/jobs/{job_name}", status_code=202)
+def api_control_job(job_name: str, request: Request) -> dict:
+    principal = _control_operator(request)
+    if job_name not in CONTROL_JOBS:
+        raise HTTPException(status_code=404, detail=f"job is not allow-listed: {job_name}")
+    return _launch_orchestrator_job(job_name, principal)
+
+
+@app.get("/api/control/drills")
+def api_control_drills(request: Request) -> dict:
+    principal = _control_principal(request)
+    body, _ = _chaos_call("GET", "/drills", principal)
+    return body
+
+
+@app.post("/api/control/drills/{drill}", status_code=202)
+def api_control_drill(drill: str, request: Request) -> dict:
+    principal = _control_operator(request)
+    if drill not in CONTROL_DRILLS:
+        raise HTTPException(status_code=404, detail=f"unknown drill: {drill}")
+    return _proxy_chaos_post(
+        f"/drills/{drill}", principal, action="control drill start", target=drill
+    )
+
+
+@app.get("/api/control/drills/runs/{run_id}")
+def api_control_drill_run(run_id: str, request: Request) -> dict:
+    principal = _control_principal(request)
+    body, _ = _chaos_call("GET", f"/drills/runs/{run_id}", principal)
+    return body
+
+
+@app.get("/api/control/services")
+def api_control_services(request: Request) -> dict:
+    principal = _control_principal(request)
+    body, _ = _chaos_call("GET", "/services", principal)
+    return body
+
+
+@app.post("/api/control/services/{service}/{action}")
+def api_control_service(service: str, action: str, request: Request) -> dict:
+    principal = _control_operator(request)
+    if action not in CONTROL_SERVICE_ACTIONS:
+        raise HTTPException(status_code=400, detail=f"unsupported action: {action}")
+    return _proxy_chaos_post(
+        f"/services/{service}/{action}",
+        principal,
+        action="control service action",
+        target=f"{service}:{action}",
+    )
 
 
 @app.get("/", response_class=HTMLResponse)

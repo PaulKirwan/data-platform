@@ -63,9 +63,11 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
 ### Using the UIs
 
 - Portal (start here): http://127.0.0.1:8005 - unified landing page with the
-  system overview, links to every UI/API, and the read-only configuration
-  registry (`/api/config`, secrets redacted). Designed to grow into a
-  control plane (DEC-DP-020).
+  system overview, links to every UI/API, the read-only configuration registry
+  (`/api/config`, secrets redacted) and the Dex/RBAC-gated control plane
+  (`/api/control/*`, operator token required; DEC-DP-020).
+- Chaos API: http://127.0.0.1:8010 - Dex/RBAC-gated recovery drills and
+  compose service actions used by the portal control plane.
 - Documentation: http://127.0.0.1:8086 - the user guide, connection recipes
   (DBCode, Kyuubi, PostgreSQL, Kafka, Parquet), compiled architecture views and
   decisions. Built by Zensical; strict link validation (DEC-DP-022).
@@ -82,7 +84,8 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
 - Schema registry: http://127.0.0.1:18081 - Apicurio Registry 2.6.13 for the
   trip-event contract; producer validation is enforced (DEC-DP-018).
 - Dagster: http://127.0.0.1:13002 - orchestration webserver for export,
-  reconciliation and maintenance jobs; state in `data/orch/`.
+  reconciliation, maintenance and ontology-rebuild jobs; state in
+  `data/orch/`.
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
   setup via `bash setup-metabase.sh`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
@@ -170,9 +173,10 @@ cached a token at startup after expiry until a refresh sidecar lands.
 bash verify-orchestration.sh
 ```
 
-Starts Dagster and its daemon, runs the Docker-socket smoke job and the export
-job, and checks the daily schedule. Evidence:
-`docs/spikes/orchestration.md`.
+Starts Dagster and its daemon, runs the Docker-socket smoke job, the export
+job and the ontology-rebuild job, and checks the daily schedule. Evidence:
+`docs/spikes/orchestration.md`. Control-plane RBAC, chaos API and Portal job
+launches are covered by `docs/spikes/control-plane.md` and `verify-apps.sh`.
 
 
 ## Notes

@@ -1,5 +1,5 @@
 <mxfile host="d4" agent="d4-compiler/1.7.0" version="24.0.0">
-  <!-- d4-generated: model-sha256=9840d290cc9f5367503d32458f4d4b61262600f27c8505aa212ee0cf456a68f5 sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=drawio generator=d4-compiler/1.7.0 -->
+  <!-- d4-generated: model-sha256=9840d290cc9f5367503d32458f4d4b61262600f27c8505aa212ee0cf456a68f5 sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=drawio generator=d4-compiler/1.7.0 -->
   <diagram id="d4" name="[SYS-DATA-PLATFORM] L3">
     <mxGraphModel dx="1200" dy="800" background="#FFFFFF" grid="1" gridSize="10" guides="1"
                   tooltips="1" connect="1" arrows="1" fold="1" page="1"

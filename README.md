@@ -26,7 +26,9 @@ SQL-based consumption path over the governed exports.
 A Zensical documentation site publishes the user guide, connection recipes and
 compiled architecture views, and exposes the same content to agents over a
 read-only MCP server.
-A chaos harness crashes components and disks to demonstrate recovery.
+A chaos harness crashes components and disks to demonstrate recovery, and a
+Dex/RBAC-gated Portal control plane triggers Dagster jobs, ontology rebuilds
+and recovery drills.
 
 ## Key docs
 

@@ -7,18 +7,24 @@ their runtime dependencies:
 - ``reconcile`` and ``maintenance`` submit Spark jobs in the Spark Connect
   container, which has the Iceberg jars and the pipeline mount.
 - ``smoke`` proves the Docker socket connection with a one-shot container.
+- ``ontology`` asks the ontology API to rebuild the graph over HTTPS/JSON as
+  the platform service identity.
 
 ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
 ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
 @arch-rel: REL-ORCH-SPARK-01
 @arch-rel: REL-ORCH-SERVING-01
+@arch-rel: REL-ORCH-ONTOLOGY-01
 @arch-rel: REL-ORCH-TELEMETRY-01
 """
 from __future__ import annotations
 
+import json
 import os
 import sys
 import time
+import urllib.parse
+import urllib.request
 from pathlib import Path
 
 import docker
@@ -29,6 +35,9 @@ from dagster import Definitions, ScheduleDefinition, get_dagster_logger, job, op
 
 SPARK_CONTAINER = os.environ.get("SPARK_CONTAINER", "data-platform-spark-connect-1")
 SERVING_CONTAINER = os.environ.get("SERVING_CONTAINER", "data-platform-serving-1")
+ONTOLOGY_URL = os.environ.get("ONTOLOGY_URL", "http://ontology-api:8004").rstrip("/")
+DEX_URL = os.environ.get("DEX_URL", "http://dex:5556").rstrip("/")
+CONTROL_CLIENT = os.environ.get("DEX_CONTROL_CLIENT", "svc-platform")
 ARCH_ID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
 SPARK_JARS = (
     "/opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,"
@@ -125,6 +134,50 @@ def maintain_iceberg() -> str:
     return output
 
 
+def _dex_token() -> str:
+    secret = os.environ.get("DEX_PLATFORM_CLIENT_SECRET", "")
+    if not secret:
+        raise RuntimeError(
+            "DEX_PLATFORM_CLIENT_SECRET is required for the ontology rebuild call"
+        )
+    request = urllib.request.Request(
+        f"{DEX_URL}/token",
+        data=urllib.parse.urlencode(
+            {
+                "grant_type": "client_credentials",
+                "client_id": CONTROL_CLIENT,
+                "client_secret": secret,
+                "scope": "openid",
+            }
+        ).encode(),
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=15) as response:
+        return json.load(response)["access_token"]
+
+
+@op
+def rebuild_ontology() -> str:
+    started = time.time_ns()
+    token = _dex_token()
+    request = urllib.request.Request(
+        f"{ONTOLOGY_URL}/rebuild",
+        data=b"{}",
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+        },
+        method="POST",
+    )
+    with urllib.request.urlopen(request, timeout=120) as response:
+        payload = json.load(response)
+    text = json.dumps(payload, sort_keys=True)
+    get_dagster_logger().info(text[-2000:])
+    _emit_job("ontology_rebuild", started)
+    return text
+
+
 @job
 def smoke_job() -> None:
     smoke_container()
@@ -146,14 +199,27 @@ def maintenance_job() -> None:
 
 
 @job
+def ontology_rebuild_job() -> None:
+    rebuild_ontology()
+
+
+@job
 def daily_platform() -> None:
     publish_exports()
     reconcile()
     maintain_iceberg()
+    rebuild_ontology()
 
 
 definitions = Definitions(
-    jobs=[smoke_job, export_job, reconcile_job, maintenance_job, daily_platform],
+    jobs=[
+        smoke_job,
+        export_job,
+        reconcile_job,
+        maintenance_job,
+        ontology_rebuild_job,
+        daily_platform,
+    ],
     schedules=[
         ScheduleDefinition(
             name="daily_platform_schedule",

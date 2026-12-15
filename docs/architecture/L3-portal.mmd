@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=420b6f7058452c938d57ea0f4c4f23d1999f235c04af19247925d20c60247e1a sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.7.0
+%% d4-generated: model-sha256=a643d088e9ca8cd3edbb7792358057522a5b043d4cb41036fe6e8bfc4414c740 sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=mermaid generator=d4-compiler/1.7.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -12,14 +12,14 @@ flowchart TD
   classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
   subgraph SYS_DATA_PLATFORM_CNT_PORTAL["[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal"]
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]</code><br/><b>Configuration Registry</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
-    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane (planned)</b><br/><i>[Component: service; Python]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]</code><br/><b>Control Plane</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY]</code><br/><b>Component Gallery</b><br/><i>[Component: service; Python, FastAPI, CSS 3D transforms]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW["<code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code><br/><b>Landing Page</b><br/><i>[Component: service; Python, FastAPI]</i>"]:::component
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
@@ -36,8 +36,8 @@ flowchart TD
   PER_DEV -->|"[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
   PER_ENG -->|"[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
   SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA

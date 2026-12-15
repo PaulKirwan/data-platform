@@ -8,6 +8,6 @@ RUN pip install --no-cache-dir \
     "confluent-kafka>=2.5,<3" \
     "pyiceberg[s3fs,pyarrow]>=0.9,<0.11" \
     "pyhive>=0.7,<0.8" "thrift>=0.16,<0.23" "thrift-sasl>=0.4,<0.6" "pure-sasl>=0.6,<0.7" \
-    "pyspark-client==4.1.4" "mcp==2.3.0"
+    "pyspark-client==4.1.4" "mcp==2.3.0" "docker>=7,<8"
 
 WORKDIR /app

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=3ffec1e24afa5cd8c28bb5686bb63873412703cb6a167e770f8e03d90b79685c sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=b8f1407b5a93368461d8f5f25c1bc3aa0e63e0f443df8891d806014315ef3dfe sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/1.7.0
 @startuml
 !include <C4/C4_Component>
 
@@ -19,14 +19,14 @@ skinparam backgroundColor #FFFFFF
 
 Container_Boundary(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal") {
   Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONFIG, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG] Configuration Registry", "service; Python, FastAPI", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane (planned)", "service; Python", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL] Control Plane", "service; Python, FastAPI", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY] Component Gallery", "service; Python, FastAPI, CSS 3D transforms", $tags="d4_component")
   Component(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, "[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page", "service; Python, FastAPI", $tags="d4_component")
 }
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site", "ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards", "ui; Grafana", $tags="d4_container")
@@ -43,8 +43,8 @@ Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ANALYST-PORTAL-01] Open the
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)", "HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (future control plane) (HTTPS / chaos API)", "HTTPS / chaos API")
-Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (future control plane) (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)", "HTTPS / chaos API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01] Trigger scheduled jobs (HTTPS / orchestrator API)", "HTTPS / orchestrator API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))", "HTTPS (navigation)")

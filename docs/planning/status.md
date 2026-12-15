@@ -14,8 +14,9 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 11 open tickets. CI now runs the linter with
-`--strict-tickets`, so an active entity with no `plan_refs` fails the gate.
+closed the stale items and left 6 open tickets after the orchestration and
+control-plane batch. CI now runs the linter with `--strict-tickets`, so an
+active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
 
@@ -43,7 +44,7 @@ Also corrected the loader description: it generates a synthetic TLC-shaped
 batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
 the premature Dagster ontology annotation; that edge has no job yet.
 
-## Remaining work — 11 tickets
+## Remaining work — 6 tickets
 
 The authorization migration is complete: UC enforces privileges, service
 tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
@@ -64,23 +65,21 @@ UC telemetry evidence. D4 v1.7 execution governance and continuous assurance
 are adopted with a clean runtime/drift pilot. See
 [`../spikes/governance.md`](../spikes/governance.md).
 
-### 1. Orchestration and control plane — 5 tickets
+Orchestration and the control plane are complete: Dagster now runs
+`ontology_rebuild_job` (also in `daily_platform`) through an authenticated
+`POST /rebuild` call to the ontology API; `chaos/drill.sh` drill 8 and the
+chaos API verify Dagster scheduler recovery; and the Portal control plane
+exposes Dex/RBAC-gated job launches, chaos drills and service actions. See
+[`../spikes/control-plane.md`](../spikes/control-plane.md).
 
-`CNT-PORTAL.CMP-CONTROL`, `REL-CHAOS-ORCH-01`, `REL-ORCH-ONTOLOGY-01`,
-`REL-PORTAL-CHAOS-01`, `REL-PORTAL-ORCH-01`.
-
-Dagster runs export, reconcile and maintenance on a schedule. Still missing:
-ontology rebuild job, chaos drill for the scheduler, and portal actions to
-trigger jobs/drills behind IdP/RBAC.
-
-### 2. Data/ingest gaps — 2 tickets
+### 1. Data/ingest gaps — 2 tickets
 
 `REL-TLC-INGEST-01`, `REL-INGEST-LAKEHOUSE-03`.
 
 The reference uses a synthetic TLC stand-in. Real TLC download and
 replay-from-Bronze onto Kafka are not implemented.
 
-### 3. Smaller gaps — 4 tickets
+### 2. Smaller gaps — 4 tickets
 
 `REL-GRAFANA-GRAFANA-01` (provision the Grafana alert rule that fires the
 verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
@@ -89,8 +88,9 @@ verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
 
 ## Recommended order
 
-1. Orchestration/control-plane completion.
-2. Data/ingest and smaller gaps.
+1. Data/ingest gaps (real TLC download and replay-from-Bronze).
+2. Smaller gaps (Grafana alert rule, ontology curation, Flink SQL gateway,
+   Spark Thrift semantic path).
 
 Regenerate the ticket file after sidecar changes:
 

@@ -1417,3 +1417,18 @@ database, verifies the **TLC Trip Analytics** dashboard, and drops the scratch
 database without touching the live application. The full chaos run passes
 11/11. Gateway supervision and token rotation are documented in
 `docs/user/analytics/cube-metabase.md`.
+
+### Amended 2026-12-15 (control plane and chaos API active)
+
+The Portal control plane (`CNT-PORTAL.CMP-CONTROL`) is active. It uses the
+Dex service identities from the IdP phase for RBAC: `svc-platform` is the
+operator role; `svc-serving` and `svc-agents` are viewers. `/api/control/*`
+validates tokens through Dex userinfo, requires a role, and proxies
+allow-listed Dagster job launches, chaos drills and service actions. Every
+mutating request emits audit telemetry. The portal remains loopback-only and
+does not mount the Docker socket; the loopback-only `chaos-api` service holds
+the socket and enforces the same Dex/RBAC check.
+
+`REL-ORCH-ONTOLOGY-01`, `REL-CHAOS-ORCH-01`, `REL-PORTAL-ORCH-01` and
+`REL-PORTAL-CHAOS-01` are active. Evidence and limits are in
+`docs/spikes/control-plane.md`.

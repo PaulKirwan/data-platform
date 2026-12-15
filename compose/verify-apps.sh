@@ -11,6 +11,12 @@ PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
 step(){ echo "== $1"; }
+dex_token() {
+  curl -fsS -X POST "${DEX_URL:-http://127.0.0.1:5556}/token" \
+    -H 'Content-Type: application/x-www-form-urlencoded' \
+    -d "grant_type=client_credentials&client_id=$1&client_secret=$2&scope=openid" \
+    2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("access_token", ""))' 2>/dev/null
+}
 
 JARS="$ROOT/iac/spike/jars"
 SPARK="apache/spark:4.1.4-python3"
@@ -122,7 +128,8 @@ sleep 5
 NB_FAIL=0
 for nb in demo:NOTEBOOK-OK 01_lakehouse_tour:NOTEBOOK-01-OK 02_platform_apis:NOTEBOOK-02-OK; do
   NAME="${nb%%:*}"; MARKER="${nb##*:}"
-  docker exec data-platform-jupyter-1 jupyter nbconvert --to notebook --execute \
+  timeout --kill-after=10 180 docker exec data-platform-jupyter-1 \
+    jupyter nbconvert --to notebook --execute \
     "/work/examples/$NAME.ipynb" --output "/tmp/$NAME-executed.ipynb" >/dev/null 2>&1 || NB_FAIL=1
   docker exec data-platform-jupyter-1 sh -c "grep -q '$MARKER' '/tmp/$NAME-executed.ipynb'" 2>/dev/null || NB_FAIL=1
 done
@@ -300,10 +307,18 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   && ok "three-way reconciliation includes flink" || bad "three-way reconcile failed"
 
 step "platform portal (landing + config registry)"
-$COMPOSE up -d portal >/dev/null 2>&1
+$COMPOSE up -d portal chaos-api ontology-api dagster dagster-daemon >/dev/null 2>&1
 PORTAL_UP=0
 for _ in $(seq 1 30); do
   curl -fsS http://127.0.0.1:8005/api/overview >/dev/null 2>&1 && { PORTAL_UP=1; break; }
+  sleep 2
+done
+for _ in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:8010/health >/dev/null 2>&1 && break
+  sleep 2
+done
+for _ in $(seq 1 30); do
+  curl -fsS http://127.0.0.1:13002/server_info >/dev/null 2>&1 && break
   sleep 2
 done
 [ "$PORTAL_UP" = 1 ] && ok "portal API reachable" || bad "portal API unreachable"
@@ -356,6 +371,76 @@ if [ -n "${LAKEHOUSE_ROOT_PASSWORD:-}" ] && printf '%s' "$CONFIG_JSON" | grep -F
 else
   ok "no secret values in the registry"
 fi
+
+step "portal control plane (Dex/RBAC) + chaos API"
+OPERATOR_TOKEN=$(dex_token svc-platform "${DEX_PLATFORM_CLIENT_SECRET:-}")
+VIEWER_TOKEN=$(dex_token svc-serving "${DEX_SERVING_CLIENT_SECRET:-}")
+CP_ANON=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:8005/api/control/status 2>/dev/null)
+[ "$CP_ANON" = "401" ] && ok "control plane rejects anonymous status (401)" || bad "anonymous control status was $CP_ANON"
+CP_VIEWER_CODE=$(curl -sS -o /dev/null -w '%{http_code}' \
+  http://127.0.0.1:8005/api/control/status \
+  -H "Authorization: Bearer ${VIEWER_TOKEN:-}" 2>/dev/null)
+CP_VIEWER_ROLE=$(curl -fsS http://127.0.0.1:8005/api/control/status \
+  -H "Authorization: Bearer ${VIEWER_TOKEN:-}" 2>/dev/null \
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); print(d.get("principal",{}).get("role",""))' 2>/dev/null)
+[ "$CP_VIEWER_CODE" = "200" ] && [ "$CP_VIEWER_ROLE" = "viewer" ] \
+  && ok "viewer token can read control-plane status" \
+  || bad "viewer control status code=$CP_VIEWER_CODE role=$CP_VIEWER_ROLE"
+CP_VIEWER_POST=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+  http://127.0.0.1:8005/api/control/jobs/export_job \
+  -H "Authorization: Bearer ${VIEWER_TOKEN:-}" 2>/dev/null)
+[ "$CP_VIEWER_POST" = "403" ] \
+  && ok "viewer token is denied control-plane mutations (403)" \
+  || bad "viewer mutation status was $CP_VIEWER_POST"
+CHAOS_ANON=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+  http://127.0.0.1:8010/drills/uc 2>/dev/null)
+CHAOS_VIEWER=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+  http://127.0.0.1:8010/drills/uc \
+  -H "Authorization: Bearer ${VIEWER_TOKEN:-}" 2>/dev/null)
+[ "$CHAOS_ANON" = "401" ] && [ "$CHAOS_VIEWER" = "403" ] \
+  && ok "chaos API enforces Dex/RBAC directly" \
+  || bad "chaos API auth statuses anon=$CHAOS_ANON viewer=$CHAOS_VIEWER"
+
+CP_JOB=$(curl -fsS -X POST http://127.0.0.1:8005/api/control/jobs/export_job \
+  -H "Authorization: Bearer ${OPERATOR_TOKEN:-}" 2>/dev/null)
+CP_RUN_ID=$(printf '%s' "$CP_JOB" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("run_id","") or "")' 2>/dev/null)
+[ -n "$CP_RUN_ID" ] \
+  && ok "operator token launches an allow-listed Dagster job ($CP_RUN_ID)" \
+  || bad "control-plane job launch failed: $CP_JOB"
+CP_JOB_STATUS=""
+for _ in $(seq 1 30); do
+  CP_JOB_STATUS=$(curl -fsS -X POST http://127.0.0.1:13002/graphql \
+    -H 'Content-Type: application/json' \
+    -d "{\"query\":\"{ runOrError(runId: \\\"$CP_RUN_ID\\\") { __typename ... on Run { status } } }\"}" \
+    2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin).get("data",{}).get("runOrError",{}).get("status",""))' 2>/dev/null)
+  [ "$CP_JOB_STATUS" = "SUCCESS" ] && break
+  sleep 2
+done
+[ "$CP_JOB_STATUS" = "SUCCESS" ] \
+  && ok "control-plane launched job completed successfully" \
+  || bad "control-plane launched job status was $CP_JOB_STATUS"
+
+CP_DRILL=$(curl -fsS -X POST http://127.0.0.1:8005/api/control/drills/dagster \
+  -H "Authorization: Bearer ${OPERATOR_TOKEN:-}" 2>/dev/null)
+CP_DRILL_ID=$(printf '%s' "$CP_DRILL" | python3 -c 'import json,sys; print(json.load(sys.stdin).get("id","") or "")' 2>/dev/null)
+CP_DRILL_STATUS=""
+for _ in $(seq 1 90); do
+  [ -n "$CP_DRILL_ID" ] || break
+  CP_DRILL_STATUS=$(curl -fsS "http://127.0.0.1:8005/api/control/drills/runs/$CP_DRILL_ID" \
+    -H "Authorization: Bearer ${OPERATOR_TOKEN:-}" 2>/dev/null \
+    | python3 -c 'import json,sys; print(json.load(sys.stdin).get("status",""))' 2>/dev/null)
+  [ "$CP_DRILL_STATUS" = "passed" ] || [ "$CP_DRILL_STATUS" = "failed" ] && break
+  sleep 2
+done
+[ "$CP_DRILL_STATUS" = "passed" ] \
+  && ok "control plane ran the Dagster recovery drill through chaos API" \
+  || bad "control-plane drill failed (id=$CP_DRILL_ID status=$CP_DRILL_STATUS)"
+CP_SERVICES=$(curl -fsS http://127.0.0.1:8005/api/control/services \
+  -H "Authorization: Bearer ${VIEWER_TOKEN:-}" 2>/dev/null \
+  | python3 -c 'import json,sys; print(len(json.load(sys.stdin).get("services", [])))' 2>/dev/null)
+[ -n "$CP_SERVICES" ] && [ "$CP_SERVICES" -gt 0 ] 2>/dev/null \
+  && ok "control plane exposes the compose service inventory ($CP_SERVICES services)" \
+  || bad "control-plane service inventory failed"
 
 echo
 echo "apps-extended: $PASS passed, $FAIL failed"

@@ -107,7 +107,8 @@ def entities_from_semantics() -> tuple[list[tuple], list[tuple]]:
     return entities, relations
 
 
-def main() -> None:
+def rebuild() -> dict:
+    """Rebuild the SQLite ontology graph and return its counts."""
     Path(DB).parent.mkdir(parents=True, exist_ok=True)
     db = sqlite3.connect(DB)
     try:
@@ -119,11 +120,17 @@ def main() -> None:
         db.executemany("INSERT OR REPLACE INTO entities VALUES (?,?,?,?,?)", entities)
         db.executemany("INSERT INTO relations VALUES (?,?,?)", relations)
         db.commit()
-        print(
-            f"ONTOLOGY-OK entities={len(entities)} relations={len(relations)} db={DB}"
-        )
+        return {"entities": len(entities), "relations": len(relations), "db": DB}
     finally:
         db.close()
+
+
+def main() -> None:
+    result = rebuild()
+    print(
+        f"ONTOLOGY-OK entities={result['entities']} relations={result['relations']} "
+        f"db={result['db']}"
+    )
 
 
 if __name__ == "__main__":

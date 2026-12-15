@@ -3,6 +3,7 @@
 # Kills components and verifies the stack recovers — evidence through the
 # platform's own health checks. Run from the compose directory.
 # @arch-rel: REL-CHAOS-METABASE-01
+# @arch-rel: REL-CHAOS-ORCH-01
 # @arch-rel: REL-CHAOS-TELEMETRY-01
 set -uo pipefail
 cd "$(dirname "$0")/../compose"
@@ -154,6 +155,36 @@ if docker ps --format '{{.Names}}' | grep -q data-platform-metabase-db-1; then
   rm -f "$DUMP"
 else
   ok "Metabase app DB not running in this profile (skipped)"
+fi
+
+echo "== drill 8: crash Dagster webserver and daemon; scheduler state and schedule must recover"
+if docker ps --format '{{.Names}}' | grep -q data-platform-dagster-1; then
+  $COMPOSE kill dagster dagster-daemon >/dev/null 2>&1
+  sleep 2
+  if curl -fsS http://127.0.0.1:13002/server_info >/dev/null 2>&1; then
+    bad "Dagster webserver answered while killed"
+  else
+    ok "Dagster webserver is down while killed"
+  fi
+  $COMPOSE start dagster dagster-daemon >/dev/null 2>&1
+  UP=0
+  for _ in $(seq 1 60); do
+    curl -fsS http://127.0.0.1:13002/server_info 2>/dev/null | grep -q 'dagster_version' && { UP=1; break; }
+    sleep 2
+  done
+  [ "$UP" = 1 ] && ok "Dagster webserver recovered after restart" || bad "Dagster webserver did not recover"
+  SCHEDULES=$(docker exec -w /opt/dagster/app data-platform-dagster-1 \
+    dagster schedule list -f definitions.py 2>&1)
+  printf '%s' "$SCHEDULES" | grep -q 'daily_platform_schedule' \
+    && ok "daily_platform_schedule still registered after recovery" \
+    || bad "daily_platform_schedule missing after recovery"
+  if docker ps --format '{{.Names}}' | grep -q data-platform-dagster-daemon-1; then
+    ok "scheduler daemon is running after restart"
+  else
+    bad "scheduler daemon is not running after restart"
+  fi
+else
+  ok "Dagster not deployed in this profile (skipped)"
 fi
 
 emit_drill_evidence
