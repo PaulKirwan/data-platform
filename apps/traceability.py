@@ -132,3 +132,9 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-SEMANTIC-TELEMETRY-01
 # @arch-rel: REL-ONTOLOGY-TELEMETRY-01
 # @arch-rel: REL-AGENTS-TELEMETRY-01
+
+# Telemetry producers (second batch): event apps, ingest, orchestration, chaos.
+# @arch-rel: REL-EVENTAPPS-TELEMETRY-01
+# @arch-rel: REL-INGEST-TELEMETRY-01
+# @arch-rel: REL-ORCH-TELEMETRY-01
+# @arch-rel: REL-CHAOS-TELEMETRY-01

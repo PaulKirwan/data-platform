@@ -112,8 +112,8 @@ Local result on 2026-12-15:
 
 | Check | Result |
 | :--- | :--- |
-| Declared | 89 nodes / 169 relationships (88 active nodes / 136 active relationships) |
-| Annotated | 88 nodes / 136 relationships; 109 test references |
+| Declared | 89 nodes / 169 relationships (88 active nodes / 140 active relationships) |
+| Annotated | 88 nodes / 140 relationships; 113 test references |
 | Missing / ghost | 0 / 0 |
 | IaC linkage | 53 linked; 35 unlinked active elements (`D4-G054` warnings) |
 | `d4 assure` | pass; 4 sections, 0 errors, 38 warnings |
@@ -126,7 +126,7 @@ or record time-bounded exceptions. `d4 contracts compat` detects a new
 required property as `D4-G072` (exit `1`) when comparing the trip-event JSON
 Schema, so the compatibility check covers forward-breaking producer changes.
 
-## Telemetry instrumentation (first batch)
+## Telemetry instrumentation (batches 1 and 2)
 
 `apps/telemetry.py` is a dependency-free OTLP/HTTP producer. It builds OTLP
 JSON log, metric, trace and audit payloads, posts them to the collector on a
@@ -156,9 +156,20 @@ Instrumented in this batch:
 - `CNT-PORTAL` — FastAPI request logs, metrics and spans.
 - `CNT-AGENTS` — monitor/tools logs, metrics, spans and `kind=audit` records.
 
-`REL-{SERVING,SEMANTIC,ONTOLOGY,AGENTS}-TELEMETRY-01` are now active with this
-page as their plan reference; the portal relationship already had
-`docs/spikes/portal.md` and now also references this page.
+Batch 2 adds:
+
+- `CNT-EVENTAPPS` — trips and alerts consumers emit logs, metrics and spans.
+- `CNT-INGEST` — seed-loader batch/stream jobs and the DLQ consumer emit logs,
+  metrics, spans and quarantine audit records. The ingest image now builds
+  from the `apps/` context so it includes `telemetry.py`.
+- `CNT-ORCH.CMP-SCHEDULER` — Dagster export, reconcile and maintenance ops
+  emit job duration metrics, logs and spans.
+- `CNT-CHAOS` — the chaos drill emits an audit record and a
+  `chaos.drill.passed` gauge to the collector.
+
+`REL-{SERVING,SEMANTIC,ONTOLOGY,AGENTS,EVENTAPPS,INGEST,ORCH,CHAOS}-TELEMETRY-01`
+are active with this page as their plan reference; the portal relationship
+already had `docs/spikes/portal.md` and now also references this page.
 
 ## Verification
 
@@ -174,7 +185,23 @@ requests to serving, semantic, ontology and portal produced log, metric and
 trace records in Kafka; the agent monitor produced logs, metrics, traces and
 an audit record.
 
-The remaining telemetry tickets cover the non-Python producers (Kafka, Spark,
-Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics, Chaos, notebooks) plus
-the ingest/event/orchestration/pipeline jobs. Those need separate receivers or
-SDK hookups and their own evidence.
+Batch 2 was verified live as well:
+
+- the seed loader produced `ingest` logs, metrics and spans in batch and stream
+  modes;
+- the event-apps consumer produced `eventapps` logs, metrics and spans;
+- a Dagster `export_job` run produced `orchestration` logs, metrics and spans;
+- `chaos/drill.sh` passed 11/11 and emitted a `chaos` audit record and
+  `chaos.drill.passed` metric;
+- the ingest build context change was exercised by rebuilding the ingest
+  image and running both modes.
+
+`compose/verify-apps.sh` passed 45/45 after the batch 2 changes, and
+`compose/verify-docs.sh` remained 12/12. The Flink verification script now
+passes `UC_TOKEN` explicitly and polls the submitted job ID instead of
+assuming the first entry in the Flink overview.
+
+The remaining telemetry tickets cover the infrastructure producers (Kafka,
+Spark, Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics), notebooks and the
+Spark pipeline jobs. Those need separate receivers or SDK hookups and their
+own evidence.

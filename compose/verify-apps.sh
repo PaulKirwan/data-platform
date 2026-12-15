@@ -25,7 +25,7 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm -v "$ROOT/data:/d" alpine:latest sh -c '
 # ensure the newer topics exist (kafka-init only ran at first boot)
 docker exec data-platform-kafka-1 sh -c 'for t in trips.processed telemetry.replay.logs; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic "$t" --partitions 1 --replication-factor 1 >/dev/null 2>&1; done' 2>/dev/null || true
 docker build -q -f "$ROOT/apps/Dockerfile.apps" -t "$APPS" "$ROOT/apps" >/dev/null 2>&1
-docker build -q -t data-platform/ingest:latest "$ROOT/apps/ingest" >/dev/null 2>&1
+docker build -q -f "$ROOT/apps/ingest/Dockerfile" -t data-platform/ingest:latest "$ROOT/apps" >/dev/null 2>&1
 $COMPOSE up -d registry >/dev/null 2>&1
 for _ in $(seq 1 60); do
   curl -fsS http://127.0.0.1:18081/health/ready >/dev/null 2>&1 && break
@@ -239,15 +239,20 @@ EXPORTED=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
 step "Flink kappa -> three-way reconciliation"
 $COMPOSE up -d flink-jobmanager flink-taskmanager >/dev/null 2>&1
 for _ in $(seq 1 45); do curl -fsS http://127.0.0.1:8081/overview >/dev/null 2>&1 && break; sleep 2; done
-docker exec data-platform-flink-jobmanager-1 bash -c \
+docker exec -e "UC_TOKEN=$UC_TOKEN" data-platform-flink-jobmanager-1 bash -c \
   'sed -e "s|\${LAKEHOUSE_ROOT_USER}|$LAKEHOUSE_ROOT_USER|g" -e "s|\${LAKEHOUSE_ROOT_PASSWORD}|$LAKEHOUSE_ROOT_PASSWORD|g" -e "s|\${UC_TOKEN}|$UC_TOKEN|g" /opt/jobs/kappa_flink.sql.template > /tmp/kappa_flink.sql' >/dev/null 2>&1
 docker exec data-platform-flink-jobmanager-1 /opt/flink/bin/sql-client.sh -f /tmp/kappa_flink.sql >/tmp/flink-submit.log 2>&1
-for _ in $(seq 1 90); do
-  STATE=$(curl -fsS http://127.0.0.1:8081/jobs/overview 2>/dev/null | python3 -c "import json,sys; jobs=json.load(sys.stdin).get('jobs',[]); print(jobs[0]['state'] if jobs else '')" 2>/dev/null)
-  [ "$STATE" = "FINISHED" ] && break
-  [ "$STATE" = "FAILED" ] && break
-  sleep 2
-done
+JOB_ID=$(grep -oE 'Job ID: [0-9a-f]+' /tmp/flink-submit.log | tail -1 | awk '{print $3}')
+if [ -n "$JOB_ID" ]; then
+  for _ in $(seq 1 90); do
+    STATE=$(curl -fsS "http://127.0.0.1:8081/jobs/$JOB_ID" 2>/dev/null | python3 -c "import json,sys; print(json.load(sys.stdin).get('state',''))" 2>/dev/null)
+    [ "$STATE" = "FINISHED" ] && break
+    [ "$STATE" = "FAILED" ] && break
+    sleep 2
+  done
+else
+  STATE="submit-failed"
+fi
 [ "$STATE" = "FINISHED" ] && ok "Flink kappa job finished" || bad "Flink kappa job: ${STATE:-none}"
 FLINK_ROWS=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
   -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" --outputformat=tsv2 \

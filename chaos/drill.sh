@@ -3,6 +3,7 @@
 # Kills components and verifies the stack recovers — evidence through the
 # platform's own health checks. Run from the compose directory.
 # @arch-rel: REL-CHAOS-METABASE-01
+# @arch-rel: REL-CHAOS-TELEMETRY-01
 set -uo pipefail
 cd "$(dirname "$0")/../compose"
 
@@ -13,12 +14,31 @@ if [ -f ./.env ]; then
   set +a
 fi
 
-COMPOSE="docker compose -p data-platform -f docker-compose.yml"
+COMPOSE="docker compose -p data-platform -f docker-compose.yml --profile apps --profile compute"
 UC_ADMIN_TOKEN=$(docker exec data-platform-unitycatalog-1 cat etc/conf/token.txt 2>/dev/null)
 AUTH=(-H "Authorization: Bearer $UC_ADMIN_TOKEN")
 PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }
+
+emit_drill_evidence() {
+  local endpoint="${OTEL_EXPORTER_OTLP_ENDPOINT:-http://127.0.0.1:4318}"
+  local status="ok"
+  [ "$FAIL" -eq 0 ] || status="failed"
+  local ts
+  ts="$(date +%s)000000000"
+  local logs metrics
+  logs=$(cat <<JSON
+{"resourceLogs":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"chaos"}},{"key":"d4.arch_id","value":{"stringValue":"SYS-DATA-PLATFORM.CNT-CHAOS"}}]},"scopeLogs":[{"scope":{"name":"chaos.drill"},"logRecords":[{"timeUnixNano":"${ts}","severityText":"INFO","severityNumber":9,"body":{"stringValue":"chaos drill ${status}"},"attributes":[{"key":"kind","value":{"stringValue":"audit"}},{"key":"chaos.passed","value":{"intValue":"${PASS}"}},{"key":"chaos.failed","value":{"intValue":"${FAIL}"}}]}]}]}]}
+JSON
+)
+  metrics=$(cat <<JSON
+{"resourceMetrics":[{"resource":{"attributes":[{"key":"service.name","value":{"stringValue":"chaos"}},{"key":"d4.arch_id","value":{"stringValue":"SYS-DATA-PLATFORM.CNT-CHAOS"}}]},"scopeMetrics":[{"scope":{"name":"chaos.drill"},"metrics":[{"name":"chaos.drill.passed","unit":"1","gauge":{"dataPoints":[{"attributes":[{"key":"chaos.status","value":{"stringValue":"${status}"}}],"timeUnixNano":"${ts}","asDouble":${PASS}}]}}]}]}]}
+JSON
+)
+  curl -fsS -X POST "$endpoint/v1/logs" -H 'Content-Type: application/json' -d "$logs" >/dev/null 2>&1 || true
+  curl -fsS -X POST "$endpoint/v1/metrics" -H 'Content-Type: application/json' -d "$metrics" >/dev/null 2>&1 || true
+}
 
 wait_http() { # url, seconds
   for _ in $(seq 1 "$2"); do curl -fsS "${AUTH[@]}" "$1" >/dev/null 2>&1 && return 0; sleep 1; done
@@ -136,6 +156,7 @@ else
   ok "Metabase app DB not running in this profile (skipped)"
 fi
 
+emit_drill_evidence
 echo
 echo "chaos: $PASS passed, $FAIL failed"
 [ "$FAIL" -eq 0 ]

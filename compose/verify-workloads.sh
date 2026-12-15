@@ -37,7 +37,7 @@ curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/platform
   -H "Authorization: Bearer $UC_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"name":"kappa"}' >/dev/null 2>&1 || true
 
 step "seed loader (batch parquet)"
-docker build -q -t data-platform/ingest:latest "$ROOT/apps/ingest" >/dev/null 2>&1
+docker build -q -f "$ROOT/apps/ingest/Dockerfile" -t data-platform/ingest:latest "$ROOT/apps" >/dev/null 2>&1
 if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/data/staging:/data" \
   data-platform/ingest:latest --mode batch --count 500 2>&1 | grep -E "BATCH-OK" >/dev/null; then
   ok "batch parquet written"

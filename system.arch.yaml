@@ -1720,7 +1720,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-PIPELINES-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES
@@ -1748,7 +1749,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENTS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS
@@ -1795,7 +1797,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-SEMANTIC-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC
@@ -1853,7 +1856,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-LAKEHOUSE-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-LAKEHOUSE

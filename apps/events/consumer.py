@@ -6,6 +6,7 @@
 
 ArchID = "SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER"
 ArchID = "SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY"
+@arch-rel: REL-EVENTAPPS-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -18,8 +19,11 @@ from pathlib import Path
 
 from confluent_kafka import Consumer, Producer
 
+from apps.telemetry import emit_log, emit_metric, emit_trace, flush
+
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
 ALERT_SINK = os.environ.get("ALERT_SINK", "/data/alerts/notifications.log")
+ARCH_ID = "SYS-DATA-PLATFORM.CNT-EVENTAPPS"
 
 
 def consume(topic: str, group: str, seconds: int):
@@ -41,6 +45,7 @@ def consume(topic: str, group: str, seconds: int):
 
 
 def run_trips(seconds: int) -> None:
+    started = time.time_ns()
     producer = Producer({"bootstrap.servers": BOOTSTRAP})
     counts: Counter = Counter()
     for value in consume("trips.raw", "eventapp-trips", seconds):
@@ -55,16 +60,33 @@ def run_trips(seconds: int) -> None:
             json.dumps({"vendor_id": vendor, "trips": count}).encode(),
         )
     producer.flush(15)
-    print(f"EVENTAPP-TRIPS-OK vendors={len(counts)} events={sum(counts.values())}")
+    events = sum(counts.values())
+    emit_metric("eventapps", ARCH_ID, "eventapps.trips.count", events,
+                attributes={"mode": "trips", "vendors": len(counts)})
+    emit_log("eventapps", ARCH_ID, "trips processed",
+             attributes={"vendors": len(counts), "events": events})
+    emit_trace("eventapps", ARCH_ID, "run_trips", start_ns=started,
+               end_ns=time.time_ns(),
+               attributes={"vendors": len(counts), "events": events})
+    flush(3.0)
+    print(f"EVENTAPP-TRIPS-OK vendors={len(counts)} events={events}")
 
 
 def run_alerts(seconds: int) -> None:
+    started = time.time_ns()
     Path(ALERT_SINK).parent.mkdir(parents=True, exist_ok=True)
     routed = 0
     with open(ALERT_SINK, "a") as sink:
         for value in consume("alerts", "eventapp-alerts", seconds):
             sink.write(value.decode(errors="replace") + "\n")
             routed += 1
+    emit_metric("eventapps", ARCH_ID, "eventapps.alerts.routed", routed,
+                attributes={"mode": "alerts"})
+    emit_log("eventapps", ARCH_ID, "alerts routed",
+             attributes={"routed": routed, "sink": ALERT_SINK})
+    emit_trace("eventapps", ARCH_ID, "run_alerts", start_ns=started,
+               end_ns=time.time_ns(), attributes={"routed": routed})
+    flush(3.0)
     print(f"EVENTAPP-ALERTS-OK routed={routed} sink={ALERT_SINK}")
 
 

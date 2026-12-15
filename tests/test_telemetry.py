@@ -10,6 +10,10 @@ Test_REL_SEMANTIC_TELEMETRY_01_Behaviour — semantic FastAPI middleware
 Test_REL_ONTOLOGY_TELEMETRY_01_Behaviour — ontology FastAPI middleware
 Test_REL_PORTAL_TELEMETRY_01_Behaviour — portal FastAPI middleware
 Test_REL_AGENTS_TELEMETRY_01_Behaviour — agent monitor/tools + audit
+Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour — trips/alerts consumer telemetry
+Test_REL_INGEST_TELEMETRY_01_Behaviour — seed loader and DLQ consumer telemetry
+Test_REL_ORCH_TELEMETRY_01_Behaviour — Dagster export/reconcile/maintenance ops
+Test_REL_CHAOS_TELEMETRY_01_Behaviour — chaos drill audit/evidence emission
 """
 
 from __future__ import annotations

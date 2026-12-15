@@ -243,9 +243,11 @@ services:
       DAGSTER_HOME: /data/orch
       SPARK_CONTAINER: data-platform-spark-connect-1
       SERVING_CONTAINER: data-platform-serving-1
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
       - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - ../apps/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - "127.0.0.1:13002:3000"
@@ -264,9 +266,11 @@ services:
       DAGSTER_HOME: /data/orch
       SPARK_CONTAINER: data-platform-spark-connect-1
       SERVING_CONTAINER: data-platform-serving-1
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
       - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - ../apps/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       dagster:
@@ -275,7 +279,7 @@ services:
   ingest:
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
     profiles: ["jobs"]
-    build: { context: ../apps/ingest }
+    build: { context: ../apps, dockerfile: ingest/Dockerfile }
     depends_on:
       kafka:
         condition: service_healthy
