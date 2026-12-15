@@ -1,8 +1,8 @@
 # Extended application verification — UIs, event apps, agents (ticket closure)
 
-- date: 2026-12-12
+- date: 2026-12-15
 - command: `bash compose/verify-apps.sh`
-- result: **PASS (45/45)**
+- result: **PASS (50/50)**
 
 ## Completed tickets (implemented + verified)
 
@@ -23,7 +23,8 @@
 | Grafana | compose `grafana` + core Prometheus datasource + provisioned trips / bi-temporal dashboards | dashboard search |
 | Alert bridge | `apps/grafana/bridge.py` → Kafka `alerts` | DiskFull found |
 | Ontology graph store | `apps/ontology/api.py` over the built graph | entities served |
-| Agent data tools | `apps/agents/tools.py` (catalog+metrics+ontology+serving) | TOOLS-OK |
+| Agent data tools | `apps/agents/tools.py` (docs-MCP grounding, catalog/metrics/ontology/serving, read-only Spark SQL as `svc-agents`) | DOCS-MCP-OK, TOOLS-OK, TOOLS-SPARK-SQL-OK |
+| Agent evaluation | `apps/agents/evaluate.py` consumes alerts findings and reads UC `obs.audit` telemetry | EVAL-OK |
 | Model Gateway client | `llm_client.py` against the OpenAI-compatible contract | LLMCLIENT-OK (stub gateway) |
 | Metrics Store | Prometheus 2.54.1 scraping serving `/metrics` (10s) | target up; `trips_rows=749` |
 | Grafana (final) | core Prometheus datasource, plugin-free panels | Grafana query API returns `trips_rows=749` |

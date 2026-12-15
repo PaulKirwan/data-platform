@@ -151,3 +151,9 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-PIPELINES-TELEMETRY-01
 # @arch-rel: REL-SPARK-TELEMETRY-01
 # @arch-rel: REL-UC-TELEMETRY-01
+
+# Agent capabilities: docs MCP grounding, read-only Spark SQL, evaluation.
+# @arch-rel: REL-AGENTS-DOCS-01
+# @arch-rel: REL-AGENTS-SPARK-01
+# @arch-rel: REL-AGENTS-KAFKA-02
+# @arch-rel: REL-AGENTS-UC-01

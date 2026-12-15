@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ad9cadad7e2f38f27fc047706eb1b15e6d384f17ab44a4b92932445e9be62363 sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=ad9cadad7e2f38f27fc047706eb1b15e6d384f17ab44a4b92932445e9be62363 sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`

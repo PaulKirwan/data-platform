@@ -200,11 +200,45 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROO
   -e MODEL_GATEWAY_URL=http://verify-gateway:8080 "$APPS" python apps/agents/llm_client.py 2>&1 | grep -E "LLMCLIENT-OK|LLMCLIENT-CHAT-OK" >/dev/null \
   && ok "Model Gateway contract client works" || bad "LLM client failed"
 for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8001/health >/dev/null 2>&1 && break; sleep 2; done
+for _ in $(seq 1 30); do curl -fsS http://127.0.0.1:8087/health >/dev/null 2>&1 && break; sleep 2; done
+docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e DOCS_MCP_URL=http://docs-mcp:8087/mcp "$APPS" python apps/agents/docs_mcp.py --brief 2>&1 | grep -E "DOCS-MCP-OK" >/dev/null \
+  && ok "agent tools ground in the documentation MCP" || bad "docs MCP grounding failed"
 docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
   -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/agents.token \
   -e SEMANTIC_URL=http://semantic-api:8000 -e ONTOLOGY_URL=http://ontology-api:8004 \
-  -e SERVING_URL=http://serving:8002 "$APPS" python apps/agents/tools.py 2>&1 | grep -E "TOOLS-OK" >/dev/null \
+  -e SERVING_URL=http://serving:8002 -e DOCS_MCP_URL=http://docs-mcp:8087/mcp \
+  "$APPS" python apps/agents/tools.py 2>&1 | grep -E "TOOLS-OK" >/dev/null \
   && ok "agent data tools resolve catalog/metrics/ontology/serving" || bad "agent tools failed"
+docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/agents.token \
+  -e AGENT_UC_TOKEN_FILE=/tokens/agents.token -e DOCS_MCP_URL=http://docs-mcp:8087/mcp \
+  -e SPARK_CONNECT_URL=sc://spark-connect:15002 \
+  "$APPS" python apps/agents/tools.py --sql "SELECT COUNT(*) AS n FROM unity.kappa.trips" 2>&1 | grep -E "TOOLS-SPARK-SQL-OK" >/dev/null \
+  && ok "agent read-only Spark SQL query succeeds with svc-agents" || bad "agent Spark SQL query failed"
+REJECT_OUTPUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/agents.token \
+  -e AGENT_UC_TOKEN_FILE=/tokens/agents.token -e DOCS_MCP_URL=http://docs-mcp:8087/mcp \
+  -e SPARK_CONNECT_URL=sc://spark-connect:15002 \
+  "$APPS" python apps/agents/tools.py --sql "DROP TABLE unity.kappa.trips" 2>&1 || true)
+if grep -q "TOOLS-SPARK-SQL-FAILED" <<<"$REJECT_OUTPUT"; then
+  ok "agent Spark SQL rejects mutating statements"
+else
+  bad "agent Spark SQL accepted a mutating statement"
+fi
+docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/agents.token \
+  -e SEMANTIC_URL=http://semantic-api:8000 -e KAFKA_BOOTSTRAP=kafka:9092 \
+  "$APPS" python apps/agents/monitor.py --out /tmp/monitor-report.json 2>&1 | grep -E "AGENT-OK" >/dev/null \
+  && ok "monitor published findings" || bad "monitor failed"
+docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/agents.token \
+  -e AGENT_UC_TOKEN_FILE=/tokens/agents.token -e KAFKA_BOOTSTRAP=kafka:9092 \
+  -e ICEBERG_URI=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg \
+  -e S3_ENDPOINT=http://lakehouse:9000 -e LAKEHOUSE_ROOT_USER -e LAKEHOUSE_ROOT_PASSWORD \
+  -e AWS_REGION "$APPS" python apps/agents/evaluate.py --incident INC-HEALTHY-01 \
+  --out /tmp/agent-evaluation.json 2>&1 | grep -E "EVAL-OK" >/dev/null \
+  && ok "evaluation consumes alerts findings and reads UC telemetry" || bad "agent evaluation failed"
 docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" \
   -v "$ROOT/data/ontology:/data" -w /app \
   -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/serving.token \

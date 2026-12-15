@@ -951,7 +951,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
-      description: "Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Full Spark SQL interrogation with a read-only principal, per-query row/time/cost limits, allow-listed tools and action audit is planned under DEC-DP-012; the current tools perform no arbitrary query execution. LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
+      description: "Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models."
       type: "service"
       tech_stack: ["Python", "HTTP APIs", "Model Gateway Client"]
       owner: "data-platform-team"
@@ -967,7 +967,7 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
           name: "Data Interrogation Tools"
-          description: "Read-only metadata and metric tool surface: catalog table listing (Unity Catalog REST), metric definitions (semantic API), ontology entity/relation lookup and serving summaries. Ad-hoc Spark SQL with a read-only principal and per-query limits is the planned path (REL-AGENTS-SPARK-01); the current module performs no arbitrary query execution. Tool descriptions and docs are available to agents through the documentation MCP server."
+          description: "Read-only metadata and metric tool surface: catalog table listing (Unity Catalog REST), metric definitions (semantic API), ontology entity/relation lookup, serving summaries and strictly read-only Spark SQL (Spark Connect) executed as the read-only svc-agents UC principal with row/time limits and audit (REL-AGENTS-SPARK-01). Tool descriptions and docs are grounded through the documentation MCP server before acting (REL-AGENTS-DOCS-01)."
           type: "module"
           tech_stack: ["Python", "HTTP APIs"]
           status: active
@@ -981,7 +981,7 @@ system:
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
           name: "Agent Evaluation Harness"
-          description: "Scores monitoring-agent findings against recorded incidents and telemetry to measure false positives/negatives, making the prototype monitoring system verifiable."
+          description: "Consumes findings from the Kafka alerts stream, reads telemetry audit evidence from UC Iceberg (obs.audit) as svc-agents, and scores findings against recorded incidents to measure false positives/negatives, making the prototype monitoring system verifiable."
           type: "job"
           tech_stack: ["Python"]
           status: active
@@ -2491,11 +2491,12 @@ system:
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
       label: "Interrogate tables via Spark SQL"
-      description: "Read-only principal, per-query row/time/cost limits, allow-listed tools, audited actions (DEC-DP-012). Planned: the current tools resolve catalog, semantic, ontology and serving metadata only."
+      description: "Read-only principal (svc-agents UC token set on the Spark Connect session), per-query row/time limits, strictly read-only SQL validation, allow-listed tools and audited actions (DEC-DP-012)."
       protocol: "Spark Connect / gRPC"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENTS-DOCS-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
@@ -2505,7 +2506,8 @@ system:
       protocol: "MCP / Streamable HTTP"
       sync: true
       data_classification: "public: documentation"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENT-DOCS-01
       source: EXT-AGENT
@@ -2557,7 +2559,8 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENTS-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
@@ -2567,7 +2570,8 @@ system:
       protocol: "Kafka wire protocol"
       sync: false
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENTS-IDP-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS

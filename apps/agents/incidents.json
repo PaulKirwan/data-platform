@@ -1,0 +1,32 @@
+{
+  "incidents": [
+    {
+      "id": "INC-HEALTHY-01",
+      "title": "Healthy platform baseline",
+      "scenario": "steady-state verification",
+      "expected_failures": [],
+      "description": "No monitoring check should fail on a healthy platform."
+    },
+    {
+      "id": "INC-CATALOG-01",
+      "title": "Unity Catalog outage drill",
+      "scenario": "catalog container killed during chaos drill",
+      "expected_failures": ["catalog_reachable"],
+      "description": "The catalog reachability check should fail while UC is down."
+    },
+    {
+      "id": "INC-SEMANTIC-01",
+      "title": "Semantic binding regression",
+      "scenario": "a semantic dataset loses its bound UC table",
+      "expected_failures": ["semantic_bindings"],
+      "description": "The semantic binding check should report unbound datasets."
+    },
+    {
+      "id": "INC-STREAM-01",
+      "title": "Trip stream outage",
+      "scenario": "trips.raw unavailable to the stream freshness check",
+      "expected_failures": ["stream_freshness"],
+      "description": "The stream freshness check should fail when trips.raw is missing."
+    }
+  ]
+}

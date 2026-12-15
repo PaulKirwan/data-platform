@@ -118,8 +118,8 @@ and inspect the build log.
 
 Ask it to call `platform_overview` or `get_architecture_entity` and check the
 status. The documentation MCP reports `active` versus `planned`; the
-architecture pages show the same statuses. The agent runtime's Spark SQL path,
-for example, is planned, not active.
+architecture pages show the same statuses. Real NYC TLC dataset ingestion, for
+example, is planned, not active.
 
 ## Still stuck
 

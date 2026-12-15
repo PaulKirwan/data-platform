@@ -21,15 +21,24 @@ rule-based scripts, not a persistent autonomous service. It can:
 - fetch metric definitions from the semantic API;
 - resolve ontology entities and relations;
 - read the serving API trips summary;
+- ground tool use in the documentation MCP before acting (active vs planned
+  capabilities, access paths, table layers, connection recipes and the
+  product-building guide) (`REL-AGENTS-DOCS-01`);
+- run strictly read-only Spark SQL through Spark Connect as the `svc-agents`
+  Unity Catalog principal, with per-query row/time limits and audit
+  (`REL-AGENTS-SPARK-01`, DEC-DP-012);
 - run rule-based monitoring checks and publish findings to Kafka;
+- consume the published findings stream and score them against recorded
+  incidents using telemetry evidence from UC Iceberg (`REL-AGENTS-KAFKA-02`,
+  `REL-AGENTS-UC-01`);
 - call the external Model Gateway for chat completions.
 
-It **cannot** yet run ad-hoc Spark SQL, enforce per-query row/time/cost
-limits, or maintain a persistent tool loop. Those are planned under
-DEC-DP-012. The read-only principal is now real: `svc-agents` has only
-catalog/schema/table `SELECT` grants. The documentation MCP is the shared knowledge surface designed for
-both the platform's tools and external MCP-capable agents; the platform's own
-tools adopt it as a planned edge (`REL-AGENTS-DOCS-01`).
+The runtime is still a set of tools and jobs, not a persistent autonomous
+service. The read-only principal is enforced: `svc-agents` has only
+catalog/schema/table `SELECT` grants, and agent Spark SQL sessions set the
+catalog token to the agent identity. The documentation MCP is the shared
+knowledge surface for both the platform's tools and external MCP-capable
+agents.
 
 ## The two agent surfaces
 

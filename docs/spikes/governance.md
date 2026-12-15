@@ -112,8 +112,8 @@ Local result on 2026-12-15:
 
 | Check | Result |
 | :--- | :--- |
-| Declared | 89 nodes / 169 relationships (88 active nodes / 151 active relationships) |
-| Annotated | 88 nodes / 151 relationships; 124 test references |
+| Declared | 89 nodes / 169 relationships (88 active nodes / 155 active relationships) |
+| Annotated | 88 nodes / 155 relationships; 128 test references |
 | Missing / ghost | 0 / 0 |
 | IaC linkage | 53 linked; 35 unlinked active elements (`D4-G054` warnings) |
 | `d4 assure` | pass; 4 sections, 0 errors, 38 warnings |
@@ -238,6 +238,42 @@ Batch 3 verification:
 - A `run_job` smoke run from the Spark container produced `pipelines` records
   in the logs, metrics and traces topics.
 
-The telemetry backlog is complete. The next planning priority is agent
-capabilities (read-only Spark SQL, docs-MCP grounding, findings stream, and
-evaluation).
+Agent capability verification:
+
+- `docs_mcp.py --brief` returned `DOCS-MCP-OK` with five data sources, three
+  access-path results, a connection recipe and the product guide.
+- `tools.py --sql "SELECT COUNT(*) AS n FROM unity.kappa.trips"` returned
+  `TOOLS-SPARK-SQL-OK` as `svc-agents`; a `DROP TABLE` attempt was rejected
+  with `TOOLS-SPARK-SQL-FAILED` before reaching Spark.
+- `monitor.py` published three findings; `evaluate.py --incident
+  INC-HEALTHY-01` consumed them from Kafka and read 10 `obs.audit` rows via
+  UC, returning `EVAL-OK score=1.0`.
+- Full `compose/verify-apps.sh` passed 50/50 after adding the docs-MCP,
+  Spark-SQL, rejection and evaluation checks.
+
+The telemetry backlog is complete.
+
+## Agent capabilities (DEC-DP-012)
+
+- **Documentation grounding** — `apps/agents/docs_mcp.py` uses the docs MCP
+  client to fetch `platform_overview` (active versus planned capabilities),
+  access-path and table-layer search results, the data-source catalog, the
+  Kyuubi connection recipe and the product-building guide before tools act
+  (`REL-AGENTS-DOCS-01`).
+- **Read-only Spark SQL** — `apps/agents/spark_sql.py` validates statements
+  against a read-only allow-list, rejects DDL/DML/multi-statement input, sets
+  the Spark Connect session's `unity` catalog token to `svc-agents`, applies
+  row and wall-clock limits, and emits audit, log, metric and span records
+  (`REL-AGENTS-SPARK-01`). `svc-agents` remains a SELECT-only UC principal.
+- **Evaluation harness** — `apps/agents/evaluate.py` consumes the monitor's
+  actual findings from Kafka `alerts`, reads telemetry audit evidence from the
+  UC Iceberg `obs.audit` table as `svc-agents`, and scores findings against
+  the recorded incidents in `apps/agents/incidents.json`
+  (`REL-AGENTS-KAFKA-02`, `REL-AGENTS-UC-01`).
+
+All four agent relationships are active with this page as their plan
+reference. `apps/agents/tools.py` grounds through the docs MCP before serving
+metadata, ontology, semantic and serving data, and exposes `--sql` for the
+read-only Spark SQL path.
+
+The next planning priority is orchestration/control-plane completion.

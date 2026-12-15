@@ -26,9 +26,11 @@ capability is available because it appears in a diagram:
 - **Active** — implemented and exercised by the platform verification scripts.
 - **Planned** — designed and modelled, but not yet wired.
 
-The current agent runtime, for example, resolves catalog metadata, semantic
-metrics, ontology entities and serving summaries. Ad-hoc Spark SQL from the
-agent tools is **planned**; use Kyuubi or Spark Connect for that today.
+The current agent runtime resolves catalog metadata, semantic metrics,
+ontology entities and serving summaries, grounds tool use in the documentation
+MCP, and supports strictly read-only Spark SQL with `svc-agents` limits and
+audit. Real NYC TLC dataset ingestion is **planned** and still uses the
+synthetic stand-in.
 
 ## Safety rules
 
