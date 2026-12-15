@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=878de6172b886054ab41aff7745c49c636915423ff42298c60d78a6e321a336c sidecar-sha256=2610fe4c41bd0feadd11039c209ed8aec3bc6ae19c29f24415712377e2f5a5ad theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=9366865721fb597aa5f0d2eba2b119d036d3e974ec26b6768d5c61b05caf6fce sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -133,7 +133,7 @@ flowchart TD
 | `[REL-ORCH-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | Submit scheduled Spark jobs | Docker exec / Spark submit | sync | active |
 | `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
 | `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | planned |
-| `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-SPARK-SPARK-02]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT] Spark Connect Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute decoupled sessions on the cluster | Spark internal RPC | sync | active |
 | `[REL-SPARK-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Submit submitted jobs to the cluster | Spark internal RPC | sync | active |
 | `[REL-SPARK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Read and write streams | Kafka wire protocol | async | active |

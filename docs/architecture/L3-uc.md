@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=6355a75184b9b6f34b372a42942336663f0132a8c60872a72b73edc5aa4995fb sidecar-sha256=2610fe4c41bd0feadd11039c209ed8aec3bc6ae19c29f24415712377e2f5a5ad theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=98a87e6ee6fbd4e63595484b32d30fa28eb8adabb023d2e14b6a2ee7daff68d4 sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC`
@@ -128,7 +128,7 @@ flowchart TD
 | `[REL-SERVING-UC-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Resolve and query governed tables | Iceberg REST / HTTPS | sync | active |
 | `[REL-SPARK-UC-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Resolve and commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
 | `[REL-TRINO-UC-01]` | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Resolve catalog namespaces and tables | Iceberg REST / HTTP | sync | active |
-| `[REL-UC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export logs and metrics | OTLP/gRPC | async | planned |
+| `[REL-UC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export logs and metrics | OTLP/gRPC | async | active |
 | `[REL-UC-IDP-01]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Exchange and verify identity tokens | OIDC / HTTPS | sync | active |
 | `[REL-UC-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Manage metadata and vend storage credentials | S3 API | sync | active |
 | `[REL-UC-UC-01]` | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | [SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ] Governance and ACLs | Enforce privileges on every request | In-process | sync | active |

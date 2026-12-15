@@ -14,7 +14,7 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 26 open tickets. CI now runs the linter with
+closed the stale items and left 15 open tickets. CI now runs the linter with
 `--strict-tickets`, so an active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
@@ -43,28 +43,21 @@ Also corrected the loader description: it generates a synthetic TLC-shaped
 batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
 the premature Dagster ontology annotation; that edge has no job yet.
 
-## Remaining work — 26 tickets
+## Remaining work — 15 tickets
 
 The authorization migration is complete: UC enforces privileges, service
 tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
 all use per-service token files. See
 [`../spikes/governance.md`](../spikes/governance.md).
 
-### 1. Telemetry instrumentation — 11 tickets
+Telemetry instrumentation is complete: all 19 `REL-*-TELEMETRY-01`
+relationships are active. Python services and pipeline jobs emit OTLP through
+`apps/telemetry.py`; infrastructure containers are covered by
+`apps/telemetry_agent.py` (Docker logs, container gauges, availability probe
+spans). See [`../spikes/governance.md`](../spikes/governance.md) under
+telemetry.
 
-`REL-{FLINK,GRAFANA,IDP,KAFKA,KYUUBI,LAKEHOUSE,METRICS,NOTEBOOKS,PIPELINES,SPARK,UC}-TELEMETRY-01`.
-
-Two batches are implemented: `apps/telemetry.py` emits OTLP logs, metrics,
-traces and audit records; the collector has log/audit/metric/trace pipelines;
-serving, semantic, ontology, portal, agents, event apps, ingest, orchestration
-and the chaos drill are instrumented and verified. See
-[`../spikes/governance.md`](../spikes/governance.md) under telemetry.
-
-The remaining 11 producers need separate receivers or SDK hookups (Kafka,
-Spark, Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics, notebooks and the
-pipeline jobs), each with a per-component telemetry test.
-
-### 2. Agent capabilities — 4 tickets
+### 1. Agent capabilities — 4 tickets
 
 `REL-AGENTS-DOCS-01`, `REL-AGENTS-KAFKA-02`, `REL-AGENTS-SPARK-01`,
 `REL-AGENTS-UC-01`.
@@ -73,7 +66,7 @@ Current agent tools cover catalog, semantic, ontology and serving metadata.
 Still missing: docs-MCP grounding, consuming the findings stream, read-only
 Spark SQL with limits/audit, and evaluation against recorded incidents.
 
-### 3. Orchestration and control plane — 5 tickets
+### 2. Orchestration and control plane — 5 tickets
 
 `CNT-PORTAL.CMP-CONTROL`, `REL-CHAOS-ORCH-01`, `REL-ORCH-ONTOLOGY-01`,
 `REL-PORTAL-CHAOS-01`, `REL-PORTAL-ORCH-01`.
@@ -82,14 +75,14 @@ Dagster runs export, reconcile and maintenance on a schedule. Still missing:
 ontology rebuild job, chaos drill for the scheduler, and portal actions to
 trigger jobs/drills behind IdP/RBAC.
 
-### 4. Data/ingest gaps — 2 tickets
+### 3. Data/ingest gaps — 2 tickets
 
 `REL-TLC-INGEST-01`, `REL-INGEST-LAKEHOUSE-03`.
 
 The reference uses a synthetic TLC stand-in. Real TLC download and
 replay-from-Bronze onto Kafka are not implemented.
 
-### 5. Smaller gaps — 4 tickets
+### 4. Smaller gaps — 4 tickets
 
 `REL-GRAFANA-GRAFANA-01` (provision the Grafana alert rule that fires the
 verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
@@ -98,10 +91,9 @@ verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
 
 ## Recommended order
 
-1. Telemetry sweep (largest backlog reduction; one shared implementation).
-2. Agent capabilities, starting with read-only Spark SQL and docs grounding.
-3. Orchestration/control-plane completion.
-4. Data/ingest and smaller gaps.
+1. Agent capabilities, starting with read-only Spark SQL and docs grounding.
+2. Orchestration/control-plane completion.
+3. Data/ingest and smaller gaps.
 
 Regenerate the ticket file after sidecar changes:
 

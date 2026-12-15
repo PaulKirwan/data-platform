@@ -83,4 +83,6 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    from lib import run_job
+
+    run_job("lambda_stream", main)

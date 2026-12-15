@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=0b3a2fdb92303dfc95bebb1bb12551f6d7d7b195ab339a9afed876061ec5ccdc sidecar-sha256=2610fe4c41bd0feadd11039c209ed8aec3bc6ae19c29f24415712377e2f5a5ad theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=ad9cadad7e2f38f27fc047706eb1b15e6d384f17ab44a4b92932445e9be62363 sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -89,7 +89,7 @@ flowchart TD
 | `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | active |
 | `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | active |
 | `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | Query governed tables through Hive/SparkSQL (retired) | HiveServer2 / Thrift (SASL/PLAIN) | sync | deprecated |
-| `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
 | `[REL-KYUUBI-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL] Shared Engine Pool | Manage pooled engines | In-process / YARN-style pool | sync | active |
 | `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER] Kyuubi Server | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | active |

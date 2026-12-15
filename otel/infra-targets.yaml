@@ -1,0 +1,48 @@
+# Infrastructure telemetry targets for apps/telemetry_agent.py.
+# Every component listed here gets:
+#   - its Docker stdout/stderr logs as OTLP logs;
+#   - Docker container CPU/memory/network/PID gauges as OTLP metrics;
+#   - HTTP/TCP availability probes as OTLP metrics and probe spans.
+# Services with native OTLP instrumentation (apps, agents, pipelines) are not
+# listed here: their own emitters are authoritative.
+targets:
+  - service: kafka
+    arch_id: SYS-DATA-PLATFORM.CNT-KAFKA
+    containers: [kafka]
+    probe: { tcp: "kafka:9092" }
+  - service: flink
+    arch_id: SYS-DATA-PLATFORM.CNT-FLINK
+    containers: [flink-jobmanager, flink-taskmanager]
+    probe: { http: "http://flink-jobmanager:8081/overview" }
+  - service: kyuubi
+    arch_id: SYS-DATA-PLATFORM.CNT-KYUUBI
+    containers: [kyuubi]
+    probe: { tcp: "kyuubi:10009" }
+  - service: spark
+    arch_id: SYS-DATA-PLATFORM.CNT-SPARK
+    containers: [spark-connect, livy]
+    probe: { tcp: "spark-connect:15002" }
+  - service: unitycatalog
+    arch_id: SYS-DATA-PLATFORM.CNT-UC
+    containers: [unitycatalog]
+    probe: { tcp: "unitycatalog:8080" }
+  - service: grafana
+    arch_id: SYS-DATA-PLATFORM.CNT-GRAFANA
+    containers: [grafana, alert-bridge]
+    probe: { http: "http://grafana:3000/api/health" }
+  - service: prometheus
+    arch_id: SYS-DATA-PLATFORM.CNT-METRICS
+    containers: [prometheus]
+    probe: { http: "http://prometheus:9090/-/healthy" }
+  - service: lakehouse
+    arch_id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
+    containers: [lakehouse]
+    probe: { http: "http://lakehouse:9000/minio/health/live" }
+  - service: idp
+    arch_id: SYS-DATA-PLATFORM.CNT-IDP
+    containers: [dex]
+    probe: { http: "http://dex:5556/.well-known/openid-configuration" }
+  - service: notebooks
+    arch_id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
+    containers: [jupyter]
+    probe: { tcp: "jupyter:8888" }

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=6506acb087154194f5d9bdd9ab2e9c7bfe24afc514d7613313ab61ce71b0659f sidecar-sha256=2610fe4c41bd0feadd11039c209ed8aec3bc6ae19c29f24415712377e2f5a5ad theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=417184dc6b2143ed421adbaad4bae8e0d8719c8a5d23f2f432790cb24bc5ce81 sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-FLINK`
@@ -75,7 +75,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-FLINK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-FLINK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-FLINK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Flink kappa) | Kafka wire protocol | async | active |
 | `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | active |
 | `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |

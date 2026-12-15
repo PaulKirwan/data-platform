@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=0671707ff4e6585d2195bc98a19e5f180b7e04ff48db08ca2bf10f0c56058f78 sidecar-sha256=2610fe4c41bd0feadd11039c209ed8aec3bc6ae19c29f24415712377e2f5a5ad theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.5.0 -->
+<!-- d4-generated: model-sha256=f363d149c206ddc6df960e3ac5e7bc846e63745d35a4e5f768a87280b5ed6d19 sidecar-sha256=dc3085af50fc55df265ef3148debf82f35dbf139dd246261a02363388b6d0332 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=markdown generator=d4-compiler/1.5.0 -->
 # [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PIPELINES`
@@ -115,7 +115,7 @@ flowchart TD
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
-| `[REL-PIPELINES-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | planned |
+| `[REL-PIPELINES-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-PIPELINES-LAKEHOUSE-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Bronze, write Silver and Gold files | S3 API | async | active |
 | `[REL-PIPELINES-UC-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH] Lambda Batch Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit batch table updates | Iceberg REST / HTTPS | sync | active |
 | `[REL-PIPELINES-LAKEHOUSE-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS] Gold Export Publisher | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write export files | S3 API | async | active |

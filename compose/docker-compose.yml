@@ -413,7 +413,7 @@ services:
 
   otel-collector:
     # ArchID = "SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR"
-    profiles: ["observability", "apps", "jobs"]
+    profiles: ["observability", "apps", "jobs", "compute"]
     image: otel/opentelemetry-collector-contrib:0.120.0
     command: ["--config=/etc/otel/config.yaml"]
     volumes:
@@ -423,6 +423,26 @@ services:
         condition: service_healthy
     ports:
       - "127.0.0.1:4318:4318"
+
+  telemetry-agent:
+    # Infrastructure log/stats/probe exporter; part of CNT-TELEMETRY.
+    profiles: ["apps", "compute"]
+    image: data-platform/apps:latest
+    command: ["python", "apps/telemetry_agent.py"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../otel/infra-targets.yaml:/etc/telemetry/targets.yaml:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+    environment:
+      PYTHONPATH: /app
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+      TELEMETRY_TARGETS: /etc/telemetry/targets.yaml
+      TELEMETRY_PROBE_INTERVAL: "20"
+      TELEMETRY_STATS_INTERVAL: "20"
+    depends_on:
+      otel-collector:
+        condition: service_started
 
   spark-connect:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
@@ -740,6 +760,7 @@ services:
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
       ALERT_TOPIC: alerts
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       kafka:
         condition: service_healthy

@@ -50,6 +50,10 @@ bash verify-apps.sh   # extended: UIs, event apps, agents, streaming extras
 bash verify-telemetry.sh  # OTLP producer -> collector -> Kafka
 ```
 
+`telemetry-agent` runs with the `apps`/`compute` profiles. It uses the Docker
+Engine API (GET only) to ship infrastructure container logs, container stats
+and availability probes to the collector; see `otel/infra-targets.yaml`.
+
 Extended layer (19/19): lambda speed layer, telemetry landing/rollup/replay,
 reconciliation, maintenance, DLQ quarantine, event apps, Livy/Connect/Thrift,
 Jupyter notebook execution, Grafana dashboard (+13000), alert bridge, ontology

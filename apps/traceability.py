@@ -138,3 +138,16 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-INGEST-TELEMETRY-01
 # @arch-rel: REL-ORCH-TELEMETRY-01
 # @arch-rel: REL-CHAOS-TELEMETRY-01
+
+# Telemetry producers (infrastructure agent + pipeline jobs).
+# @arch-rel: REL-FLINK-TELEMETRY-01
+# @arch-rel: REL-GRAFANA-TELEMETRY-01
+# @arch-rel: REL-IDP-TELEMETRY-01
+# @arch-rel: REL-KAFKA-TELEMETRY-01
+# @arch-rel: REL-KYUUBI-TELEMETRY-01
+# @arch-rel: REL-LAKEHOUSE-TELEMETRY-01
+# @arch-rel: REL-METRICS-TELEMETRY-01
+# @arch-rel: REL-NOTEBOOKS-TELEMETRY-01
+# @arch-rel: REL-PIPELINES-TELEMETRY-01
+# @arch-rel: REL-SPARK-TELEMETRY-01
+# @arch-rel: REL-UC-TELEMETRY-01

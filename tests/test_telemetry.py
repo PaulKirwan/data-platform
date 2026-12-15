@@ -14,6 +14,17 @@ Test_REL_EVENTAPPS_TELEMETRY_01_Behaviour — trips/alerts consumer telemetry
 Test_REL_INGEST_TELEMETRY_01_Behaviour — seed loader and DLQ consumer telemetry
 Test_REL_ORCH_TELEMETRY_01_Behaviour — Dagster export/reconcile/maintenance ops
 Test_REL_CHAOS_TELEMETRY_01_Behaviour — chaos drill audit/evidence emission
+Test_REL_FLINK_TELEMETRY_01_Behaviour — infra agent Flink logs/stats/probe
+Test_REL_GRAFANA_TELEMETRY_01_Behaviour — infra agent Grafana logs/stats/probe
+Test_REL_IDP_TELEMETRY_01_Behaviour — infra agent Dex logs/stats/probe
+Test_REL_KAFKA_TELEMETRY_01_Behaviour — infra agent Kafka logs/stats/probe
+Test_REL_KYUUBI_TELEMETRY_01_Behaviour — infra agent Kyuubi logs/stats/probe
+Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour — infra agent MinIO logs/stats/probe
+Test_REL_METRICS_TELEMETRY_01_Behaviour — infra agent Prometheus logs/stats/probe
+Test_REL_NOTEBOOKS_TELEMETRY_01_Behaviour — infra agent Jupyter logs/stats/probe
+Test_REL_PIPELINES_TELEMETRY_01_Behaviour — pipeline run_job logs/metrics/spans
+Test_REL_SPARK_TELEMETRY_01_Behaviour — infra agent Spark logs/stats/probe
+Test_REL_UC_TELEMETRY_01_Behaviour — infra agent UC logs/stats/probe
 """
 
 from __future__ import annotations
@@ -127,3 +138,21 @@ def test_emission_is_fail_open(monkeypatch) -> None:
     monkeypatch.setenv("OTEL_EXPORTER_OTLP_ENDPOINT", "http://127.0.0.1:1")
     assert telemetry.emit_log("serving", "SYS-DATA-PLATFORM.CNT-SERVING", "dropped")
     assert telemetry.flush()
+
+
+def test_pipeline_run_job_emits_log_metric_and_span(collector) -> None:
+    pipelines = str(Path(__file__).resolve().parents[1] / "apps" / "pipelines")
+    sys.path.insert(0, pipelines)
+    try:
+        from lib import run_job
+    finally:
+        sys.path.pop(0)
+    run_job("unit-job", lambda: None)
+    assert telemetry.flush()
+    assert [path for path, _ in collector] == [
+        "/v1/logs", "/v1/metrics", "/v1/traces"
+    ]
+    metric = collector[1][1]["resourceMetrics"][0]["scopeMetrics"][0]["metrics"][0]
+    assert metric["name"] == "pipeline.job.duration"
+    span = collector[2][1]["resourceSpans"][0]["scopeSpans"][0]["spans"][0]
+    assert span["name"] == "job.unit-job"

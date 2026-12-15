@@ -4,6 +4,7 @@ Receives Grafana alert webhooks and publishes them onto the Kafka `alerts`
 topic (REL-GRAFANA-KAFKA-01).
 
 ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE"
+@arch-rel: REL-GRAFANA-TELEMETRY-01
 """
 from __future__ import annotations
 
@@ -13,10 +14,13 @@ import os
 from confluent_kafka import Producer
 from fastapi import FastAPI, Request
 
+from apps.telemetry import install_fastapi
+
 BOOTSTRAP = os.environ.get("KAFKA_BOOTSTRAP", "kafka:9092")
 TOPIC = os.environ.get("ALERT_TOPIC", "alerts")
 
 app = FastAPI(title="Grafana Alert Bridge")
+install_fastapi(app, "grafana-alert-bridge", "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE")
 producer = Producer({"bootstrap.servers": BOOTSTRAP})
 
 

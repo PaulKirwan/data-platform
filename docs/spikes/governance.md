@@ -112,8 +112,8 @@ Local result on 2026-12-15:
 
 | Check | Result |
 | :--- | :--- |
-| Declared | 89 nodes / 169 relationships (88 active nodes / 140 active relationships) |
-| Annotated | 88 nodes / 140 relationships; 113 test references |
+| Declared | 89 nodes / 169 relationships (88 active nodes / 151 active relationships) |
+| Annotated | 88 nodes / 151 relationships; 124 test references |
 | Missing / ghost | 0 / 0 |
 | IaC linkage | 53 linked; 35 unlinked active elements (`D4-G054` warnings) |
 | `d4 assure` | pass; 4 sections, 0 errors, 38 warnings |
@@ -126,7 +126,7 @@ or record time-bounded exceptions. `d4 contracts compat` detects a new
 required property as `D4-G072` (exit `1`) when comparing the trip-event JSON
 Schema, so the compatibility check covers forward-breaking producer changes.
 
-## Telemetry instrumentation (batches 1 and 2)
+## Telemetry instrumentation (complete)
 
 `apps/telemetry.py` is a dependency-free OTLP/HTTP producer. It builds OTLP
 JSON log, metric, trace and audit payloads, posts them to the collector on a
@@ -167,9 +167,34 @@ Batch 2 adds:
 - `CNT-CHAOS` — the chaos drill emits an audit record and a
   `chaos.drill.passed` gauge to the collector.
 
-`REL-{SERVING,SEMANTIC,ONTOLOGY,AGENTS,EVENTAPPS,INGEST,ORCH,CHAOS}-TELEMETRY-01`
-are active with this page as their plan reference; the portal relationship
-already had `docs/spikes/portal.md` and now also references this page.
+Batch 3 completes the 11 remaining infrastructure and pipeline producers:
+
+- `apps/telemetry_agent.py` runs as the `telemetry-agent` sidecar. It uses the
+  read-only Docker Engine API to tail real container logs and read container
+  CPU/memory/network/PID stats, and runs HTTP/TCP availability probes for the
+  targets in `otel/infra-targets.yaml` (Kafka, Flink, Kyuubi, Spark, Unity
+  Catalog, Grafana, Prometheus, Lakehouse, Dex, notebooks). Logs become OTLP
+  logs, container/probe gauges become OTLP metrics, and each probe becomes an
+  OTLP span attributed to the target's `d4.arch_id`.
+- Grafana's alert bridge also installs the FastAPI telemetry middleware
+  directly.
+- Spark pipeline entrypoints (`bronze_load`, `exports`, `kappa_stream`,
+  `lambda_stream`, `maintenance`, `reconcile`, `replay`, `rollup`,
+  `telemetry_landing`) run through `lib.run_job`, emitting logs, job-duration
+  metrics and spans for `CNT-PIPELINES`. The shared helper moved to
+  `apps/pipelines/telemetry.py` so Spark containers that mount
+  `apps/pipelines` can import it; `apps/telemetry.py` remains a compatibility
+  re-export.
+
+All 19 `REL-*-TELEMETRY-01` relationships are now active with this page as
+their plan reference (the portal relationship also references
+`docs/spikes/portal.md`).
+
+Limits of the infrastructure agent: the sidecar needs the Docker socket and
+emits probe spans rather than native in-process traces for components without
+an OpenTelemetry SDK; container gauges are runtime metrics rather than
+application-internal metrics. Native Prometheus/Grafana/Flink exporters can be
+added later without changing the relationship coverage.
 
 ## Verification
 
@@ -201,7 +226,18 @@ Batch 2 was verified live as well:
 passes `UC_TOKEN` explicitly and polls the submitted job ID instead of
 assuming the first entry in the Flink overview.
 
-The remaining telemetry tickets cover the infrastructure producers (Kafka,
-Spark, Flink, Kyuubi, Lakehouse, Grafana, IDP, UC, Metrics), notebooks and the
-Spark pipeline jobs. Those need separate receivers or SDK hookups and their
-own evidence.
+Batch 3 verification:
+
+- `pytest -q tests/test_telemetry.py tests/test_telemetry_agent.py` covers
+  helper payloads, the Docker multiplexed log decoder, container stats
+  conversion, probe failure handling, the target inventory and `run_job`.
+- Live `telemetry-agent` emitted logs, metrics and probe spans for all ten
+  infrastructure targets; the consumer check saw `kafka`, `flink`, `kyuubi`,
+  `spark`, `unitycatalog`, `grafana`, `prometheus`, `lakehouse`, `idp` and
+  `notebooks` in the logs, metrics and traces topics.
+- A `run_job` smoke run from the Spark container produced `pipelines` records
+  in the logs, metrics and traces topics.
+
+The telemetry backlog is complete. The next planning priority is agent
+capabilities (read-only Spark SQL, docs-MCP grounding, findings stream, and
+evaluation).

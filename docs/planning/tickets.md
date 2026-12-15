@@ -97,20 +97,6 @@
 - [ ] Add a contract/integration test named `Test_REL_ENG_ONTOLOGY_01_Behaviour`.
 - [ ] Replace `D4-T-D1D9491A` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-9D2CD440 — [REL-FLINK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-9D2CD440`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-FLINK-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-FLINK to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-FLINK-TELEMETRY-01`
-**Required test name:** `Test_REL_FLINK_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-FLINK-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_FLINK_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-9D2CD440` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-4C1E5962 — [REL-GRAFANA-GRAFANA-01] Implement Fire alert webhooks at the bridge (planned rule)
 **Ticket ID:** `D4-T-4C1E5962`
 **Type:** Integration Task
@@ -124,34 +110,6 @@
 - [ ] Add `@arch-rel: REL-GRAFANA-GRAFANA-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
 - [ ] Replace `D4-T-4C1E5962` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-D2D9AE99 — [REL-GRAFANA-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-D2D9AE99`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-GRAFANA-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-GRAFANA to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-GRAFANA-TELEMETRY-01`
-**Required test name:** `Test_REL_GRAFANA_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-GRAFANA-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_GRAFANA_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-D2D9AE99` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-7512EAAF — [REL-IDP-TELEMETRY-01] Implement Export OTLP logs and metrics
-**Ticket ID:** `D4-T-7512EAAF`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-IDP-TELEMETRY-01`
-**Description:** Export OTLP logs and metrics from SYS-DATA-PLATFORM.CNT-IDP to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-IDP-TELEMETRY-01`
-**Required test name:** `Test_REL_IDP_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-IDP-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_IDP_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-7512EAAF` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-B2D53F06 — [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows (planned)
 **Ticket ID:** `D4-T-B2D53F06`
@@ -167,20 +125,6 @@
 - [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`.
 - [ ] Replace `D4-T-B2D53F06` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-605C9C45 — [REL-KAFKA-TELEMETRY-01] Implement Export broker logs and metrics
-**Ticket ID:** `D4-T-605C9C45`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-KAFKA-TELEMETRY-01`
-**Description:** Export broker logs and metrics from SYS-DATA-PLATFORM.CNT-KAFKA to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-KAFKA-TELEMETRY-01`
-**Required test name:** `Test_REL_KAFKA_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-KAFKA-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_KAFKA_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-605C9C45` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-161E4392 — [REL-KYUUBI-FLINK-01] Implement Front Flink SQL engines (experimental)
 **Ticket ID:** `D4-T-161E4392`
 **Type:** Integration Task
@@ -195,62 +139,6 @@
 - [ ] Add a contract/integration test named `Test_REL_KYUUBI_FLINK_01_Behaviour`.
 - [ ] Replace `D4-T-161E4392` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-DBDB94D1 — [REL-KYUUBI-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-DBDB94D1`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-KYUUBI-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-KYUUBI to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-KYUUBI-TELEMETRY-01`
-**Required test name:** `Test_REL_KYUUBI_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-KYUUBI-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_KYUUBI_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-DBDB94D1` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-CDFD4F8C — [REL-LAKEHOUSE-TELEMETRY-01] Implement Export object-store logs and metrics
-**Ticket ID:** `D4-T-CDFD4F8C`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-LAKEHOUSE-TELEMETRY-01`
-**Description:** Export object-store logs and metrics from SYS-DATA-PLATFORM.CNT-LAKEHOUSE to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-LAKEHOUSE-TELEMETRY-01`
-**Required test name:** `Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-LAKEHOUSE-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_LAKEHOUSE_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-CDFD4F8C` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-61ACF7C6 — [REL-METRICS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-61ACF7C6`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-METRICS-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-METRICS to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-METRICS-TELEMETRY-01`
-**Required test name:** `Test_REL_METRICS_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-METRICS-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_METRICS_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-61ACF7C6` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-D67DFB77 — [REL-NOTEBOOKS-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-D67DFB77`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-NOTEBOOKS-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-NOTEBOOKS to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-NOTEBOOKS-TELEMETRY-01`
-**Required test name:** `Test_REL_NOTEBOOKS_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-NOTEBOOKS-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_NOTEBOOKS_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-D67DFB77` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-6DCAD1CD — [REL-ORCH-ONTOLOGY-01] Implement Trigger ontology rebuilds
 **Ticket ID:** `D4-T-6DCAD1CD`
 **Type:** Integration Task
@@ -264,20 +152,6 @@
 - [ ] Add `@arch-rel: REL-ORCH-ONTOLOGY-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_ORCH_ONTOLOGY_01_Behaviour`.
 - [ ] Replace `D4-T-6DCAD1CD` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-8B705D7D — [REL-PIPELINES-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-8B705D7D`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-PIPELINES-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-PIPELINES to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-PIPELINES-TELEMETRY-01`
-**Required test name:** `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-PIPELINES-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_PIPELINES_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-8B705D7D` with the tracker ticket ID in `plan_refs` when filed.
 
 ## D4-T-9C3407D5 — [REL-PORTAL-CHAOS-01] Implement Run recovery drills (future control plane)
 **Ticket ID:** `D4-T-9C3407D5`
@@ -321,20 +195,6 @@
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_SPARK_01_Behaviour`.
 - [ ] Replace `D4-T-BF542EC1` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-245EBE05 — [REL-SPARK-TELEMETRY-01] Implement Export OTLP logs, metrics, traces
-**Ticket ID:** `D4-T-245EBE05`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-SPARK-TELEMETRY-01`
-**Description:** Export OTLP logs, metrics, traces from SYS-DATA-PLATFORM.CNT-SPARK to SYS-DATA-PLATFORM.CNT-TELEMETRY; via OTLP/gRPC; asynchronous; classification: internal: telemetry
-**Required annotation:** `@arch-rel: REL-SPARK-TELEMETRY-01`
-**Required test name:** `Test_REL_SPARK_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-SPARK-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_SPARK_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-245EBE05` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-ABA26BD9 — [REL-TLC-INGEST-01] Implement Provide public trip datasets (planned real download)
 **Ticket ID:** `D4-T-ABA26BD9`
 **Type:** Integration Task
@@ -348,18 +208,4 @@
 - [ ] Add `@arch-rel: REL-TLC-INGEST-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_TLC_INGEST_01_Behaviour`.
 - [ ] Replace `D4-T-ABA26BD9` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-6A6FA75D — [REL-UC-TELEMETRY-01] Implement Export logs and metrics
-**Ticket ID:** `D4-T-6A6FA75D`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-UC-TELEMETRY-01`
-**Description:** UC server logs (the access-audit source in the reference phase, DEC-DP-014) and metrics ride the telemetry stream.
-**Required annotation:** `@arch-rel: REL-UC-TELEMETRY-01`
-**Required test name:** `Test_REL_UC_TELEMETRY_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-UC-TELEMETRY-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_UC_TELEMETRY_01_Behaviour`.
-- [ ] Replace `D4-T-6A6FA75D` with the tracker ticket ID in `plan_refs` when filed.
 

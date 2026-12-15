@@ -1730,7 +1730,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-SERVING-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SERVING
@@ -1769,7 +1770,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-KAFKA-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-KAFKA
@@ -1778,7 +1780,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-UC-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-UC
@@ -1788,7 +1791,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-ORCH-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-ORCH
@@ -1838,7 +1842,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-GRAFANA-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA
@@ -1847,7 +1852,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-CHAOS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS
@@ -1866,7 +1872,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-TELEMETRY-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
@@ -2158,7 +2165,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-FLINK-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-FLINK
@@ -2167,7 +2175,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     # --- metrics store (observability) ---
     - id: REL-METRICS-SERVING-01
@@ -2188,7 +2197,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-GRAFANA-METRICS-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
@@ -2576,7 +2586,8 @@ system:
       protocol: "OTLP/gRPC"
       sync: false
       data_classification: "internal: telemetry"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/governance.md"]
 
     - id: REL-AGENTS-MODELGW-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
