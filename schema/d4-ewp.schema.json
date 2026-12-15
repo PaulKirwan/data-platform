@@ -207,6 +207,36 @@
           ],
           "default": "declarative",
           "description": "Declarative only in v1.4; execution enforcement is v1.6."
+        },
+        "approvals": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "required_for": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "read",
+                  "write",
+                  "run-tests",
+                  "run-lint",
+                  "deploy",
+                  "delete",
+                  "network"
+                ]
+              },
+              "uniqueItems": true
+            },
+            "approvers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "uniqueItems": true
+            }
+          }
         }
       }
     },
@@ -337,6 +367,73 @@
         "rejection_reason": {
           "type": "string",
           "minLength": 1
+        },
+        "transitions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "from",
+              "to",
+              "actor",
+              "at"
+            ],
+            "additionalProperties": false,
+            "properties": {
+              "from": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "approved",
+                  "in-progress",
+                  "completed",
+                  "rejected"
+                ]
+              },
+              "to": {
+                "type": "string",
+                "enum": [
+                  "draft",
+                  "approved",
+                  "in-progress",
+                  "completed",
+                  "rejected"
+                ]
+              },
+              "actor": {
+                "type": "string",
+                "minLength": 1
+              },
+              "at": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "reason": {
+                "type": "string",
+                "minLength": 1
+              },
+              "approval": {
+                "type": "string",
+                "minLength": 1
+              }
+            },
+            "allOf": [
+              {
+                "if": {
+                  "properties": {
+                    "to": {
+                      "const": "rejected"
+                    }
+                  }
+                },
+                "then": {
+                  "required": [
+                    "reason"
+                  ]
+                }
+              }
+            ]
+          }
         }
       },
       "allOf": [

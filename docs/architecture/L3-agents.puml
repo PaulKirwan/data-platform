@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.5.0
+' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/1.7.0
 @startuml
 !include <C4/C4_Component>
 

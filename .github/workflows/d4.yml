@@ -39,18 +39,44 @@ jobs:
           python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content
           python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
           python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
-      - name: Annotation scan and assurance report
+      - name: Agent execution governance
+        run: |
+          python3 tools/d4.py agents validate --agents d4.agents.yaml --strict
+          python3 tools/d4.py ewp validate --ewp docs/planning/d4-v17.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/d4-v17.evidence.yaml --strict
+          python3 tools/d4.py execute validate --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml --strict
+          python3 tools/d4.py execute check --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml
+      - name: Annotation scan, runtime drift, assurance and portfolio
         run: |
           mkdir -p build/d4
           python3 tools/d4.py scan --arch system.arch.yaml \
             --src src --src apps --tests tests --iac iac --iac compose \
             --report-out build/d4/scan.json --json >/dev/null
+          python3 scripts/collect-runtime.py --arch system.arch.yaml \
+            --compose compose/docker-compose.yml --contracts d4.contracts.yaml \
+            --inventory compose --out build/d4/runtime.yaml
+          python3 tools/d4.py runtime validate --runtime build/d4/runtime.yaml \
+            --arch system.arch.yaml --contracts d4.contracts.yaml
+          python3 tools/d4.py drift --runtime build/d4/runtime.yaml \
+            --arch system.arch.yaml --contracts d4.contracts.yaml \
+            --json --out build/d4/drift.json >/dev/null
+          python3 tools/d4.py registry verify --registry d4.registry.yaml \
+            --json --out build/d4/registry.json >/dev/null
           python3 tools/d4.py assure --arch system.arch.yaml \
             --src src --src apps --tests tests --iac iac --iac compose \
             --contracts d4.contracts.yaml \
-            --ewp docs/planning/registry.ewp.yaml \
-            --evidence docs/planning/registry.evidence.yaml \
+            --ewp docs/planning/d4-v17.ewp.yaml \
+            --evidence docs/planning/d4-v17.evidence.yaml \
+            --agents d4.agents.yaml \
+            --execution docs/planning/d4-v17.execution.yaml \
+            --snapshot build/d4/runtime.yaml --max-age-hours 24 \
             --out build/d4/assure.json --json >/dev/null
+          set +e
+          python3 tools/d4.py portfolio --registry d4.registry.yaml \
+            --assurance build/d4/assure.json --runtime build/d4/runtime.yaml \
+            --json --out build/d4/portfolio.json >/dev/null
+          code=$?
+          set -e
+          [ "$code" -eq 0 ] || [ "$code" -eq 1 ]
       - name: Upload assurance artifacts
         uses: actions/upload-artifact@v4
         with:

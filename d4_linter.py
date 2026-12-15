@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.5.0.
+"""D4 Traceability & Drift Linter — v1.7.0.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -52,7 +52,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "1.5.0"
+VERSION = "1.7.0"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 
@@ -428,7 +428,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return finish(diagnostics, [p for p, _ in sidecars], args, fail)
 
     # 1. load sidecars
-    arch_paths = resolve_arch_args(args.arch)
+    arch_paths = [os.path.abspath(p) for p in resolve_arch_args(args.arch)]
     if not arch_paths:
         print("error: --arch matched no sidecar files", file=sys.stderr)
         return 2

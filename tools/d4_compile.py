@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.5.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v1.7.0.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -480,9 +480,59 @@ def _label_clears(cx: float, cy: float, width: float, height: float,
     )
 
 
+def _route_segments(route) -> List[Tuple[int, int, int, int]]:
+    points = [route.source_port, *route.points, route.target_port]
+    return [
+        (start[0], start[1], end[0], end[1])
+        for start, end in zip(points, points[1:])
+        if start != end
+    ]
+
+
+def _segments_near(route, segments: Sequence[Tuple[int, int, int, int]],
+                   margin: float) -> List[Tuple[int, int, int, int]]:
+    points = [route.source_port, *route.points, route.target_port]
+    xs = [point[0] for point in points]
+    ys = [point[1] for point in points]
+    left, right = min(xs) - margin, max(xs) + margin
+    top, bottom = min(ys) - margin, max(ys) + margin
+    nearby: List[Tuple[int, int, int, int]] = []
+    for x1, y1, x2, y2 in segments:
+        if max(x1, x2) < left or min(x1, x2) > right:
+            continue
+        if max(y1, y2) < top or min(y1, y2) > bottom:
+            continue
+        nearby.append((x1, y1, x2, y2))
+    return nearby
+
+
+def _label_clears_segments(cx: float, cy: float, width: float, height: float,
+                           segments: Sequence[Tuple[int, int, int, int]],
+                           margin: float = 6.0) -> bool:
+    left, top = cx - width / 2 - margin, cy - height / 2 - margin
+    right, bottom = cx + width / 2 + margin, cy + height / 2 + margin
+    for x1, y1, x2, y2 in segments:
+        if x1 == x2:
+            if left < x1 < right:
+                low, high = sorted((y1, y2))
+                if low < bottom and high > top:
+                    return False
+        elif y1 == y2:
+            if top < y1 < bottom:
+                low, high = sorted((x1, x2))
+                if low < right and high > left:
+                    return False
+        elif (min(x1, x2) < right and max(x1, x2) > left
+              and min(y1, y2) < bottom and max(y1, y2) > top):
+            return False
+    return True
+
+
 def choose_label_position(route, layout, width: float, height: float,
-                          placed: Sequence[Any] = ()) -> Tuple[float, float, float]:
-    """Pick a path point and perpendicular offset that clears all obstacles."""
+                          placed: Sequence[Any] = (),
+                          segments: Sequence[Tuple[int, int, int, int]] = ()
+                          ) -> Tuple[float, float, float]:
+    """Pick a path point and offset that clears nodes, labels, and edges."""
     points = [route.source_port, *route.points, route.target_port]
     obstacles = [node.box for node in layout.nodes.values()
                  if node.role != "boundary"] + list(placed)
@@ -493,24 +543,45 @@ def choose_label_position(route, layout, width: float, height: float,
     offsets = [0.0]
     for index in range(1, 9):
         offsets.extend([-index * offset_step, index * offset_step])
-    for ratio in candidates:
-        if not 0.0 <= ratio <= 1.0:
-            continue
-        x, y, dx, dy = _path_segment(points, ratio)
-        if dy == 0 and dx != 0:
-            for offset in offsets:
-                if _label_clears(x, y + offset, width, height, obstacles):
-                    return ratio, 0.0, offset
-        elif dx == 0 and dy != 0:
-            for offset in offsets:
-                if _label_clears(x + offset, y, width, height, obstacles):
-                    return ratio, offset, 0.0
-        else:
-            for offset in offsets:
-                if _label_clears(x + offset, y, width, height, obstacles):
-                    return ratio, offset, 0.0
-                if _label_clears(x, y + offset, width, height, obstacles):
-                    return ratio, 0.0, offset
+
+    def search(active_segments):
+        for ratio in candidates:
+            if not 0.0 <= ratio <= 1.0:
+                continue
+            x, y, dx, dy = _path_segment(points, ratio)
+            if dy == 0 and dx != 0:
+                for offset in offsets:
+                    cy = y + offset
+                    if (_label_clears(x, cy, width, height, obstacles)
+                            and _label_clears_segments(
+                                x, cy, width, height, active_segments)):
+                        return ratio, 0.0, offset
+            elif dx == 0 and dy != 0:
+                for offset in offsets:
+                    cx = x + offset
+                    if (_label_clears(cx, y, width, height, obstacles)
+                            and _label_clears_segments(
+                                cx, y, width, height, active_segments)):
+                        return ratio, offset, 0.0
+            else:
+                for offset in offsets:
+                    if (_label_clears(x + offset, y, width, height, obstacles)
+                            and _label_clears_segments(
+                                x + offset, y, width, height, active_segments)):
+                        return ratio, offset, 0.0
+                    if (_label_clears(x, y + offset, width, height, obstacles)
+                            and _label_clears_segments(
+                                x, y + offset, width, height, active_segments)):
+                        return ratio, 0.0, offset
+        return None
+
+    preferred = search(segments)
+    if preferred is not None:
+        return preferred
+    # Edge-line avoidance is best-effort; never regress node/label clearance.
+    fallback = search(())
+    if fallback is not None:
+        return fallback
     return 0.5, 0.0, 0.0
 
 
@@ -614,6 +685,9 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         (route.source, route.target, route.rel_ids): route
         for route in layout.edges
     }
+    segments_by_key = {
+        key: _route_segments(route) for key, route in routes.items()
+    }
     placed_labels: List[Box] = []
     for edge in edges:
         eid = "e-" + "-".join(edge["rel_ids"]).lower()
@@ -626,8 +700,9 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             if family:
                 style += f"fontFamily={','.join(family)};"
             style += f"fontSize={_num(theme['typography']['body_size'])};"
-        route = routes.get((edge["source"], edge["target"],
-                            tuple(edge["rel_ids"])))
+        route_key = (edge["source"], edge["target"],
+                     tuple(edge["rel_ids"]))
+        route = routes.get(route_key)
         if route is not None:
             source_box = layout.nodes[edge["source"]].box
             target_box = layout.nodes[edge["target"]].box
@@ -668,8 +743,20 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         label_position = 0.5
         offset_x = offset_y = 0.0
         if route is not None:
+            other_segments = [
+                segment
+                for key, route_segments in segments_by_key.items()
+                if key != route_key
+                for segment in route_segments
+            ]
+            max_shift = (
+                max(label_width, label_height)
+                + 8 * (label_height / 2 + 6) + 20
+            )
+            nearby = _segments_near(route, other_segments, max_shift)
             label_position, offset_x, offset_y = choose_label_position(
-                route, layout, label_width, label_height, placed_labels)
+                route, layout, label_width, label_height, placed_labels,
+                nearby)
             path_points = [route.source_port, *route.points,
                            route.target_port]
             center_x, center_y = _path_point(path_points, label_position)

@@ -11,6 +11,8 @@ import argparse
 import datetime as dt
 import os
 import sys
+
+import yaml
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Sequence
@@ -58,6 +60,7 @@ class EWPackage:
     permissions: Dict[str, Any]
     plan_refs: tuple[str, ...]
     rejection_reason: str
+    transitions: tuple[Dict[str, Any], ...] = ()
 
 
 @dataclass
@@ -114,6 +117,7 @@ def load_ewp(path: str | Path) -> EWPFile:
             permissions=entry.get("permissions", {}) or {},
             plan_refs=tuple(entry.get("plan_refs", []) or []),
             rejection_reason=entry.get("rejection_reason", ""),
+            transitions=tuple(entry.get("transitions", []) or []),
         )
     return EWPFile(resolved, packages)
 
@@ -137,6 +141,52 @@ def _duplicate_ids(items: Sequence[Dict[str, Any]]) -> List[str]:
     return sorted(set(duplicates))
 
 
+TRANSITIONS = {
+    "draft": {"approved", "rejected"},
+    "approved": {"in-progress", "rejected"},
+    "in-progress": {"completed", "rejected"},
+    "completed": set(),
+    "rejected": set(),
+}
+
+
+def _transition_findings(package: EWPackage, path: str) -> List[Finding]:
+    findings: List[Finding] = []
+    current: Optional[str] = None
+    for index, transition in enumerate(package.transitions):
+        source = transition.get("from")
+        target = transition.get("to")
+        if current is not None and source != current:
+            findings.append(Finding(
+                "D4-G004", "error",
+                f"{package.id}: transition {index + 1} starts at {source!r}, "
+                f"expected {current!r}", path, package.id,
+            ))
+        if target not in TRANSITIONS.get(source, set()):
+            findings.append(Finding(
+                "D4-G004", "error",
+                f"{package.id}: transition {source!r} -> {target!r} is not "
+                "allowed", path, package.id,
+            ))
+        at = transition.get("at", "")
+        try:
+            dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+        except ValueError:
+            findings.append(Finding(
+                "D4-G004", "error",
+                f"{package.id}: transition at {at!r} is not ISO 8601",
+                path, package.id,
+            ))
+        current = target
+    if package.transitions and current != package.status:
+        findings.append(Finding(
+            "D4-G004", "error",
+            f"{package.id}: latest transition is {current!r}, but status is "
+            f"{package.status!r}", path, package.id,
+        ))
+    return findings
+
+
 def validate_ewp(
     ewp: EWPFile,
     architecture: Optional[ArchitectureContext] = None,
@@ -152,6 +202,7 @@ def validate_ewp(
     }
     for package in ewp.packages.values():
         path = str(ewp.path)
+        findings.extend(_transition_findings(package, path))
         refs = _architecture_refs(package)
         if refs and architecture is None:
             findings.append(Finding(
@@ -299,7 +350,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate and list D4 Engineering Work Packages (v1.4)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-ewp/1.5.0")
+                        version="d4-ewp/1.7.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate an EWP file")
     validate.add_argument("--ewp", required=True)
@@ -314,6 +365,21 @@ def _parser() -> argparse.ArgumentParser:
     listing.add_argument("--ewp", required=True)
     listing.add_argument("--json", action="store_true")
     listing.add_argument("--out", default=None)
+
+    transition = sub.add_parser(
+        "transition", help="transition an EWP lifecycle state")
+    transition.add_argument("--ewp", required=True)
+    transition.add_argument("--id", required=True)
+    transition.add_argument("--to", required=True,
+                            choices=["approved", "in-progress", "completed",
+                                     "rejected"])
+    transition.add_argument("--actor", required=True)
+    transition.add_argument("--reason", default=None)
+    transition.add_argument("--approval", default=None)
+    transition.add_argument("--evidence", default=None)
+    transition.add_argument("--at", default=None,
+                            help="ISO 8601 timestamp; defaults to now (UTC)")
+    transition.add_argument("--json", action="store_true")
     return parser
 
 
@@ -333,9 +399,109 @@ def _items(ewp: EWPFile) -> List[Dict[str, Any]]:
     ]
 
 
+def run_transition(args: argparse.Namespace) -> int:
+    try:
+        ewp = load_ewp(args.ewp)
+    except GovernedError as exc:
+        print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+        return 2
+    package = ewp.packages.get(args.id)
+    if package is None:
+        print(f"error: EWP {args.id!r} not found", file=sys.stderr)
+        return 2
+    current = package.status
+    if args.to not in TRANSITIONS.get(current, set()):
+        print(f"error: transition {current!r} -> {args.to!r} is not allowed",
+              file=sys.stderr)
+        return 2
+    if args.to == "rejected" and not args.reason:
+        print("error: rejected requires --reason", file=sys.stderr)
+        return 2
+    if args.to == "completed":
+        if not args.evidence:
+            print("error: completed requires --evidence with a passing record",
+                  file=sys.stderr)
+            return 2
+        try:
+            evidence = load_evidence(args.evidence)
+        except GovernedError as exc:
+            print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+            return 2
+        if not any(
+                record.ewp and args.id in record.ewp
+                and record.status == "pass"
+                for record in evidence.records.values()):
+            print(f"error: no passing evidence record references {args.id}",
+                  file=sys.stderr)
+            return 2
+    at = args.at or dt.datetime.now(dt.timezone.utc).isoformat().replace(
+        "+00:00", "Z")
+    try:
+        dt.datetime.fromisoformat(at.replace("Z", "+00:00"))
+    except ValueError:
+        print(f"error: --at is not ISO 8601: {at!r}", file=sys.stderr)
+        return 2
+    try:
+        data = load_yaml(args.ewp, code="D4-G001")
+    except GovernedError as exc:
+        print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+        return 2
+    entry = next(
+        (item for item in data.get("packages", []) if item.get("id") == args.id),
+        None)
+    if entry is None:
+        print(f"error: EWP {args.id!r} not found in the file", file=sys.stderr)
+        return 2
+    transition = {
+        "from": current,
+        "to": args.to,
+        "actor": args.actor,
+        "at": at,
+    }
+    if args.reason:
+        transition["reason"] = args.reason
+    if args.approval:
+        transition["approval"] = args.approval
+    entry.setdefault("transitions", []).append(transition)
+    entry["status"] = args.to
+    entry["updated"] = at[:10]
+    if args.to == "rejected":
+        entry["rejection_reason"] = args.reason
+    findings = validate_artifact(
+        data, "d4-ewp.schema.json", args.ewp, "D4-G001")
+    errors = [finding for finding in findings if finding.severity == "error"]
+    if errors:
+        print(f"[{errors[0].code}] {errors[0].message}", file=sys.stderr)
+        return 2
+    Path(args.ewp).expanduser().resolve().write_text(
+        yaml.safe_dump(data, sort_keys=False), encoding="utf-8")
+    try:
+        load_ewp(args.ewp)
+    except GovernedError as exc:
+        print(f"[{exc.code}] {exc.message}", file=sys.stderr)
+        return 2
+    payload = {
+        "status": "ok",
+        "ewp": args.id,
+        "from": current,
+        "to": args.to,
+        "actor": args.actor,
+        "at": at,
+        "note": "YAML comments are not preserved by the transition command.",
+    }
+    if args.json:
+        emit_json(payload)
+    else:
+        print(f"{args.id}: {current} -> {args.to}")
+        print("note: YAML comments are not preserved by this command.")
+    return 0
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:
     parser = _parser()
     args = parser.parse_args(argv)
+    if args.command == "transition":
+        return run_transition(args)
     if args.command not in ("validate", "list"):
         parser.print_help(sys.stderr)
         return 2

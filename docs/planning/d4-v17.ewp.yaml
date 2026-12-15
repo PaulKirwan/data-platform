@@ -1,0 +1,118 @@
+ewp_version: '1.0'
+packages:
+- id: EWP-DP-D4-V17-01
+  title: Adopt D4 v1.7 execution governance and continuous assurance
+  status: completed
+  owner: data-platform-team
+  created: '2026-12-15'
+  updated: '2026-12-15'
+  intent: 'Adopt the D4 v1.7 toolchain on the data-platform repository: add real
+
+    agent profiles and an execution request for this bounded change, generate
+
+    a runtime snapshot from the compose/model inventory, verify drift,
+
+    assurance and portfolio rollups, and publish the artifacts from CI.
+
+    '
+  architecture:
+    systems:
+    - SYS-DATA-PLATFORM
+    containers:
+    - SYS-DATA-PLATFORM.CNT-TELEMETRY
+    - SYS-DATA-PLATFORM.CNT-AGENTS
+    - SYS-DATA-PLATFORM.CNT-DOCS
+    components:
+    - SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
+    - SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
+    - SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+    relationships:
+    - REL-AGENTS-DOCS-01
+    - REL-AGENTS-SPARK-01
+    - REL-AGENTS-KAFKA-02
+    - REL-AGENTS-UC-01
+  constraints:
+  - D4 execution and agent profiles are declarative; the wrapper must honor the pre-flight
+    result.
+  - Secrets and local runtime state stay out of the repository and CI artifacts.
+  - The sidecar remains the source of truth; generated artifacts are recompiled.
+  tasks:
+  - id: T-01
+    title: Add builder and releaser agent profiles
+    status: done
+    acceptance: d4 agents validate passes with zero warnings.
+  - id: T-02
+    title: Add execution request and pre-flight check
+    status: done
+    acceptance: d4 execute validate and check pass for the bounded work.
+  - id: T-03
+    title: Generate compose-derived runtime snapshot and drift report
+    status: done
+    acceptance: runtime validate passes and drift exits clean on the clean snapshot.
+  - id: T-04
+    title: Add assurance, registry and portfolio rollups to CI
+    status: done
+    acceptance: d4 assure includes execution and drift sections; portfolio report
+      is uploaded.
+  acceptance_criteria:
+  - id: AC-01
+    text: Agent profiles enforce builder/releaser boundaries with scoped deploy approval.
+    verification: lint
+  - id: AC-02
+    text: Execution pre-flight check permits the bounded write/test/lint actions.
+    verification: test
+  - id: AC-03
+    text: Runtime snapshot validates and drift comparison is clean for the inventory.
+    verification: ci
+  - id: AC-04
+    text: Unified assurance and portfolio reports are generated and published in CI.
+    verification: ci
+  evidence_requirements:
+  - id: EVR-01
+    type: test
+    description: Verification scripts and D4 validation commands pass.
+    required: true
+  permissions:
+    enforcement: declarative
+    repositories:
+    - data-platform
+    paths:
+      allow:
+      - tools/**
+      - schema/**
+      - docs/**
+      - scripts/**
+      - .github/**
+      - github/**
+      - compose/**
+      - tests/**
+      - README.md
+      - d4.agents.yaml
+      - d4.registry.yaml
+      deny:
+      - '**/secrets/**'
+      - compose/.env
+      - '**/.env'
+      - '**/*.token'
+      - data/**
+    actions:
+      allow:
+      - read
+      - write
+      - run-tests
+      - run-lint
+      deny:
+      - deploy
+      - delete
+      - network
+  plan_refs:
+  - docs/spikes/governance.md
+  transitions:
+  - from: approved
+    to: in-progress
+    actor: AGENT-DP-BUILDER
+    at: '2026-12-15T16:05:00Z'
+  - from: in-progress
+    to: completed
+    actor: AGENT-DP-BUILDER
+    at: '2026-12-15T16:55:00Z'

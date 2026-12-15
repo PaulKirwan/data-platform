@@ -46,7 +46,7 @@ A chaos harness crashes components and disks to demonstrate recovery.
 
 ## Working with the D4 tooling
 
-D4 **1.5.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **1.7.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
 `docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`.
 
 ```bash
@@ -79,10 +79,17 @@ python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch syst
 python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content
 python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
 python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
-# annotation scan and unified assurance report (D4 v1.5+)
+# annotation scan, execution governance and continuous assurance (D4 v1.7)
 mkdir -p build/d4
 python3 tools/d4.py scan --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --report-out build/d4/scan.json --json
-python3 tools/d4.py assure --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --contracts d4.contracts.yaml --ewp docs/planning/registry.ewp.yaml --evidence docs/planning/registry.evidence.yaml --out build/d4/assure.json --json
+python3 tools/d4.py agents validate --agents d4.agents.yaml --strict
+python3 tools/d4.py execute check --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml
+python3 scripts/collect-runtime.py --arch system.arch.yaml --compose compose/docker-compose.yml --contracts d4.contracts.yaml --inventory compose --out build/d4/runtime.yaml
+python3 tools/d4.py runtime validate --runtime build/d4/runtime.yaml --arch system.arch.yaml --contracts d4.contracts.yaml
+python3 tools/d4.py drift --runtime build/d4/runtime.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --json --out build/d4/drift.json
+python3 tools/d4.py registry verify --registry d4.registry.yaml --json --out build/d4/registry.json
+python3 tools/d4.py assure --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --contracts d4.contracts.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml --agents d4.agents.yaml --execution docs/planning/d4-v17.execution.yaml --snapshot build/d4/runtime.yaml --out build/d4/assure.json --json
+python3 tools/d4.py portfolio --registry d4.registry.yaml --assurance build/d4/assure.json --runtime build/d4/runtime.yaml --json --out build/d4/portfolio.json
 ```
 
 ## Running the platform foundation

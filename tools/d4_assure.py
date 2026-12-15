@@ -1,4 +1,4 @@
-"""D4 assurance orchestrator (v1.5).
+"""D4 assurance orchestrator (v1.7).
 
 Runs the requested validators and produces one deterministic report with
 provenance. It is a thin orchestrator: each section calls the shared loader or
@@ -19,8 +19,13 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from d4_contracts import load_contracts, validate_contracts  # noqa: E402
 from d4_diff import diff_models, summarize  # noqa: E402
+from d4_agents import load_agents  # noqa: E402
+from d4_drift import compare as drift_compare  # noqa: E402
+from d4_drift import DEFAULT_MAX_AGE_HOURS  # noqa: E402
 from d4_evidence import load_evidence, validate_evidence  # noqa: E402
 from d4_ewp import load_ewp, validate_ewp  # noqa: E402
+from d4_execute import check_execution, load_execution  # noqa: E402
+from d4_runtime import load_runtime, parse_timestamp  # noqa: E402
 from d4_exceptions import (  # noqa: E402
     apply_exceptions,
     load_exceptions,
@@ -114,6 +119,28 @@ def _evidence_section(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
     return _section(findings, records=len(evidence.records))
 
 
+def _drift_section(args: argparse.Namespace,
+                   context) -> Optional[Dict[str, Any]]:
+    if not args.snapshot:
+        return None
+    runtime = load_runtime(args.snapshot)
+    contracts = load_contracts(args.contracts) if args.contracts else None
+    now = (parse_timestamp(args.snapshot_now, "--snapshot-now", "d4-assure")
+           if args.snapshot_now else dt.datetime.now(dt.timezone.utc))
+    findings = drift_compare(
+        runtime, context, contracts, now=now,
+        max_age_hours=args.max_age_hours)
+    return _section(
+        findings,
+        snapshot=str(runtime.path),
+        environment=runtime.environment,
+        collected_at=runtime.collected_at,
+        components=len(runtime.components),
+        dependencies=len(runtime.dependencies),
+        contracts=len(runtime.contracts),
+    )
+
+
 def _diff_section(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
     if not args.before or not args.arch:
         return None
@@ -127,6 +154,27 @@ def _diff_section(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
         "summary": summary,
         "changes": changes,
     }
+
+
+def _execution_section(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
+    if not args.execution:
+        return None
+    execution = load_execution(args.execution)
+    if not args.agents or not args.ewp:
+        finding = Finding(
+            "D4-G060", "error",
+            "execution requires --agents and --ewp", args.execution)
+        return _section([finding], requests=len(execution.requests))
+    agents = load_agents(args.agents)
+    ewp = load_ewp(args.ewp)
+    evidence = load_evidence(args.evidence) if args.evidence else None
+    findings = check_execution(execution, ewp, agents, evidence)
+    return _section(
+        findings,
+        requests=len(execution.requests),
+        ewp=args.ewp,
+        agent=args.agents,
+    )
 
 
 def _registry_section(args: argparse.Namespace) -> Optional[Dict[str, Any]]:
@@ -211,6 +259,8 @@ def assure(args: argparse.Namespace) -> Dict[str, Any]:
         ("contracts", lambda: _contracts_section(args, context)),
         ("ewp", lambda: _ewp_section(args, context)),
         ("evidence", lambda: _evidence_section(args)),
+        ("execution", lambda: _execution_section(args)),
+        ("drift", lambda: _drift_section(args, context)),
         ("diff", lambda: _diff_section(args)),
         ("registry", lambda: _registry_section(args)),
     ):
@@ -279,7 +329,7 @@ def assure(args: argparse.Namespace) -> Dict[str, Any]:
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="d4_assure.py",
-        description="Run the D4 assurance checks and emit one report (v1.5)",
+        description="Run the D4 assurance checks and emit one report (v1.7)",
     )
     parser.add_argument("--version", action="version",
                         version=f"d4-assure/{VERSION}")
@@ -291,6 +341,15 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--contracts", default=None)
     parser.add_argument("--ewp", default=None)
     parser.add_argument("--evidence", default=None)
+    parser.add_argument("--agents", default=None)
+    parser.add_argument("--execution", default=None)
+    parser.add_argument("--snapshot", default=None,
+                        help="runtime snapshot for drift comparison")
+    parser.add_argument("--snapshot-now", default=None,
+                        help="ISO 8601 clock for deterministic snapshot staleness")
+    parser.add_argument("--max-age-hours", type=float,
+                        default=DEFAULT_MAX_AGE_HOURS,
+                        help="stale snapshot threshold (default 24)")
     parser.add_argument("--before", default=None,
                         help="base sidecar for semantic diff")
     parser.add_argument("--registry", default=None)

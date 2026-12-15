@@ -1,0 +1,34 @@
+execution_version: "1.0"
+
+requests:
+  - id: RUN-DP-D4-V17-01
+    ewp: EWP-DP-D4-V17-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - ".github/workflows/d4.yml"
+          - "scripts/collect-runtime.py"
+          - "d4.agents.yaml"
+          - "d4.registry.yaml"
+          - "tools/**"
+          - "schema/**"
+          - "docs/**"
+          - "README.md"
+        status: done
+        result: "D4 v1.7.0 vendored, pilot artifacts and CI checks added."
+      - type: run-tests
+        command: python3 -m pytest -q --ignore=tests/test_docs_mcp.py
+        status: done
+        result: "54 passed, 75 skipped; verify-apps 50/50."
+      - type: run-lint
+        command: python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets
+        status: done
+        result: "0 errors, 52 warnings."
+    approvals: []
+    evidence:
+      - EVD-DP-D4-V17-01
+    started_at: "2026-12-15T16:05:00Z"
+    completed_at: "2026-12-15T16:55:00Z"
+    notes: Pre-flight request for the D4 v1.6/v1.7 governance adoption and runtime pilot.

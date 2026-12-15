@@ -1,0 +1,5 @@
+registry_version: "1.0"
+
+systems:
+  - id: SYS-DATA-PLATFORM
+    sidecar: system.arch.yaml

@@ -60,7 +60,9 @@ telemetry.
 Agent capabilities are also complete: the tools ground in the documentation
 MCP, run strictly read-only Spark SQL as `svc-agents` with row/time limits and
 audit, and evaluate the Kafka findings stream against recorded incidents using
-UC telemetry evidence. See [`../spikes/governance.md`](../spikes/governance.md).
+UC telemetry evidence. D4 v1.7 execution governance and continuous assurance
+are adopted with a clean runtime/drift pilot. See
+[`../spikes/governance.md`](../spikes/governance.md).
 
 ### 1. Orchestration and control plane — 5 tickets
 

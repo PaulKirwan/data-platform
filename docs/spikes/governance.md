@@ -276,4 +276,53 @@ reference. `apps/agents/tools.py` grounds through the docs MCP before serving
 metadata, ontology, semantic and serving data, and exposes `--sql` for the
 read-only Spark SQL path.
 
+## D4 v1.7 continuous assurance pilot
+
+D4 v1.7.0 is vendored with the v1.6 execution-governance artifacts. The pilot
+uses:
+
+- `d4.agents.yaml` — `AGENT-DP-BUILDER` (read/write/tests/lint, no
+  deploy/delete/network) and `AGENT-DP-RELEASER` (adds deploy with a scoped,
+  unexpired approval);
+- `docs/planning/d4-v17.ewp.yaml` (`EWP-DP-D4-V17-01`) and
+  `docs/planning/d4-v17.execution.yaml` (`RUN-DP-D4-V17-01`);
+- `scripts/collect-runtime.py` and `d4.registry.yaml`;
+- CI steps in `.github/workflows/d4.yml` for agent/execution validation,
+  runtime snapshot, drift, registry verify, assurance and portfolio, with all
+  reports uploaded under `build/d4/`.
+
+Pilot results on 2026-12-15:
+
+| Check | Result |
+| :--- | :--- |
+| `runtime validate` | 88 components, 135 dependencies, 4 contracts; 0 errors/warnings |
+| `d4 drift` | exit 0, clean; 137 active non-person relationship entries collapse to 135 unique dependency pairs |
+| Deploy without approval | exit 1 with `D4-G097` (EWP deny) and `D4-G098` (missing approval) |
+| `d4 assure --agents --execution --snapshot` | pass, 6 sections, 0 errors, 38 warnings |
+| `d4 portfolio` | `warning` attention from the 38 warnings; drift `ok`; exit 1 |
+| EWP lifecycle | `approved` → `in-progress` → `completed` with `EVD-DP-D4-V17-01` |
+
+The 18 `PER-*` relationships are correctly excluded from runtime dependency
+drift; their removal leaves 137 active non-person relationship entries and 135
+unique observed `(source, target)` pairs.
+
+Feedback for D4 v1.7:
+
+- `d4_execute._match_path` applies `lstrip("./")` to action paths, which strips
+  the leading dot from `.github/workflows/d4.yml` (`github/workflows/...`).
+  The `.github/**` allow pattern then misses; the profiles currently carry a
+  `github/**` workaround. Strip only a leading `./` prefix instead.
+- With `d4.registry.yaml` present, `d4_linter.py --arch system.arch.yaml`
+  auto-discovers the registry and compares the relative CLI path with the
+  registry's absolute sidecar path, loading the same sidecar twice and raising
+  267 `D4-L001` duplicate-ID errors. The vendored linter normalizes `--arch`
+  paths with `os.path.abspath`; the upstream fix belongs in D4 v1.7.1.
+- Runtime technology drift needs a collector mapping: declared `tech_stack`
+  values mix languages, frameworks and product names, so the inventory
+  collector omits `technology` rather than fabricating a match.
+- The approval scope/expiry model fits deploy/delete actions; the execution
+  request fields were sufficient for write, run-tests and run-lint actions.
+- Portfolio correctly surfaces the existing 38 assurance warnings as
+  `warning` attention while drift remains clean.
+
 The next planning priority is orchestration/control-plane completion.
