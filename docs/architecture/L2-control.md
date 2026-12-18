@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7528fb25a33bdc410902616816e7eb512e03964b68162eb73e7b1793f52cc36a sidecar-sha256=eae7b06256c63faf2a9c0809b0edfa1df32e91e58a5d1a062b893010e5e3e746 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=f48edef1314d5b05d39707434aed22eec7e791716d70327fa770ea6664707cad sidecar-sha256=4b067816172d475de937a97a3e720d14c85707978e925032d5055283742c79cb theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -55,7 +55,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))"| SYS_DATA_PLATFORM_CNT_FLINK
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01] Run the Gold Export Publisher (Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
@@ -111,7 +111,7 @@ flowchart TD
 | `[REL-CHAOS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Crash and restart for recovery drills | Docker Compose API | sync | active |
 | `[REL-CHAOS-UC-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Crash, back up and restore catalog state | Docker Compose API | sync | active |
 | `[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Validate against registered schemas; Resolve trip schemas | Apicurio REST / HTTP | sync | active |
-| `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
+| `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | JDBC / Kyuubi Thrift (Flink SQL engine) | sync | active |
 | `[REL-ORCH-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Run the Gold Export Publisher | Docker exec / Python | sync | active |
 | `[REL-ORCH-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Submit scheduled Spark jobs | Docker exec / Spark submit | sync | active |
 | `[REL-PORTAL-CHAOS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Run recovery drills | HTTPS / chaos API | sync | active |

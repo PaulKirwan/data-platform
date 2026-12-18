@@ -13,7 +13,7 @@ access goes through the SQL gateways.
 | [Unity Catalog metastore](uc-postgres.md) | PostgreSQL | `127.0.0.1:5432` | `UCDB_USER` / `UCDB_PASSWORD` from `compose/.env` | Read-only catalog metadata inspection |
 | [Kafka](kafka.md) | Apache Kafka | `127.0.0.1:9094` | None | Topic browsing, message inspection, test produces |
 | [Local Parquet](parquet.md) | Parquet file | `data/lakehouse/dbcode/` | None | Inspecting a downloaded export |
-| Spark Thrift Server | Apache Hive | `127.0.0.1:10000` | None | JDBC smoke test only; **not catalog-configured** |
+| Spark Thrift Server | Apache Hive | `127.0.0.1:10000` | None | Alternative single-tenant SQL path; Spark 4.1, Unity Catalog configured (select database `kappa`) |
 
 !!! warning "No TLS or SASL in the reference phase"
     These listeners are bound to loopback and have no authentication. Do not
@@ -32,9 +32,11 @@ access goes through the SQL gateways.
 - **I want to open a specific Parquet file** → download an export with
   `bash compose/download-parquet.sh`, then use the [Parquet viewer](parquet.md);
   remember it bypasses the catalog.
-- **I want to test a JDBC client** → the Spark Thrift Server accepts JDBC, but
-  its reference compose profile starts with a local Derby metastore and does
-  not register the Unity catalog. Use Kyuubi for real data.
+- **I want to use the single-tenant Spark JDBC path** → the Spark 4.1 Thrift
+  Server on `127.0.0.1:10000` is configured against the Unity Catalog Iceberg
+  REST surface with the read-only serving token; connect to database `kappa`
+  for governed tables. Use Kyuubi as the primary multi-tenant path and for the
+  external `exports.*` tables.
 
 ## Connection records for agents
 

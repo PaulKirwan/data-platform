@@ -25,6 +25,9 @@ MODELS_DIR = Path(os.environ.get("MODELS_DIR", "/models"))
 UC_BASE = os.environ.get("UC_BASE", "http://unitycatalog:8080/api/2.1/unity-catalog")
 KYUUBI_HOST = os.environ.get("KYUUBI_HOST", "kyuubi")
 KYUUBI_PORT = int(os.environ.get("KYUUBI_PORT", "10009"))
+SPARK_THRIFT_HOST = os.environ.get("SPARK_THRIFT_HOST", "spark-sts")
+SPARK_THRIFT_PORT = int(os.environ.get("SPARK_THRIFT_PORT", "10000"))
+SEMANTIC_ENGINE = os.environ.get("SEMANTIC_ENGINE", "kyuubi")
 
 app = FastAPI(title="Ossie Semantic API")
 install_fastapi(app, "semantic", "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE")
@@ -72,21 +75,35 @@ def datasets() -> dict:
     return {"datasets": out}
 
 
-def execute_sql(sql: str) -> dict:
+def execute_sql(sql: str, engine: str | None = None) -> dict:
     from pyhive import hive
 
     # Ossie sources are catalog-qualified for the UC REST surface (platform.*);
-    # the Kyuubi Spark session names the same catalog `unity` (DEC-DP-019).
+    # the Kyuubi/Spark sessions name the same catalog `unity` (DEC-DP-019).
+    selected = (engine or SEMANTIC_ENGINE).lower()
+    if selected in ("spark", "spark-thrift", "spark_thrift"):
+        connection = hive.Connection(
+            host=SPARK_THRIFT_HOST,
+            port=SPARK_THRIFT_PORT,
+            username="anonymous",
+            auth="NONE",
+            database=os.environ.get("SPARK_THRIFT_DATABASE", "kappa"),
+        )
+        engine_name = "spark-thrift"
+    elif selected == "kyuubi":
+        connection = hive.Connection(
+            host=KYUUBI_HOST,
+            port=KYUUBI_PORT,
+            username="anonymous",
+            auth="NONE",
+            # The platform catalog has no `default` schema; pin a real one so the
+            # engine session opens cleanly (queries stay fully qualified).
+            database=os.environ.get("KYUUBI_DATABASE", "kappa"),
+        )
+        engine_name = "kyuubi"
+    else:
+        raise ValueError(f"unknown semantic engine: {engine}")
     exec_sql = sql.replace("platform.", "unity.")
-    connection = hive.Connection(
-        host=KYUUBI_HOST,
-        port=KYUUBI_PORT,
-        username="anonymous",
-        auth="NONE",
-        # The platform catalog has no `default` schema; pin a real one so the
-        # engine session opens cleanly (queries stay fully qualified).
-        database=os.environ.get("KYUUBI_DATABASE", "kappa"),
-    )
     try:
         cursor = connection.cursor()
         cursor.execute(exec_sql)
@@ -94,14 +111,17 @@ def execute_sql(sql: str) -> dict:
         columns = [c[0] for c in cursor.description] if cursor.description else []
     finally:
         connection.close()
-    return {"sql": exec_sql, "columns": columns, "rows": [list(r) for r in rows]}
+    return {"sql": exec_sql, "columns": columns,
+            "rows": [list(r) for r in rows], "engine": engine_name}
 
 
 @app.post("/metrics/{name}/query")
-def query_metric(name: str) -> dict:
+def query_metric(name: str, engine: str | None = None) -> dict:
     definition = metric(name)
     try:
-        result = execute_sql(definition["executable_sql"])
+        result = execute_sql(definition["executable_sql"], engine=engine)
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
     except Exception as exc:  # noqa: BLE001 - surface engine failures explicitly
         raise HTTPException(status_code=503, detail=f"execution failed: {exc}") from exc
     return {"metric": name, **result}

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=fe41e42a8a38d8a8c8a07b486ff9da71f8e136ca00a4f536763320ab82f92a60 sidecar-sha256=a7040627d792efa60f402f4cfc8a5d219c0f022210ba2aa59e5adc58a10ec583 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=fe41e42a8a38d8a8c8a07b486ff9da71f8e136ca00a4f536763320ab82f92a60 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -40,7 +40,7 @@ flowchart TD
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations (planned manual surface); Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```

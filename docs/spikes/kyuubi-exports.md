@@ -41,5 +41,12 @@ covers the lakehouse and Spark Connect drills.
 Kyuubi (`REL-SEMANTIC-KYUUBI-01`), mapping the REST catalog name `platform`
 to the Kyuubi catalog `unity` and pinning a real session database (`kappa`,
 since the catalog has no `default` schema). Verified:
-`revenue` → 34537.25, `trip_count` → 749. The 4.1 Thrift Server remains the
-reference single-tenant alternative (`REL-SEMANTIC-SPARK-01`, planned).
+`revenue` → 34537.25, `trip_count` → 749.
+
+`?engine=spark-thrift` executes the same metric SQL through the
+catalog-configured Spark 4.1 Thrift Server (`REL-SEMANTIC-SPARK-01`) with the
+read-only serving token; both engines were verified against the same governed
+table (see `docs/spikes/smaller-gaps.md`). The Kyuubi `FLINK_SQL` engine is
+also available experimentally via a JDBC session property; it uses a shared
+Flink 1.19.2 distribution because Kyuubi 1.9 supports Flink 1.16–1.19 while the
+kappa cluster remains 1.20.5.

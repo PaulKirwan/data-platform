@@ -1,0 +1,55 @@
+apiVersion: 1
+
+groups:
+  - orgId: 1
+    name: platform-alerting
+    folder: Platform
+    interval: 10s
+    rules:
+      - uid: platform-alert-bridge-probe
+        title: Platform alert bridge probe
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 60
+              to: 0
+            datasourceUid: CuratedData
+            model:
+              refId: A
+              expr: vector(1)
+              instant: true
+              range: false
+          - refId: B
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              datasource:
+                type: __expr__
+                uid: __expr__
+          - refId: C
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0]
+              datasource:
+                type: __expr__
+                uid: __expr__
+        noDataState: OK
+        execErrState: OK
+        for: 0s
+        annotations:
+          summary: "Reference probe confirming Grafana alerting reaches the alert webhook bridge."
+        labels:
+          alertname: PlatformAlertBridgeProbe
+          severity: info
+          team: data-platform
+        isPaused: false

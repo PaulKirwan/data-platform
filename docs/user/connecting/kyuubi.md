@@ -103,13 +103,27 @@ The governed table writes are performed by the platform's Spark jobs; a client
 that writes directly can create snapshots the reconciliation and maintenance
 jobs do not expect.
 
+## Experimental Flink SQL session
+
+Kyuubi can front an experimental Flink SQL engine (embedded local mode) using
+a JDBC session property. The kappa production path remains the Flink 1.20.5
+cluster; the experimental front uses a Flink 1.19.2 distribution because
+Kyuubi 1.9 supports Flink 1.16-1.19:
+
+```bash
+docker exec data-platform-kyuubi-1 \
+  /opt/kyuubi/apache-kyuubi-1.9.0-bin/bin/beeline \
+  -u "jdbc:hive2://127.0.0.1:10009/default;user=anonymous;?kyuubi.engine.type=FLINK_SQL" \
+  -e "SELECT 40+2 AS answer;"
+```
+
 ## How Kyuubi fits the architecture
 
 Kyuubi is the multi-tenant SQL gateway over pooled Spark SQL engines. It
 serves catalog-managed tables with vended credentials and the external
-`exports.*` tables. The Spark 4.1 Thrift Server remains the reference
-single-tenant JDBC path for catalog-managed tables, but the compose reference
-profile's Thrift Server is a smoke-test endpoint only.
+`exports.*` tables. The Spark 4.1 Thrift Server is the alternative
+single-tenant JDBC path (catalog-configured, database `kappa`) and backs the
+semantic API's `engine=spark-thrift` execution path.
 
 See [`L3-kyuubi.md`](../../architecture/L3-kyuubi.md) and
 [DEC-DP-019](../../decisions.md#dec-dp-019-kyuubi-flink-and-the-metrics-store-placement).

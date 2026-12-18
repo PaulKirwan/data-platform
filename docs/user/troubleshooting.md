@@ -118,8 +118,10 @@ and inspect the build log.
 
 Ask it to call `platform_overview` or `get_architecture_entity` and check the
 status. The documentation MCP reports `active` versus `planned`; the
-architecture pages show the same statuses. Manual ontology curation, for
-example, is planned, not active.
+architecture pages show the same statuses. All modelled tickets are closed;
+the experimental Kyuubi Flink SQL front remains documented with its upstream
+Flink 1.19 vs cluster 1.20 version limitation rather than advertised as the
+production kappa path.
 
 ## Still stuck
 

@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=9a3d043ef60d7bff8f4d7ce6b033fdcb70871978b653b88bc895069b78145aea sidecar-sha256=2fa4211c3313db4ffee0d1487a77c320dfd8df3e38675f96347f45c5518390c2 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.7.0
+%% d4-generated: model-sha256=7f9e09b7d735ddb24145ba7ed86b3fc1ed423f694e63441054084d6fd57fb371 sidecar-sha256=3e1f3a75dcc6854eac79c4d64c61ac0d49b3de1a752d67e1676207d685c676ae theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/1.7.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -55,7 +55,7 @@ flowchart TD
   PER_ENG -->|"[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)"| SYS_DATA_PLATFORM_CNT_CHAOS
   PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
   PER_ENG -->|"[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (planned manual surface) (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   PER_ENG -->|"[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP

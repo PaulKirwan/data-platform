@@ -1,0 +1,34 @@
+# Manual ontology curation surface (REL-ENG-ONTOLOGY-01).
+#
+# This file is reviewed in Git and merged on every ontology rebuild. It is the
+# only manual curation surface: catalog and semantic relations are derived
+# automatically, while domain concepts and cross-layer relations that cannot
+# be inferred live here. The ontology API exposes it read-only via GET /curation.
+version: "1.0"
+
+entities:
+  - id: "process:kappa-comparison"
+    kind: "process"
+    name: "Kappa comparison"
+    owner: "data-platform-team"
+    props:
+      description: "Three-way comparison of the authoritative Bronze batch, Spark lambda/kappa and Flink kappa views."
+      metrics:
+        - "ops.reconciliation"
+
+relations:
+  - src: "process:kappa-comparison"
+    dst: "table:platform.bronze.trips"
+    kind: "compares"
+  - src: "process:kappa-comparison"
+    dst: "table:platform.kappa.trips"
+    kind: "compares"
+  - src: "process:kappa-comparison"
+    dst: "table:platform.kappa_flink.trips"
+    kind: "compares"
+  - src: "table:platform.kappa.trips"
+    dst: "table:platform.bronze.trips"
+    kind: "replayed_from"
+  - src: "dataset:trips_analytics.trips_batch"
+    dst: "dataset:trips_analytics.trips"
+    kind: "compared_with"

@@ -99,11 +99,11 @@ window_from=... window_to=...`.
 | Check | Result |
 | :--- | :--- |
 | Download/checksum + normalization + Bronze window unit tests (`tests/test_ingest.py`) | 5 passed |
-| `compose/verify-workloads.sh` | **13 passed, 0 failed** |
+| `compose/verify-workloads.sh` | **14 passed, 0 failed** |
 | Real dataset batch | 61,003 source rows -> 60,994 contract rows in Bronze |
 | Bronze replay | 20/20 rows re-streamed from `2024-05-01T00:00:00..01:00:00`; event timestamp and `trip_key` match |
 | `compose/verify-registry.sh` | **5 passed, 0 failed** (real TLC stream validated against Apicurio) |
-| `compose/verify-apps.sh` | **58 passed, 0 failed** (stream/cache + >=2 vendor BI export) |
+| `compose/verify-apps.sh` | **64 passed, 0 failed** (real-TLC stream/cache + >=2 vendor BI export) |
 | `compose/verify-docs.sh` | **12 passed, 0 failed** |
 
 Evidence commands are run from `compose/`. The full `verify-workloads.sh` also

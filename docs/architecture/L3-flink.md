@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=417184dc6b2143ed421adbaad4bae8e0d8719c8a5d23f2f432790cb24bc5ce81 sidecar-sha256=a7040627d792efa60f402f4cfc8a5d219c0f022210ba2aa59e5adc58a10ec583 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=5a32d84b664e542be291a0e102ebd5e30817533c8d2d94e4209e6b6cf3ba7697 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-FLINK target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-FLINK`
@@ -44,7 +44,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB -.->|"[REL-FLINK-KAFKA-01] Consume event streams (Flink kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB -.->|"[REL-FLINK-LAKEHOUSE-01] Write table files and checkpoints (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_FLINK_CMP_KAPPA_JOB -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)"| SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))"| SYS_DATA_PLATFORM_CNT_FLINK_CMP_RUNTIME
 ```
 
 ## Nodes
@@ -79,4 +79,4 @@ flowchart TD
 | `[REL-FLINK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Flink kappa) | Kafka wire protocol | async | active |
 | `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | active |
 | `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB] Flink Kappa Job | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
-| `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster | Front Flink SQL engines (experimental) | Flink SQL Gateway / REST | sync | planned |
+| `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME] Flink Cluster | Front Flink SQL engines (experimental) | JDBC / Kyuubi Thrift (Flink SQL engine) | sync | active |

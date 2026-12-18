@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=54981effeec1dc8e965f200ff1801a99e999996a91baf8d33e0bc2336b8c55ae sidecar-sha256=2fa4211c3313db4ffee0d1487a77c320dfd8df3e38675f96347f45c5518390c2 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=7f92d7bba185806ed3620eae3a9119f77e99bdd2c2f8ba516584bb677deda8a5 sidecar-sha256=3e1f3a75dcc6854eac79c4d64c61ac0d49b3de1a752d67e1676207d685c676ae theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -75,7 +75,7 @@ flowchart TD
   PER_ENG -->|"[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)"| SYS_DATA_PLATFORM_CNT_CHAOS
   PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
   PER_ENG -->|"[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (planned manual surface) (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
   PER_ENG -->|"[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
@@ -168,7 +168,7 @@ flowchart TD
 | `[REL-ENG-CHAOS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Trigger recovery drills | HTTPS | sync | active |
 | `[REL-ENG-DOCS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Read the user guide and architecture docs | HTTPS | sync | active |
 | `[REL-ENG-NOTEBOOKS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Author and run notebooks | HTTPS | sync | active |
-| `[REL-ENG-ONTOLOGY-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Curate ontology relations (planned manual surface) | Git | sync | planned |
+| `[REL-ENG-ONTOLOGY-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Curate ontology relations | Git | sync | active |
 | `[REL-ENG-PORTAL-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
 | `[REL-AGENTS-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Ground tool use in platform documentation | MCP / Streamable HTTP | sync | active |
 | `[REL-AGENTS-IDP-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Obtain read-only service identity | OIDC / HTTPS | sync | active |

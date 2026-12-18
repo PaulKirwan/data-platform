@@ -35,3 +35,13 @@
 `compose/verify-apps.sh` includes the Flink step (submit, wait FINISHED, read
 via Kyuubi, three-way reconcile). Template: `flink/kappa_flink.sql.template`
 rendered with credentials at submit time — never committed.
+
+## Experimental Kyuubi Flink SQL front (2026-12-18)
+
+A one-shot `flink-dist-init` service populates a shared `flink-dist` volume
+from `flink:1.19.2-scala_2.12-java17`; Kyuubi mounts it at `/opt/flink` and
+runs its Flink SQL engine in embedded local mode for sessions requesting
+`kyuubi.engine.type=FLINK_SQL`. Kyuubi 1.9's engine rejects Flink 1.20.5
+(upstream supports 1.16–1.19), so this experimental front uses 1.19.2 while
+the kappa cluster and job remain on 1.20.5. Verified with `SELECT 40+2` -> 42
+through Kyuubi beeline; see `docs/spikes/smaller-gaps.md`.

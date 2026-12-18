@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=18120b0a8902fff69bb329571e6d59cef84764b3210fb845bb5dd6ecf6bba05a sidecar-sha256=a7040627d792efa60f402f4cfc8a5d219c0f022210ba2aa59e5adc58a10ec583 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=accdd8b25170fe71c6e3dad1f33303282b1ee7ea1ddfad706203345e1b8d2a08 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -117,7 +117,7 @@ flowchart TD
 | `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-SEMANTIC-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Execute metric queries via JDBC | JDBC / Kyuubi Thrift | sync | active |
 | `[REL-SEMANTIC-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Read semantic model definitions | File | sync | active |
-| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | planned |
+| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | active |
 | `[REL-SEMANTIC-UC-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE] Semantic API | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables | Iceberg REST / UC APIs | sync | active |
 | `[REL-SEMANTIC-VALIDATOR-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS] Ossie Semantic Models | Validate Ossie models in CI | File | sync | active |
 | `[REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR] Ossie Spec Validator | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Verify bound tables exist | Iceberg REST / HTTPS | sync | active |

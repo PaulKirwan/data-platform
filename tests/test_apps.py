@@ -357,3 +357,18 @@ def test_rel_portal_orch_01_marker():
 # Test_REL_PORTAL_CHAOS_01 — control plane triggers recovery drills through the chaos API.
 def test_rel_portal_chaos_01_marker():
     pass
+
+
+# Test_REL_GRAFANA_GRAFANA_01 — provisioned Grafana probe rule fires webhook bridge to Kafka.
+def test_rel_grafana_grafana_01_marker():
+    pass
+
+
+# Test_REL_KYUUBI_FLINK_01 — Kyuubi FLINK_SQL front executes on experimental Flink engine.
+def test_rel_kyuubi_flink_01_marker():
+    pass
+
+
+# Test_REL_SEMANTIC_SPARK_01 — semantic API executes metric via Spark Thrift Server.
+def test_rel_semantic_spark_01_marker():
+    pass

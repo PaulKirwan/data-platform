@@ -80,7 +80,7 @@ phase 1; per-person propagation is the DEC-DP-014 upgrade path.
 | :--- | :--- |
 | `tests/test_authz.py` | 5 passed (role mapping, token validation, expiry/issuer, viewer denial) |
 | `compose/verify-orchestration.sh` | **7 passed, 0 failed** (includes anonymous 401, viewer 403, `ontology_rebuild_job` `ONTOLOGY-OK`) |
-| `compose/verify-apps.sh` | **58 passed, 0 failed** (8 control-plane/chaos checks added) |
+| `compose/verify-apps.sh` | **64 passed, 0 failed** (includes the 8 control-plane/chaos checks) |
 | Portal control plane live | anonymous `401`, viewer `200` status, viewer mutation `403` |
 | Operator job launch | `export_job` launched via GraphQL and completed `SUCCESS` |
 | Portal/chaos API drills | `uc`, `kafka`, `lakehouse`, `spark-connect`, `dagster` all **passed** |

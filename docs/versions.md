@@ -17,17 +17,17 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Apache Kafka | 3.9.x (KRaft) | finite per-topic retention; log dirs on bind mounts |
 | Apicurio Registry | **2.6.13.Final** (`apicurio/apicurio-registry-sql:2.6.13.Final`) | Apache-2.0 schema registry (chosen over Confluent SR for licensing); trip-event JSON Schema with BACKWARD compatibility, PostgreSQL storage |
 | Dex | **2.46.1** (`dexidp/dex:v2.46.1-alpine`) | OIDC provider; client-credentials service tokens exchanged for UC tokens; UC authorization enabled |
-| Apache Spark | **4.1.4** (Connect / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only |
+| Apache Spark | **4.1.4** (Connect, Thrift Server / REST catalog path) + **3.5.10** (Livy path) | dual-generation per DEC-DP-017; UC connector is 4.x-only; Spark 4.1 Thrift Server is catalog-configured and backs semantic `engine=spark-thrift` |
 | Apache Livy | 0.9.0 (`apache-livy-0.9.0-incubating_2.11-bin`, Apache archive) | pairs with Spark 3.x; jobs target the 3.5 runtime (DEC-DP-017); binary is source-of-truth from archive.apache.org |
 | Unity Catalog OSS | 0.7.0 (image `unitycatalog/unitycatalog:latest`, digest `sha256:cdacdc5e…`, built 2026-10-13) | **spike stage 1 PASSED** (docs/spikes/dec-dp-013-stage1.md): PostgreSQL metastore round-trip verified. Postgres driver must be added to the classpath (mounted); delta staging routes 404 in this build — managed-table/vending flow goes through the real Spark client in stage 2; unitycatalog#844 risk still open |
 | PostgreSQL | 16.9 | UC catalog metastore; data on bind mount |
 | MinIO | replaced by **`pgsty/silo:RELEASE.2026-10-26T00-00-00Z`** (pinned) | MinIO community images were removed from Docker Hub (Sept 2026) and quay.io refuses anonymous pulls; the community edition is source-only/archived. Silo is a maintained MinIO fork: same S3 API, `MINIO_*` env contract, `mc` client, `/minio/health/live` and on-disk format. This is the spike-verified pin. |
 | Dagster | **1.13.33** (`dagster` + `dagster-webserver`) | orchestrator for batch, rollups, maintenance, replay and reconciliation; SQLite state in `data/orch/` |
 | OpenTelemetry Collector | pin: exact version recorded at the spike (0.1xx line) | redaction processor + persistent file buffer |
-| Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); webhook-to-Kafka alert bridge |
+| Grafana | 11.3.0 | core Prometheus datasource (plugin-free dashboards); file-provisioned alert contact point/policy/probe rule; webhook-to-Kafka alert bridge |
 | Prometheus | 2.54.1 | scrapes the serving API /metrics (10s); backs the Grafana datasource |
 | Apache Kyuubi | **1.9.0** (`apache-kyuubi-1.9.0-bin.tgz`, Apache archive) | Spark 3.5 engine pool with iceberg **1.11** clients: serves governed catalog-managed tables with vended credentials and external exports; single-instance reference, ZooKeeper HA is the production topology (DEC-DP-019 amendments) |
-| Apache Flink | **1.20.5** (`flink:1.20.5-scala_2.12-java17`) | session cluster; `iceberg-flink-runtime` **1.11.0** + `flink-sql-connector-kafka` **3.4.0-1.20**; runtime marks Hadoop provided, so shade `hadoop-client-api`/`hadoop-client-runtime` **3.3.6** into `/opt/flink/lib`; AWS SDK from `iceberg-aws-bundle` **1.11.0**. Reference job runs bounded batch for deterministic reconciliation (DEC-DP-019). |
+| Apache Flink | **1.20.5** (`flink:1.20.5-scala_2.12-java17`) + **1.19.2** distribution for the experimental Kyuubi `FLINK_SQL` front | session cluster; `iceberg-flink-runtime` **1.11.0** + `flink-sql-connector-kafka` **3.4.0-1.20**; runtime marks Hadoop provided, so shade `hadoop-client-api`/`hadoop-client-runtime` **3.3.6** into `/opt/flink/lib`; AWS SDK from `iceberg-aws-bundle` **1.11.0**. Reference job runs bounded batch for deterministic reconciliation (DEC-DP-019). Kyuubi 1.9's Flink engine supports Flink 1.16–1.19, hence the shared 1.19.2 front volume. |
 | JupyterLab | 4.x | with Spark Connect client |
 | Zensical | **0.1.6** | static documentation site (CNT-DOCS, DEC-DP-022); pinned in the image build stage, nginx serves the output |
 | draw.io desktop | **32.8.0** | build-time SVG export of the D4 `.drawio` views (`scripts/export-architecture-svg.sh`); not a runtime dependency |
@@ -45,5 +45,5 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 1. ~~UC ↔ PostgreSQL metastore round-trip~~ — **verified** (persists across restarts).
 2. ~~UC credential vending against MinIO-class stores~~ — **verified** via the Iceberg REST surface on Spark 4.1 **and** Spark 3.5 with iceberg 1.11 (JDBC via Kyuubi over managed tables). The earlier 1.7.1-client limitation is historical; DEC-DP-019 amendment.
 3. ~~Livy 0.9.0 ↔ Spark 3.5.x job submission~~ — **verified** (batch round-trip; local-path whitelist and volume-writability notes in stage 3).
-4. Spark Thrift Server serving JDBC with the UC catalog configured — JDBC serving verified; UC-catalog registration lands with the compose foundation.
+4. ~~Spark Thrift Server serving JDBC with the UC catalog configured~~ — **verified** 2026-12-18: Spark 4.1 Thrift Server serves `unity.kappa.trips` over JDBC with the read-only serving token and backs semantic `engine=spark-thrift`.
 5. Structured Streaming checkpoint recovery from bind-mounted dirs after a container crash (chaos drill dependency).

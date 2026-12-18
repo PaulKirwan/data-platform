@@ -89,14 +89,14 @@ sources:
     name: "Spark Thrift Server"
     driver: "Apache Hive"
     endpoint: "127.0.0.1:10000"
-    database: ""
+    database: "kappa"
     username: "anonymous"
     auth: "none"
     credentials_env: []
-    status: limited
-    tier: "JDBC smoke test"
+    status: active
+    tier: "single-tenant JDBC / semantic alternative"
     doc: "user/connecting/index.md"
-    summary: "JDBC/ODBC Spark SQL endpoint for a smoke test; it is not catalog-configured in the reference compose profile."
+    summary: "Spark 4.1 Thrift Server configured against the Unity Catalog Iceberg REST surface with the read-only serving token; alternative semantic metric execution path (engine=spark-thrift)."
     caveats:
-      - "No Unity catalog registration; use Kyuubi for platform tables."
-      - "The verification script only checks a simple SELECT."
+      - "Use database kappa; fully qualify platform tables as unity.<schema>.<table>."
+      - "Read-only serving identity; Kyuubi remains the primary multi-tenant gateway."

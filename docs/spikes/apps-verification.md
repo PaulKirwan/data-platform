@@ -1,8 +1,8 @@
 # Extended application verification — UIs, event apps, agents (ticket closure)
 
-- date: 2026-12-15
+- date: 2026-12-15 (updated 2026-12-18)
 - command: `bash compose/verify-apps.sh`
-- result: **PASS (50/50)**
+- result: **PASS (64/64)**
 
 ## Completed tickets (implemented + verified)
 
@@ -17,11 +17,13 @@
 | DLQ consumer | `apps/ingest/dlq_consumer.py` → `quarantine.trips` (PyIceberg) | DLQ-OK |
 | Event apps | `apps/events/consumer.py` — trips→`trips.processed`, alerts→file sink | EVENTAPP-*-OK |
 | Livy | compose `livy` (Spark 3.5) | `/batches` up |
-| Spark Thrift Server | compose `spark-sts` | beeline 42 |
+| Spark Thrift Server | compose `spark-sts` (Spark 4.1, UC catalog) | beeline 42 + governed `unity.kappa.trips` read + semantic `engine=spark-thrift` metric |
+| Kyuubi Flink SQL front | Kyuubi `FLINK_SQL` session (shared Flink 1.19.2 local engine) | beeline 42 via Flink engine |
 | Spark Connect | compose `spark-connect` (4.1, UC catalog) | notebook session |
 | Jupyter | `apps/notebooks` + executed demo notebook | NOTEBOOK-OK |
 | Grafana | compose `grafana` + core Prometheus datasource + provisioned trips / bi-temporal dashboards | dashboard search |
 | Alert bridge | `apps/grafana/bridge.py` → Kafka `alerts` | DiskFull found |
+| Grafana alert rule | provisioned `platform-alert-bridge-probe` contact point/policy/rule | Grafana API firing + Kafka probe message |
 | Ontology graph store | `apps/ontology/api.py` over the built graph | entities served |
 | Agent data tools | `apps/agents/tools.py` (docs-MCP grounding, catalog/metrics/ontology/serving, read-only Spark SQL as `svc-agents`) | DOCS-MCP-OK, TOOLS-OK, TOOLS-SPARK-SQL-OK |
 | Agent evaluation | `apps/agents/evaluate.py` consumes alerts findings and reads UC `obs.audit` telemetry | EVAL-OK |

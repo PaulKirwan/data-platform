@@ -2,7 +2,7 @@
 
 - date: 2026-12-05 (updated 2026-12-18 for real TLC ingestion and Bronze replay)
 - command: `bash compose/verify-workloads.sh` (foundation stack up)
-- result: **PASS (13/13)** + chaos drill 15/15
+- result: **PASS (14/14)** + chaos drill 15/15
 
 ## Covered paths
 
@@ -15,7 +15,7 @@
 | `CNT-SERVING.CMP-RESTAPI` | PyIceberg REST read → `/trips/summary` returns rows + revenue + distance | ✓ |
 | `CNT-SEMANTIC.CMP-SERVICE` | Ossie metric endpoint returns executable SQL | ✓ |
 | `CNT-SEMANTIC.CMP-VALIDATOR` | Ossie models validated, bound tables resolved in the catalog | ✓ |
-| `CNT-ONTOLOGY.CMP-BUILDER` | SQLite ontology graph built from catalog + semantic models | ✓ |
+| `CNT-ONTOLOGY.CMP-BUILDER` | SQLite ontology graph built from catalog + semantic models + Git curation manifest | ✓ |
 | `CNT-AGENTS.CMP-MONITOR` / `CMP-EVAL` | 3 findings, alert published to Kafka, evaluation scored | ✓ |
 | `CNT-TELEMETRY.CMP-COLLECTOR` | OTLP log → Kafka `telemetry.live.logs` | ✓ |
 | `CNT-CHAOS.CMP-ROLLER` | UC kill/recover + metadata survives; Kafka kill/recover + log retained; Metabase app DB dump/restore | ✓ |

@@ -155,10 +155,19 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROO
   && ok "validator passes (bound tables exist)" || bad "validator failed"
 
 step "ontology builder"
-docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
+ONTOLOGY_OUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \
   -e MODELS_DIR=/app/apps/semantic/models -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog -e UC_TOKEN_FILE=/tokens/serving.token \
-  -e ONTOLOGY_DB=/tmp/ontology.db "$APPS" python apps/ontology/build.py 2>&1 | grep -E "ONTOLOGY-OK" >/dev/null \
-  && ok "ontology graph built" || bad "ontology build failed"
+  -e ONTOLOGY_DB=/tmp/ontology.db "$APPS" python apps/ontology/build.py 2>&1)
+if printf '%s' "$ONTOLOGY_OUT" | grep -E "ONTOLOGY-OK" >/dev/null; then
+  ok "ontology graph built"
+else
+  bad "ontology build failed"
+fi
+if printf '%s' "$ONTOLOGY_OUT" | grep -E "curated_relations=[1-9]" >/dev/null; then
+  ok "Git-curated ontology relations merged"
+else
+  bad "curated ontology relations missing"
+fi
 
 step "agents monitor (findings + alerts + evaluation)"
 docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" -w /app \

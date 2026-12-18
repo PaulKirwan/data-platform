@@ -421,11 +421,11 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
           name: "Spark Thrift Server"
-          description: "JDBC/ODBC endpoint over Spark SQL. The compose reference profile starts Spark 3.5 with a local Derby metastore and no Unity catalog registration, so it is a JDBC smoke-test path; governed table access goes through Kyuubi or the catalog-configured Thrift Server described in DEC-DP-019."
+          description: "Catalog-configured Spark 4.1 Thrift Server (JDBC/ODBC) using the read-only serving UC token against Unity Catalog's Iceberg REST surface. Serves governed tables on port 10000 and is the alternative semantic metric execution path (engine=spark-thrift); Kyuubi remains the primary multi-tenant SQL gateway."
           type: "service"
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-KYUUBI
       name: "SQL Gateway"
@@ -748,11 +748,11 @@ system:
           plan_refs: ["docs/spikes/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
           name: "Ontology Builder"
-          description: "Harvests catalog metadata and Ossie semantic models, seeds domain relations from the D4 sidecar, and publishes the ontology graph on a schedule owned by the orchestrator; the ontology API exposes POST /rebuild for authenticated operator-triggered rebuilds."
+          description: "Harvests catalog metadata and Ossie semantic models, merges the Git-reviewed manual curation manifest (apps/ontology/curation.yaml: curated entities and cross-layer relations with endpoint validation), and publishes the ontology graph on a schedule owned by the orchestrator; the ontology API exposes POST /rebuild and read-only GET /curation."
           type: "job"
-          tech_stack: ["Python"]
+          tech_stack: ["Python", "SQLite"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS
       name: "Event-Driven Applications"
@@ -830,18 +830,18 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
-          description: "Provisioned dashboards use the core Prometheus datasource (plugin-free): the live curated trips view and the bi-temporal view (snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by the provisioned dashboards because of the Grafana 11.3 frontend issue; the serving API still exposes JSON endpoints for future datasources. Alerting fires webhooks at the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
+          description: "Provisioned dashboards use the core Prometheus datasource (plugin-free): the live curated trips view and the bi-temporal view (snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by the provisioned dashboards because of the Grafana 11.3 frontend issue; the serving API still exposes JSON endpoints for future datasources. Provisioned alerting defines the platform-alert-bridge webhook contact point/policy and the always-firing platform-alert-bridge-probe rule; Grafana delivers the probe webhook to the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
-          description: "Receives Grafana alert webhooks and publishes them onto the Kafka alert topics."
+          description: "Receives Grafana alert webhooks, including the provisioned platform-alert-bridge-probe rule, and publishes them onto the Kafka alerts topic."
           type: "service"
           tech_stack: ["Python"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-METRICS
       name: "Metrics Store"
@@ -1570,11 +1570,12 @@ system:
     - id: REL-ENG-ONTOLOGY-01
       source: PER-ENG
       target: SYS-DATA-PLATFORM.CNT-ONTOLOGY
-      label: "Curate ontology relations (planned manual surface)"
-      description: "The current ontology builder derives catalog and semantic relations automatically; a manual Git-based curation surface is not implemented."
+      label: "Curate ontology relations"
+      description: "Engineers edit the Git-reviewed apps/ontology/curation.yaml manifest (curated domain entities and cross-layer relations); the ontology builder validates every endpoint against the derived graph, merges the manifest on rebuild and the API exposes it read-only at GET /curation."
       protocol: "Git"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/smaller-gaps.md"]
 
     - id: REL-ENG-SPARK-02
       source: PER-ENG
@@ -1906,12 +1907,13 @@ system:
     - id: REL-GRAFANA-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
       target: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
-      label: "Fire alert webhooks at the bridge (planned rule)"
-      description: "Planned Grafana alerting rule. The bridge and webhook path are verified by direct post, but Grafana does not yet fire the rule."
+      label: "Fire alert webhooks at the bridge"
+      description: "File-provisioned Grafana alerting: the platform-alert-bridge-probe rule (Prometheus vector(1) > 0, 10s group) fires through the platform-alert-bridge webhook contact point/policy to http://alert-bridge:8003/grafana/alerts; Grafana reports it firing and the bridge publishes the payload to Kafka alerts."
       protocol: "HTTPS / webhook"
       sync: true
       data_classification: "internal: alerts"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/smaller-gaps.md"]
 
     - id: REL-GRAFANA-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
@@ -2127,10 +2129,11 @@ system:
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
       target: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
       label: "Front Flink SQL engines (experimental)"
-      description: "Optional unified SQL surface over Flink engines; upstream support is experimental, tracked as an exploration item."
-      protocol: "Flink SQL Gateway / REST"
+      description: "Experimental Kyuubi Flink SQL engine front: a session requesting kyuubi.engine.type=FLINK_SQL launches Kyuubi's Flink SQL Gateway-based engine in embedded local mode using the shared Flink 1.19 distribution (flink-dist-init volume). Kyuubi 1.9 supports Flink 1.16-1.19, while the kappa cluster remains Flink 1.20.5; the front is verified with a Flink SQL SELECT and is not the production kappa path."
+      protocol: "JDBC / Kyuubi Thrift (Flink SQL engine)"
       sync: true
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/smaller-gaps.md"]
 
     - id: REL-FLINK-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -2667,11 +2670,12 @@ system:
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
       target: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
       label: "Execute metric expressions via Spark SQL (reference path)"
-      description: "Alternative execution via the 4.1 Thrift Server for single-tenant reference deployments; the primary path is REL-SEMANTIC-KYUUBI-01."
+      description: "Alternative metric execution through the catalog-configured Spark 4.1 Thrift Server: POST /metrics/{name}/query?engine=spark-thrift runs the Ossie SQL over JDBC with the read-only serving token; the primary path is REL-SEMANTIC-KYUUBI-01."
       protocol: "JDBC / Spark Thrift"
       sync: true
       data_classification: "internal: derived data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/smaller-gaps.md"]
 
     - id: REL-SEMANTIC-UC-02
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR

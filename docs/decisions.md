@@ -197,6 +197,15 @@ execute via Spark Connect.
 - **Negative / Accepted costs:** freshness depends on the ontology builder cadence.
 - **Follow-ups:** ontology schema and harvest jobs.
 
+### Amended 2026-12-18 (manual curation surface)
+
+`apps/ontology/curation.yaml` is the Git-reviewed manual curation manifest;
+the builder validates required fields and unique entity IDs, validates that
+every curated relation endpoint exists in the combined catalog/semantic/
+curation graph, merges the manifest on rebuild and the ontology API exposes it
+read-only at `GET /curation`. `REL-ENG-ONTOLOGY-01` is active. Evidence:
+`docs/spikes/smaller-gaps.md`.
+
 ---
 
 ## DEC-DP-006 — NYC TLC open data as the common data domain
@@ -893,6 +902,21 @@ The reference Flink job runs **bounded batch** (`scan.bounded.mode=latest-offset
 with `execution.runtime-mode=batch`) so the three-way reconciliation is
 deterministic. Checkpointing and continuous streaming remain the production
 posture; the `CNT-FLINK` and `CMP-KAPPA-JOB` descriptions state both.
+
+### Amended 2026-12-18 (experimental Flink front and Spark Thrift semantic path)
+
+Kyuubi 1.9's Flink SQL engine is available experimentally through a JDBC
+session property `kyuubi.engine.type=FLINK_SQL` in embedded local mode using a
+shared Flink 1.19.2 distribution (`flink-dist-init` volume). Kyuubi 1.9 rejects
+Flink 1.20.5, so the kappa cluster/job stays on Flink 1.20.5 and the front is
+documented as experimental (`REL-KYUUBI-FLINK-01`).
+
+The Spark 4.1 Thrift Server (`spark-sts`) is catalog-configured against Unity
+Catalog's Iceberg REST surface with the read-only serving token. The semantic
+API executes metric SQL through it via `?engine=spark-thrift`
+(`REL-SEMANTIC-SPARK-01`), while Kyuubi remains the primary execution path.
+The Grafana file-provisioned alert probe rule fires the webhook bridge to Kafka
+(`REL-GRAFANA-GRAFANA-01`). Evidence: `docs/spikes/smaller-gaps.md`.
 
 ---
 

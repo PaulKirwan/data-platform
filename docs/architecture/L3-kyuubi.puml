@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=b3c49840a3e77eadf9b9e20fccefee63b2837f3f803d13e1d75fa72d41c8b00e sidecar-sha256=a7040627d792efa60f402f4cfc8a5d219c0f022210ba2aa59e5adc58a10ec583 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=fbdfed0b003e51b7f29a83f7ede7268a53e47035b7045a22280f337e4cbd362b sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=plantuml generator=d4-compiler/1.7.0
 @startuml
 !include <C4/C4_Component>
 
@@ -33,7 +33,7 @@ Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[REL-BI-KYUUBI-01] 🔒 Qu
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))", "HiveServer2 / Thrift (SASL/PLAIN)", $tags="deprecated")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_FLINK, "[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (Flink SQL Gateway / REST)", "Flink SQL Gateway / REST")
+Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_FLINK, "[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))", "JDBC / Kyuubi Thrift (Flink SQL engine)")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL, "[REL-KYUUBI-KYUUBI-01] Manage pooled engines (In-process / YARN-style pool)", "In-process / YARN-style pool")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)", "spark-submit / internal RPC")
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER, "[REL-SEMANTIC-KYUUBI-01] Execute metric queries via JDBC (JDBC / Kyuubi Thrift)", "JDBC / Kyuubi Thrift")

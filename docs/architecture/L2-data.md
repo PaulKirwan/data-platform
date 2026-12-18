@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ded55d37cc3d5a9f540c70b7a370e649194a492a950d5062b0668b51d9bff3af sidecar-sha256=2c19d3efe19d0695a1cb641f95b462600c12afeae65ad74f667a63b927657f42 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=353431a5cde7acbd3a6492834721765d8a4f8cf37421cb684802db752816dbb1 sidecar-sha256=68b47fbf323800301f1b7629cd1ecc5ed98d53f98bd4971032897ff535594878 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -189,7 +189,7 @@ flowchart TD
 | `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
 | `[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Publish comparison metrics table; Register external export tables | Iceberg REST / HTTPS | sync | active |
 | `[REL-SEMANTIC-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Execute metric queries via JDBC | JDBC / Kyuubi Thrift | sync | active |
-| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | planned |
+| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | active |
 | `[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables; Verify bound tables exist | Iceberg REST / UC APIs; Iceberg REST / HTTPS | sync | active |
 | `[REL-BITEMPORAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Iceberg snapshots and data files | PyIceberg / S3 | sync | active |
 | `[REL-SERVING-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read table files with vended credentials | S3 API | async | active |

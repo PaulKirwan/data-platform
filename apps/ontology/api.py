@@ -64,6 +64,12 @@ def relations(kind: str | None = None) -> dict:
     return {"relations": query("SELECT * FROM relations")}
 
 
+@app.get("/curation")
+def curation() -> dict:
+    """Return the Git-reviewed manual curation manifest (read-only)."""
+    return ontology_build.load_curation()
+
+
 @app.post("/rebuild")
 def rebuild(request: Request) -> dict:
     """Rebuild the ontology graph on behalf of an authenticated operator."""
@@ -84,10 +90,12 @@ def rebuild(request: Request) -> dict:
             "actor": principal.audience or principal.subject,
             "entities": result["entities"],
             "relations": result["relations"],
+            "curated_relations": result.get("curated_relations", 0),
         },
     )
     message = (
         f"ONTOLOGY-OK entities={result['entities']} relations={result['relations']} "
-        f"db={result['db']}"
+        f"curated_entities={result.get('curated_entities', 0)} "
+        f"curated_relations={result.get('curated_relations', 0)} db={result['db']}"
     )
     return {"status": "ok", "message": message, **result}

@@ -510,19 +510,39 @@ services:
       SPARK_HOME: /opt/spark
       KYUUBI_CONF_DIR: /opt/kyuubi/apache-kyuubi-1.9.0-bin/conf
       UC_TOKEN_FILE: /tokens/platform.token
+      FLINK_HOME: /opt/flink
+      FLINK_CONF_DIR: /opt/flink/conf
+      # Kyuubi 1.9's Flink SQL engine supports Flink 1.16-1.19; the
+      # experimental front uses a 1.19 distribution while the kappa job
+      # continues on the 1.20.5 cluster (upstream version gap documented).
+      FLINK_HADOOP_CLASSPATH: /opt/jars/hadoop-client-api-3.3.6.jar:/opt/jars/hadoop-client-runtime-3.3.6.jar
     volumes:
       - ../iac/spike/kyuubi:/opt/kyuubi
       - ../iac/spike/kyuubi/conf:/opt/kyuubi-conf:ro
       - ../iac/spike/jars:/opt/jars:ro
       - ../data/uc-tokens:/tokens:ro
       - ../compose/kyuubi/entrypoint.sh:/opt/kyuubi-entrypoint.sh:ro
+      - flink-dist:/opt/flink:ro
     depends_on:
       uc-token-init:
         condition: service_completed_successfully
       unitycatalog:
         condition: service_started
+      flink-dist-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:10009:10009"
+
+  flink-dist-init:
+    # Populate the shared Flink distribution used by the experimental
+    # Kyuubi Flink SQL engine (CNT-KYUUBI.CMP-SERVER -> CNT-FLINK.CMP-RUNTIME).
+    # Kyuubi 1.9 supports Flink 1.16-1.19; the kappa cluster stays 1.20.5.
+    profiles: ["compute"]
+    image: flink:1.19.2-scala_2.12-java17
+    entrypoint: ["/bin/sh", "-c"]
+    command: ["test -x /opt/flink/bin/flink && test -f /opt/flink/conf/config.yaml"]
+    volumes:
+      - flink-dist:/opt/flink
 
   flink-jobmanager:
     # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK"
@@ -573,12 +593,21 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"
     profiles: ["compute"]
-    image: apache/spark:3.5.10-python3
-    command: >
-      /bin/bash -c "/opt/spark/sbin/start-thriftserver.sh --name sts --master 'local[*]'
-      --hiveconf hive.server2.thrift.port=10000
-      --hiveconf hive.server2.thrift.bind.host=0.0.0.0
-      --conf spark.sql.warehouse.dir=/tmp/warehouse && sleep infinity"
+    image: apache/spark:4.1.4-python3
+    entrypoint: ["/bin/bash", "/opt/spark/sts-entrypoint.sh"]
+    environment:
+      UC_TOKEN_FILE: /tokens/serving.token
+    volumes:
+      - ../iac/spike/jars:/opt/jars:ro
+      - ../iac/spike/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar:/opt/spark/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar:ro
+      - ../iac/spike/jars/iceberg-aws-bundle-1.11.0.jar:/opt/spark/jars/iceberg-aws-bundle-1.11.0.jar:ro
+      - ../data/uc-tokens:/tokens:ro
+      - ../iac/spark/sts-entrypoint.sh:/opt/spark/sts-entrypoint.sh:ro
+    depends_on:
+      unitycatalog:
+        condition: service_started
+      uc-token-init:
+        condition: service_completed_successfully
     ports:
       - "127.0.0.1:10000:10000"
 
@@ -844,3 +873,6 @@ services:
         condition: service_completed_successfully
     ports:
       - "127.0.0.1:8004:8004"
+
+volumes:
+  flink-dist:

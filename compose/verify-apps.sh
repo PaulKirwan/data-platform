@@ -113,8 +113,12 @@ $COMPOSE up -d >/dev/null 2>&1
 for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:8998/batches >/dev/null 2>&1 && break; sleep 2; done
 curl -fsS http://127.0.0.1:8998/batches >/dev/null 2>&1 && ok "Livy server up" || bad "Livy down"
 for _ in $(seq 1 60); do docker exec data-platform-spark-sts-1 bash -c 'echo > /dev/tcp/127.0.0.1/10000' 2>/dev/null && break; sleep 2; done
-BEELINE=$(docker exec data-platform-spark-sts-1 /opt/spark/bin/beeline -u "jdbc:hive2://127.0.0.1:10000" -n spike -e "SELECT 40+2 AS answer;" 2>/dev/null | grep -E "42")
+BEELINE=$(docker exec data-platform-spark-sts-1 /opt/spark/bin/beeline -u "jdbc:hive2://127.0.0.1:10000/kappa" -n spike -e "SELECT 40+2 AS answer;" 2>/dev/null | grep -E "42")
 [ -n "$BEELINE" ] && ok "Thrift Server JDBC returns 42" || bad "Thrift JDBC failed"
+STS_TABLE=$(docker exec data-platform-spark-sts-1 /opt/spark/bin/beeline -u "jdbc:hive2://127.0.0.1:10000/kappa" -n spike --outputformat=tsv2 -e "SELECT COUNT(*) FROM unity.kappa.trips;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
+[ -n "$STS_TABLE" ] && [ "$STS_TABLE" -gt 0 ] 2>/dev/null \
+  && ok "Thrift Server reads the governed Unity table ($STS_TABLE rows)" \
+  || bad "Thrift Server governed read failed"
 
 step "notebook analytics (Jupyter -> Spark Connect -> UC)"
 docker build -q -t data-platform/jupyter:latest "$ROOT/apps/notebooks" >/dev/null 2>&1
@@ -138,7 +142,8 @@ done
 
 
 step "grafana dashboards (core Prometheus over serving metrics)"
-$COMPOSE up -d semantic-api serving grafana alert-bridge ontology-api >/dev/null 2>&1
+$COMPOSE up -d semantic-api serving alert-bridge ontology-api >/dev/null 2>&1
+$COMPOSE up -d --force-recreate grafana semantic-api >/dev/null 2>&1
 for _ in $(seq 1 90); do curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && break; sleep 2; done
 curl -fsS http://127.0.0.1:13000/api/health >/dev/null 2>&1 && ok "Grafana healthy" || bad "Grafana not healthy"
 for _ in $(seq 1 45); do curl -fsS "http://127.0.0.1:13000/api/search?query=Trips" 2>/dev/null | grep -E "Trips" >/dev/null && break; sleep 2; done
@@ -192,6 +197,32 @@ curl -fsS -X POST http://127.0.0.1:8003/grafana/alerts -H 'Content-Type: applica
 sleep 3
 docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic alerts --from-beginning --timeout-ms 8000 2>/dev/null" | grep -E "DiskFull" >/dev/null \
   && ok "webhook alert published to Kafka" || bad "alert bridge failed"
+PROVISIONED=$(curl -fsS http://127.0.0.1:13000/api/v1/provisioning/alert-rules 2>/dev/null)
+printf '%s' "$PROVISIONED" | grep -E "platform-alert-bridge-probe" >/dev/null \
+  && ok "Grafana alert bridge probe rule provisioned" \
+  || bad "Grafana alert bridge probe rule missing"
+GRAFANA_FIRING=0
+for _ in $(seq 1 40); do
+  if curl -fsS http://127.0.0.1:13000/api/alertmanager/grafana/api/v2/alerts 2>/dev/null | grep -E "Platform alert bridge probe" >/dev/null; then
+    GRAFANA_FIRING=1
+    break
+  fi
+  sleep 3
+done
+[ "$GRAFANA_FIRING" = 1 ] \
+  && ok "Grafana alert rule is firing" \
+  || bad "Grafana alert rule did not fire"
+GRAFANA_KAFKA=0
+for _ in 1 2 3 4 5; do
+  if docker exec data-platform-kafka-1 sh -c "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 --topic alerts --from-beginning --timeout-ms 8000 2>/dev/null" | grep -E "Platform alert bridge probe" >/dev/null; then
+    GRAFANA_KAFKA=1
+    break
+  fi
+  sleep 2
+done
+[ "$GRAFANA_KAFKA" = 1 ] \
+  && ok "Grafana alert webhook reached the bridge and Kafka alerts" \
+  || bad "Grafana alert webhook did not reach Kafka"
 
 step "ontology graph store + agents"
 docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/apps:/app/apps:ro" \
@@ -276,6 +307,23 @@ EXPORTED=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
   -e "SELECT COUNT(*) FROM unity.exports.trips_by_vendor;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
 [ -n "$EXPORTED" ] && [ "$EXPORTED" -ge 2 ] 2>/dev/null && ok "Kyuubi JDBC reads the BI export ($EXPORTED vendors)" \
   || bad "Kyuubi export read failed ($EXPORTED)"
+FLINK_SQL=$(timeout 180 docker exec data-platform-kyuubi-1 \
+  /opt/kyuubi/apache-kyuubi-1.9.0-bin/bin/beeline \
+  -u "jdbc:hive2://127.0.0.1:10009/default;user=anonymous;?kyuubi.engine.type=FLINK_SQL" \
+  -e "SELECT 40+2 AS answer;" 2>&1)
+if printf '%s' "$FLINK_SQL" | grep -E '\| 42' >/dev/null; then
+  ok "Kyuubi FLINK_SQL engine executes on the experimental Flink front"
+else
+  bad "Kyuubi FLINK_SQL engine failed"
+  printf '%s\n' "$FLINK_SQL" | tail -5
+fi
+SPARK_METRIC=$(curl -fsS -X POST 'http://127.0.0.1:8001/metrics/revenue/query?engine=spark-thrift' 2>/dev/null)
+if printf '%s' "$SPARK_METRIC" | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("engine") == "spark-thrift"; assert d.get("rows") and d["rows"][0][0] is not None' 2>/dev/null; then
+  ok "semantic API executes metric via Spark Thrift (alternative path)"
+else
+  bad "semantic Spark Thrift metric query failed"
+  printf '%s\n' "$SPARK_METRIC" | tail -2
+fi
 
 step "Flink kappa -> three-way reconciliation"
 $COMPOSE up -d flink-jobmanager flink-taskmanager >/dev/null 2>&1

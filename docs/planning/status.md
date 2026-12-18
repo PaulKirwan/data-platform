@@ -1,4 +1,4 @@
-# Planning status — reconciled 2026-12-15
+# Planning status — reconciled 2026-12-18
 
 This page is the hand-maintained status layer over the generated
 [`tickets.md`](tickets.md). The generated file is not edited by hand.
@@ -14,9 +14,10 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 4 open tickets after the real TLC ingestion and
-Bronze replay batch. CI now runs the linter with `--strict-tickets`, so an
-active entity with no `plan_refs` fails the gate.
+closed the stale items and left **0 open tickets** after the final smaller-gaps
+batch (Grafana alerting, ontology curation, experimental Flink SQL front and
+Spark Thrift semantic path). CI now runs the linter with `--strict-tickets`, so
+an active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
 
@@ -40,11 +41,11 @@ Retired because the model pointed at the wrong component:
 | `REL-INGEST-UC-01` | The seed loader writes staging parquet only; Bronze is loaded and committed by the Spark batch pipeline (`REL-PIPELINES-UC-02`). |
 | `REL-INGEST-LAKEHOUSE-01` | Same: Bronze files are written by the batch pipeline (`REL-PIPELINES-LAKEHOUSE-02`), not the loader. |
 
-Also corrected the loader description: it generates a synthetic TLC-shaped
-batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
-the premature Dagster ontology annotation; that edge has no job yet.
+Earlier reconciliations corrected the loader description and removed a
+premature Dagster ontology annotation; both capabilities are now implemented
+(real TLC download/Bronze replay and the Dagster ontology rebuild job).
 
-## Remaining work — 4 tickets
+## Remaining work — 0 tickets
 
 The authorization migration is complete: UC enforces privileges, service
 tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
@@ -78,17 +79,20 @@ normalizes the real batch/stream paths to the trip-event contract, and replays
 selected Bronze pickup windows onto Kafka through PyIceberg/UC REST + S3. See
 [`../spikes/tlc-ingestion.md`](../spikes/tlc-ingestion.md).
 
-### 1. Smaller gaps — 4 tickets
-
-`REL-GRAFANA-GRAFANA-01` (provision the Grafana alert rule that fires the
-verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
-`REL-KYUUBI-FLINK-01` (experimental Flink SQL gateway), and
-`REL-SEMANTIC-SPARK-01` (Spark Thrift alternative execution path).
+The final smaller gaps are complete: Grafana provisions and fires the alert
+bridge probe rule end to end; the Git-reviewed ontology curation manifest is
+merged with endpoint validation; Kyuubi's experimental `FLINK_SQL` engine is
+fronted using a shared Flink 1.19.2 distribution while the kappa cluster stays
+1.20.5; and the semantic API executes metric SQL through the catalog-configured
+Spark 4.1 Thrift Server (`engine=spark-thrift`). See
+[`../spikes/smaller-gaps.md`](../spikes/smaller-gaps.md).
 
 ## Recommended order
 
-1. Smaller gaps (Grafana alert rule, ontology curation, Flink SQL gateway,
-   Spark Thrift semantic path).
+All tracked tickets are closed. Future work starts by adding new sidecar
+elements or relationships with `plan_refs`; planned capabilities remain honest
+where an upstream limitation is tracked (the Kyuubi Flink front is experimental
+and documented in `docs/spikes/smaller-gaps.md`).
 
 Regenerate the ticket file after sidecar changes:
 
