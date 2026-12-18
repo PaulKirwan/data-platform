@@ -54,3 +54,7 @@ targets:
     arch_id: SYS-DATA-PLATFORM.CNT-SUPABASE
     containers: [supabase-db, supabase-gateway, supabase-rest, supabase-auth, supabase-storage, supabase-realtime, supabase-functions, supabase-studio, supabase-meta]
     probe: { http: "http://supabase-gateway:8000/auth/v1/health" }
+  - service: webapp
+    arch_id: SYS-DATA-PLATFORM.CNT-WEBAPP
+    containers: [webapp]
+    probe: { http: "http://webapp/" }

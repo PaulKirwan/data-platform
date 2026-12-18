@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=665f9ac723234929ecc4230887fff00f445f0ac3ba0ff2e64c95527d76fdbe6c sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/2.1.0 -->
+<!-- d4-generated: model-sha256=a3fa5906ce08aea356e594b3cc679609fc58d11162d9f963ab6b5726ad36352e sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL`
@@ -13,8 +13,8 @@ This component view focuses on **Platform Portal**. It shows the container's com
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 22 — 15 containers, 4 components, 3 persons
-- **Relationships:** 19; **boundary crossings:** 0
+- **Nodes:** 23 — 16 containers, 4 components, 3 persons
+- **Relationships:** 20; **boundary crossings:** 0
 
 ## Diagram
 
@@ -53,6 +53,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_PORTAL sysBoundary
   PER_ANALYST -->|"[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
   PER_DEV -->|"[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
@@ -73,6 +74,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SUPABASE-01] Link to Supabase Studio (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-WEBAPP-01] Link to the BaaS web app (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP
 ```
 
 ## Nodes
@@ -101,6 +103,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
 | `[SYS-DATA-PLATFORM.CNT-SUPABASE]` | Supabase Application Backend | Container | service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
+| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
 
 ### Node notes
 
@@ -126,6 +129,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend** — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
 
 ## Relationships
 
@@ -150,3 +154,4 @@ flowchart TD
 | `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Link to semantic API docs | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Link to curated-data API docs | HTTPS (navigation) | sync | active |
 | `[REL-PORTAL-SUPABASE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | Link to Supabase Studio | HTTPS (navigation) | sync | active |
+| `[REL-PORTAL-WEBAPP-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW] Landing Page | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | Link to the BaaS web app | HTTPS (navigation) | sync | active |

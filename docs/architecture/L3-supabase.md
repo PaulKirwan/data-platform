@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=ac2cc10bb2649b62bc6d0d6a1b66ad7b8c3c0d75e3ebd6d6788d94c45a8171e4 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=markdown generator=d4-compiler/2.1.0 -->
+<!-- d4-generated: model-sha256=232660b974194383d7d84aa2ca1bbae39f50409fd355566fdb0ede3c4a8132bf sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SUPABASE`
@@ -13,8 +13,8 @@ This component view focuses on **Supabase Application Backend**. It shows the co
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 15 — 4 containers, 10 components, 1 person
-- **Relationships:** 18; **boundary crossings:** 0
+- **Nodes:** 16 — 5 containers, 10 components, 1 person
+- **Relationships:** 19; **boundary crossings:** 0
 
 ## Diagram
 
@@ -46,6 +46,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SUPABASE sysBoundary
   PER_DEV -->|"[REL-DEV-SUPABASE-01] Build applications against Supabase APIs (HTTPS)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_GATEWAY
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SUPABASE-01] Link to Supabase Studio (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_STUDIO
@@ -65,6 +66,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_STUDIO -->|"[REL-SUPABASE-DB-STUDIO-01] Inspect schema and run SQL via postgres-meta (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC -->|"[REL-SUPABASE-REST-01] Upsert mirrored catalog rows (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_REST
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC -->|"[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_WEBAPP -->|"[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_GATEWAY
 ```
 
 ## Nodes
@@ -86,6 +88,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC]` | Catalog Mirror Sync | Component | job; Python, Unity Catalog REST, PostgREST | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
+| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
 
 ### Node notes
 
@@ -104,6 +107,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC] Catalog Mirror Sync** — Python job (apps/supabase/sync_catalog.py) reading catalogs, schemas and tables from the Unity Catalog REST API as the serving principal and upserting them into public.platform_tables through Supabase PostgREST with the service-role key.
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
 
 ## Relationships
 
@@ -127,3 +131,4 @@ flowchart TD
 | `[REL-SUPABASE-DB-STUDIO-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO] Supabase Studio and postgres-meta | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB] Supabase PostgreSQL | Inspect schema and run SQL via postgres-meta | PostgreSQL wire / SQL | sync | active |
 | `[REL-SUPABASE-REST-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC] Catalog Mirror Sync | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST] Supabase REST API | Upsert mirrored catalog rows | HTTP / Supabase API | sync | active |
 | `[REL-SUPABASE-UC-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC] Catalog Mirror Sync | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Harvest governed table inventory | Iceberg REST / UC APIs | sync | active |
+| `[REL-WEBAPP-SUPABASE-01]` | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | [SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY] Supabase API Gateway | Call BaaS APIs through the gateway | HTTP / Supabase API | sync | active |

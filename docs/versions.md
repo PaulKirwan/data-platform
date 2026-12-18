@@ -34,7 +34,8 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 | Zensical | **0.1.6** | static documentation site (CNT-DOCS, DEC-DP-022); pinned in the image build stage, nginx serves the output |
 | draw.io desktop | **32.8.0** | build-time SVG export of the D4 `.drawio` views (`scripts/export-architecture-svg.sh`); not a runtime dependency |
 | MCP Python SDK | **2.3.0** | documentation MCP server (`CNT-DOCS.CMP-MCP`, DEC-DP-024); Streamable HTTP, protocol 2026-07-28 |
-| nginx | **1.29.8-alpine** | static docs runtime (CNT-DOCS.CMP-WEB) |
+| nginx | **1.29.8-alpine** | static docs runtime (CNT-DOCS.CMP-WEB) and BaaS web app (CNT-WEBAPP) |
+| Node.js | **22** (`node:22-slim`) | verification-only smoke runtime for the BaaS web app client (`apps/webapp/smoke.mjs`); the app itself is dependency-free static HTML/CSS/ES modules |
 | Python | 3.11.x | apps, pipelines tooling, ontology, agents |
 
 ## Known integration risks (spike checklist)

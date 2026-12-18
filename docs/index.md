@@ -30,6 +30,7 @@ this site is a compiled, searchable view of the repository.
 | BI application | Metabase | Dashboards and self-service questions over Cube |
 | Lineage | OpenLineage + Marquez | Spark dataset/job/run lineage events, queryable API and UI |
 | Application backend | Self-hosted Supabase | PostgreSQL, PostgREST, Auth, Storage, Realtime, Edge Functions, Studio, gateway |
+| BaaS front end | BaaS web app (`:13005`) | Auth signup/sign-in, catalog mirror browser and Edge Function demo over Supabase BaaS APIs |
 | AI | Workbench Model Gateway | OpenAI-compatible LLM seam for agents and Metabase AI |
 | Semantics | Apache Ossie | Datasets, metrics, dimensions and data-product contracts |
 | Observability | OpenTelemetry → Kafka → Iceberg, Prometheus, Grafana | Telemetry as governed, replayable data |
@@ -55,6 +56,7 @@ The docs services are part of the `apps` profile:
 | Metabase | <http://127.0.0.1:13001> | BI dashboards and questions |
 | Marquez lineage UI | <http://127.0.0.1:13003> | OpenLineage jobs, datasets and runs |
 | Supabase API / Studio | <http://127.0.0.1:54321> | Application gateway (Studio requires basic auth; credentials in `compose/.env`) |
+| BaaS web app | <http://127.0.0.1:13005> | Front end consuming Supabase Auth, PostgREST and Edge Functions |
 | Grafana | <http://127.0.0.1:13000> | Dashboards |
 | JupyterLab | <http://127.0.0.1:8888> | Notebook analytics |
 | Kyuubi JDBC | `127.0.0.1:10009` | Governed SQL |

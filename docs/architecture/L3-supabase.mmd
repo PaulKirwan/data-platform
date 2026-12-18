@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=99084e9f93e45ecae4a0f0c2acb6d22b80d02728e97823019b300b27f8c3e0d6 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=mermaid generator=d4-compiler/2.1.0
+%% d4-generated: model-sha256=861f0730c698e664cb2d1f6b39277b8c3cfabbbc37a64fadefb7d21395988b12 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=mermaid generator=d4-compiler/2.1.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
@@ -26,6 +26,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SUPABASE sysBoundary
   PER_DEV -->|"[REL-DEV-SUPABASE-01] Build applications against Supabase APIs (HTTPS)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_GATEWAY
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SUPABASE-01] Link to Supabase Studio (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_STUDIO
@@ -45,3 +46,4 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_STUDIO -->|"[REL-SUPABASE-DB-STUDIO-01] Inspect schema and run SQL via postgres-meta (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC -->|"[REL-SUPABASE-REST-01] Upsert mirrored catalog rows (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_REST
   SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC -->|"[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_WEBAPP -->|"[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_GATEWAY

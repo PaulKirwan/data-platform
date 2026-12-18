@@ -87,6 +87,7 @@ LINKS = {
         "OPENLINEAGE_URL", "http://127.0.0.1:13003"
     ),
     "Supabase Studio": os.environ.get("SUPABASE_URL", "http://127.0.0.1:54321"),
+    "BaaS web app": os.environ.get("SUPABASE_APP_URL", "http://127.0.0.1:13005"),
 }
 
 # One icon per container. Unknown technologies fall through to keyword rules
@@ -118,6 +119,7 @@ ICON_BY_ID = {
     "SYS-DATA-PLATFORM.CNT-IDP": "openid",
     "SYS-DATA-PLATFORM.CNT-LINEAGE": "openlineage",
     "SYS-DATA-PLATFORM.CNT-SUPABASE": "supabase",
+    "SYS-DATA-PLATFORM.CNT-WEBAPP": "webapp",
 }
 
 ICON_RULES = (

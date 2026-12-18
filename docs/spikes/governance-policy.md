@@ -44,9 +44,9 @@ CI now runs:
 | `d4.py assure ...` | pass; 6 sections; **0 errors, 36 warnings** |
 | `d4.py conformance --policy d4.policy.yaml` | exit 0; **conformant**; no findings |
 | `d4.py portfolio --policy d4.policy.yaml` | exit 1 (attention warning from base warnings); `conformant: 1`, `non_conformant: 0`, risk `high` explicit |
-| Runtime snapshot (`--inventory compose`) | 104 components, 166 dependencies, 4 contracts; drift clean |
-| `d4_linter.py --strict-tickets` | 0 errors, 53 warnings |
-| `d4.py scan` | 0 errors/33 warnings; **0 missing / 0 ghost** (104 active nodes, 189 relationships) |
+| Runtime snapshot (`--inventory compose`) | 106 components, 169 dependencies, 4 contracts; drift clean |
+| `d4_linter.py --strict-tickets` | 0 errors, 57 warnings |
+| `d4.py scan` | 0 errors/33 warnings; **0 missing / 0 ghost** (106 active nodes, 192 relationships) |
 
 ## Feedback to D4 v2.0
 

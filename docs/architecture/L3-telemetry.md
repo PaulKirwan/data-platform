@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=c893e3a4bcd4cf80243aa0236eb5a709f2da53aaa285363641498f6278b2f9a4 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/2.1.0 -->
+<!-- d4-generated: model-sha256=e64859aa83818de5f317a972604afa016ba770dc14508541d7df9348df9d7f67 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-TELEMETRY`
@@ -13,8 +13,8 @@ This component view focuses on **Telemetry Collection**. It shows the container'
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 24 — 23 containers, 1 component
-- **Relationships:** 23; **boundary crossings:** 0
+- **Nodes:** 25 — 24 containers, 1 component
+- **Relationships:** 24; **boundary crossings:** 0
 
 ## Diagram
 
@@ -55,6 +55,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_TELEMETRY sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
@@ -79,6 +80,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SUPABASE -.->|"[REL-SUPABASE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_TELEMETRY_CMP_COLLECTOR -.->|"[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
 ```
 
 ## Nodes
@@ -109,6 +111,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR]` | OpenTelemetry Collector | Component | gateway; OpenTelemetry Collector, OTLP/gRPC | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
+| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
 
 ### Node notes
 
@@ -136,6 +139,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR] OpenTelemetry Collector** — Receives OTLP telemetry from all instrumented containers, applies the redaction processor, buffers to a persistent file-backed queue (no data loss by design), and exports envelopes to Kafka. Telemetry schema is defined before build per DEC-DP-003/012.
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
 
 ## Relationships
 
@@ -164,3 +168,4 @@ flowchart TD
 | `[REL-SUPABASE-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
 | `[REL-TELEMETRY-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR] OpenTelemetry Collector | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Export telemetry envelopes | Kafka wire protocol | async | active |
 | `[REL-UC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export logs and metrics | OTLP/gRPC | async | active |
+| `[REL-WEBAPP-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |

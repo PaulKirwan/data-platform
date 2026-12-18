@@ -88,4 +88,5 @@ def test_targets_cover_the_infrastructure_containers() -> None:
     assert {
         "kafka", "flink", "kyuubi", "spark", "unitycatalog", "grafana",
         "prometheus", "lakehouse", "idp", "notebooks", "lineage", "supabase",
+        "webapp",
     } <= services

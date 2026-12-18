@@ -104,25 +104,26 @@ work (bind-mount persistence is implemented).
 
 ## Verification
 
-- `compose/verify-apps.sh` — **79 passed, 0 failed**, including all
-  OpenLineage/Marquez, Supabase, portal link and telemetry checks (see
-  `docs/spikes/apps-verification.md`).
+- `compose/verify-apps.sh` — **83 passed, 0 failed**, including the original
+  79 OpenLineage/Marquez, Supabase, portal and telemetry checks plus the
+  BaaS web app checks (see `docs/spikes/apps-verification.md`).
 - `bash scripts/build-docs.sh` — strict Zensical build passes; staging replaces
   21 Mermaid blocks (including the new `L3-lineage`, `L3-supabase` and
   previously missing `L3-trino` SVG mapping). `scripts/export-architecture-svg.sh`
   reports `SVG-EXPORT-OK files=20`.
 - `compose/verify-docs.sh` — rebuilt docs site/MCP includes the new guide, L3
-  views and governance evidence: **15 passed, 0 failed**.
-- Host tests: **71 passed, 106 skipped**; `tests/test_lineage_supabase.py`
+  views, BaaS app pages and governance evidence: **18 passed, 0 failed**.
+- Host tests: **71 passed, 109 skipped**; `tests/test_lineage_supabase.py`
   covers the catalog mirror row builder, `tests/test_apps.py` carries
   relationship markers and the telemetry targets test covers `lineage` and
   `supabase`.
 - D4 v2 policy: `policy validate`, `assure`, `conformance` and
   `portfolio --policy` pass (`conformant`, 0 errors, 36 warnings within the
-  40-warning budget); linter **0 errors, 53 warnings**; scan **0 missing /
-  0 ghost** (104 active nodes, 189 relationships); see
+  40-warning budget); linter **0 errors, 57 warnings**; scan **0 missing /
+  0 ghost** (106 active nodes, 192 relationships); see
   `docs/spikes/governance-policy.md`.
 - Portal: the `Jump to` navigation includes **Supabase Studio**
   (`http://127.0.0.1:54321`, gateway basic auth) and **OpenLineage lineage UI**
   (`http://127.0.0.1:13003`), and the component gallery has one tile per
-  container (27 tiles) with the Supabase and OpenLineage icons served.
+  container (28 tiles) with the Supabase, BaaS web app and OpenLineage icons
+  served.

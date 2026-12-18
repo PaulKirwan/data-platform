@@ -1616,3 +1616,59 @@ authenticated roles.
   databases; optional opaque API keys/asymmetric JWTs; TLS and external
   secret management outside the laptop reference; sync more platform data
   products into Supabase if applications need them.
+
+
+---
+
+## DEC-DP-028 — Supabase BaaS web application
+
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-WEBAPP`,
+  `SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA`, `REL-WEBAPP-SUPABASE-01`,
+  `REL-PORTAL-WEBAPP-01`, `REL-WEBAPP-TELEMETRY-01`
+
+### Context
+
+The self-hosted Supabase stack exposes Auth, PostgREST, Storage, Realtime,
+Edge Functions and Studio, but Studio is an administrative console rather than
+an application that consumes the BaaS APIs. A small user-facing front end was
+requested to demonstrate how an application authenticates users, reads
+application data through PostgREST and invokes an Edge Function without
+shipping the service-role key to the browser.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Vanilla ES-module SPA served by nginx, runtime config.js injection | no build toolchain or CDN dependency; easy to smoke test shared functions; finite; loopback static image | minimal UI capability; not a general app framework |
+| 2 | React/Vite/Next app using Supabase JS client | richer frontend tooling | adds npm build chain and framework updates; overkill for a reference harness |
+| 3 | Server-side rendered FastAPI page using service-role key | simple server code | bypasses browser BaaS flows and would require exposing or proxying privileged credentials |
+| 4 | No front end; rely on Studio | zero new containers | no application demo that uses the BaaS APIs as a client |
+
+### Decision
+
+Add `CNT-WEBAPP` in the `apps` profile: a static single-page app served by
+`nginx:1.29.8-alpine` on loopback `127.0.0.1:13005`. Runtime `config.js` is
+rendered from `SUPABASE_URL` (public gateway address) and `SUPABASE_ANON_KEY`
+at container start so no API key is baked into the image. The app signs up and
+signs in users through GoTrue (`/auth/v1`), persists the session in browser
+`localStorage`, browses `public.platform_tables` through PostgREST
+(`/rest/v1`) as anon or authenticated, and invokes the `hello` Edge Function
+(`/functions/v1`). No service-role key is used in the browser. The Platform
+Portal links to it, telemetry-agent observes its nginx logs/probe, and a Node
+smoke test imports the same exported client functions to verify the flows
+against the live stack.
+
+### Consequences
+
+- **Positive:** a concrete application consumes the BaaS APIs end to end;
+  offline, dependency-free image; testable shared client module; the portal
+  exposes both Studio (admin) and the app (user-facing).
+- **Negative / Accepted costs:** one more static container; no TLS/SSO or
+  password-reset flow in the reference; only catalog reads and Edge Function
+  invocation (no write/Storage/Realtime UI yet).
+- **Follow-ups:** add Storage upload/download and Realtime subscription demos;
+  add write workflows under RLS policies; consider a framework or module
+  bundling if the UI grows; add user-management flows and tests.

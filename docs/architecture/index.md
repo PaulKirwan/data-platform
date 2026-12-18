@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=a90af692b1dbf5e02a5edf76ae841ca8622712e3a2ffa1e5ad2fbe8e61c319a6 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.1.0 -->
+<!-- d4-generated: model-sha256=a90af692b1dbf5e02a5edf76ae841ca8622712e3a2ffa1e5ad2fbe8e61c319a6 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -70,6 +70,7 @@ flowchart TD
 - [Component View — drawio](L3-telemetry.drawio)
 - [Component View — drawio](L3-trino.drawio)
 - [Component View — drawio](L3-uc.drawio)
+- [Component View — drawio](L3-webapp.drawio)
 - [Component View — markdown](L3-agents.md)
 - [Component View — markdown](L3-cube.md)
 - [Component View — markdown](L3-docs.md)
@@ -85,6 +86,7 @@ flowchart TD
 - [Component View — markdown](L3-telemetry.md)
 - [Component View — markdown](L3-trino.md)
 - [Component View — markdown](L3-uc.md)
+- [Component View — markdown](L3-webapp.md)
 - [Component View — mermaid](L3-agents.mmd)
 - [Component View — mermaid](L3-cube.mmd)
 - [Component View — mermaid](L3-docs.mmd)
@@ -100,6 +102,7 @@ flowchart TD
 - [Component View — mermaid](L3-telemetry.mmd)
 - [Component View — mermaid](L3-trino.mmd)
 - [Component View — mermaid](L3-uc.mmd)
+- [Component View — mermaid](L3-webapp.mmd)
 - [Component View — plantuml](L3-agents.puml)
 - [Component View — plantuml](L3-cube.puml)
 - [Component View — plantuml](L3-docs.puml)
@@ -115,6 +118,7 @@ flowchart TD
 - [Component View — plantuml](L3-telemetry.puml)
 - [Component View — plantuml](L3-trino.puml)
 - [Component View — plantuml](L3-uc.puml)
+- [Component View — plantuml](L3-webapp.puml)
 - [Component View — structurizr](L3-agents.dsl)
 - [Component View — structurizr](L3-cube.dsl)
 - [Component View — structurizr](L3-docs.dsl)
@@ -130,3 +134,4 @@ flowchart TD
 - [Component View — structurizr](L3-telemetry.dsl)
 - [Component View — structurizr](L3-trino.dsl)
 - [Component View — structurizr](L3-uc.dsl)
+- [Component View — structurizr](L3-webapp.dsl)

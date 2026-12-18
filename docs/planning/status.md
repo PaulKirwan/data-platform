@@ -90,9 +90,11 @@ Spark 4.1 Thrift Server (`engine=spark-thrift`). See
 ## OpenLineage, Supabase and D4 v2.0
 
 The latest increment adds OpenLineage/Marquez lineage and a self-hosted
-Supabase application backend (`docs/spikes/lineage-supabase.md`) and adopts D4
-v2.0 risk-based governance (`d4.policy.yaml`, `d4 conformance`,
-`docs/spikes/governance-policy.md`). `SYS-DATA-PLATFORM` is assigned to the
+Supabase application backend (`docs/spikes/lineage-supabase.md`), a user-facing
+BaaS web application (`docs/spikes/supabase-frontend.md`, `CNT-WEBAPP`), and
+adopts D4 v2.1 risk-based governance/default visual style
+(`d4.policy.yaml`, `d4 conformance`, `docs/spikes/governance-policy.md`,
+`docs/spikes/d4-v2.1-style.md`). `SYS-DATA-PLATFORM` is assigned to the
 `high` tier and is conformant with **0 errors and 36 warnings** under the
 40-warning budget. New active entities carry annotations and evidence; the
 generated ticket backlog remains **0 open tickets**.

@@ -198,3 +198,10 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-DEV-SUPABASE-01
 # @arch-rel: REL-PORTAL-SUPABASE-01
 # @arch-rel: REL-SUPABASE-TELEMETRY-01
+
+# BaaS web application (DEC-DP-028).
+# @arch-id: SYS-DATA-PLATFORM.CNT-WEBAPP
+# @arch-id: SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+# @arch-rel: REL-WEBAPP-SUPABASE-01
+# @arch-rel: REL-PORTAL-WEBAPP-01
+# @arch-rel: REL-WEBAPP-TELEMETRY-01

@@ -37,6 +37,7 @@ server. The `compute` profile includes Spark Connect, Livy, Kyuubi and Flink.
 | Metabase | <http://127.0.0.1:13001> | BI dashboards; see [Cube and Metabase](analytics/cube-metabase.md) |
 | Marquez lineage UI | <http://127.0.0.1:13003> | OpenLineage lineage; see [Lineage and Supabase](operations/lineage-supabase.md) |
 | Supabase API / Studio | <http://127.0.0.1:54321> | Self-hosted Supabase gateway; Studio basic auth uses `SUPABASE_DASHBOARD_USERNAME`/`SUPABASE_DASHBOARD_PASSWORD` |
+| BaaS web app | <http://127.0.0.1:13005> | Front end using Supabase Auth, PostgREST and Edge Functions; see [BaaS web application](operations/supabase-frontend.md) |
 | Grafana | <http://127.0.0.1:13000> | Provisioned dashboards |
 | JupyterLab | <http://127.0.0.1:8888> | Token: `platform` |
 | Silo console | <http://127.0.0.1:9001> | Object-store browser |

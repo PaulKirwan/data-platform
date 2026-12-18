@@ -1,0 +1,30 @@
+' d4-generated: model-sha256=1641f8a1e276fba2a8e8e507961bd3b4bb18ae61c8f67a3980e9d26f20240ed9 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-WEBAPP target=plantuml generator=d4-compiler/2.1.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
+AddElementTag("d4_db", $bgColor="#EEF2FF", $borderColor="#818CF8", $fontColor="#3730A3", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FFF1F2", $borderColor="#FB7185", $fontColor="#BE123C", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#F0FDFA", $borderColor="#2DD4BF", $fontColor="#0F766E", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F8FAFC", $borderColor="#38BDF8", $fontColor="#0369A1")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#334155")
+AddElementTag("d4_person_internal", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
+AddElementTag("d4_person_external", $bgColor="#FFFBEB", $borderColor="#FBBF24", $fontColor="#B45309")
+AddElementTag("d4_deprecated", $bgColor="#F8FAFC", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#CBD5E1", $textColor="#64748B", $lineStyle=DashedLine())
+skinparam defaultFontName Inter
+skinparam defaultFontSize 12
+skinparam backgroundColor #F8FAFC
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_WEBAPP, "[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application") {
+  Component(SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA, "[SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA] BaaS Single-Page Client", "service; JavaScript ES modules, Fetch API, nginx", $tags="d4_component")
+}
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SUPABASE, "[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend", "service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
+
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA, "[REL-PORTAL-WEBAPP-01] Link to the BaaS web app (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_WEBAPP, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-WEBAPP-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA, SYS_DATA_PLATFORM_CNT_SUPABASE, "[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)", "HTTP / Supabase API")

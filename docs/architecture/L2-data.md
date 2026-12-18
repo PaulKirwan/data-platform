@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=44f4fc30cc57d6280cc7bfad0df595188d4058f239e38d61597dd9beea2e26e4 sidecar-sha256=424b46e50c197358ecbd3392788aaaa3b453a7530cd0f385a47bb068aaabf87f theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.1.0 -->
+<!-- d4-generated: model-sha256=5a5458e32f72d8bfb00e01dfd61ea4ac7efb8cc16de740f1a08f088c2b3cb3b6 sidecar-sha256=fb23299c97a83663a840d173713df8354ac5d29874fe20bd236c047c2b9164f0 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -13,8 +13,8 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 - **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
 - **View:** L2 — Container View
-- **Nodes:** 26 — 1 system, 20 containers, 3 externals, 2 persons
-- **Relationships:** 39; **boundary crossings:** 6
+- **Nodes:** 27 — 1 system, 21 containers, 3 externals, 2 persons
+- **Relationships:** 40; **boundary crossings:** 6
 
 ## Diagram
 
@@ -51,6 +51,7 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+    SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
   end
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
@@ -103,6 +104,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_WEBAPP -->|"[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE
 ```
 
 ## Nodes
@@ -135,6 +137,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-SUPABASE]` | Supabase Application Backend | Container | service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-TRINO]` | Trino Query Engine | Container | gateway; Trino 484, Iceberg REST Catalog, S3 file system | active | — |
 | `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
+| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
 
 ### Node notes
 
@@ -163,6 +166,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend** — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine** — Trino 484 coordinator querying the Iceberg REST catalog directly. The Iceberg connector uses the Unity Catalog REST endpoint with vended credentials and the native S3 file system, restricted to READ_ONLY operations. Cube uses Trino as its direct lakehouse path; the container is loopback-only and has no authentication in the reference phase. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
 
 ## Relationships
 
@@ -207,6 +211,7 @@ flowchart TD
 | `[REL-TRINO-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Iceberg data files | S3 API | sync | active |
 | `[REL-TRINO-UC-01]` | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve catalog namespaces and tables | Iceberg REST / HTTP | sync | active |
 | `[REL-UC-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Manage metadata and vend storage credentials | S3 API | sync | active |
+| `[REL-WEBAPP-SUPABASE-01]` | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | Call BaaS APIs through the gateway | HTTP / Supabase API | sync | active |
 
 ## Boundary crossings
 

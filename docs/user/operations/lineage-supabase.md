@@ -65,6 +65,13 @@ The gateway routes standard Supabase paths:
 - `/` → Studio (basic auth)
 - `/pg/*` → postgres-meta
 
+### BaaS web app
+
+A separate single-page front end uses the Supabase BaaS APIs directly (Auth
+signup/sign-in, PostgREST catalog mirror reads and Edge Functions) at
+<http://127.0.0.1:13005>; see
+[BaaS web application](supabase-frontend.md).
+
 ### Supabase Studio
 
 Supabase Studio is the UI over Supabase and is included in the Platform

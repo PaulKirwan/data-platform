@@ -472,3 +472,17 @@ def test_rel_portal_supabase_01_marker():
 # Test_REL_SUPABASE_TELEMETRY_01 — Supabase containers are shipped by telemetry agent.
 def test_rel_supabase_telemetry_01_marker():
     pass
+
+
+# BaaS web application markers (docs/spikes/supabase-frontend.md).
+# Test_REL_WEBAPP_SUPABASE_01 — frontend Node smoke test uses BaaS Auth/PostgREST/Edge.
+def test_rel_webapp_supabase_01_marker():
+    pass
+
+# Test_REL_PORTAL_WEBAPP_01 — portal links to the BaaS web app.
+def test_rel_portal_webapp_01_marker():
+    pass
+
+# Test_REL_WEBAPP_TELEMETRY_01 — BaaS web app container is shipped by telemetry agent.
+def test_rel_webapp_telemetry_01_marker():
+    pass

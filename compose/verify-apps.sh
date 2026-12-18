@@ -32,6 +32,7 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm -v "$ROOT/data:/d" alpine:latest sh -c '
 docker exec data-platform-kafka-1 sh -c 'for t in trips.processed telemetry.replay.logs; do /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 --create --if-not-exists --topic "$t" --partitions 1 --replication-factor 1 >/dev/null 2>&1; done' 2>/dev/null || true
 docker build -q -f "$ROOT/apps/Dockerfile.apps" -t "$APPS" "$ROOT/apps" >/dev/null 2>&1
 docker build -q -f "$ROOT/apps/ingest/Dockerfile" -t data-platform/ingest:latest "$ROOT/apps" >/dev/null 2>&1
+docker build -q -t data-platform/webapp:latest "$ROOT/apps/webapp" >/dev/null 2>&1
 $COMPOSE up -d registry >/dev/null 2>&1
 for _ in $(seq 1 60); do
   curl -fsS http://127.0.0.1:18081/health/ready >/dev/null 2>&1 && break
@@ -485,6 +486,37 @@ POOL_RESULT=$(docker run --rm --network data-platform_default postgres:16.9 psql
   && ok "Supavisor pools authenticated PostgreSQL connections" \
   || bad "Supavisor connection failed"
 
+step "BaaS web app (Supabase Auth/REST/Edge client)"
+docker build -q -t data-platform/webapp:latest "$ROOT/apps/webapp" >/dev/null 2>&1
+$COMPOSE up -d --force-recreate webapp >/dev/null 2>&1
+for _ in $(seq 1 45); do curl -fsS http://127.0.0.1:13005/ >/dev/null 2>&1 && break; sleep 2; done
+WEBAPP_HTML=$(curl -fsS http://127.0.0.1:13005/ 2>/dev/null)
+if printf '%s' "$WEBAPP_HTML" | grep -q 'BaaS Web App' \
+  && printf '%s' "$WEBAPP_HTML" | grep -q 'id="signup-form"' \
+  && printf '%s' "$WEBAPP_HTML" | grep -q 'id="catalog-body"'; then
+  ok "BaaS web app page serves"
+else
+  bad "BaaS web app page failed"
+fi
+WEBAPP_CONFIG=$(curl -fsS http://127.0.0.1:13005/config.js 2>/dev/null)
+if printf '%s' "$WEBAPP_CONFIG" | grep -F "${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}" >/dev/null \
+  && printf '%s' "$WEBAPP_CONFIG" | grep -F "$SUPABASE_ANON_KEY" >/dev/null; then
+  ok "runtime Supabase config injected into web app"
+else
+  bad "web app config injection failed"
+fi
+WEBAPP_SMOKE=$(docker run --rm --network data-platform_default \
+  -v "$ROOT/apps/webapp:/app:ro" -w /app \
+  -e SUPABASE_URL=http://supabase-gateway:8000 \
+  -e SUPABASE_ANON_KEY="${SUPABASE_ANON_KEY}" \
+  node:22-slim node smoke.mjs 2>&1)
+if printf '%s' "$WEBAPP_SMOKE" | grep -E "WEBAPP-SMOKE-OK tables=[1-9]" >/dev/null; then
+  ok "frontend client signup/signin/catalog/Edge Function flow"
+else
+  bad "web app smoke test failed"
+  printf '%s\n' "$WEBAPP_SMOKE" | tail -5
+fi
+
 step "platform portal (landing + config registry)"
 $COMPOSE up -d portal chaos-api ontology-api dagster dagster-daemon >/dev/null 2>&1
 PORTAL_UP=0
@@ -510,6 +542,7 @@ DAGSTER_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python
 METABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Metabase BI",""))' 2>/dev/null)
 LINEAGE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("OpenLineage lineage UI",""))' 2>/dev/null)
 SUPABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Supabase Studio",""))' 2>/dev/null)
+WEBAPP_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("BaaS web app",""))' 2>/dev/null)
 [ "$CUBE_LINK" = "http://127.0.0.1:14000" ] \
   && ok "portal links to Cube" || bad "portal Cube link ($CUBE_LINK)"
 [ "$TRINO_LINK" = "http://127.0.0.1:8085" ] \
@@ -522,6 +555,8 @@ SUPABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | pytho
   && ok "portal links to the OpenLineage UI" || bad "portal lineage link ($LINEAGE_LINK)"
 [ "$SUPABASE_LINK" = "http://127.0.0.1:54321" ] \
   && ok "portal links to Supabase Studio" || bad "portal Supabase link ($SUPABASE_LINK)"
+[ "$WEBAPP_LINK" = "http://127.0.0.1:13005" ] \
+  && ok "portal links to the BaaS web app" || bad "portal web app link ($WEBAPP_LINK)"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
 [ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
 LANDING_HTML=$(curl -fsS http://127.0.0.1:8005/ 2>/dev/null)

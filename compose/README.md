@@ -19,7 +19,7 @@ Services and ports (loopback only): lakehouse :9000/:9001, UC :8080,
 PostgreSQL :5432, Kafka :9092 + host listener :9094, UC :18080, docs :8086,
 docs MCP :8087, Cube :14000 + SQL :15432, Metabase :13001, Marquez API :15000
 + admin :15001 + UI :13003, Supabase gateway :54321 + Studio :13004 +
-Supavisor :54322/:54324.
+Supavisor :54322/:54324, BaaS web app :13005.
 
 Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 `ucdb/`, `kafka/`) per DEC-DP-009. It is git-ignored.
@@ -100,6 +100,9 @@ self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
   Realtime/Functions/Studio); Studio basic auth credentials are
   `SUPABASE_DASHBOARD_USERNAME`/`SUPABASE_DASHBOARD_PASSWORD` in `.env`;
   direct Studio http://127.0.0.1:13004; state under `data/supabase/`.
+- BaaS web app: http://127.0.0.1:13005 - user-facing SPA consuming Supabase
+  Auth, PostgREST and Edge Functions; runtime config injected from
+  `SUPABASE_URL`/`SUPABASE_ANON_KEY`; also linked from the portal.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
   "Trips — live curated view" dashboard; core Prometheus datasource backed
   by the Metrics Store scraping the serving API `/metrics`)

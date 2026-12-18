@@ -666,6 +666,7 @@ services:
       CHAOS_API_URL: http://chaos-api:8010
       OPENLINEAGE_URL: http://127.0.0.1:13003
       SUPABASE_URL: http://127.0.0.1:54321
+      SUPABASE_APP_URL: http://127.0.0.1:13005
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -1379,6 +1380,26 @@ services:
       timeout: 5s
       retries: 18
       start_period: 30s
+
+  webapp:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA"
+    profiles: ["apps"]
+    build: { context: ../apps/webapp }
+    image: data-platform/webapp:latest
+    environment:
+      SUPABASE_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+    depends_on:
+      supabase-gateway:
+        condition: service_started
+    ports:
+      - "127.0.0.1:13005:80"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1/ >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
 
 volumes:
   flink-dist:

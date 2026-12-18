@@ -44,6 +44,7 @@ DIAGRAMS = {
     "L3-supabase.md": ("L3-supabase", "Supabase Application Backend component view"),
     "L3-telemetry.md": ("L3-telemetry", "Telemetry Collection component view"),
     "L3-trino.md": ("L3-trino", "Trino Query Engine component view"),
+    "L3-webapp.md": ("L3-webapp", "Supabase BaaS Web App component view"),
     "L3-uc.md": ("L3-uc", "Unity Catalog component view"),
 }
 

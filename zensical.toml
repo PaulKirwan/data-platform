@@ -30,6 +30,7 @@ nav = [
       "user/operations/control-plane.md",
       "user/operations/ingestion.md",
       "user/operations/lineage-supabase.md",
+      "user/operations/supabase-frontend.md",
     ] },
     { "Analytics" = [
       "user/analytics/cube-metabase.md",
@@ -64,6 +65,7 @@ nav = [
       "architecture/L3-supabase.md",
       "architecture/L3-telemetry.md",
       "architecture/L3-trino.md",
+      "architecture/L3-webapp.md",
       "architecture/L3-uc.md",
     ] },
   ] },
@@ -98,6 +100,7 @@ nav = [
     "spikes/lineage-supabase.md",
     "spikes/governance-policy.md",
     "spikes/d4-v2.1-style.md",
+    "spikes/supabase-frontend.md",
     "spikes/dec-dp-013-stage1.md",
     "spikes/dec-dp-013-stage2.md",
     "spikes/dec-dp-013-stage3.md",

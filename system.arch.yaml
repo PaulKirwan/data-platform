@@ -31,7 +31,9 @@ system:
     captures Spark dataset/job lineage, and a self-hosted Supabase stack
     (PostgreSQL, PostgREST, GoTrue, Storage, Realtime, Edge Functions, Studio,
     Supavisor and Envoy) provides the application-facing backend, mirrored
-    with the Unity Catalog table inventory.
+    with the Unity Catalog table inventory. A static BaaS web application
+    consumes the Supabase Auth, PostgREST and Edge Functions APIs and is linked
+    from the portal.
     The single data domain is NYC TLC trip data, seeded from public open data.
     All durable state is enumerated in docs/decisions.md (DEC-DP-009) and
     lives on bind-mounted host directories; every component runs with health
@@ -288,6 +290,26 @@ system:
       output: "docs/architecture/L3-supabase.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    - format: "mermaid"
+      output: "docs/architecture/L3-webapp.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-WEBAPP"
+    - format: "drawio"
+      output: "docs/architecture/L3-webapp.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-WEBAPP"
+    - format: "plantuml"
+      output: "docs/architecture/L3-webapp.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-WEBAPP"
+    - format: "structurizr"
+      output: "docs/architecture/L3-webapp.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-WEBAPP"
+    - format: "markdown"
+      output: "docs/architecture/L3-webapp.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-WEBAPP"
     - format: "mermaid"
       output: "docs/architecture/L3-docs.mmd"
       zoom_level: 3
@@ -885,6 +907,23 @@ system:
           tech_stack: ["PostgreSQL 16.9"]
           status: active
           plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-WEBAPP
+      name: "BaaS Web Application"
+      description: "Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal."
+      type: "ui"
+      tech_stack: ["HTML5", "CSS", "JavaScript (Fetch API)", "nginx 1.29.8-alpine", "Supabase GoTrue", "Supabase PostgREST", "Supabase Edge Functions"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/supabase-frontend.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+          name: "BaaS Single-Page Client"
+          description: "Vanilla ES-module SPA with no build step implementing Supabase Auth signup/sign-in via /auth/v1, authorized PostgREST reads from public.platform_tables via /rest/v1, and Edge Function invocation via /functions/v1. The exported client functions are shared by the browser UI and the Node smoke test used in verification."
+          type: "service"
+          tech_stack: ["JavaScript ES modules", "Fetch API", "nginx"]
+          status: active
+          plan_refs: ["docs/spikes/supabase-frontend.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
@@ -3205,3 +3244,35 @@ system:
       data_classification: "internal: telemetry"
       status: active
       plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+
+    # --- BaaS web application ---
+    - id: REL-WEBAPP-SUPABASE-01
+      source: SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      label: "Call BaaS APIs through the gateway"
+      description: "Browser SPA sends apikey and bearer headers to GoTrue /auth/v1 endpoints, PostgREST /rest/v1/platform_tables, and Edge Runtime /functions/v1/hello through the Envoy gateway. Only the publishable anon key and per-user access tokens are used in the browser; the service-role key is never shipped to clients."
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/supabase-frontend.md"]
+
+    - id: REL-PORTAL-WEBAPP-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+      label: "Link to the BaaS web app"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/supabase-frontend.md"]
+
+    - id: REL-WEBAPP-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-WEBAPP
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: active
+      plan_refs: ["docs/spikes/supabase-frontend.md"]

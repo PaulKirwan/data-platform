@@ -25,7 +25,9 @@ A BI semantic layer (Cube Core) and Metabase dashboards provide a second,
 SQL-based consumption path over the governed exports. OpenLineage (Marquez)
 captures Spark dataset/job lineage, and a self-hosted Supabase backend
 (PostgreSQL, PostgREST, GoTrue, Storage, Realtime, Edge Functions, Studio,
-Supavisor and Envoy) provides application APIs with a mirrored catalog view.
+Supavisor and Envoy) provides application APIs with a mirrored catalog view;
+a small BaaS web app consumes its Auth, PostgREST and Edge Functions APIs and
+is linked from the Portal.
 A Zensical documentation site publishes the user guide, connection recipes and
 compiled architecture views, and exposes the same content to agents over a
 read-only MCP server.
@@ -120,6 +122,7 @@ With the `apps` and `compute` profiles running:
 - Metabase BI: <http://127.0.0.1:13001>
 - OpenLineage lineage UI (Marquez): <http://127.0.0.1:13003>
 - Supabase Studio / API gateway: <http://127.0.0.1:54321>
+- BaaS web app: <http://127.0.0.1:13005>
 - User guide: [`docs/user/index.md`](docs/user/index.md)
 - Agent client setup: [`docs/user/agents/mcp.md`](docs/user/agents/mcp.md)
 

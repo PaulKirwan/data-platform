@@ -11,6 +11,7 @@
 | `127.0.0.1:8087` refused | Docs MCP not running | `docker compose --profile apps --profile compute up -d docs-mcp` |
 | `127.0.0.1:13003` refused | Marquez web not running | `docker compose --profile apps --profile compute up -d marquez-db marquez marquez-web` |
 | `127.0.0.1:54321` refused | Supabase gateway not running | `docker compose --profile apps --profile compute up -d supabase-db supabase-gateway` |
+| `127.0.0.1:13005` refused | BaaS web app not running | `docker compose --profile apps --profile compute up -d webapp` |
 
 ## Supabase gateway returns 401 or wrong API key
 

@@ -5,7 +5,7 @@
   `viewBox`, title and brand fill.
 - Custom glyphs (drawn for this repository): `iceberg`, `dagster`, `kyuubi`,
   `unitycatalog`, `ossie`, `agents`, `portal`, `docs`, `cube`, `platform`,
-  `openlineage`.
+  `openlineage`, `webapp`.
   They use the dark slate stroke `#0f172a` and sit on a light chip in the UI.
 - `minio.svg` represents the Silo (MinIO fork) lakehouse.
 - Mapping lives in `apps/portal/app.py` (`ICON_BY_ID` + keyword fallback);

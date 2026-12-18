@@ -33,6 +33,7 @@ here for review:
 | Platform Portal | L3 | `CNT-PORTAL` | [`L3-portal.md`](L3-portal.md) |
 | OpenLineage Lineage Service | L3 | `CNT-LINEAGE` | [`L3-lineage.md`](L3-lineage.md) |
 | Supabase Application Backend | L3 | `CNT-SUPABASE` | [`L3-supabase.md`](L3-supabase.md) |
+| BaaS Web Application | L3 | `CNT-WEBAPP` | [`L3-webapp.md`](L3-webapp.md) |
 
 Each page embeds the compiled diagram. The repository Markdown pages keep the
 D4-generated Mermaid block; the documentation site renders the matching

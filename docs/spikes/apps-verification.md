@@ -2,7 +2,7 @@
 
 - date: 2026-12-15 (updated 2026-12-18)
 - command: `bash compose/verify-apps.sh`
-- result: **PASS (79/79)**
+- result: **PASS (83/83)**
 
 ## Completed tickets (implemented + verified)
 
@@ -32,6 +32,7 @@
 | Grafana (final) | core Prometheus datasource, plugin-free panels | Grafana query API returns `trips_rows=749` |
 | OpenLineage / Marquez | compose `marquez-db`, `marquez`, `marquez-web`; Spark 4.1 OpenLineage listener + `apps/pipelines/lineage_probe.py` | Marquez API/UI healthy; completed run with dataset output |
 | Supabase backend | compose `supabase-*` stack (PostgreSQL 17, Envoy, GoTrue, PostgREST, Storage/imgproxy, Realtime, Edge Runtime, Studio/meta, Supavisor) | gateway/Auth health, catalog mirror + anon REST read, Auth signup session, Studio basic auth, Storage round-trip, Edge Function, Realtime health, Supavisor `SELECT 1` |
+| BaaS web app | compose `webapp` (nginx static SPA + runtime `config.js`) and `apps/webapp/smoke.mjs` | page serves, runtime anon-key config injected, client signup/signin/anon+auth catalog/hello flow, portal link |
 
 ## Deferred with rationale (DEC-DP-018)
 
