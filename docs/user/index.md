@@ -17,6 +17,7 @@ products on top of it. It is also the human-readable source for the
 | Using lineage or Supabase | [Lineage and Supabase](operations/lineage-supabase.md) | [Architecture lineage view](../architecture/L3-lineage.md), [Supabase view](../architecture/L3-supabase.md) |
 | Using the BaaS web app | [BaaS web application](operations/supabase-frontend.md) | [Supabase web app architecture view](../architecture/L3-webapp.md) |
 | Wiring an agent | [Agents and MCP](agents/index.md) | [MCP client setup](agents/mcp.md) |
+| Understanding the open-source stack | [Open source products](oss-products.md) | [Getting started](getting-started.md), [Versions](../versions.md) |
 | Debugging a connection | [Troubleshooting](troubleshooting.md) | [Connection matrix](connecting/index.md) |
 
 ## What "active" means

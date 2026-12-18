@@ -64,7 +64,7 @@ baked into the image or repository. The Platform Portal links to it as
 | Frontend client smoke (`node apps/webapp/smoke.mjs`) | `WEBAPP-SMOKE-OK tables=12`: signup → sign-in → anon catalog read → authenticated catalog read → hello Edge Function using the same exported ES-module functions as the browser |
 | CORS | Envoy preflights allow `http://127.0.0.1:13005` for Auth/PostgREST; `hello` Edge Function returns CORS headers and handles `OPTIONS` |
 | Portal | `Jump to → BaaS web app` card points to `http://127.0.0.1:13005`; gallery has 28 tiles including the `CNT-WEBAPP` webapp icon |
-| Docs | `scripts/build-docs.sh` strict build passes (`svg_blocks=22`); `compose/verify-docs.sh` **18 passed, 0 failed** |
+| Docs | `scripts/build-docs.sh` strict build passes (`svg_blocks=22`); `compose/verify-docs.sh` **19 passed, 0 failed** |
 | D4 | doctor ok (106 active nodes, 192 relationships); compile check clean; tickets fresh/0 open; linter **0 errors, 57 warnings**; policy/conformance conformant (0 errors, 36 assurance warnings) |
 
 The smoke test is run from the repo checkout inside the Compose network via

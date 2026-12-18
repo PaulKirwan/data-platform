@@ -12,6 +12,7 @@ this site is a compiled, searchable view of the repository.
 | :--- | :--- |
 | Start the stack, connect with DBCode and run your first queries | [User guide](user/index.md) |
 | Read the system context, container and component views | [Architecture](architecture/overview.md) |
+| See every open-source product in the stack by layer | [Open source products](user/oss-products.md) |
 | Connect any MCP-capable agent to the read-only documentation server | [Documentation MCP](user/agents/mcp.md) |
 | Move from a governed table to a data product | [Building products](user/building-products.md) |
 

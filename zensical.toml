@@ -15,6 +15,7 @@ nav = [
   { "User guide" = [
     "user/index.md",
     "user/getting-started.md",
+    "user/oss-products.md",
     { "Connecting" = [
       "user/connecting/index.md",
       "user/connecting/dbcode.md",

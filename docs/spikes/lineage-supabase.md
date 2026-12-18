@@ -112,7 +112,7 @@ work (bind-mount persistence is implemented).
   previously missing `L3-trino` SVG mapping). `scripts/export-architecture-svg.sh`
   reports `SVG-EXPORT-OK files=20`.
 - `compose/verify-docs.sh` — rebuilt docs site/MCP includes the new guide, L3
-  views, BaaS app pages and governance evidence: **18 passed, 0 failed**.
+  views, BaaS app pages and governance evidence: **19 passed, 0 failed**.
 - Host tests: **71 passed, 109 skipped**; `tests/test_lineage_supabase.py`
   covers the catalog mirror row builder, `tests/test_apps.py` carries
   relationship markers and the telemetry targets test covers `lineage` and

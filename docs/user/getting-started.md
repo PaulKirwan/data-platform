@@ -86,6 +86,7 @@ other scripts produce the evidence recorded under [Evidence](../spikes/docs-site
 
 ## Where to go next
 
+- [Open source products](oss-products.md) — every product in the stack, grouped from storage to presentation, and overlapping functionality.
 - [Connection matrix](connecting/index.md) — which source, driver and port.
 - [Query cookbook](cookbook.md) — copy-paste SQL for the platform tables.
 - [Building products](building-products.md) — contracts, semantics and serving.
