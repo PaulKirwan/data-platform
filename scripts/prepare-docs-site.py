@@ -35,12 +35,15 @@ DIAGRAMS = {
     "L3-docs.md": ("L3-docs", "Documentation Site component view"),
     "L3-flink.md": ("L3-flink", "Flink component view"),
     "L3-kyuubi.md": ("L3-kyuubi", "Kyuubi component view"),
+    "L3-lineage.md": ("L3-lineage", "OpenLineage Lineage Service component view"),
     "L3-metabase.md": ("L3-metabase", "Metabase component view"),
     "L3-pipelines.md": ("L3-pipelines", "Data Pipelines component view"),
     "L3-portal.md": ("L3-portal", "Platform Portal component view"),
     "L3-semantic.md": ("L3-semantic", "Semantic Layer component view"),
     "L3-spark.md": ("L3-spark", "Spark Compute component view"),
+    "L3-supabase.md": ("L3-supabase", "Supabase Application Backend component view"),
     "L3-telemetry.md": ("L3-telemetry", "Telemetry Collection component view"),
+    "L3-trino.md": ("L3-trino", "Trino Query Engine component view"),
     "L3-uc.md": ("L3-uc", "Unity Catalog component view"),
 }
 

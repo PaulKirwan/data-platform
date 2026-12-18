@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=3bcaa67aa9441ae24c00571c21b0c9c92b088e42ab093e47965b6beee6c1737c sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=302b6eaf5cb52ad43aadb54e74921dbb89ec8711e5efdafa1a3c478b448d2832 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/2.0.0 -->
 # [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -13,8 +13,8 @@ This component view focuses on **Spark Compute**. It shows the container's compo
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 19 — 12 containers, 4 components, 1 external, 2 persons
-- **Relationships:** 18; **boundary crossings:** 1
+- **Nodes:** 20 — 13 containers, 4 components, 1 external, 2 persons
+- **Relationships:** 19; **boundary crossings:** 1
 
 ## Diagram
 
@@ -44,6 +44,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
   SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
+  SYS_DATA_PLATFORM_CNT_LINEAGE["<code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code><br/><b>OpenLineage Lineage Service</b><br/><i>[Container: service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS["<code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code><br/><b>Notebook Analytics</b><br/><i>[Container: ui; JupyterLab, Spark Connect Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PIPELINES["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code><br/><b>Data Pipelines</b><br/><i>[Container: service; Apache Spark, Python]</i>"]:::container
@@ -68,6 +69,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY -->|"[REL-SPARK-SPARK-01] Submit submitted jobs to the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LAKEHOUSE-01] Read and write table data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH -->|"[REL-SPARK-SPARK-03] Execute JDBC queries on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
 ```
@@ -84,6 +86,7 @@ flowchart TD
 | `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
 | `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
 | `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
+| `[SYS-DATA-PLATFORM.CNT-LINEAGE]` | OpenLineage Lineage Service | Container | service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9 | active | — |
 | `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | active | — |
 | `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
@@ -106,6 +109,7 @@ flowchart TD
 - **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
+- **[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service** — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
@@ -138,6 +142,7 @@ flowchart TD
 | `[REL-SPARK-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY] Livy Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Submit submitted jobs to the cluster | Spark internal RPC | sync | active |
 | `[REL-SPARK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Read and write streams | Kafka wire protocol | async | active |
 | `[REL-SPARK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read and write table data files | S3 API | async | active |
+| `[REL-SPARK-LINEAGE-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service | Emit OpenLineage run events | OpenLineage HTTP / JSON | async | active |
 | `[REL-SPARK-UC-01]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve and commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
 | `[REL-SPARK-SPARK-03]` | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH] Spark Thrift Server | [SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME] Spark Runtime | Execute JDBC queries on the cluster | Spark internal RPC | sync | active |
 

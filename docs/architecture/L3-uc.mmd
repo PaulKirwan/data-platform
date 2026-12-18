@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=c7b04cdc7d047bef29c2dbb267f334ffdbf2f79b1e2cfde953a8b1e5009c45d9 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/1.7.0
+%% d4-generated: model-sha256=e6bae859c1d91b0463110caa19916e673474ca39bfef1f353a186483cfe42738 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/2.0.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
   classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
@@ -27,6 +27,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_UC sysBoundary
@@ -41,6 +42,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_SUPABASE -->|"[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP

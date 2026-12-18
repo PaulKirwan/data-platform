@@ -354,6 +354,137 @@ docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   --jars "$SPARK_JARS" /opt/pipelines/reconcile.py 2>&1 | grep -E "RECONCILE-OK .*flink=[0-9]" >/dev/null \
   && ok "three-way reconciliation includes flink" || bad "three-way reconcile failed"
 
+step "OpenLineage lineage (Spark -> Marquez)"
+$COMPOSE up -d marquez-db marquez marquez-web >/dev/null 2>&1
+for _ in $(seq 1 60); do curl -fsS http://127.0.0.1:15001/healthcheck >/dev/null 2>&1 && break; sleep 2; done
+curl -fsS http://127.0.0.1:15001/healthcheck >/dev/null 2>&1 \
+  && ok "Marquez API healthy" || bad "Marquez API down"
+curl -fsS http://127.0.0.1:13003/healthcheck 2>/dev/null | grep -q "OK" \
+  && ok "Marquez web UI healthy" || bad "Marquez web UI down"
+LINEAGE_PROBE=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
+  -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
+  -e UC_TOKEN_FILE=/tokens/serving.token \
+  "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" \
+  --jars "$SPARK_JARS,/opt/jars/openlineage-spark_2.13-1.56.0.jar" \
+  --conf spark.extraListeners=io.openlineage.spark.agent.OpenLineageSparkListener \
+  --conf spark.openlineage.transport.type=http \
+  --conf spark.openlineage.transport.url=http://marquez:5000 \
+  --conf spark.openlineage.namespace=data-platform \
+  /opt/pipelines/lineage_probe.py 2>&1)
+printf '%s' "$LINEAGE_PROBE" | grep -E "LINEAGE-PROBE-OK vendors=[1-9]" >/dev/null \
+  && ok "Spark job emitted OpenLineage events" || bad "Spark OpenLineage probe failed"
+LINEAGE_STORED=0
+for _ in $(seq 1 30); do
+  if curl -fsS http://127.0.0.1:15000/api/v1/namespaces/data-platform/jobs 2>/dev/null | python3 -c '
+import json, sys
+jobs = json.load(sys.stdin).get("jobs", [])
+mine = [j for j in jobs if j["name"].startswith("dp_tlc_lineage_probe")]
+assert any(j["name"] == "dp_tlc_lineage_probe" and j["latestRun"]["state"] == "COMPLETED" for j in mine)
+assert any(j["latestRun"]["state"] == "COMPLETED" and j["outputs"] for j in mine)
+' 2>/dev/null; then
+    LINEAGE_STORED=1
+    break
+  fi
+  sleep 2
+done
+[ "$LINEAGE_STORED" = 1 ] \
+  && ok "Marquez stores the completed run with dataset lineage" \
+  || bad "Marquez lineage run not found"
+
+step "Supabase application backend"
+$COMPOSE up -d supabase-db-init supabase-db supabase-auth supabase-rest supabase-meta \
+  supabase-studio supabase-imgproxy supabase-storage supabase-realtime \
+  supabase-functions supabase-supavisor supabase-gateway >/dev/null 2>&1
+for _ in $(seq 1 90); do
+  curl -fsS -H "apikey: ${SUPABASE_ANON_KEY}" http://127.0.0.1:54321/auth/v1/health >/dev/null 2>&1 && break
+  sleep 2
+done
+AUTH_HEALTH=$(curl -fsS -H "apikey: ${SUPABASE_ANON_KEY}" http://127.0.0.1:54321/auth/v1/health 2>/dev/null)
+printf '%s' "$AUTH_HEALTH" | grep -q "GoTrue" \
+  && ok "Supabase gateway and Auth healthy" || bad "Supabase Auth health failed"
+for _ in $(seq 1 60); do
+  REST_STATUS=$(curl -sS -o /dev/null -w '%{http_code}' \
+    -H "apikey: ${SUPABASE_ANON_KEY}" -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+    http://127.0.0.1:54321/rest/v1/platform_tables 2>/dev/null)
+  [ "$REST_STATUS" = "200" ] && break
+  sleep 2
+done
+SYNC_OUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
+  -v "$ROOT/apps:/app/apps:ro" -w /app \
+  -e UC_BASE=http://unitycatalog:8080/api/2.1/unity-catalog \
+  -e UC_TOKEN_FILE=/tokens/serving.token \
+  -e SUPABASE_URL=http://supabase-gateway:8000 \
+  -e SUPABASE_SERVICE_ROLE_KEY="${SUPABASE_SERVICE_ROLE_KEY}" \
+  "$APPS" python apps/supabase/sync_catalog.py 2>&1)
+printf '%s' "$SYNC_OUT" | grep -E "SUPABASE-SYNC-OK tables=[1-9]" >/dev/null \
+  && ok "Unity Catalog inventory mirrored into Supabase" || bad "Supabase catalog mirror failed"
+MIRROR_JSON=$(curl -fsS -H "apikey: ${SUPABASE_ANON_KEY}" -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+  "http://127.0.0.1:54321/rest/v1/platform_tables?full_name=eq.platform.kappa.trips" 2>/dev/null)
+if printf '%s' "$MIRROR_JSON" | python3 -c '
+import json, sys
+rows = json.load(sys.stdin)
+assert len(rows) == 1 and rows[0]["full_name"] == "platform.kappa.trips"
+' 2>/dev/null; then
+  ok "PostgREST serves the governed catalog mirror to anon clients"
+else
+  bad "PostgREST catalog mirror read failed"
+fi
+SIGNUP_EMAIL="verify-$(date +%s)-$$@data-platform.local"
+SIGNUP_JSON=$(curl -fsS -X POST http://127.0.0.1:54321/auth/v1/signup \
+  -H 'Content-Type: application/json' -H "apikey: ${SUPABASE_ANON_KEY}" \
+  -d "{\"email\":\"${SIGNUP_EMAIL}\",\"password\":\"verify-password-123\"}" 2>/dev/null)
+if printf '%s' "$SIGNUP_JSON" | python3 -c '
+import json, sys
+data = json.load(sys.stdin)
+assert data.get("access_token")
+assert data.get("user", {}).get("email", "").startswith("verify-")
+' 2>/dev/null; then
+  ok "Supabase Auth signup issues an authenticated session"
+else
+  bad "Supabase Auth signup failed"
+fi
+STUDIO_AUTH_CODE=$(curl -sS -o /dev/null -w '%{http_code}' \
+  -u "${SUPABASE_DASHBOARD_USERNAME}:${SUPABASE_DASHBOARD_PASSWORD}" \
+  http://127.0.0.1:54321/ 2>/dev/null)
+STUDIO_ANON_CODE=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:54321/ 2>/dev/null)
+STUDIO_DIRECT_CODE=$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:13004/api/platform/profile 2>/dev/null)
+{ [ "$STUDIO_AUTH_CODE" = "307" ] || [ "$STUDIO_AUTH_CODE" = "200" ]; } \
+  && [ "$STUDIO_ANON_CODE" = "401" ] && [ "$STUDIO_DIRECT_CODE" = "200" ] \
+  && ok "Supabase Studio serves directly and gateway enforces basic auth" \
+  || bad "Supabase Studio check (auth=$STUDIO_AUTH_CODE anon=$STUDIO_ANON_CODE direct=$STUDIO_DIRECT_CODE)"
+STORAGE_BUCKET=platform-verify
+curl -sS -o /dev/null -X POST http://127.0.0.1:54321/storage/v1/bucket \
+  -H 'Content-Type: application/json' \
+  -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+  -d "{\"id\":\"${STORAGE_BUCKET}\",\"name\":\"${STORAGE_BUCKET}\",\"public\":false}" >/dev/null 2>&1 || true
+STORAGE_OBJECT="verify-$(date +%s)-$$.txt"
+printf 'hello supabase storage\n' > /tmp/supabase-verify-object.txt
+STORAGE_UPLOAD_CODE=$(curl -sS -o /dev/null -w '%{http_code}' -X POST \
+  "http://127.0.0.1:54321/storage/v1/object/${STORAGE_BUCKET}/${STORAGE_OBJECT}" \
+  -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" \
+  -H 'Content-Type: text/plain' --data-binary @/tmp/supabase-verify-object.txt 2>/dev/null)
+STORAGE_BODY=$(curl -fsS \
+  "http://127.0.0.1:54321/storage/v1/object/${STORAGE_BUCKET}/${STORAGE_OBJECT}" \
+  -H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}" -H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}" 2>/dev/null)
+[ "$STORAGE_UPLOAD_CODE" = "200" ] && printf '%s' "$STORAGE_BODY" | grep -q "hello supabase storage" \
+  && ok "Supabase Storage uploads and downloads an object" \
+  || bad "Supabase Storage check failed (upload=$STORAGE_UPLOAD_CODE)"
+FUNCTION_JSON=$(curl -fsS -H "apikey: ${SUPABASE_ANON_KEY}" -H "Authorization: Bearer ${SUPABASE_ANON_KEY}" \
+  http://127.0.0.1:54321/functions/v1/hello 2>/dev/null)
+printf '%s' "$FUNCTION_JSON" | grep -q "Hello from Edge Functions" \
+  && ok "Supabase Edge Function dispatched through gateway" \
+  || bad "Supabase Edge Function failed"
+REALTIME_HEALTH=$(docker exec data-platform-supabase-realtime-1 sh -c \
+  "curl -fsS -H 'Authorization: Bearer ${SUPABASE_ANON_KEY}' http://localhost:4000/api/tenants/realtime-dev/health" 2>/dev/null)
+printf '%s' "$REALTIME_HEALTH" | grep -q '"healthy":true' \
+  && ok "Supabase Realtime reports healthy tenant" || bad "Supabase Realtime health failed"
+POOL_RESULT=$(docker run --rm --network data-platform_default postgres:16.9 psql \
+  "postgresql://pgbouncer.data-platform:${SUPABASE_DB_PASSWORD}@supabase-supavisor:5432/postgres?sslmode=disable" \
+  -tAc 'SELECT 1' 2>/dev/null | tr -d '[:space:]')
+[ "$POOL_RESULT" = "1" ] \
+  && ok "Supavisor pools authenticated PostgreSQL connections" \
+  || bad "Supavisor connection failed"
+
 step "platform portal (landing + config registry)"
 $COMPOSE up -d portal chaos-api ontology-api dagster dagster-daemon >/dev/null 2>&1
 PORTAL_UP=0
@@ -377,6 +508,8 @@ CUBE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -
 TRINO_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Trino query UI",""))' 2>/dev/null)
 DAGSTER_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Dagster orchestration",""))' 2>/dev/null)
 METABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Metabase BI",""))' 2>/dev/null)
+LINEAGE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("OpenLineage lineage UI",""))' 2>/dev/null)
+SUPABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Supabase Studio",""))' 2>/dev/null)
 [ "$CUBE_LINK" = "http://127.0.0.1:14000" ] \
   && ok "portal links to Cube" || bad "portal Cube link ($CUBE_LINK)"
 [ "$TRINO_LINK" = "http://127.0.0.1:8085" ] \
@@ -385,6 +518,10 @@ METABASE_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | pytho
   && ok "portal links to Dagster" || bad "portal Dagster link ($DAGSTER_LINK)"
 [ "$METABASE_LINK" = "http://127.0.0.1:13001" ] \
   && ok "portal links to Metabase" || bad "portal Metabase link ($METABASE_LINK)"
+[ "$LINEAGE_LINK" = "http://127.0.0.1:13003" ] \
+  && ok "portal links to the OpenLineage UI" || bad "portal lineage link ($LINEAGE_LINK)"
+[ "$SUPABASE_LINK" = "http://127.0.0.1:54321" ] \
+  && ok "portal links to Supabase Studio" || bad "portal Supabase link ($SUPABASE_LINK)"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
 [ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
 LANDING_HTML=$(curl -fsS http://127.0.0.1:8005/ 2>/dev/null)

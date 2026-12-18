@@ -9,6 +9,17 @@
 | `127.0.0.1:5432` refused | PostgreSQL metastore not running | `docker compose up -d ucdb` |
 | `127.0.0.1:8086` refused | Docs site not running (apps profile) | `docker compose --profile apps --profile compute up -d docs` |
 | `127.0.0.1:8087` refused | Docs MCP not running | `docker compose --profile apps --profile compute up -d docs-mcp` |
+| `127.0.0.1:13003` refused | Marquez web not running | `docker compose --profile apps --profile compute up -d marquez-db marquez marquez-web` |
+| `127.0.0.1:54321` refused | Supabase gateway not running | `docker compose --profile apps --profile compute up -d supabase-db supabase-gateway` |
+
+## Supabase gateway returns 401 or wrong API key
+
+The Envoy gateway expects `apikey` and `Authorization: Bearer` headers from
+`compose/.env` (`SUPABASE_ANON_KEY` for clients, `SUPABASE_SERVICE_ROLE_KEY`
+only server-side). Studio at the gateway root uses HTTP basic auth
+(`SUPABASE_DASHBOARD_USERNAME` / `SUPABASE_DASHBOARD_PASSWORD`). If Supavisor
+says `no tenant identifier provided`, use a tenant-suffixed user such as
+`postgres.data-platform`.
 
 All published ports are bound to `127.0.0.1`. If you are on a remote machine,
 forward the port over SSH rather than changing the bind address.

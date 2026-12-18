@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=fe41e42a8a38d8a8c8a07b486ff9da71f8e136ca00a4f536763320ab82f92a60 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=a90af692b1dbf5e02a5edf76ae841ca8622712e3a2ffa1e5ad2fbe8e61c319a6 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.0.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -39,8 +39,8 @@ flowchart TD
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01, REL-DEV-SUPABASE-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models; Build applications against Supabase APIs (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-LINEAGE-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Inspect Spark lineage; Author and run notebooks; Curate ontology relations; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
   linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```
@@ -60,11 +60,13 @@ flowchart TD
 - [Component View — drawio](L3-docs.drawio)
 - [Component View — drawio](L3-flink.drawio)
 - [Component View — drawio](L3-kyuubi.drawio)
+- [Component View — drawio](L3-lineage.drawio)
 - [Component View — drawio](L3-metabase.drawio)
 - [Component View — drawio](L3-pipelines.drawio)
 - [Component View — drawio](L3-portal.drawio)
 - [Component View — drawio](L3-semantic.drawio)
 - [Component View — drawio](L3-spark.drawio)
+- [Component View — drawio](L3-supabase.drawio)
 - [Component View — drawio](L3-telemetry.drawio)
 - [Component View — drawio](L3-trino.drawio)
 - [Component View — drawio](L3-uc.drawio)
@@ -73,11 +75,13 @@ flowchart TD
 - [Component View — markdown](L3-docs.md)
 - [Component View — markdown](L3-flink.md)
 - [Component View — markdown](L3-kyuubi.md)
+- [Component View — markdown](L3-lineage.md)
 - [Component View — markdown](L3-metabase.md)
 - [Component View — markdown](L3-pipelines.md)
 - [Component View — markdown](L3-portal.md)
 - [Component View — markdown](L3-semantic.md)
 - [Component View — markdown](L3-spark.md)
+- [Component View — markdown](L3-supabase.md)
 - [Component View — markdown](L3-telemetry.md)
 - [Component View — markdown](L3-trino.md)
 - [Component View — markdown](L3-uc.md)
@@ -86,11 +90,13 @@ flowchart TD
 - [Component View — mermaid](L3-docs.mmd)
 - [Component View — mermaid](L3-flink.mmd)
 - [Component View — mermaid](L3-kyuubi.mmd)
+- [Component View — mermaid](L3-lineage.mmd)
 - [Component View — mermaid](L3-metabase.mmd)
 - [Component View — mermaid](L3-pipelines.mmd)
 - [Component View — mermaid](L3-portal.mmd)
 - [Component View — mermaid](L3-semantic.mmd)
 - [Component View — mermaid](L3-spark.mmd)
+- [Component View — mermaid](L3-supabase.mmd)
 - [Component View — mermaid](L3-telemetry.mmd)
 - [Component View — mermaid](L3-trino.mmd)
 - [Component View — mermaid](L3-uc.mmd)
@@ -99,11 +105,13 @@ flowchart TD
 - [Component View — plantuml](L3-docs.puml)
 - [Component View — plantuml](L3-flink.puml)
 - [Component View — plantuml](L3-kyuubi.puml)
+- [Component View — plantuml](L3-lineage.puml)
 - [Component View — plantuml](L3-metabase.puml)
 - [Component View — plantuml](L3-pipelines.puml)
 - [Component View — plantuml](L3-portal.puml)
 - [Component View — plantuml](L3-semantic.puml)
 - [Component View — plantuml](L3-spark.puml)
+- [Component View — plantuml](L3-supabase.puml)
 - [Component View — plantuml](L3-telemetry.puml)
 - [Component View — plantuml](L3-trino.puml)
 - [Component View — plantuml](L3-uc.puml)
@@ -112,11 +120,13 @@ flowchart TD
 - [Component View — structurizr](L3-docs.dsl)
 - [Component View — structurizr](L3-flink.dsl)
 - [Component View — structurizr](L3-kyuubi.dsl)
+- [Component View — structurizr](L3-lineage.dsl)
 - [Component View — structurizr](L3-metabase.dsl)
 - [Component View — structurizr](L3-pipelines.dsl)
 - [Component View — structurizr](L3-portal.dsl)
 - [Component View — structurizr](L3-semantic.dsl)
 - [Component View — structurizr](L3-spark.dsl)
+- [Component View — structurizr](L3-supabase.dsl)
 - [Component View — structurizr](L3-telemetry.dsl)
 - [Component View — structurizr](L3-trino.dsl)
 - [Component View — structurizr](L3-uc.dsl)

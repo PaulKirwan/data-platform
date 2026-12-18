@@ -18,6 +18,7 @@ from typing import Any, Dict, List, Optional, Sequence
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+from d4_conformance import build_conformance_report  # noqa: E402
 from d4_drift import (  # noqa: E402
     DEFAULT_MAX_AGE_HOURS,
     compare as drift_compare,
@@ -28,6 +29,7 @@ from d4_governed import (  # noqa: E402
     emit_json,
     findings_summary,
 )
+from d4_policy import load_policy  # noqa: E402
 from d4_registry import RegistryError, load_registry  # noqa: E402
 from d4_runtime import RuntimeFile, load_runtime, parse_timestamp  # noqa: E402
 
@@ -128,18 +130,21 @@ def build_portfolio(registry_path: str | Path,
                     assurance_paths: Sequence[str],
                     runtime_paths: Sequence[str],
                     now: Optional[dt.datetime] = None,
-                    max_age_hours: float = DEFAULT_MAX_AGE_HOURS
+                    max_age_hours: float = DEFAULT_MAX_AGE_HOURS,
+                    policy_path: Optional[str | Path] = None
                     ) -> Dict[str, Any]:
     try:
         registry = load_registry(registry_path)
     except RegistryError as exc:
         raise GovernedError("D4-G114", str(exc), str(registry_path)) from exc
+    policy = load_policy(policy_path) if policy_path is not None else None
     sidecar_to_system = {
         str(entry.sidecar.resolve()): system_id
         for system_id, entry in registry.systems.items()
     }
 
     assurance_by_system: Dict[str, Dict[str, Any]] = {}
+    assurance_report_data: Dict[str, tuple[Dict[str, Any], Path]] = {}
     for raw in assurance_paths:
         report_path = Path(raw).expanduser().resolve()
         data = _load_report(report_path)
@@ -188,6 +193,7 @@ def build_portfolio(registry_path: str | Path,
                     f"{assurance_by_system[system_id]['report']} and "
                     f"{report_path}", str(report_path))
             assurance_by_system[system_id] = record
+            assurance_report_data[system_id] = (data, report_path)
 
     runtime_by_system: Dict[str, RuntimeFile] = {}
     for raw in runtime_paths:
@@ -229,18 +235,48 @@ def build_portfolio(registry_path: str | Path,
                 "summary": summary,
                 "findings": [finding.to_dict() for finding in findings],
             }
-        systems.append({
+        attention = _attention(assurance, drift)
+        risk: Optional[Dict[str, str]] = None
+        conformance: Optional[Dict[str, Any]] = None
+        if policy is not None:
+            tier, tier_source = policy.tier_for(system_id)
+            risk = {"tier": tier.name, "source": tier_source}
+            if system_id in assurance_report_data:
+                report_data, report_path = assurance_report_data[system_id]
+                conformance_payload = build_conformance_report(
+                    policy, report_data, report_path, system_id, now=now)
+                conformance = {
+                    "status": conformance_payload["status"],
+                    "summary": conformance_payload["summary"],
+                    "findings": conformance_payload["findings"],
+                }
+            else:
+                conformance = {
+                    "status": "unassured",
+                    "summary": {"errors": 0, "warnings": 0},
+                    "findings": [],
+                }
+            if (conformance["status"] == "non-conformant"
+                    and attention != "unassured"):
+                attention = "critical"
+        system_entry: Dict[str, Any] = {
             "id": system_id,
             "sidecar": str(entry.sidecar),
             "version": entry.version or "",
             "assurance": assurance,
             "drift": drift,
-            "attention": _attention(assurance, drift),
-        })
+            "attention": attention,
+        }
+        if risk is not None:
+            system_entry["risk"] = risk
+            system_entry["conformance"] = conformance
+        systems.append(system_entry)
 
     counts = {"ok": 0, "warning": 0, "critical": 0, "unassured": 0}
     with_drift = 0
     drift_findings = 0
+    conformant = 0
+    non_conformant = 0
     for system in systems:
         counts[system["attention"]] += 1
         drift = system["drift"]
@@ -249,25 +285,40 @@ def build_portfolio(registry_path: str | Path,
             drift_findings += len(findings)
             if findings:
                 with_drift += 1
+        conformance = system.get("conformance")
+        if conformance is not None:
+            if conformance["status"] == "conformant":
+                conformant += 1
+            elif conformance["status"] == "non-conformant":
+                non_conformant += 1
     attention = any(system["attention"] != "ok" for system in systems)
-    return {
+    summary_payload: Dict[str, Any] = {
+        "systems": len(systems),
+        "ok": counts["ok"],
+        "warning": counts["warning"],
+        "critical": counts["critical"],
+        "unassured": counts["unassured"],
+        "assurance_reports": len(assurance_paths),
+        "runtime_snapshots": len(runtime_paths),
+        "with_drift": with_drift,
+        "drift_findings": drift_findings,
+    }
+    payload: Dict[str, Any] = {
         "portfolio_version": PORTFOLIO_VERSION,
         "status": "attention" if attention else "ok",
         "registry": str(registry.path),
         "max_age_hours": max_age_hours,
         "systems": systems,
-        "summary": {
-            "systems": len(systems),
-            "ok": counts["ok"],
-            "warning": counts["warning"],
-            "critical": counts["critical"],
-            "unassured": counts["unassured"],
-            "assurance_reports": len(assurance_paths),
-            "runtime_snapshots": len(runtime_paths),
-            "with_drift": with_drift,
-            "drift_findings": drift_findings,
-        },
+        "summary": summary_payload,
     }
+    if policy is not None:
+        summary_payload["conformant"] = conformant
+        summary_payload["non_conformant"] = non_conformant
+        payload["policy"] = {
+            "path": str(policy.path),
+            "default_tier": policy.default_tier,
+        }
+    return payload
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -276,7 +327,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Roll up D4 registry, assurance reports, and runtime snapshots (v1.7)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-portfolio/1.7.0")
+                        version="d4-portfolio/2.0.0")
     parser.add_argument("--registry", required=True)
     parser.add_argument("--assurance", action="append", default=[],
                         help="assurance JSON report; repeat per report")
@@ -286,6 +337,8 @@ def _parser() -> argparse.ArgumentParser:
                         default=DEFAULT_MAX_AGE_HOURS)
     parser.add_argument("--now", default=None,
                         help="ISO 8601 clock for deterministic staleness")
+    parser.add_argument("--policy", default=None,
+                        help="optional d4.policy.yaml for risk tier/conformance")
     parser.add_argument("--json", action="store_true")
     parser.add_argument("--out", default=None)
     return parser
@@ -299,7 +352,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                if args.now is not None else None)
         payload = build_portfolio(
             args.registry, args.assurance, args.runtime, now=now,
-            max_age_hours=args.max_age_hours)
+            max_age_hours=args.max_age_hours, policy_path=args.policy)
     except GovernedError as exc:
         print(f"[{exc.code}] {exc.message}", file=sys.stderr)
         return 2
@@ -317,8 +370,14 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             drift = system["drift"]
             assurance_status = assurance["status"] if assurance else "-"
             drift_status = drift["status"] if drift else "-"
+            risk = system.get("risk")
+            conformance = system.get("conformance")
+            extra = ""
+            if risk is not None and conformance is not None:
+                extra = (f"  tier={risk['tier']}  "
+                         f"conformance={conformance['status']}")
             print(f"  {system['id']}  {system['attention']}  "
-                  f"assurance={assurance_status}  drift={drift_status}")
+                  f"assurance={assurance_status}  drift={drift_status}{extra}")
             if drift:
                 for finding in drift["findings"]:
                     print(f"    [{finding['code']}] {finding['message']}")

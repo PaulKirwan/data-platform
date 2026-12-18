@@ -664,6 +664,8 @@ services:
       DAGSTER_REPOSITORY_LOCATION: definitions.py
       DAGSTER_REPOSITORY_NAME: __repository__
       CHAOS_API_URL: http://chaos-api:8010
+      OPENLINEAGE_URL: http://127.0.0.1:13003
+      SUPABASE_URL: http://127.0.0.1:54321
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -873,6 +875,510 @@ services:
         condition: service_completed_successfully
     ports:
       - "127.0.0.1:8004:8004"
+
+  marquez-db:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB"
+    profiles: ["apps"]
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${MARQUEZ_DB_USER:-marquez}
+      POSTGRES_PASSWORD: ${MARQUEZ_DB_PASSWORD:-change-me-marquez}
+      POSTGRES_DB: ${MARQUEZ_DB_NAME:-marquez}
+    volumes:
+      - ../data/marquez-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${MARQUEZ_DB_USER:-marquez} -d ${MARQUEZ_DB_NAME:-marquez}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  marquez:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API"
+    profiles: ["apps"]
+    image: marquezproject/marquez:0.51.1
+    environment:
+      MARQUEZ_CONFIG: /opt/marquez/marquez.yml
+      MARQUEZ_PORT: "5000"
+      MARQUEZ_ADMIN_PORT: "5001"
+      MARQUEZ_DB_HOST: marquez-db
+      MARQUEZ_DB_PORT: "5432"
+      MARQUEZ_DB_NAME: ${MARQUEZ_DB_NAME:-marquez}
+      MARQUEZ_DB_USER: ${MARQUEZ_DB_USER:-marquez}
+      MARQUEZ_DB_PASSWORD: ${MARQUEZ_DB_PASSWORD:-change-me-marquez}
+    volumes:
+      - ../iac/marquez/marquez.yml:/opt/marquez/marquez.yml:ro
+    depends_on:
+      marquez-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:15000:5000"
+      - "127.0.0.1:15001:5001"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:5001/healthcheck >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+
+  marquez-web:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB"
+    profiles: ["apps"]
+    image: marquezproject/marquez-web:0.51.1
+    environment:
+      MARQUEZ_HOST: marquez
+      MARQUEZ_PORT: "5000"
+      WEB_PORT: "3000"
+      REACT_APP_ADVANCED_SEARCH: "false"
+    depends_on:
+      marquez:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:13003:3000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:3000/healthcheck >/dev/null || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  # --- Supabase self-hosted application backend (DEC-DP-026) ---------------
+  supabase-db-init:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB"
+    profiles: ["apps"]
+    image: alpine:3.20
+    command:
+      - /bin/sh
+      - -c
+      - >-
+        mkdir -p /data/supabase/db /data/supabase/db-config
+        /data/supabase/storage /data/supabase/snippets /data/supabase/deno-cache &&
+        chmod 777 /data/supabase/db /data/supabase/db-config
+        /data/supabase/storage /data/supabase/snippets /data/supabase/deno-cache &&
+        cp -a /seed/. /data/supabase/db-config/ &&
+        chmod -R a+rwX /data/supabase/db-config
+    volumes:
+      - ../iac/supabase/postgres-config:/seed:ro
+      - ../data:/data
+
+  supabase-db:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB"
+    profiles: ["apps"]
+    image: supabase/postgres:17.6.1.136
+    depends_on:
+      supabase-db-init:
+        condition: service_completed_successfully
+    environment:
+      POSTGRES_HOST: /var/run/postgresql
+      PGPORT: "5432"
+      POSTGRES_PORT: "5432"
+      PGPASSWORD: ${SUPABASE_DB_PASSWORD}
+      POSTGRES_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      PGDATABASE: postgres
+      POSTGRES_DB: postgres
+      JWT_EXP: "3600"
+    volumes:
+      - ../iac/supabase/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
+      - ../iac/supabase/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql:ro
+      - ../iac/supabase/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - ../iac/supabase/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:ro
+      - ../data/supabase/db:/var/lib/postgresql/data
+      - ../data/supabase/db-config:/etc/postgresql-custom
+      - ../iac/supabase/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
+      - ../iac/supabase/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
+      - ../iac/supabase/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
+      - ../iac/supabase/volumes/db/privileges.sql:/docker-entrypoint-initdb.d/migrations/99-privileges.sql:ro
+      - ../iac/supabase/volumes/db/platform.sql:/docker-entrypoint-initdb.d/migrations/98-platform.sql:ro
+    command:
+      - postgres
+      - -c
+      - config_file=/etc/postgresql/postgresql.conf
+      - -c
+      - log_min_messages=fatal
+    healthcheck:
+      test: ["CMD", "pg_isready", "-U", "postgres", "-h", "localhost"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  supabase-gateway:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY"
+    profiles: ["apps"]
+    image: envoyproxy/envoy:v1.39.6
+    networks:
+      default:
+        aliases:
+          - api-gw
+          - envoy
+          - kong
+    entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
+    environment:
+      ANON_KEY: ${SUPABASE_ANON_KEY}
+      SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      SUPABASE_PUBLISHABLE_KEY: ""
+      SUPABASE_SECRET_KEY: ""
+      ANON_KEY_ASYMMETRIC: ""
+      SERVICE_ROLE_KEY_ASYMMETRIC: ""
+      SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      DASHBOARD_USERNAME: ${SUPABASE_DASHBOARD_USERNAME:-supabase}
+      DASHBOARD_PASSWORD: ${SUPABASE_DASHBOARD_PASSWORD}
+    volumes:
+      - ../iac/supabase/volumes/api/envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ../iac/supabase/volumes/api/envoy/cds.yaml:/etc/envoy/cds.yaml:ro
+      - ../iac/supabase/volumes/api/envoy/lds.template.yaml:/etc/envoy/lds.template.yaml:ro
+      - ../iac/supabase/volumes/api/envoy/docker-entrypoint.sh:/docker-entrypoint.sh:ro
+    depends_on:
+      supabase-auth:
+        condition: service_started
+      supabase-rest:
+        condition: service_started
+      supabase-meta:
+        condition: service_started
+      supabase-studio:
+        condition: service_started
+    ports:
+      - "127.0.0.1:54321:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c '</dev/tcp/127.0.0.1/8000'"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  supabase-auth:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH"
+    profiles: ["apps"]
+    image: supabase/gotrue:v2.199.0
+    networks:
+      default:
+        aliases:
+          - auth
+    environment:
+      GOTRUE_API_HOST: 0.0.0.0
+      GOTRUE_API_PORT: "9999"
+      API_EXTERNAL_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}/auth/v1
+      GOTRUE_DB_DRIVER: postgres
+      GOTRUE_DB_DATABASE_URL: postgres://supabase_auth_admin:${SUPABASE_DB_PASSWORD}@supabase-db:5432/postgres
+      GOTRUE_DB_MAX_POOL_SIZE: "10"
+      GOTRUE_DB_MAX_IDLE_POOL_SIZE: "10"
+      GOTRUE_SITE_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      GOTRUE_URI_ALLOW_LIST: ""
+      GOTRUE_DISABLE_SIGNUP: "false"
+      GOTRUE_JWT_ADMIN_ROLES: service_role
+      GOTRUE_JWT_AUD: authenticated
+      GOTRUE_JWT_DEFAULT_GROUP_NAME: authenticated
+      GOTRUE_JWT_EXP: "3600"
+      GOTRUE_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      GOTRUE_JWT_ISSUER: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}/auth/v1
+      GOTRUE_EXTERNAL_EMAIL_ENABLED: "true"
+      GOTRUE_EXTERNAL_ANONYMOUS_USERS_ENABLED: "false"
+      GOTRUE_MAILER_AUTOCONFIRM: "true"
+      GOTRUE_SMTP_ADMIN_EMAIL: admin@data-platform.local
+      GOTRUE_SMTP_HOST: localhost
+      GOTRUE_SMTP_PORT: "2500"
+      GOTRUE_SMTP_USER: ""
+      GOTRUE_SMTP_PASS: ""
+      GOTRUE_SMTP_SENDER_NAME: Open Standards Data Platform
+      GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
+      GOTRUE_MAILER_URLPATHS_EMAIL_CHANGE: /auth/v1/verify
+      GOTRUE_EXTERNAL_PHONE_ENABLED: "false"
+      GOTRUE_SMS_AUTOCONFIRM: "false"
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:9999/health"]
+      timeout: 5s
+      interval: 5s
+      retries: 12
+
+  supabase-rest:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST"
+    profiles: ["apps"]
+    image: postgrest/postgrest:v14.18
+    networks:
+      default:
+        aliases:
+          - rest
+    environment:
+      PGRST_DB_URI: postgres://authenticator:${SUPABASE_DB_PASSWORD}@supabase-db:5432/postgres
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_MAX_ROWS: "1000"
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+      PGRST_DB_ANON_ROLE: anon
+      PGRST_ADMIN_SERVER_PORT: "3001"
+      PGRST_ADMIN_SERVER_HOST: localhost
+      PGRST_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      PGRST_APP_SETTINGS_JWT_EXP: "3600"
+    command: ["postgrest"]
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "postgrest", "--ready"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  supabase-meta:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO"
+    profiles: ["apps"]
+    image: supabase/postgres-meta:v0.100.1
+    networks:
+      default:
+        aliases:
+          - meta
+    environment:
+      PG_META_PORT: "8080"
+      PG_META_DB_HOST: supabase-db
+      PG_META_DB_PORT: "5432"
+      PG_META_DB_NAME: postgres
+      PG_META_DB_USER: postgres
+      PG_META_DB_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      CRYPTO_KEY: ${SUPABASE_PG_META_CRYPTO_KEY}
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:8080/health').then((r) => {if (r.status !== 200) throw new Error(r.status)})"]
+      timeout: 5s
+      interval: 5s
+      retries: 12
+
+  supabase-studio:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO"
+    profiles: ["apps"]
+    image: supabase/studio:2026.11.30-sha-2135b29
+    networks:
+      default:
+        aliases:
+          - studio
+    environment:
+      HOSTNAME: 0.0.0.0
+      STUDIO_PG_META_URL: http://supabase-meta:8080
+      POSTGRES_PORT: "5432"
+      POSTGRES_HOST: supabase-db
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      POSTGRES_USER_READ_WRITE: postgres
+      PG_META_CRYPTO_KEY: ${SUPABASE_PG_META_CRYPTO_KEY}
+      PGRST_DB_SCHEMAS: public
+      PGRST_DB_MAX_ROWS: "1000"
+      PGRST_DB_EXTRA_SEARCH_PATH: public
+      DEFAULT_ORGANIZATION_NAME: Open Standards Data Platform
+      DEFAULT_PROJECT_NAME: Open Standards Data Platform
+      OPENAI_API_KEY: ""
+      SUPABASE_URL: http://api-gw:8000
+      SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      AUTH_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      SUPABASE_PUBLISHABLE_KEY: ""
+      SUPABASE_SECRET_KEY: ""
+      ENABLED_FEATURES_LOGS_ALL: "false"
+      SNIPPETS_MANAGEMENT_FOLDER: /app/snippets
+      EDGE_FUNCTIONS_MANAGEMENT_FOLDER: /app/edge-functions
+    volumes:
+      - ../data/supabase/snippets:/app/snippets
+      - ../iac/supabase/volumes/functions:/app/edge-functions:ro
+    depends_on:
+      supabase-meta:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:13004:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://localhost:3000/api/platform/profile').then((r) => {if (r.status !== 200) throw new Error(r.status)})"]
+      timeout: 10s
+      interval: 5s
+      retries: 18
+      start_period: 20s
+
+  supabase-storage:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE"
+    profiles: ["apps"]
+    image: supabase/storage-api:v1.98.7
+    networks:
+      default:
+        aliases:
+          - storage
+    environment:
+      ANON_KEY: ${SUPABASE_ANON_KEY}
+      SERVICE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      AUTH_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      DATABASE_URL: postgres://supabase_storage_admin:${SUPABASE_DB_PASSWORD}@supabase-db:5432/postgres
+      STORAGE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      REQUEST_ALLOW_X_FORWARDED_PATH: "true"
+      FILE_SIZE_LIMIT: "52428800"
+      UPLOAD_SIGNED_URL_EXPIRATION_TIME: "7200"
+      STORAGE_BACKEND: file
+      GLOBAL_S3_BUCKET: stub
+      FILE_STORAGE_BACKEND_PATH: /var/lib/storage
+      TENANT_ID: stub
+      REGION: stub
+      ENABLE_IMAGE_TRANSFORMATION: "true"
+      IMGPROXY_URL: http://supabase-imgproxy:5001
+      S3_PROTOCOL_ACCESS_KEY_ID: ${SUPABASE_S3_PROTOCOL_ACCESS_KEY_ID}
+      S3_PROTOCOL_ACCESS_KEY_SECRET: ${SUPABASE_S3_PROTOCOL_ACCESS_KEY_SECRET}
+    volumes:
+      - ../data/supabase/storage:/var/lib/storage
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+      supabase-imgproxy:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5000/status"]
+      timeout: 5s
+      interval: 5s
+      retries: 12
+      start_period: 10s
+
+  supabase-imgproxy:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE"
+    profiles: ["apps"]
+    image: ghcr.io/imgproxy/imgproxy:v4.0.25
+    environment:
+      IMGPROXY_BIND: ":5001"
+      IMGPROXY_LOCAL_FILESYSTEM_ROOT: /
+      IMGPROXY_USE_ETAG: "false"
+      IMGPROXY_AUTO_WEBP: "true"
+      IMGPROXY_JPEG_PROGRESSIVE: "true"
+      IMGPROXY_FORMAT_QUALITY: jpeg=80,avif=62,webp=80
+      IMGPROXY_MAX_SRC_RESOLUTION: "16.8"
+      IMGPROXY_MAX_SRC_FILE_SIZE: "52428800"
+      IMGPROXY_MAX_ANIMATION_FRAMES: "150"
+    volumes:
+      - ../data/supabase/storage:/var/lib/storage
+    healthcheck:
+      test: ["CMD", "imgproxy", "health"]
+      timeout: 5s
+      interval: 5s
+      retries: 12
+
+  supabase-realtime:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME"
+    profiles: ["apps"]
+    image: supabase/realtime:v2.177.1
+    networks:
+      default:
+        aliases:
+          - realtime
+    environment:
+      PORT: "4000"
+      DB_HOST: supabase-db
+      DB_PORT: "5432"
+      DB_USER: supabase_admin
+      DB_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      DB_NAME: postgres
+      DB_AFTER_CONNECT_QUERY: "SET search_path TO _realtime"
+      DB_ENC_KEY: ${SUPABASE_REALTIME_DB_ENC_KEY}
+      API_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      SECRET_KEY_BASE: ${SUPABASE_SECRET_KEY_BASE}
+      METRICS_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      RELEASE_COOKIE: ""
+      ERL_AFLAGS: -proto_dist inet_tcp
+      GEN_RPC_SOCKET_IP: 127.0.0.1
+      CLUSTER_STRATEGIES: ""
+      RLIMIT_NOFILE: "10000"
+      APP_NAME: realtime
+      SEED_SELF_HOST: "true"
+      RUN_JANITOR: "true"
+      DISABLE_HEALTHCHECK_LOGGING: "true"
+    volumes:
+      - ../iac/supabase/volumes/realtime/docker-entrypoint.sh:/docker-entrypoint.sh:ro
+    entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
+    command: ["/app/bin/server"]
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sSfL --head -o /dev/null -H \"Authorization: Bearer ${SUPABASE_ANON_KEY}\" http://localhost:4000/api/tenants/realtime-dev/health"]
+      timeout: 5s
+      interval: 30s
+      retries: 3
+      start_period: 10s
+
+  supabase-functions:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS"
+    profiles: ["apps"]
+    image: supabase/edge-runtime:v1.79.2
+    networks:
+      default:
+        aliases:
+          - functions
+    mem_limit: 1g
+    environment:
+      JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      SUPABASE_URL: http://api-gw:8000
+      SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
+      SUPABASE_ANON_KEY: ${SUPABASE_ANON_KEY}
+      SUPABASE_SERVICE_ROLE_KEY: ${SUPABASE_SERVICE_ROLE_KEY}
+      SUPABASE_PUBLISHABLE_KEYS: '{"default":""}'
+      SUPABASE_SECRET_KEYS: '{"default":""}'
+      SUPABASE_DB_URL: postgresql://postgres:${SUPABASE_DB_PASSWORD}@supabase-db:5432/postgres
+      VERIFY_JWT: "false"
+    volumes:
+      - ../iac/supabase/volumes/functions:/home/deno/functions:ro
+      - ../data/supabase/deno-cache:/root/.cache/deno
+    command:
+      - start
+      - --user-worker-request-idle-timeout
+      - "150000"
+      - --event-worker
+      - /home/deno/functions/main/events
+      - --main-service
+      - /home/deno/functions/main
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c '</dev/tcp/127.0.0.1/9000'"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  supabase-supavisor:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER"
+    profiles: ["apps"]
+    image: supabase/supavisor:2.10.2
+    environment:
+      PORT: "4000"
+      POSTGRES_PORT: "5432"
+      POSTGRES_HOST: supabase-db
+      POSTGRES_DB: postgres
+      POSTGRES_PASSWORD: ${SUPABASE_DB_PASSWORD}
+      DATABASE_URL: ecto://supabase_admin:${SUPABASE_DB_PASSWORD}@supabase-db:5432/_supabase
+      CLUSTER_POSTGRES: "true"
+      SECRET_KEY_BASE: ${SUPABASE_SECRET_KEY_BASE}
+      VAULT_ENC_KEY: ${SUPABASE_VAULT_ENC_KEY}
+      API_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      METRICS_JWT_SECRET: ${SUPABASE_JWT_SECRET}
+      REGION: local
+      ERL_AFLAGS: -proto_dist inet_tcp
+      POOLER_TENANT_ID: data-platform
+      POOLER_DEFAULT_POOL_SIZE: "20"
+      POOLER_MAX_CLIENT_CONN: "100"
+      POOLER_POOL_MODE: transaction
+      DB_POOL_SIZE: "5"
+    volumes:
+      - ../iac/supabase/volumes/pooler/pooler.exs:/etc/pooler/pooler.exs:ro
+    command:
+      - /bin/sh
+      - -c
+      - /app/bin/migrate && /app/bin/supavisor eval "$$(cat /etc/pooler/pooler.exs)" && /app/bin/server
+    depends_on:
+      supabase-db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:54322:5432"
+      - "127.0.0.1:54324:6543"
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sSfL --head -o /dev/null http://127.0.0.1:4000/api/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 30s
 
 volumes:
   flink-dist:

@@ -35,6 +35,8 @@ server. The `compute` profile includes Spark Connect, Livy, Kyuubi and Flink.
 | Documentation MCP | <http://127.0.0.1:8087/mcp> | For agents; see [MCP client setup](agents/mcp.md) |
 | Cube semantic API | <http://127.0.0.1:14000> | BI semantic layer; SQL API `127.0.0.1:15432` |
 | Metabase | <http://127.0.0.1:13001> | BI dashboards; see [Cube and Metabase](analytics/cube-metabase.md) |
+| Marquez lineage UI | <http://127.0.0.1:13003> | OpenLineage lineage; see [Lineage and Supabase](operations/lineage-supabase.md) |
+| Supabase API / Studio | <http://127.0.0.1:54321> | Self-hosted Supabase gateway; Studio basic auth uses `SUPABASE_DASHBOARD_USERNAME`/`SUPABASE_DASHBOARD_PASSWORD` |
 | Grafana | <http://127.0.0.1:13000> | Provisioned dashboards |
 | JupyterLab | <http://127.0.0.1:8888> | Token: `platform` |
 | Silo console | <http://127.0.0.1:9001> | Object-store browser |
@@ -51,6 +53,9 @@ The local credentials live in `compose/.env`, created from
 | `UCDB_PASSWORD` | Unity Catalog PostgreSQL password | `change-me-ucdb` |
 | `LAKEHOUSE_ROOT_USER` | S3-compatible object store | `dp-foundation` |
 | `LAKEHOUSE_ROOT_PASSWORD` | S3-compatible object store | `change-me-lakehouse` |
+| `SUPABASE_DB_PASSWORD` | Supabase PostgreSQL / pooler | `change-me-supabase-db-password` |
+| `SUPABASE_ANON_KEY` / `SUPABASE_SERVICE_ROLE_KEY` | Supabase API keys | placeholder JWTs in `.env.example` |
+| `SUPABASE_DASHBOARD_USERNAME` / `SUPABASE_DASHBOARD_PASSWORD` | Supabase Studio basic auth | `supabase` / placeholder |
 
 The placeholders in `.env.example` are **not** usable production secrets.
 Change them locally if you expose the stack beyond loopback.

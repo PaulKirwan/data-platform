@@ -46,3 +46,11 @@ targets:
     arch_id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
     containers: [jupyter]
     probe: { tcp: "jupyter:8888" }
+  - service: lineage
+    arch_id: SYS-DATA-PLATFORM.CNT-LINEAGE
+    containers: [marquez, marquez-web]
+    probe: { http: "http://marquez:5001/healthcheck" }
+  - service: supabase
+    arch_id: SYS-DATA-PLATFORM.CNT-SUPABASE
+    containers: [supabase-db, supabase-gateway, supabase-rest, supabase-auth, supabase-storage, supabase-realtime, supabase-functions, supabase-studio, supabase-meta]
+    probe: { http: "http://supabase-gateway:8000/auth/v1/health" }

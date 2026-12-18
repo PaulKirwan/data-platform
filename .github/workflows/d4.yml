@@ -24,7 +24,9 @@ jobs:
       - name: Install dependencies
         run: pip install "pyyaml>=6.0.1,<7" "jsonschema>=4.19,<5"
       - name: D4 preflight
-        run: python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
+        run: |
+          python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
+          python3 tools/d4.py policy validate --policy d4.policy.yaml
       - name: Compile all declared views (drift check)
         run: python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check
       - name: Tickets are fresh
@@ -70,9 +72,15 @@ jobs:
             --execution docs/planning/d4-v17.execution.yaml \
             --snapshot build/d4/runtime.yaml --max-age-hours 24 \
             --out build/d4/assure.json --json >/dev/null
+          # Conformance is a blocking gate: it must stay within the declared
+          # warning budget and snapshot freshness for the high risk tier.
+          python3 tools/d4.py conformance --policy d4.policy.yaml \
+            --assurance build/d4/assure.json \
+            --json --out build/d4/conformance.json >/dev/null
           set +e
           python3 tools/d4.py portfolio --registry d4.registry.yaml \
             --assurance build/d4/assure.json --runtime build/d4/runtime.yaml \
+            --policy d4.policy.yaml \
             --json --out build/d4/portfolio.json >/dev/null
           code=$?
           set -e

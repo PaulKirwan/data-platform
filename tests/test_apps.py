@@ -372,3 +372,103 @@ def test_rel_kyuubi_flink_01_marker():
 # Test_REL_SEMANTIC_SPARK_01 — semantic API executes metric via Spark Thrift Server.
 def test_rel_semantic_spark_01_marker():
     pass
+
+
+# OpenLineage / Marquez lineage markers (docs/spikes/lineage-supabase.md).
+# Test_REL_SPARK_LINEAGE_01 — Spark listener emits run events to Marquez.
+def test_rel_spark_lineage_01_marker():
+    pass
+
+# Test_REL_LINEAGE_DB_01 — Marquez API persists lineage in its PostgreSQL store.
+def test_rel_lineage_db_01_marker():
+    pass
+
+# Test_REL_LINEAGE_WEB_01 — Marquez UI queries the API through its proxy.
+def test_rel_lineage_web_01_marker():
+    pass
+
+# Test_REL_ENG_LINEAGE_01 — engineers inspect lineage in the Marquez UI.
+def test_rel_eng_lineage_01_marker():
+    pass
+
+# Test_REL_PORTAL_LINEAGE_01 — portal links to the lineage UI.
+def test_rel_portal_lineage_01_marker():
+    pass
+
+# Test_REL_LINEAGE_TELEMETRY_01 — Marquez containers are shipped by telemetry agent.
+def test_rel_lineage_telemetry_01_marker():
+    pass
+
+
+# Supabase application backend markers (docs/spikes/lineage-supabase.md).
+# Test_REL_SUPABASE_GATEWAY_REST_01 — gateway routes /rest/v1 to PostgREST.
+def test_rel_supabase_gateway_rest_01_marker():
+    pass
+
+# Test_REL_SUPABASE_GATEWAY_AUTH_01 — gateway routes /auth/v1 to GoTrue.
+def test_rel_supabase_gateway_auth_01_marker():
+    pass
+
+# Test_REL_SUPABASE_GATEWAY_STORAGE_01 — gateway routes /storage/v1 to Storage.
+def test_rel_supabase_gateway_storage_01_marker():
+    pass
+
+# Test_REL_SUPABASE_GATEWAY_REALTIME_01 — gateway routes /realtime/v1 to Realtime.
+def test_rel_supabase_gateway_realtime_01_marker():
+    pass
+
+# Test_REL_SUPABASE_GATEWAY_FUNCTIONS_01 — gateway routes /functions/v1 to functions.
+def test_rel_supabase_gateway_functions_01_marker():
+    pass
+
+# Test_REL_SUPABASE_GATEWAY_STUDIO_01 — gateway serves Studio and postgres-meta.
+def test_rel_supabase_gateway_studio_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_REST_01 — PostgREST reads/writes the public schema.
+def test_rel_supabase_db_rest_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_AUTH_01 — GoTrue stores users/sessions in Supabase PostgreSQL.
+def test_rel_supabase_db_auth_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_STUDIO_01 — postgres-meta inspects the Supabase database.
+def test_rel_supabase_db_studio_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_STORAGE_01 — Storage API stores bucket metadata in PostgreSQL.
+def test_rel_supabase_db_storage_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_REALTIME_01 — Realtime reads PostgreSQL changes.
+def test_rel_supabase_db_realtime_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_FUNCTIONS_01 — Edge Runtime functions access PostgreSQL.
+def test_rel_supabase_db_functions_01_marker():
+    pass
+
+# Test_REL_SUPABASE_DB_POOLER_01 — Supavisor pools connections to Supabase PostgreSQL.
+def test_rel_supabase_db_pooler_01_marker():
+    pass
+
+# Test_REL_SUPABASE_UC_01 — catalog mirror reads Unity Catalog table inventory.
+def test_rel_supabase_uc_01_marker():
+    pass
+
+# Test_REL_SUPABASE_REST_01 — catalog mirror upserts rows through PostgREST.
+def test_rel_supabase_rest_01_marker():
+    pass
+
+# Test_REL_DEV_SUPABASE_01 — developers build applications on Supabase APIs.
+def test_rel_dev_supabase_01_marker():
+    pass
+
+# Test_REL_PORTAL_SUPABASE_01 — portal links to Supabase Studio.
+def test_rel_portal_supabase_01_marker():
+    pass
+
+# Test_REL_SUPABASE_TELEMETRY_01 — Supabase containers are shipped by telemetry agent.
+def test_rel_supabase_telemetry_01_marker():
+    pass

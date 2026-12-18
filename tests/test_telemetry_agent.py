@@ -87,5 +87,5 @@ def test_targets_cover_the_infrastructure_containers() -> None:
     services = {target["service"] for target in targets}
     assert {
         "kafka", "flink", "kyuubi", "spark", "unitycatalog", "grafana",
-        "prometheus", "lakehouse", "idp", "notebooks",
+        "prometheus", "lakehouse", "idp", "notebooks", "lineage", "supabase",
     } <= services

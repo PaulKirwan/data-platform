@@ -2,7 +2,7 @@
 
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams in this directory are compiled views; never edit them by hand.
-D4 **1.1.0** tooling compiles them; project roots and `docs_dir` live in
+D4 **2.0.0** tooling compiles them; project roots and `docs_dir` live in
 [`../../d4.config.yaml`](../../d4.config.yaml).
 
 Start with the generated landing page: [`index.md`](index.md) — it embeds the
@@ -31,6 +31,8 @@ here for review:
 | Cube Core | L3 | `CNT-CUBE` | [`L3-cube.md`](L3-cube.md) |
 | Metabase | L3 | `CNT-METABASE` | [`L3-metabase.md`](L3-metabase.md) |
 | Platform Portal | L3 | `CNT-PORTAL` | [`L3-portal.md`](L3-portal.md) |
+| OpenLineage Lineage Service | L3 | `CNT-LINEAGE` | [`L3-lineage.md`](L3-lineage.md) |
+| Supabase Application Backend | L3 | `CNT-SUPABASE` | [`L3-supabase.md`](L3-supabase.md) |
 
 Each page embeds the compiled diagram. The repository Markdown pages keep the
 D4-generated Mermaid block; the documentation site renders the matching

@@ -2,7 +2,7 @@
 
 - date: 2026-12-15 (updated 2026-12-18)
 - command: `bash compose/verify-apps.sh`
-- result: **PASS (64/64)**
+- result: **PASS (79/79)**
 
 ## Completed tickets (implemented + verified)
 
@@ -30,6 +30,8 @@
 | Model Gateway client | `llm_client.py` against the OpenAI-compatible contract | LLMCLIENT-OK (stub gateway) |
 | Metrics Store | Prometheus 2.54.1 scraping serving `/metrics` (10s) | target up; `trips_rows=749` |
 | Grafana (final) | core Prometheus datasource, plugin-free panels | Grafana query API returns `trips_rows=749` |
+| OpenLineage / Marquez | compose `marquez-db`, `marquez`, `marquez-web`; Spark 4.1 OpenLineage listener + `apps/pipelines/lineage_probe.py` | Marquez API/UI healthy; completed run with dataset output |
+| Supabase backend | compose `supabase-*` stack (PostgreSQL 17, Envoy, GoTrue, PostgREST, Storage/imgproxy, Realtime, Edge Runtime, Studio/meta, Supavisor) | gateway/Auth health, catalog mirror + anon REST read, Auth signup session, Studio basic auth, Storage round-trip, Edge Function, Realtime health, Supavisor `SELECT 1` |
 
 ## Deferred with rationale (DEC-DP-018)
 
@@ -60,3 +62,10 @@ with `REL-METRICS-SERVING-01` and `REL-GRAFANA-METRICS-01` (commit `89da831`).
 - Host port 3000 was occupied outside Docker → Grafana maps to 13000.
 - Compose profiles: Jupyter depends on a compute-profile service, so
   `--profile apps --profile compute` must be used together.
+- OpenLineage verification requires `openlineage-spark_2.13-1.56.0.jar` in
+  `iac/spike/jars/` (see `iac/spike/README.md`); the probe job asserts a
+  completed Marquez run with a dataset output.
+- Supabase Supavisor requires a tenant-suffixed user such as
+  `pgbouncer.data-platform`; the gateway routes REST/Auth/Storage/Realtime/
+  Functions and Studio at `127.0.0.1:54321`. See
+  `docs/spikes/lineage-supabase.md`.

@@ -1,5 +1,5 @@
-<mxfile host="d4" agent="d4-compiler/1.7.0" version="24.0.0">
-  <!-- d4-generated: model-sha256=b423453ff817a2eeee92aa81421fd0bf30a65b8facf8264e9a5b69f3a0d62ecf sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=drawio generator=d4-compiler/1.7.0 -->
+<mxfile host="d4" agent="d4-compiler/2.0.0" version="24.0.0">
+  <!-- d4-generated: model-sha256=b423453ff817a2eeee92aa81421fd0bf30a65b8facf8264e9a5b69f3a0d62ecf sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=drawio generator=d4-compiler/2.0.0 -->
   <diagram id="d4" name="[SYS-DATA-PLATFORM] L3">
     <mxGraphModel dx="1200" dy="800" background="#FFFFFF" grid="1" gridSize="10" guides="1"
                   tooltips="1" connect="1" arrows="1" fold="1" page="1"

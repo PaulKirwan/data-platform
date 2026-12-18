@@ -3,7 +3,7 @@
 
 Used by both tools/d4_compile.py (compiler) and the root linter so that
 canonicalization and zoom-level semantics can never diverge between the two
-tools (spec specification.md v1.7.0 §3, §4.6; tool contracts
+tools (spec specification.md v2.0.0 §3, §4.6; tool contracts
 compiler.md §3–§5, linter.md §3–§8).
 """
 
@@ -92,7 +92,7 @@ ID_PATTERNS = {
     "REL": re.compile(r"^REL-[A-Z0-9]+(-[A-Z0-9]+)*-[A-Z0-9]+(-[A-Z0-9]+)*-[0-9]{2}$"),
 }
 
-VERSION = "1.7.0"
+VERSION = "2.0.0"
 SCHEMA_VERSION = "1.0"
 GENERATOR = f"d4-compiler/{VERSION}"
 SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown", "architecture-index")

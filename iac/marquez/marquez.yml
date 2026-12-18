@@ -1,0 +1,35 @@
+# Marquez server configuration (OpenLineage lineage backend).
+# Values are rendered from compose/.env; secrets stay out of git.
+server:
+  applicationConnectors:
+    - type: http
+      port: ${MARQUEZ_PORT:-5000}
+      httpCompliance: RFC7230_LEGACY
+  adminConnectors:
+    - type: http
+      port: ${MARQUEZ_ADMIN_PORT:-5001}
+
+db:
+  driverClass: org.postgresql.Driver
+  url: jdbc:postgresql://${MARQUEZ_DB_HOST:-marquez-db}:${MARQUEZ_DB_PORT:-5432}/${MARQUEZ_DB_NAME:-marquez}
+  user: ${MARQUEZ_DB_USER:-marquez}
+  password: ${MARQUEZ_DB_PASSWORD:-change-me-marquez}
+
+migrateOnStartup: true
+
+graphql:
+  enabled: true
+
+logging:
+  level: INFO
+  appenders:
+    - type: console
+
+search:
+  enabled: false
+
+tags:
+  - name: PII
+    description: Personally identifiable information
+  - name: SENSITIVE
+    description: Contains sensitive information

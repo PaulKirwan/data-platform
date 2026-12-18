@@ -27,7 +27,11 @@ system:
     site publishes the user guide, including DBCode connection recipes for the
     supported data sources, together with the compiled architecture views and
     the decision log. Cube Core and Metabase add a BI semantic layer and
-    dashboards over the governed vendor-revenue export.
+    dashboards over the governed vendor-revenue export. OpenLineage (Marquez)
+    captures Spark dataset/job lineage, and a self-hosted Supabase stack
+    (PostgreSQL, PostgREST, GoTrue, Storage, Realtime, Edge Functions, Studio,
+    Supavisor and Envoy) provides the application-facing backend, mirrored
+    with the Unity Catalog table inventory.
     The single data domain is NYC TLC trip data, seeded from public open data.
     All durable state is enumerated in docs/decisions.md (DEC-DP-009) and
     lives on bind-mounted host directories; every component runs with health
@@ -41,6 +45,7 @@ system:
     - "Iceberg REST Catalog OpenAPI spec"
     - "Kafka wire protocol"
     - "Apache Ossie semantic spec (Open Semantic Interchange)"
+    - "OpenLineage lineage spec"
     - "OpenTelemetry OTLP spec"
     - "Model Gateway OpenAI-compatible contract (local-ai-tools Workbench)"
 
@@ -243,6 +248,46 @@ system:
       output: "docs/architecture/L3-portal.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-PORTAL"
+    - format: "mermaid"
+      output: "docs/architecture/L3-lineage.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    - format: "drawio"
+      output: "docs/architecture/L3-lineage.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    - format: "plantuml"
+      output: "docs/architecture/L3-lineage.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    - format: "structurizr"
+      output: "docs/architecture/L3-lineage.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    - format: "markdown"
+      output: "docs/architecture/L3-lineage.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-LINEAGE"
+    - format: "mermaid"
+      output: "docs/architecture/L3-supabase.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    - format: "drawio"
+      output: "docs/architecture/L3-supabase.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    - format: "plantuml"
+      output: "docs/architecture/L3-supabase.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    - format: "structurizr"
+      output: "docs/architecture/L3-supabase.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
+    - format: "markdown"
+      output: "docs/architecture/L3-supabase.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-SUPABASE"
     - format: "mermaid"
       output: "docs/architecture/L3-docs.mmd"
       zoom_level: 3
@@ -730,9 +775,120 @@ system:
           status: active
           plan_refs: ["docs/spikes/cube-metabase.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-SUPABASE
+      name: "Supabase Application Backend"
+      description: "Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/."
+      type: "service"
+      tech_stack: ["Supabase self-hosted", "PostgreSQL 17.6.1.136", "PostgREST 14.18", "GoTrue 2.199.0", "Realtime 2.177.1", "Storage API 1.98.7", "Edge Runtime 1.79.2", "Studio 2026.11.30", "Envoy 1.39.6", "Supavisor 2.10.2"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+          name: "Supabase PostgreSQL"
+          description: "Dedicated PostgreSQL 17 database with Supabase auth, storage, realtime and extensions schemas. Data and config live on bind-mounted host directories under data/supabase/db/; it is separate from the Unity Catalog and Metabase metastores."
+          type: "module"
+          tech_stack: ["supabase/postgres 17.6.1.136", "PostgreSQL 17"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+          name: "Supabase API Gateway"
+          description: "Envoy gateway on 127.0.0.1:54321 routing /rest/v1, /auth/v1, /storage/v1, /realtime/v1 and /functions/v1 to the backend services and serving Studio at /. Applies apikey enforcement and dashboard basic auth using keys from compose/.env."
+          type: "gateway"
+          tech_stack: ["Envoy 1.39.6"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH
+          name: "Supabase Auth"
+          description: "GoTrue identity service: email signup, password grant and JWT issuance (HS256 legacy symmetric keys in the reference phase). Sessions and users persist in the auth schema of CMP-DB; email autoconfirm is enabled for local verification."
+          type: "service"
+          tech_stack: ["GoTrue 2.199.0"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
+          name: "Supabase REST API"
+          description: "PostgREST API over the public schema using the anon/authenticated/service_role JWT roles. Exposes public.platform_tables (the Unity Catalog inventory mirror) read-only to anon and writable by service_role."
+          type: "service"
+          tech_stack: ["PostgREST 14.18"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
+          name: "Supabase Studio and postgres-meta"
+          description: "Supabase Studio dashboard backed by postgres-meta for table inspection, SQL editor and function management. Served through the gateway root (basic auth) and directly on loopback port 13004."
+          type: "service"
+          tech_stack: ["Supabase Studio 2026.11.30", "postgres-meta 0.100.1"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE
+          name: "Supabase Storage"
+          description: "Storage API with file backend (data/supabase/storage/) and imgproxy image transformations, exposed under /storage/v1."
+          type: "service"
+          tech_stack: ["supabase/storage-api 1.98.7", "imgproxy 4.0.25"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME
+          name: "Supabase Realtime"
+          description: "Elixir Realtime server streaming PostgreSQL changes over websockets under /realtime/v1 with tenant seeding and the _realtime schema."
+          type: "service"
+          tech_stack: ["supabase/realtime 2.177.1", "Elixir"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS
+          name: "Supabase Edge Functions"
+          description: "Deno-based Edge Runtime hosting the vendored hello function and main service under /functions/v1; JWT verification is disabled for the local reference harness."
+          type: "service"
+          tech_stack: ["supabase/edge-runtime 1.79.2", "Deno"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER
+          name: "Supavisor Connection Pooler"
+          description: "Supavisor pooler fronting Supabase PostgreSQL in session (54322) and transaction (54324) modes with tenant data-platform seeded from the pooler config."
+          type: "gateway"
+          tech_stack: ["Supavisor 2.10.2", "Elixir"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
+          name: "Catalog Mirror Sync"
+          description: "Python job (apps/supabase/sync_catalog.py) reading catalogs, schemas and tables from the Unity Catalog REST API as the serving principal and upserting them into public.platform_tables through Supabase PostgREST with the service-role key."
+          type: "job"
+          tech_stack: ["Python", "Unity Catalog REST", "PostgREST"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-LINEAGE
+      name: "OpenLineage Lineage Service"
+      description: "OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/."
+      type: "service"
+      tech_stack: ["OpenLineage spec", "Marquez 0.51.1", "Marquez Web 0.51.1", "PostgreSQL 16.9"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
+          name: "Marquez API"
+          description: "OpenLineage HTTP endpoint (POST /api/v1/lineage) and REST/GraphQL query surface for namespaces, jobs, datasets, runs and lineage graphs; search is disabled in the reference deployment."
+          type: "service"
+          tech_stack: ["Marquez 0.51.1", "OpenLineage HTTP API"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
+          name: "Marquez UI"
+          description: "Marquez web application serving job/dataset/lineage views and proxying /api/v1 to the Marquez API on loopback port 13003."
+          type: "service"
+          tech_stack: ["Marquez Web 0.51.1", "Node.js"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+        - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB
+          name: "Marquez Metadata Store"
+          description: "PostgreSQL database holding Marquez namespaces, jobs, datasets, runs and facets; data persists on the bind-mounted data/marquez-db/ directory."
+          type: "module"
+          tech_stack: ["PostgreSQL 16.9"]
+          status: active
+          plan_refs: ["docs/spikes/lineage-supabase.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
-      description: "Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Lineage is out of scope for v1 (UC OSS does not emit Spark lineage; OpenLineage is the upgrade path)."
+      description: "Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step."
       type: "service"
       tech_stack: ["Python", "SQLite"]
       owner: "data-platform-team"
@@ -2804,3 +2960,248 @@ system:
       sync: true
       status: active
       plan_refs: ["docs/spikes/apps-verification.md"]
+
+    # --- OpenLineage / Marquez lineage ---
+    - id: REL-SPARK-LINEAGE-01
+      source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
+      target: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
+      label: "Emit OpenLineage run events"
+      description: "Spark 4.1 workers run the OpenLineage Spark listener and POST dataset/job/run events over HTTP to Marquez. Spark Connect and the Spark Thrift Server are configured at startup; batch spark-submit jobs opt in with the same listener jar and transport config. Lineage emission is asynchronous and does not fail Spark jobs."
+      protocol: "OpenLineage HTTP / JSON"
+      sync: false
+      data_classification: "internal: lineage metadata"
+      resilience: "Asynchronous event emission through the OpenLineage HTTP transport; lineage loss does not fail a Spark workload"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-LINEAGE-DB-01
+      source: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB
+      label: "Persist dataset and job lineage"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: lineage metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-LINEAGE-WEB-01
+      source: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
+      target: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
+      label: "Query jobs, datasets and lineage graphs"
+      protocol: "HTTP / Marquez proxy"
+      sync: true
+      data_classification: "internal: lineage metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-ENG-LINEAGE-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
+      label: "Inspect Spark lineage"
+      protocol: "HTTPS"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-PORTAL-LINEAGE-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
+      label: "Link to the lineage UI"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-LINEAGE-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-LINEAGE
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    # --- Supabase application backend ---
+    - id: REL-SUPABASE-GATEWAY-REST-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
+      label: "Route /rest/v1 requests"
+      description: "Envoy routes /rest/v1/* to PostgREST on :3000, enforcing apikey checks for protected routes."
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-GATEWAY-AUTH-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH
+      label: "Route /auth/v1 requests"
+      description: "Envoy routes /auth/v1/* to GoTrue on :9999, keeping verify/callback/OAuth discovery endpoints open and protecting the remaining auth routes with an apikey."
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-GATEWAY-STORAGE-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE
+      label: "Route /storage/v1 requests"
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-GATEWAY-REALTIME-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME
+      label: "Route /realtime/v1 websocket requests"
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-GATEWAY-FUNCTIONS-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS
+      label: "Route /functions/v1 requests"
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-GATEWAY-STUDIO-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
+      label: "Serve Studio and postgres-meta"
+      description: "Envoy serves Studio at the gateway root with dashboard basic authentication and proxies /pg/* to postgres-meta."
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-REST-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Read and write public schema data"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-AUTH-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Persist users, sessions and identities"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-STUDIO-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Inspect schema and run SQL via postgres-meta"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-STORAGE-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Persist buckets and object metadata"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-REALTIME-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Stream PostgreSQL changes"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-FUNCTIONS-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Execute edge function database access"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-DB-POOLER-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
+      label: "Pool PostgreSQL connections"
+      protocol: "PostgreSQL wire / SQL"
+      sync: true
+      data_classification: "internal: application metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-UC-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+      label: "Harvest governed table inventory"
+      description: "Catalog mirror job reads catalogs, schemas and tables with the read-only serving UC token."
+      protocol: "Iceberg REST / UC APIs"
+      sync: true
+      data_classification: "internal: table metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-REST-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
+      label: "Upsert mirrored catalog rows"
+      description: "Upserts the Unity Catalog table inventory into public.platform_tables through PostgREST using the service_role key."
+      protocol: "HTTP / Supabase API"
+      sync: true
+      data_classification: "internal: table metadata"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-DEV-SUPABASE-01
+      source: PER-DEV
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
+      label: "Build applications against Supabase APIs"
+      protocol: "HTTPS"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-PORTAL-SUPABASE-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
+      label: "Link to Supabase Studio"
+      protocol: "HTTPS (navigation)"
+      sync: true
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]
+
+    - id: REL-SUPABASE-TELEMETRY-01
+      source: SYS-DATA-PLATFORM.CNT-SUPABASE
+      target: SYS-DATA-PLATFORM.CNT-TELEMETRY
+      label: "Export OTLP logs, metrics, traces"
+      protocol: "OTLP/gRPC"
+      sync: false
+      data_classification: "internal: telemetry"
+      status: active
+      plan_refs: ["docs/spikes/lineage-supabase.md"]

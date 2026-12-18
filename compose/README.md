@@ -17,7 +17,9 @@ bash verify-foundation.sh              # up + full spine verification
 
 Services and ports (loopback only): lakehouse :9000/:9001, UC :8080,
 PostgreSQL :5432, Kafka :9092 + host listener :9094, UC :18080, docs :8086,
-docs MCP :8087, Cube :14000 + SQL :15432, Metabase :13001.
+docs MCP :8087, Cube :14000 + SQL :15432, Metabase :13001, Marquez API :15000
++ admin :15001 + UI :13003, Supabase gateway :54321 + Studio :13004 +
+Supavisor :54322/:54324.
 
 Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 `ucdb/`, `kafka/`) per DEC-DP-009. It is git-ignored.
@@ -56,11 +58,13 @@ bash verify-telemetry.sh  # OTLP producer -> collector -> Kafka
 Engine API (GET only) to ship infrastructure container logs, container stats
 and availability probes to the collector; see `otel/infra-targets.yaml`.
 
-Extended layer (19/19): lambda speed layer, telemetry landing/rollup/replay,
-reconciliation, maintenance, DLQ quarantine, event apps, Livy/Connect/Thrift,
-Jupyter notebook execution, Grafana dashboard (+13000), alert bridge, ontology
-graph store, agent tools and the Model Gateway contract client. Evidence:
-`docs/spikes/apps-verification.md`.
+Extended layer (current count in `docs/spikes/apps-verification.md`): lambda
+speed layer, telemetry landing/rollup/replay, reconciliation, maintenance, DLQ
+quarantine, event apps, Livy/Connect/Thrift, Jupyter notebook execution,
+Grafana dashboard (+13000), alert bridge, ontology graph store, agent tools,
+the Model Gateway contract client, OpenLineage/Marquez lineage and the
+self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
+`docs/spikes/lineage-supabase.md`.
 
 ### Using the UIs
 
@@ -90,6 +94,12 @@ graph store, agent tools and the Model Gateway contract client. Evidence:
   `data/orch/`.
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
   setup via `bash setup-metabase.sh`.
+- Marquez: http://127.0.0.1:13003 - OpenLineage lineage UI; API at
+  http://127.0.0.1:15000; durable store `data/marquez-db/`.
+- Supabase: http://127.0.0.1:54321 - self-hosted gateway (REST/Auth/Storage/
+  Realtime/Functions/Studio); Studio basic auth credentials are
+  `SUPABASE_DASHBOARD_USERNAME`/`SUPABASE_DASHBOARD_PASSWORD` in `.env`;
+  direct Studio http://127.0.0.1:13004; state under `data/supabase/`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
   "Trips — live curated view" dashboard; core Prometheus datasource backed
   by the Metrics Store scraping the serving API `/metrics`)

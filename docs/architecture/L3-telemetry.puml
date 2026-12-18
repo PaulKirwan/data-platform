@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=249c0fcd95799398a5903afb855821b4b95826fa69bfe812c4b08e192fa1b1ec sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=a3dc51ee9eb37ac0c5d37e88831c04117cdd4511db28caab69e6728dc5e10b62 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TELEMETRY target=plantuml generator=d4-compiler/2.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -30,6 +30,7 @@ Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST] Ingestio
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_LINEAGE, "[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service", "service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_METRICS, "[SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store", "database; Prometheus", $tags="d4_db")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
@@ -39,6 +40,7 @@ Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SUPABASE, "[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend", "service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
@@ -51,6 +53,7 @@ Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-INGEST-
 Rel(SYS_DATA_PLATFORM_CNT_KAFKA, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-KAFKA-TELEMETRY-01] Export broker logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_KYUUBI, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_LINEAGE, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-LINEAGE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_METRICS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-NOTEBOOKS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-ONTOLOGY-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
@@ -60,5 +63,6 @@ Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SERVING, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SERVING-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_SUPABASE, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-SUPABASE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_TELEMETRY_CMP_COLLECTOR, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")

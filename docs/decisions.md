@@ -197,6 +197,12 @@ execute via Spark Connect.
 - **Negative / Accepted costs:** freshness depends on the ontology builder cadence.
 - **Follow-ups:** ontology schema and harvest jobs.
 
+### Amended 2026-12-18 (lineage capture tier)
+
+The lineage gap is now addressed by the OpenLineage/Marquez tier described in
+DEC-DP-026; the ontology graph still contains catalog, semantic and curated
+relations, with importing Marquez lineage edges as the next step.
+
 ### Amended 2026-12-18 (manual curation surface)
 
 `apps/ontology/curation.yaml` is the Git-reviewed manual curation manifest;
@@ -401,6 +407,24 @@ Metabase app database, restores the custom-format dump into a scratch
 database and verifies that the **TLC Trip Analytics** dashboard is present.
 The live database is not modified. A portable dump can also be produced with
 the same `pg_dump` command described in the Cube/Metabase user guide.
+
+### Amended 2026-12-18 (lineage and Supabase durable state)
+
+OpenLineage and the self-hosted Supabase stack add bind-mounted durable stores:
+
+- `data/marquez-db/` — Marquez metadata (namespaces, jobs, datasets, runs);
+- `data/supabase/db/` — Supabase PostgreSQL data;
+- `data/supabase/db-config/` — Supabase PostgreSQL custom configuration,
+  including the generated pgsodium root key (seeded from
+  `iac/supabase/postgres-config/` on first start);
+- `data/supabase/storage/` — Supabase Storage file objects;
+- `data/supabase/snippets/` — Studio SQL snippets (application state);
+- `data/supabase/deno-cache/` — Edge Runtime module cache (disposable).
+
+These stores survive container restarts through their bind mounts. The
+existing chaos drill suite does not yet include logical `pg_dump`/`pg_restore`
+drills for the Marquez and Supabase databases; adding those drills is a
+follow-up rather than claiming backup/restore coverage that is not implemented.
 
 ---
 
@@ -1478,3 +1502,117 @@ the socket and enforces the same Dex/RBAC check.
 `REL-ORCH-ONTOLOGY-01`, `REL-CHAOS-ORCH-01`, `REL-PORTAL-ORCH-01` and
 `REL-PORTAL-CHAOS-01` are active. Evidence and limits are in
 `docs/spikes/control-plane.md`.
+
+
+---
+
+## DEC-DP-026 — OpenLineage lineage capture with Marquez
+
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-LINEAGE`, `SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME`
+
+### Context
+
+The architecture review (agent-comms 011) identified that lineage was
+asserted in the model but never produced. OSS Unity Catalog does not emit
+Spark lineage, while the ontology layer deliberately scoped v1 to catalog,
+ownership and dependency relations. OpenLineage is the open standard for
+job/dataset/run lineage, and Spark's OpenLineage listener emits RunEvents
+without changing workload logic.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Add OpenLineage Spark listener + Marquez + PostgreSQL | open standard; real dataset/job/run lineage; queryable API and UI; independent store | three more containers; listener/config per Spark path |
+| 2 | Keep lineage out of scope / ontology-only | no new services | architecture claim stays weak; no runtime evidence |
+| 3 | Build custom lineage table in Kafka/Iceberg | dogfoods streaming | non-standard event schema and consumer; duplicates OpenLineage ecosystem |
+
+### Decision
+
+Add `CNT-LINEAGE` in the `apps` profile: Marquez **0.51.1** API (`:15000`
+loopback, admin `:15001`), Marquez Web **0.51.1** (`:13003`) and a dedicated
+PostgreSQL **16.9** store (`data/marquez-db/`, search disabled). Configure the
+Spark 4.1 runtime (`spark-connect` and `spark-sts` entrypoints) with the
+OpenLineage Spark listener jar **1.56.0**, transport type `http`, Marquez URL
+and namespace `data-platform`; batch `spark-submit` jobs opt in with the same
+jar/config. Verification runs `apps/pipelines/lineage_probe.py` and asserts a
+completed Marquez run with a dataset output. Spark 3.5/Kyuubi/Flink lineage
+and importing Marquez edges into the ontology graph remain follow-ups.
+
+### Consequences
+
+- **Positive:** lineage is produced and inspectable rather than asserted; the
+  OpenLineage spec and Marquez API are standard and extensible; the portal
+  links to the lineage UI; lineage has its own durable PostgreSQL store.
+- **Negative / Accepted costs:** additional containers and memory; lineage
+  emission is asynchronous and must be configured per Spark entrypoint; Spark
+  4.1 OpenLineage listener emits the verified batch probe/Connect/STS paths,
+  not yet every engine (Kyuubi/Spark 3.5 and Flink are not wired).
+- **Follow-ups:** add lineage edges to the ontology graph; instrument Kyuubi
+  and Flink jobs; test notification/search options if needed beyond local
+  reference scope.
+
+
+---
+
+## DEC-DP-027 — Self-hosted Supabase application backend
+
+- **Date:** 2026-12-18
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SUPABASE`
+
+### Context
+
+The platform's serving, semantic and BI layers demonstrate analytics, but
+applications also need a familiar backend for authentication, REST/GraphQL
+access to relational data, file storage, websockets and edge functions.
+Supabase is an open-source, self-hostable collection of these services over
+PostgreSQL. The request was to add Supabase to the stack without turning the
+laptop reference into a hosted SaaS dependency.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Full self-hosted Supabase stack (Postgres, PostgREST, GoTrue, Storage, Realtime, Edge Runtime, Studio, Supavisor, Envoy) | real Supabase APIs and Studio; local/offline; bind-mounted state; can mirror platform metadata | many containers; pinned image set to maintain |
+| 2 | Only PostgREST over an existing database | minimal services | not Supabase's auth/storage/realtime/studio surface; weak claim |
+| 3 | Hosted Supabase cloud | no local operations | cloud account/credentials; violates local open-source reference posture |
+
+### Decision
+
+Add `CNT-SUPABASE` in the `apps` profile using pinned official self-hosted
+images: `supabase/postgres:17.6.1.136`, PostgREST 14.18, GoTrue 2.199.0,
+Storage API 1.98.7, imgproxy 4.0.25, Realtime 2.177.1, Edge Runtime 1.79.2,
+Studio 2026.11.30, postgres-meta 0.100.1, Supavisor 2.10.2 and Envoy 1.39.6.
+The Envoy gateway is loopback `127.0.0.1:54321`; Studio is also exposed at
+`127.0.0.1:13004`; Supavisor exposes session/transaction ports `54322`/`54324`.
+Secrets (PostgreSQL password, HS256 JWT secret, anon/service-role keys and
+service keys) live in git-ignored `compose/.env` with placeholders in
+`.env.example`.
+
+Durable state is bind-mounted under `data/supabase/`. A catalog mirror job
+(`apps/supabase/sync_catalog.py`, `CMP-SYNC`) reads Unity Catalog metadata as
+`svc-serving` and upserts the inventory into `public.platform_tables` through
+PostgREST using the service-role key. The `public` schema is closed to anon
+writes by default and the mirror table grants read-only access to anon and
+authenticated roles.
+
+### Consequences
+
+- **Positive:** one local Supabase URL exposes Auth, REST, Storage, Realtime,
+  Edge Functions and Studio; application teams can work against standard
+  Supabase APIs; Unity Catalog table metadata is available to app clients
+  through a governed mirror; no cloud account or secrets are required.
+- **Negative / Accepted costs:** eleven additional containers increase
+  laptop resource use; the reference runs loopback HTTP with legacy HS256 keys
+  and `VERIFY_JWT=false` on Edge Functions, which is not production security;
+  analytics/Logflare/Vector are not enabled; backups for the new durable
+  stores are documented as a follow-up.
+- **Follow-ups:** backup/restore chaos drills for Marquez and Supabase
+  databases; optional opaque API keys/asymmetric JWTs; TLS and external
+  secret management outside the laptop reference; sync more platform data
+  products into Supabase if applications need them.

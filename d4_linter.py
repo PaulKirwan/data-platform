@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Traceability & Drift Linter — v1.7.0.
+"""D4 Traceability & Drift Linter — v2.0.0.
 
 Implements docs/linter.md and
 specification.md §5: validates sidecar models against the JSON Schema,
@@ -52,7 +52,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "1.7.0"
+VERSION = "2.0.0"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 
@@ -428,7 +428,7 @@ def main(argv: Optional[List[str]] = None) -> int:
         return finish(diagnostics, [p for p, _ in sidecars], args, fail)
 
     # 1. load sidecars
-    arch_paths = [os.path.abspath(p) for p in resolve_arch_args(args.arch)]
+    arch_paths = resolve_arch_args(args.arch)
     if not arch_paths:
         print("error: --arch matched no sidecar files", file=sys.stderr)
         return 2
@@ -492,9 +492,11 @@ def main(argv: Optional[List[str]] = None) -> int:
         except RegistryError as exc:
             print(f"error: {exc}", file=sys.stderr)
             return 2
-        seen_paths = {os.path.normpath(path) for path in arch_paths}
+        seen_paths = {
+            os.path.normpath(os.path.abspath(path)) for path in arch_paths
+        }
         for entry in registry.systems.values():
-            normalized = os.path.normpath(str(entry.sidecar))
+            normalized = os.path.normpath(os.path.abspath(str(entry.sidecar)))
             if normalized not in seen_paths:
                 arch_paths.append(normalized)
                 seen_paths.add(normalized)
@@ -507,11 +509,12 @@ def main(argv: Optional[List[str]] = None) -> int:
     registry_entities: Optional[Dict[str, Dict[str, Any]]] = None
     if registry is not None:
         loaded_by_path = {
-            os.path.normpath(str(path)): model for path, model in sidecars
+            os.path.normpath(os.path.abspath(str(path))): model
+            for path, model in sidecars
         }
         registry_entities = {}
         for entry in registry.systems.values():
-            normalized = os.path.normpath(str(entry.sidecar))
+            normalized = os.path.normpath(os.path.abspath(str(entry.sidecar)))
             model = loaded_by_path.get(normalized)
             if model is None:
                 continue

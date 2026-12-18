@@ -14,10 +14,10 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left **0 open tickets** after the final smaller-gaps
-batch (Grafana alerting, ontology curation, experimental Flink SQL front and
-Spark Thrift semantic path). CI now runs the linter with `--strict-tickets`, so
-an active entity with no `plan_refs` fails the gate.
+closed the stale items and left **0 open tickets**; the OpenLineage/Marquez and
+Supabase increment adds active entities with `plan_refs` and keeps the backlog
+at **0 open tickets**. CI now runs the linter with `--strict-tickets`, so an
+active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
 
@@ -87,12 +87,25 @@ fronted using a shared Flink 1.19.2 distribution while the kappa cluster stays
 Spark 4.1 Thrift Server (`engine=spark-thrift`). See
 [`../spikes/smaller-gaps.md`](../spikes/smaller-gaps.md).
 
+## OpenLineage, Supabase and D4 v2.0
+
+The latest increment adds OpenLineage/Marquez lineage and a self-hosted
+Supabase application backend (`docs/spikes/lineage-supabase.md`) and adopts D4
+v2.0 risk-based governance (`d4.policy.yaml`, `d4 conformance`,
+`docs/spikes/governance-policy.md`). `SYS-DATA-PLATFORM` is assigned to the
+`high` tier and is conformant with **0 errors and 36 warnings** under the
+40-warning budget. New active entities carry annotations and evidence; the
+generated ticket backlog remains **0 open tickets**.
+
 ## Recommended order
 
 All tracked tickets are closed. Future work starts by adding new sidecar
 elements or relationships with `plan_refs`; planned capabilities remain honest
 where an upstream limitation is tracked (the Kyuubi Flink front is experimental
-and documented in `docs/spikes/smaller-gaps.md`).
+and documented in `docs/spikes/smaller-gaps.md`). Follow-ups documented for the
+new tier include Ontology lineage import, Spark 3.5/Flink OpenLineage
+coverage, and backup/restore chaos drills for the Marquez and Supabase
+databases.
 
 Regenerate the ticket file after sidecar changes:
 

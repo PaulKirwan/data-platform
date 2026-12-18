@@ -100,3 +100,22 @@ sources:
     caveats:
       - "Use database kappa; fully qualify platform tables as unity.<schema>.<table>."
       - "Read-only serving identity; Kyuubi remains the primary multi-tenant gateway."
+
+  - id: supabase-postgres
+    name: "Supabase PostgreSQL (Supavisor)"
+    driver: "PostgreSQL"
+    endpoint: "127.0.0.1:54322"
+    database: "postgres"
+    username: "postgres.data-platform"
+    username_env: "SUPABASE_POSTGRES_USER"
+    auth: "password"
+    credentials_env: ["SUPABASE_DB_PASSWORD"]
+    status: active
+    tier: "application backend database"
+    doc: "user/operations/lineage-supabase.md"
+    summary: "Session-mode Supavisor endpoint for the self-hosted Supabase PostgreSQL database; transaction mode is 127.0.0.1:54324."
+    caveats:
+      - "Supavisor requires the tenant suffix on the user (postgres.data-platform or pgbouncer.data-platform); a bare postgres user fails with no tenant identifier provided."
+      - "Use sslmode=disable in this reference phase (TLS remains an upgrade path; loopback only)."
+      - "Supabase REST/Auth/Storage/Realtime/Studio are served through the Envoy gateway at http://127.0.0.1:54321; REST requires the anon or service-role apikey header."
+      - "Legacy HS256 API keys (SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY) come from compose/.env; never expose the service-role key to clients."

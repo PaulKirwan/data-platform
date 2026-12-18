@@ -1,0 +1,35 @@
+' d4-generated: model-sha256=089add3116374d5810440f8682b97c40616c1c6788dca93b10e7c622500062f2 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-LINEAGE target=plantuml generator=d4-compiler/2.0.0
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_db", $bgColor="#E0E7FF", $borderColor="#4338CA", $fontColor="#312E81", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FCE7F3", $borderColor="#BE185D", $fontColor="#831843", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#CCFBF1", $borderColor="#0F766E", $fontColor="#134E4A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#F0F9FF", $borderColor="#0284C7", $fontColor="#0C4A6E")
+AddElementTag("d4_ext", $bgColor="#F1F5F9", $borderColor="#475569", $fontColor="#1E293B")
+AddElementTag("d4_person_internal", $bgColor="#DBEAFE", $borderColor="#1D4ED8", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FEF3C7", $borderColor="#B45309", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#F1F5F9", $borderColor="#94A3B8", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626")
+AddRelTag("deprecated", $lineColor="#94A3B8", $textColor="#64748B", $lineStyle=DashedLine())
+skinparam defaultFontSize 12
+skinparam backgroundColor #FFFFFF
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_LINEAGE, "[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service") {
+  Component(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, "[SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API] Marquez API", "service; Marquez 0.51.1, OpenLineage HTTP API", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_DB, "[SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB] Marquez Metadata Store", "module; PostgreSQL 16.9", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, "[SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB] Marquez UI", "service; Marquez Web 0.51.1, Node.js", $tags="d4_component")
+}
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
+
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, "[REL-ENG-LINEAGE-01] Inspect Spark lineage (HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_LINEAGE, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-LINEAGE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_DB, "[REL-LINEAGE-DB-01] Persist dataset and job lineage (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, "[REL-LINEAGE-WEB-01] Query jobs, datasets and lineage graphs (HTTP / Marquez proxy)", "HTTP / Marquez proxy")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, "[REL-PORTAL-LINEAGE-01] Link to the lineage UI (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, "[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)", "OpenLineage HTTP / JSON", $tags="async")

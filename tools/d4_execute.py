@@ -136,9 +136,15 @@ def load_execution(path: str | Path) -> ExecutionFile:
     return ExecutionFile(resolved, requests)
 
 
+def _strip_leading_dot_slash(value: str) -> str:
+    while value.startswith("./"):
+        value = value[2:]
+    return value
+
+
 def _match_path(pattern: str, path: str) -> bool:
-    pattern = pattern.replace("\\", "/")
-    path = path.replace("\\", "/").lstrip("./")
+    pattern = _strip_leading_dot_slash(pattern.replace("\\", "/"))
+    path = _strip_leading_dot_slash(path.replace("\\", "/"))
     regex: List[str] = []
     index = 0
     while index < len(pattern):
@@ -387,7 +393,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate D4 execution requests (v1.6)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-execute/1.7.0")
+                        version="d4-execute/2.0.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate an execution file")
     validate.add_argument("--execution", required=True)

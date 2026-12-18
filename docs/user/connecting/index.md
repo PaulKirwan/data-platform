@@ -14,6 +14,7 @@ access goes through the SQL gateways.
 | [Kafka](kafka.md) | Apache Kafka | `127.0.0.1:9094` | None | Topic browsing, message inspection, test produces |
 | [Local Parquet](parquet.md) | Parquet file | `data/lakehouse/dbcode/` | None | Inspecting a downloaded export |
 | Spark Thrift Server | Apache Hive | `127.0.0.1:10000` | None | Alternative single-tenant SQL path; Spark 4.1, Unity Catalog configured (select database `kappa`) |
+| Supabase PostgreSQL | PostgreSQL | `127.0.0.1:54322` (session) / `54324` (transaction) | User `postgres.data-platform`, password `SUPABASE_DB_PASSWORD` | Application backend database through Supavisor; see [Lineage and Supabase](../operations/lineage-supabase.md) |
 
 !!! warning "No TLS or SASL in the reference phase"
     These listeners are bound to loopback and have no authentication. Do not

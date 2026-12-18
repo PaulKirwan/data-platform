@@ -14,6 +14,7 @@ products on top of it. It is also the human-readable source for the
 | Querying tables | [Kyuubi SQL](connecting/kyuubi.md) | [Query cookbook](cookbook.md) |
 | Building a data product | [Building products](building-products.md) | [Semantic layer](building-products.md#4-model-the-business-meaning) |
 | Building a BI dashboard | [Cube and Metabase](analytics/cube-metabase.md) | [Cube SQL API](analytics/cube-metabase.md#cube-model) |
+| Using lineage or Supabase | [Lineage and Supabase](operations/lineage-supabase.md) | [Architecture lineage view](../architecture/L3-lineage.md), [Supabase view](../architecture/L3-supabase.md) |
 | Wiring an agent | [Agents and MCP](agents/index.md) | [MCP client setup](agents/mcp.md) |
 | Debugging a connection | [Troubleshooting](troubleshooting.md) | [Connection matrix](connecting/index.md) |
 

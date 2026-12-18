@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=5c39db53af0a39b7279880ba8eacc49caa107423f43f2340b41c80f9cb407d85 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=82dff82666aaf0f1f06c86fc6b7c58a1cfc9e0a73d14bb97719394fb334c2393 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/2.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -34,6 +34,7 @@ Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Da
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SUPABASE, "[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend", "service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TRINO, "[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine", "gateway; Trino 484, Iceberg REST Catalog, S3 file system", $tags="d4_container")
 
@@ -47,6 +48,7 @@ Rel(SYS_DATA_PLATFORM_CNT_PIPELINES, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL
 Rel(SYS_DATA_PLATFORM_CNT_SEMANTIC, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_SERVING, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_SUPABASE, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_TRINO, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)", "Iceberg REST / HTTP")
 Rel(SYS_DATA_PLATFORM_CNT_UC, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, SYS_DATA_PLATFORM_CNT_IDP, "[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)", "OIDC / HTTPS")

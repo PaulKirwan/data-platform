@@ -28,10 +28,11 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v1.4 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+- D4 v2.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
   architecture indexes, layered Draw.io layout, named/filtered views, themes,
-  governed-intent artifacts, a cross-sidecar registry, and docs publishing
-  checks. The sidecar schema remains `1.0`.
+  governed-intent artifacts, a cross-sidecar registry, docs publishing checks,
+  risk policy (`d4.policy.yaml`), operational conformance and policy-annotated
+  portfolio. The sidecar schema remains `1.0`.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
 - Run the compiler after sidecar changes and the linter before declaring work
@@ -50,6 +51,9 @@ python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.
 python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
 python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
 python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
+python3 tools/d4.py policy validate --policy d4.policy.yaml
+python3 tools/d4.py conformance --policy d4.policy.yaml --assurance build/d4/assure.json --json
+python3 tools/d4.py portfolio --registry d4.registry.yaml --assurance build/d4/assure.json --runtime build/d4/runtime.yaml --policy d4.policy.yaml --json
 ```
 
 `d4.config.yaml` is the source of the default source, test, IaC and docs roots;

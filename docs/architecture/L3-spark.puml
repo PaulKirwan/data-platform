@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=ee285eb823534dafe071aca6d835490ead17db73f6d32212e39e96c7452199d9 sidecar-sha256=f8f96432be4bb2420774b0d2f72f3a894a87b003e0c7e70d7197e24256029857 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/1.7.0
+' d4-generated: model-sha256=b22cda58c30c5295c7436492db59c8ac0f765e60d47366f303f49a0ad18e2529 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=plantuml generator=d4-compiler/2.0.0
 @startuml
 !include <C4/C4_Component>
 
@@ -31,6 +31,7 @@ Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harn
 Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
 Container(SYS_DATA_PLATFORM_CNT_KYUUBI, "[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway", "gateway; Apache Kyuubi", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse", "database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg", $tags="d4_db")
+Container(SYS_DATA_PLATFORM_CNT_LINEAGE, "[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service", "service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_NOTEBOOKS, "[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics", "ui; JupyterLab, Spark Connect Client", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration", "service; Dagster", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_PIPELINES, "[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines", "service; Apache Spark, Python", $tags="d4_container")
@@ -54,5 +55,6 @@ Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUN
 Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-SPARK-SPARK-01] Submit submitted jobs to the cluster (Spark internal RPC)", "Spark internal RPC")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-SPARK-LAKEHOUSE-01] Read and write table data files (S3 API)", "S3 API", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, SYS_DATA_PLATFORM_CNT_LINEAGE, "[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)", "OpenLineage HTTP / JSON", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, SYS_DATA_PLATFORM_CNT_UC, "[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH, SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME, "[REL-SPARK-SPARK-03] Execute JDBC queries on the cluster (Spark internal RPC)", "Spark internal RPC")

@@ -29,6 +29,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import d4_agents  # noqa: E402
 import d4_assure  # noqa: E402
 import d4_compile  # noqa: E402
+import d4_conformance  # noqa: E402
 import d4_contracts  # noqa: E402
 import d4_diff  # noqa: E402
 import d4_drift  # noqa: E402
@@ -37,6 +38,7 @@ import d4_ewp  # noqa: E402
 import d4_execute  # noqa: E402
 import d4_exceptions  # noqa: E402
 import d4_linter  # noqa: E402
+import d4_policy  # noqa: E402
 import d4_portfolio  # noqa: E402
 import d4_registry_verify  # noqa: E402
 import d4_runtime  # noqa: E402
@@ -69,7 +71,10 @@ Usage:
   d4 runtime validate --runtime <file> [--arch <sidecar>] [--contracts <file>]
   d4 runtime list --runtime <file> [--json]
   d4 drift --runtime <file> --arch <sidecar> [--contracts <file>] [--json]
-  d4 portfolio --registry <registry> [--assurance <file>] [--runtime <file>] [--json]
+  d4 portfolio --registry <registry> [--assurance <file>] [--runtime <file>] [--policy <policy>] [--json]
+  d4 policy validate --policy <file> [--json]
+  d4 policy list --policy <file> [--json]
+  d4 conformance --policy <file> --assurance <report> [--system <SYS-ID>] [--json]
   d4 --version
 
 Run `d4 <command> --help` for command-specific options.
@@ -128,6 +133,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         return d4_drift.main(rest)
     if command == "portfolio":
         return d4_portfolio.main(rest)
+    if command == "policy":
+        return d4_policy.main(rest)
+    if command == "conformance":
+        return d4_conformance.main(rest)
 
     print(f"error: unknown command {command!r}", file=sys.stderr)
     print(HELP, file=sys.stderr)

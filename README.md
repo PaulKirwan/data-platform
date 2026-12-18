@@ -22,7 +22,10 @@ by its own compute and surfaced in Grafana. A semantic layer
 (Apache Ossie) and an ontology layer connect an agentic layer to the data;
 agents interrogate the platform and act as a prototype monitoring system.
 A BI semantic layer (Cube Core) and Metabase dashboards provide a second,
-SQL-based consumption path over the governed exports.
+SQL-based consumption path over the governed exports. OpenLineage (Marquez)
+captures Spark dataset/job lineage, and a self-hosted Supabase backend
+(PostgreSQL, PostgREST, GoTrue, Storage, Realtime, Edge Functions, Studio,
+Supavisor and Envoy) provides application APIs with a mirrored catalog view.
 A Zensical documentation site publishes the user guide, connection recipes and
 compiled architecture views, and exposes the same content to agents over a
 read-only MCP server.
@@ -42,14 +45,15 @@ and recovery drills.
 | [`docs/architecture/`](docs/architecture/overview.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
 | [`docs/planning/status.md`](docs/planning/status.md) | Reconciled status and remaining workstreams |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown (generated) |
-| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…025) |
+| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…027) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
 ## Working with the D4 tooling
 
-D4 **1.7.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
-`docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`.
+D4 **2.0.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+`docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`;
+governance risk tiers and conformance budgets live in `d4.policy.yaml`.
 
 ```bash
 # preflight: config, roots, annotations, themes and artifacts
@@ -91,7 +95,9 @@ python3 tools/d4.py runtime validate --runtime build/d4/runtime.yaml --arch syst
 python3 tools/d4.py drift --runtime build/d4/runtime.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --json --out build/d4/drift.json
 python3 tools/d4.py registry verify --registry d4.registry.yaml --json --out build/d4/registry.json
 python3 tools/d4.py assure --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --contracts d4.contracts.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml --agents d4.agents.yaml --execution docs/planning/d4-v17.execution.yaml --snapshot build/d4/runtime.yaml --out build/d4/assure.json --json
-python3 tools/d4.py portfolio --registry d4.registry.yaml --assurance build/d4/assure.json --runtime build/d4/runtime.yaml --json --out build/d4/portfolio.json
+python3 tools/d4.py policy validate --policy d4.policy.yaml
+python3 tools/d4.py conformance --policy d4.policy.yaml --assurance build/d4/assure.json --json --out build/d4/conformance.json
+python3 tools/d4.py portfolio --registry d4.registry.yaml --assurance build/d4/assure.json --runtime build/d4/runtime.yaml --policy d4.policy.yaml --json --out build/d4/portfolio.json
 ```
 
 ## Running the platform foundation
@@ -112,6 +118,8 @@ With the `apps` and `compute` profiles running:
 - Documentation MCP (agents): <http://127.0.0.1:8087/mcp>
 - Cube semantic API: <http://127.0.0.1:14000>
 - Metabase BI: <http://127.0.0.1:13001>
+- OpenLineage lineage UI (Marquez): <http://127.0.0.1:13003>
+- Supabase Studio / API gateway: <http://127.0.0.1:54321>
 - User guide: [`docs/user/index.md`](docs/user/index.md)
 - Agent client setup: [`docs/user/agents/mcp.md`](docs/user/agents/mcp.md)
 

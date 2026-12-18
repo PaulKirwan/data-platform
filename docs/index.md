@@ -28,6 +28,8 @@ this site is a compiled, searchable view of the repository.
 | Serving | FastAPI | Curated data products, observability queries and bi-temporal views |
 | BI semantic layer | Cube Core | Versioned cubes over the governed vendor-revenue export, Postgres SQL API |
 | BI application | Metabase | Dashboards and self-service questions over Cube |
+| Lineage | OpenLineage + Marquez | Spark dataset/job/run lineage events, queryable API and UI |
+| Application backend | Self-hosted Supabase | PostgreSQL, PostgREST, Auth, Storage, Realtime, Edge Functions, Studio, gateway |
 | AI | Workbench Model Gateway | OpenAI-compatible LLM seam for agents and Metabase AI |
 | Semantics | Apache Ossie | Datasets, metrics, dimensions and data-product contracts |
 | Observability | OpenTelemetry → Kafka → Iceberg, Prometheus, Grafana | Telemetry as governed, replayable data |
@@ -51,6 +53,8 @@ The docs services are part of the `apps` profile:
 | Documentation MCP | <http://127.0.0.1:8087/mcp> | Agent knowledge surface |
 | Cube semantic API | <http://127.0.0.1:14000> | BI semantic layer |
 | Metabase | <http://127.0.0.1:13001> | BI dashboards and questions |
+| Marquez lineage UI | <http://127.0.0.1:13003> | OpenLineage jobs, datasets and runs |
+| Supabase API / Studio | <http://127.0.0.1:54321> | Application gateway (Studio requires basic auth; credentials in `compose/.env`) |
 | Grafana | <http://127.0.0.1:13000> | Dashboards |
 | JupyterLab | <http://127.0.0.1:8888> | Notebook analytics |
 | Kyuubi JDBC | `127.0.0.1:10009` | Governed SQL |

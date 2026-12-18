@@ -83,6 +83,10 @@ LINKS = {
     "Control plane API docs": os.environ.get(
         "CONTROL_DOCS_URL", "http://127.0.0.1:8005/docs"
     ),
+    "OpenLineage lineage UI": os.environ.get(
+        "OPENLINEAGE_URL", "http://127.0.0.1:13003"
+    ),
+    "Supabase Studio": os.environ.get("SUPABASE_URL", "http://127.0.0.1:54321"),
 }
 
 # One icon per container. Unknown technologies fall through to keyword rules
@@ -112,6 +116,8 @@ ICON_BY_ID = {
     "SYS-DATA-PLATFORM.CNT-AGENTS": "agents",
     "SYS-DATA-PLATFORM.CNT-CHAOS": "docker",
     "SYS-DATA-PLATFORM.CNT-IDP": "openid",
+    "SYS-DATA-PLATFORM.CNT-LINEAGE": "openlineage",
+    "SYS-DATA-PLATFORM.CNT-SUPABASE": "supabase",
 }
 
 ICON_RULES = (
@@ -134,6 +140,9 @@ ICON_RULES = (
     ("openid", "openid"),
     ("dex", "openid"),
     ("ossie", "ossie"),
+    ("supabase", "supabase"),
+    ("marquez", "openlineage"),
+    ("openlineage", "openlineage"),
     ("python", "python"),
 )
 
@@ -182,7 +191,9 @@ def parse_versions() -> list[dict]:
 
 
 SECRET_KEY_RE = re.compile(
-    r"(PASSWORD|SECRET|TOKEN|CREDENTIAL|ACCESS_KEY|PRIVATE_KEY)", re.IGNORECASE
+    r"(PASSWORD|SECRET|TOKEN|CREDENTIAL|ACCESS_KEY|PRIVATE_KEY|"
+    r"ANON_KEY|SERVICE_ROLE_KEY|SERVICE_KEY|API_KEY|CRYPTO_KEY|ENC_KEY)",
+    re.IGNORECASE,
 )
 
 
