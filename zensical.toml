@@ -97,6 +97,7 @@ nav = [
     "spikes/smaller-gaps.md",
     "spikes/lineage-supabase.md",
     "spikes/governance-policy.md",
+    "spikes/d4-v2.1-style.md",
     "spikes/dec-dp-013-stage1.md",
     "spikes/dec-dp-013-stage2.md",
     "spikes/dec-dp-013-stage3.md",

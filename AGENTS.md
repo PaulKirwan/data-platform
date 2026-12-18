@@ -28,7 +28,7 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v2.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+- D4 v2.1 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
   architecture indexes, layered Draw.io layout, named/filtered views, themes,
   governed-intent artifacts, a cross-sidecar registry, docs publishing checks,
   risk policy (`d4.policy.yaml`), operational conformance and policy-annotated

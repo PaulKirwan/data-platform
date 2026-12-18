@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=9d0960a304cfb578ed44cec1461fac06deb4683412e24b1d0cfc3c212575d48c sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/2.0.0 -->
+<!-- d4-generated: model-sha256=9d0960a304cfb578ed44cec1461fac06deb4683412e24b1d0cfc3c212575d48c sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-KYUUBI target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-KYUUBI`
@@ -20,16 +20,16 @@ This component view focuses on **SQL Gateway**. It shows the container's compone
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
-  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
-  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
-  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
-  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
-  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
-  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
-  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_KYUUBI["[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway"]
     SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_ENGINE_POOL["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL]</code><br/><b>Shared Engine Pool</b><br/><i>[Component: module; Apache Spark SQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER]</code><br/><b>Kyuubi Server</b><br/><i>[Component: service; Apache Kyuubi]</i>"]:::component
@@ -43,9 +43,9 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_KYUUBI sysBoundary
   EXT_BI -->|"[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
-  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
-  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 1 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER
   SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_KYUUBI_CMP_SERVER -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))"| SYS_DATA_PLATFORM_CNT_FLINK

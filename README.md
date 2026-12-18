@@ -51,7 +51,7 @@ and recovery drills.
 
 ## Working with the D4 tooling
 
-D4 **2.0.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **2.1.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
 `docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`;
 governance risk tiers and conformance budgets live in `d4.policy.yaml`.
 

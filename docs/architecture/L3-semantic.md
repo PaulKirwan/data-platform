@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=accdd8b25170fe71c6e3dad1f33303282b1ee7ea1ddfad706203345e1b8d2a08 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/2.0.0 -->
+<!-- d4-generated: model-sha256=accdd8b25170fe71c6e3dad1f33303282b1ee7ea1ddfad706203345e1b8d2a08 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`
@@ -20,16 +20,16 @@ This component view focuses on **Semantic Layer**. It shows the container's comp
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
-  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
-  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
-  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
-  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
-  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
-  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
-  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_SEMANTIC["[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer"]
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]</code><br/><b>Semantic API</b><br/><i>[Component: service; Python, FastAPI, Ossie Converters]</i>"]:::component
@@ -48,9 +48,9 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
-  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
-  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 1 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS

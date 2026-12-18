@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=44f4fc30cc57d6280cc7bfad0df595188d4058f239e38d61597dd9beea2e26e4 sidecar-sha256=424b46e50c197358ecbd3392788aaaa3b453a7530cd0f385a47bb068aaabf87f theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.0.0 -->
+<!-- d4-generated: model-sha256=44f4fc30cc57d6280cc7bfad0df595188d4058f239e38d61597dd9beea2e26e4 sidecar-sha256=424b46e50c197358ecbd3392788aaaa3b453a7530cd0f385a47bb068aaabf87f theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.1.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -20,16 +20,16 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
-  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
-  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
-  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
-  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
-  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
-  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
-  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
@@ -59,17 +59,17 @@ flowchart TD
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
   EXT_BI -->|"[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
-  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 1 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01] 🔒 Browse topics and inspect messages (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 3 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC
-  linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 4 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
-  linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 5 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   PER_ENG -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK

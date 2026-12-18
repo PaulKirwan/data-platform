@@ -2,7 +2,7 @@
 
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams in this directory are compiled views; never edit them by hand.
-D4 **2.0.0** tooling compiles them; project roots and `docs_dir` live in
+D4 **2.1.0** tooling compiles them; project roots and `docs_dir` live in
 [`../../d4.config.yaml`](../../d4.config.yaml).
 
 Start with the generated landing page: [`index.md`](index.md) — it embeds the

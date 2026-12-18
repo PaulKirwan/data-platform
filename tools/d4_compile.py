@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.0.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.1.0.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -85,10 +85,9 @@ def mermaid_classdefs(theme: Dict[str, Any]) -> List[tuple[str, str]]:
     palette = theme["palette"]
     typography = theme["typography"]
     suffix = ""
-    if not is_default_theme(theme):
-        family = typography.get("font_family") or []
-        if family:
-            suffix += f",font-family:{','.join(family)}"
+    family = typography.get("font_family") or []
+    if family:
+        suffix += f",font-family:{','.join(family)}"
     def node_style(key: str, cls: str, dash: str = "") -> tuple[str, str]:
         style = (
             f"fill:{palette[key]['fill']},stroke:{palette[key]['stroke']},"
@@ -308,11 +307,10 @@ def drawio_styles(theme: Dict[str, Any]) -> Dict[str, str]:
     palette = theme["palette"]
     shapes = theme["shapes"]
     suffix = ""
-    if not is_default_theme(theme):
-        family = theme["typography"].get("font_family") or []
-        if family:
-            suffix += f"fontFamily={','.join(family)};"
-        suffix += f"fontSize={_num(theme['typography']['body_size'])};"
+    family = theme["typography"].get("font_family") or []
+    if family:
+        suffix += f"fontFamily={','.join(family)};"
+    suffix += f"fontSize={_num(theme['typography']['body_size'])};"
 
     def node(key: str, shape: str, include_width: bool = True) -> str:
         style = _drawio_shape_prefix(shape)
@@ -695,11 +693,10 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         rounded = 1 if theme["edges"]["rounded"] else 0
         style = f"edgeStyle={routing};rounded={rounded};html=1;whiteSpace=wrap;"
         style += "labelBackgroundColor=#FFFFFF;"
-        if not is_default_theme(theme):
-            family = theme["typography"].get("font_family") or []
-            if family:
-                style += f"fontFamily={','.join(family)};"
-            style += f"fontSize={_num(theme['typography']['body_size'])};"
+        family = theme["typography"].get("font_family") or []
+        if family:
+            style += f"fontFamily={','.join(family)};"
+        style += f"fontSize={_num(theme['typography']['body_size'])};"
         route_key = (edge["source"], edge["target"],
                      tuple(edge["rel_ids"]))
         route = routes.get(route_key)
@@ -783,11 +780,10 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             f'{geometry}</mxCell>')
         label_style = ("edgeLabel;html=1;align=center;verticalAlign=middle;"
                        "resizable=0;points=[];labelBackgroundColor=#FFFFFF;")
-        if not is_default_theme(theme):
-            family = theme["typography"].get("font_family") or []
-            if family:
-                label_style += f"fontFamily={','.join(family)};"
-            label_style += f"fontSize={_num(theme['typography']['body_size'])};"
+        family = theme["typography"].get("font_family") or []
+        if family:
+            label_style += f"fontFamily={','.join(family)};"
+        label_style += f"fontSize={_num(theme['typography']['body_size'])};"
         label_x = 2 * label_position - 1
         cells.append(
             f'        <mxCell id="{eid}-label" value="{label}" '
@@ -799,7 +795,7 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             f'</mxGeometry></mxCell>')
 
     background_attr = ""
-    if not is_default_theme(theme):
+    if theme["canvas"].get("background"):
         background_attr = f' background="{theme["canvas"]["background"]}"'
     body = "\n".join(cells)
     return (
@@ -846,12 +842,11 @@ def plantuml_tag_block(theme: Dict[str, Any]) -> str:
         (f'AddRelTag("deprecated", $lineColor="{palette["deprecated"]["stroke"]}", '
          f'$textColor="{palette["deprecated"]["text"]}", $lineStyle=DashedLine())'),
     ]
-    if not is_default_theme(theme):
-        family = theme["typography"].get("font_family") or []
-        if family:
-            lines.append(f"skinparam defaultFontName {family[0]}")
-        lines.append(f"skinparam defaultFontSize {_num(theme['typography']['body_size'])}")
-        lines.append(f"skinparam backgroundColor {theme['canvas']['background']}")
+    family = theme["typography"].get("font_family") or []
+    if family:
+        lines.append(f"skinparam defaultFontName {family[0]}")
+    lines.append(f"skinparam defaultFontSize {_num(theme['typography']['body_size'])}")
+    lines.append(f"skinparam backgroundColor {theme['canvas']['background']}")
     return "\n".join(lines)
 
 
@@ -1205,7 +1200,7 @@ def render_structurizr(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         ("async", ["style dashed"]),
         ("cross_boundary", [
             f'color "{palette["cross_boundary"]["stroke"]}"',
-            f'thickness {_num(palette["cross_boundary"]["width"])}',
+            f'thickness {max(1, int(round(float(palette["cross_boundary"]["width"]))))}',
         ]),
         ("deprecated", [
             f'color "{palette["deprecated"]["stroke"]}"',

@@ -1,15 +1,15 @@
-%% d4-generated: model-sha256=19195905d8f7e0343a2859e207433735971559769cac7e44804784468d60eee2 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=mermaid generator=d4-compiler/2.0.0
+%% d4-generated: model-sha256=19195905d8f7e0343a2859e207433735971559769cac7e44804784468d60eee2 sidecar-sha256=89a9a0f308dff3ef9b7c6fa8bea9d9cfe5e47c8ec7395cd0edf93782842e10e9 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=mermaid generator=d4-compiler/2.1.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:2px,stroke-dasharray: 4 4,color:#334155
-  classDef container fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef datastore fill:#E0E7FF,stroke:#4338CA,stroke-width:2px,color:#312E81
-  classDef queue fill:#FCE7F3,stroke:#BE185D,stroke-width:2px,color:#831843
-  classDef cache fill:#CCFBF1,stroke:#0F766E,stroke-width:2px,color:#134E4A
-  classDef component fill:#F0F9FF,stroke:#0284C7,stroke-width:1.5px,color:#0C4A6E
-  classDef external fill:#F1F5F9,stroke:#475569,stroke-width:2px,color:#1E293B
-  classDef personInternal fill:#DBEAFE,stroke:#1D4ED8,stroke-width:2px,color:#1E3A8A
-  classDef personExternal fill:#FEF3C7,stroke:#B45309,stroke-width:2px,color:#78350F
-  classDef deprecated fill:#F1F5F9,stroke:#94A3B8,stroke-width:2px,stroke-dasharray: 4 2,color:#64748B
+  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#F1F5F9,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_METABASE["[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI"]
     SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP["<code>[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP]</code><br/><b>Metabase Application</b><br/><i>[Component: service; Metabase, Java]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB]</code><br/><b>Metabase Application Database</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
@@ -23,7 +23,7 @@ flowchart TD
   PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP

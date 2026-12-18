@@ -8,7 +8,7 @@ config_version: "1.0"
 # Root for generated documentation pages. Render targets use the {docs} token.
 docs_dir: docs
 
-# Local theme: the default palette with wider nodes for long D4 IDs.
+# Local theme: v2.1 default style with wider nodes for long D4 IDs.
 theme: ./themes/default.yaml
 
 src:

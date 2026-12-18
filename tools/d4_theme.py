@@ -37,51 +37,54 @@ DEFAULT_THEME: dict[str, Any] = {
     "name": DEFAULT_THEME_NAME,
     "palette": {
         "system_boundary": {
-            "fill": "#F8FAFC", "stroke": "#64748B", "text": "#334155",
-            "border_width": 2,
-        },
-        "container": {
-            "fill": "#DBEAFE", "stroke": "#1D4ED8", "text": "#1E3A8A",
-            "border_width": 2,
-        },
-        "datastore": {
-            "fill": "#E0E7FF", "stroke": "#4338CA", "text": "#312E81",
-            "border_width": 2,
-        },
-        "queue": {
-            "fill": "#FCE7F3", "stroke": "#BE185D", "text": "#831843",
-            "border_width": 2,
-        },
-        "cache": {
-            "fill": "#CCFBF1", "stroke": "#0F766E", "text": "#134E4A",
-            "border_width": 2,
-        },
-        "component": {
-            "fill": "#F0F9FF", "stroke": "#0284C7", "text": "#0C4A6E",
+            "fill": "#F8FAFC", "stroke": "#94A3B8", "text": "#1E293B",
             "border_width": 1.5,
         },
+        "container": {
+            "fill": "#EFF6FF", "stroke": "#60A5FA", "text": "#1D4ED8",
+            "border_width": 1.5,
+        },
+        "datastore": {
+            "fill": "#EEF2FF", "stroke": "#818CF8", "text": "#3730A3",
+            "border_width": 1.5,
+        },
+        "queue": {
+            "fill": "#FFF1F2", "stroke": "#FB7185", "text": "#BE123C",
+            "border_width": 1.5,
+        },
+        "cache": {
+            "fill": "#F0FDFA", "stroke": "#2DD4BF", "text": "#0F766E",
+            "border_width": 1.5,
+        },
+        "component": {
+            "fill": "#F8FAFC", "stroke": "#38BDF8", "text": "#0369A1",
+            "border_width": 1.25,
+        },
         "external": {
-            "fill": "#F1F5F9", "stroke": "#475569", "text": "#1E293B",
-            "border_width": 2,
+            "fill": "#F1F5F9", "stroke": "#94A3B8", "text": "#334155",
+            "border_width": 1.5,
         },
         "person_internal": {
-            "fill": "#DBEAFE", "stroke": "#1D4ED8", "text": "#1E3A8A",
-            "border_width": 2,
+            "fill": "#EFF6FF", "stroke": "#60A5FA", "text": "#1D4ED8",
+            "border_width": 1.5,
         },
         "person_external": {
-            "fill": "#FEF3C7", "stroke": "#B45309", "text": "#78350F",
-            "border_width": 2,
+            "fill": "#FFFBEB", "stroke": "#FBBF24", "text": "#B45309",
+            "border_width": 1.5,
         },
         "deprecated": {
-            "fill": "#F1F5F9", "stroke": "#94A3B8", "text": "#64748B",
-            "border_width": 2,
+            "fill": "#F8FAFC", "stroke": "#CBD5E1", "text": "#64748B",
+            "border_width": 1.5,
         },
         "cross_boundary": {
-            "stroke": "#DC2626", "text": "#DC2626", "width": 2,
+            "stroke": "#DC2626", "text": "#DC2626", "width": 1.5,
         },
     },
     "typography": {
-        "font_family": [],
+        "font_family": [
+            "Inter", "Segoe UI", "Roboto", "Helvetica Neue", "Arial",
+            "sans-serif",
+        ],
         "title_size": 14,
         "body_size": 12,
         "code_size": 11,
@@ -113,13 +116,13 @@ DEFAULT_THEME: dict[str, Any] = {
         "datastore": "cylinder",
         "queue": "hexagon",
         "cache": "cylinder",
-        "component": "rectangle",
-        "external": "rectangle",
+        "component": "rounded_rectangle",
+        "external": "rounded_rectangle",
         "person": "actor",
         "system_boundary": "boundary",
     },
     "canvas": {
-        "background": "#FFFFFF",
+        "background": "#F8FAFC",
     },
 }
 
