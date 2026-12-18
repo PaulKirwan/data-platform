@@ -61,7 +61,7 @@ DEFAULT_THEME: dict[str, Any] = {
             "border_width": 1.25,
         },
         "external": {
-            "fill": "#F1F5F9", "stroke": "#94A3B8", "text": "#334155",
+            "fill": "#E2E8F0", "stroke": "#94A3B8", "text": "#334155",
             "border_width": 1.5,
         },
         "person_internal": {

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.2.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.3.0.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -905,7 +905,8 @@ def plantuml_tag_block(theme: Dict[str, Any]) -> str:
         element("d4_deprecated", "deprecated")[:-1] + ", $borderStyle=DashedLine())",
         'AddRelTag("async", $lineStyle=DashedLine())',
         (f'AddRelTag("cross_boundary", $lineColor="{palette["cross_boundary"]["stroke"]}", '
-         f'$textColor="{palette["cross_boundary"]["text"]}")'),
+         f'$textColor="{palette["cross_boundary"]["text"]}", '
+         f'$lineThickness={_num(palette["cross_boundary"]["width"])})'),
         (f'AddRelTag("deprecated", $lineColor="{palette["deprecated"]["stroke"]}", '
          f'$textColor="{palette["deprecated"]["text"]}", $lineStyle=DashedLine())'),
     ]

@@ -87,17 +87,23 @@ fronted using a shared Flink 1.19.2 distribution while the kappa cluster stays
 Spark 4.1 Thrift Server (`engine=spark-thrift`). See
 [`../spikes/smaller-gaps.md`](../spikes/smaller-gaps.md).
 
-## OpenLineage, Supabase and D4 v2.0
+## OpenLineage, Supabase and D4 v2.2
 
 The latest increment adds OpenLineage/Marquez lineage and a self-hosted
 Supabase application backend (`docs/spikes/lineage-supabase.md`), a user-facing
 BaaS web application (`docs/spikes/supabase-frontend.md`, `CNT-WEBAPP`), and
-adopts D4 v2.1 risk-based governance/default visual style
-(`d4.policy.yaml`, `d4 conformance`, `docs/spikes/governance-policy.md`,
-`docs/spikes/d4-v2.1-style.md`). `SYS-DATA-PLATFORM` is assigned to the
-`high` tier and is conformant with **0 errors and 36 warnings** under the
-40-warning budget. New active entities carry annotations and evidence; the
-generated ticket backlog remains **0 open tickets**.
+adopts D4 v2.2 risk-based governance, scoped warning budgets and default
+visual style (`d4.policy.yaml`, `d4 conformance`,
+`docs/spikes/governance-policy.md`, `docs/spikes/d4-v2.1-style.md`,
+`docs/spikes/d4-v2.1.1-actor-glyphs.md`,
+`docs/spikes/d4-v2.2-scoped-budgets.md`). `SYS-DATA-PLATFORM` is assigned to
+the `high` tier and is conformant with **0 errors and 36 warnings** under the
+40-warning total budget, independently bounded by `D4-G054 <= 33`,
+`D4-G077 <= 3`, `scan <= 33` and `contracts <= 3`. The v2.1.1 actor-glyph
+visual review confirmed natural proportions and reported label/port collision
+findings upstream; the docs CI import issue is fixed (`pytest.ini` pythonpath
+and six catalog sources). New active entities carry annotations and evidence;
+the generated ticket backlog remains **0 open tickets**.
 
 ## Recommended order
 
