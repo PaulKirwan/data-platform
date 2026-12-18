@@ -183,7 +183,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate D4 exception records (v1.5)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-exceptions/2.1.1")
+                        version="d4-exceptions/2.2.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate an exceptions file")
     validate.add_argument("--exceptions", required=True)

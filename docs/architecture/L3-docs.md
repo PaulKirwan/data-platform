@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=f4b594b15f5bec5b1914c017cd66a0559c27c759268dd8ca22c3e95f2c3e162b sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=markdown generator=d4-compiler/2.1.1 -->
+<!-- d4-generated: model-sha256=f4b594b15f5bec5b1914c017cd66a0559c27c759268dd8ca22c3e95f2c3e162b sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=682e77d614d07b6fb03ef09bab0e79f1228de2b07e82850b8619706d25db4814 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=markdown generator=d4-compiler/2.2.0 -->
 # [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-DOCS`

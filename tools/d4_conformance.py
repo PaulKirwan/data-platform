@@ -140,6 +140,26 @@ def _parse_now(value: Optional[str]) -> Optional[dt.datetime]:
         raise GovernedError("D4-G125", exc.message, "d4-conformance") from exc
 
 
+def _count_warnings(report: Dict[str, Any]
+                    ) -> Tuple[Dict[str, int], Dict[str, int]]:
+    """Count warning findings by diagnostic code and by assurance section."""
+    by_code: Dict[str, int] = {}
+    by_section: Dict[str, int] = {}
+    for section_name, section in (report.get("sections", {}) or {}).items():
+        if not isinstance(section, dict):
+            continue
+        for finding in section.get("findings", []) or []:
+            if not isinstance(finding, dict):
+                continue
+            if finding.get("severity") != "warning":
+                continue
+            code = str(finding.get("code", ""))
+            if code:
+                by_code[code] = by_code.get(code, 0) + 1
+            by_section[section_name] = by_section.get(section_name, 0) + 1
+    return by_code, by_section
+
+
 def evaluate_findings(policy: PolicyFile, report: Dict[str, Any],
                       report_path: str | Path, system_id: str,
                       now: Optional[dt.datetime] = None
@@ -163,6 +183,7 @@ def evaluate_findings(policy: PolicyFile, report: Dict[str, Any],
     summary = report.get("summary", {}) or {}
     errors = int(summary.get("errors", 0) or 0)
     warnings = int(summary.get("warnings", 0) or 0)
+    warnings_by_code, warnings_by_section = _count_warnings(report)
     if errors > tier.max_errors:
         findings.append(Finding(
             "D4-G122", "error",
@@ -177,6 +198,22 @@ def evaluate_findings(policy: PolicyFile, report: Dict[str, Any],
             "D4-G123", "error",
             f"{warnings} assurance warning(s) exceed max_warnings "
             f"{tier.max_warnings} for tier {tier.name}", path, system_id))
+    for code, budget in tier.max_warnings_by_code:
+        observed = warnings_by_code.get(code, 0)
+        if observed > budget:
+            findings.append(Finding(
+                "D4-G126", "error",
+                f"{observed} warning(s) with code {code} exceed "
+                f"max_warnings_by_code budget {budget} for tier {tier.name}",
+                path, system_id))
+    for section_name, budget in tier.max_section_warnings:
+        observed = warnings_by_section.get(section_name, 0)
+        if observed > budget:
+            findings.append(Finding(
+                "D4-G127", "error",
+                f"{observed} warning(s) in section {section_name!r} exceed "
+                f"max_section_warnings budget {budget} for tier {tier.name}",
+                path, system_id))
     if tier.max_snapshot_age_hours is not None:
         drift = sections.get("drift")
         if not isinstance(drift, dict):
@@ -227,6 +264,7 @@ def build_conformance_report(policy: PolicyFile, report: Dict[str, Any],
     errors = int(report_summary.get("errors", 0) or 0)
     warnings = int(report_summary.get("warnings", 0) or 0)
     checks = int(report_summary.get("checks", len(sections)) or 0)
+    warnings_by_code, warnings_by_section = _count_warnings(report)
     status = (
         "conformant" if summary["errors"] == 0 and summary["warnings"] == 0
         else "non-conformant"
@@ -247,17 +285,30 @@ def build_conformance_report(policy: PolicyFile, report: Dict[str, Any],
                 "errors": errors,
                 "warnings": warnings,
                 "checks": checks,
+                "warnings_by_code": _sorted_counts(warnings_by_code),
+                "warnings_by_section": _sorted_counts(warnings_by_section),
             },
         },
         "requirements": {
             "required_sections": list(tier.required_sections),
             "max_errors": tier.max_errors,
             "max_warnings": tier.max_warnings,
+            "max_warnings_by_code": {
+                code: budget for code, budget in tier.max_warnings_by_code
+            },
+            "max_section_warnings": {
+                section: budget
+                for section, budget in tier.max_section_warnings
+            },
             "max_snapshot_age_hours": tier.max_snapshot_age_hours,
         },
         "findings": [finding.to_dict() for finding in findings],
         "summary": summary,
     }
+
+
+def _sorted_counts(counts: Dict[str, int]) -> Dict[str, int]:
+    return {key: counts[key] for key in sorted(counts)}
 
 
 def _parser() -> argparse.ArgumentParser:
@@ -266,7 +317,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Evaluate an assurance report against a governance policy (v2.0)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-conformance/2.1.1")
+                        version="d4-conformance/2.2.0")
     parser.add_argument("--policy", required=True)
     parser.add_argument("--assurance", required=True,
                         help="assurance JSON report")
@@ -319,9 +370,32 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         age = ("unbounded"
                if requirements["max_snapshot_age_hours"] is None
                else f"{requirements['max_snapshot_age_hours']}h")
+        by_code = requirements["max_warnings_by_code"]
+        by_section = requirements["max_section_warnings"]
+        by_code_text = (",".join(f"{code}<={budget}"
+                                 for code, budget in sorted(by_code.items()))
+                        or "-")
+        by_section_text = (",".join(f"{section}<={budget}"
+                                    for section, budget in
+                                    sorted(by_section.items()))
+                           or "-")
         print(f"requirements: sections={sections}  "
               f"max_errors={requirements['max_errors']}  "
-              f"max_warnings={warnings}  max_snapshot_age_hours={age}")
+              f"max_warnings={warnings}  "
+              f"max_warnings_by_code={by_code_text}  "
+              f"max_section_warnings={by_section_text}  "
+              f"max_snapshot_age_hours={age}")
+        observed_by_code = assurance["summary"]["warnings_by_code"]
+        observed_by_section = assurance["summary"]["warnings_by_section"]
+        if by_code or by_section:
+            observed_code_text = (",".join(f"{code}:{count}" for code, count
+                                           in observed_by_code.items())
+                                  or "-")
+            observed_section_text = (",".join(
+                f"{section}:{count}"
+                for section, count in observed_by_section.items()) or "-")
+            print(f"observed warnings: by_code={observed_code_text}  "
+                  f"by_section={observed_section_text}")
         print(f"errors: {payload['summary']['errors']}  "
               f"warnings: {payload['summary']['warnings']}")
         for finding in payload["findings"]:

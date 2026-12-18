@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://github.com/PaulKirwan/d4-docs/schema/d4-policy.schema.json",
   "title": "D4 governance policy (policy_version 1.0)",
-  "description": "Risk tiers, system assignments, and tier conformance requirements for D4 v2.0 operational conformance. Sidecars and assurance reports remain unchanged; policy is a separate versioned artifact.",
+  "description": "Risk tiers, system assignments, and tier conformance requirements for D4 v2.0 operational conformance. v2.2 adds optional per-code (max_warnings_by_code) and per-section (max_section_warnings) warning budgets; sidecars and assurance reports remain unchanged; policy is a separate versioned artifact.",
   "type": "object",
   "required": ["policy_version", "default_tier", "tiers"],
   "additionalProperties": false,
@@ -66,6 +66,18 @@
           "type": ["integer", "null"],
           "minimum": 0,
           "default": null
+        },
+        "max_warnings_by_code": {
+          "type": "object",
+          "propertyNames": {"pattern": "^D4-G[0-9]{3}$"},
+          "additionalProperties": {"type": "integer", "minimum": 0},
+          "default": {}
+        },
+        "max_section_warnings": {
+          "type": "object",
+          "propertyNames": {"$ref": "#/$defs/sectionName"},
+          "additionalProperties": {"type": "integer", "minimum": 0},
+          "default": {}
         },
         "max_snapshot_age_hours": {
           "type": ["number", "null"],

@@ -1,10 +1,13 @@
-# Governance policy (D4 v2.0) — declared risk appetite for the reference platform.
+# Governance policy (D4 v2.2) — declared risk appetite for the reference platform.
 #
 # SYS-DATA-PLATFORM is a single-system service estate carrying governed trip
 # data and control-plane actions, so it is classified high. The warning budget
-# starts at 40 against the current assurance baseline (38 warnings: IaC
-# linkage + reference-only contract kinds) and is tightened as those warnings
-# are resolved. Validate with:
+# starts at 40 against the current assurance baseline (36 warnings) and is
+# tightened as those warnings are resolved. v2.2 scoped budgets cap the two
+# known warning sources independently (IaC linkage D4-G054 in scan, reference-
+# only contract kinds D4-G077 in contracts) at their current counts, so a new
+# warning in one category cannot hide under the other; tighten each scoped
+# budget as the corresponding findings close. Validate with:
 #   python3 tools/d4.py policy validate --policy d4.policy.yaml
 policy_version: "1.0"
 
@@ -33,6 +36,12 @@ tiers:
       - drift
     max_errors: 0
     max_warnings: 40
+    max_warnings_by_code:
+      D4-G054: 33
+      D4-G077: 3
+    max_section_warnings:
+      scan: 33
+      contracts: 3
     max_snapshot_age_hours: 24
   critical:
     required_sections:

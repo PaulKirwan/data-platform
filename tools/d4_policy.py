@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import os
+import re
 import sys
 from dataclasses import dataclass
 from pathlib import Path
@@ -28,6 +29,7 @@ from d4_governed import (  # noqa: E402
 
 POLICY_VERSION = "1.0"
 TIER_NAMES = ("low", "medium", "high", "critical")
+CODE_RE = re.compile(r"D4-G[0-9]{3}")
 SECTION_NAMES = (
     "scan",
     "contracts",
@@ -47,6 +49,8 @@ class RiskTier:
     max_errors: int
     max_warnings: Optional[int]
     max_snapshot_age_hours: Optional[float]
+    max_warnings_by_code: Tuple[Tuple[str, int], ...] = ()
+    max_section_warnings: Tuple[Tuple[str, int], ...] = ()
 
 
 @dataclass(frozen=True)
@@ -106,6 +110,50 @@ def load_policy(path: str | Path) -> PolicyFile:
                 f"{', '.join(unknown_sections)}", str(resolved))
         max_warnings_raw = entry.get("max_warnings")
         max_age_raw = entry.get("max_snapshot_age_hours")
+        by_code_raw = entry.get("max_warnings_by_code") or {}
+        by_section_raw = entry.get("max_section_warnings") or {}
+        if not isinstance(by_code_raw, dict):
+            raise GovernedError(
+                "D4-G120",
+                f"{resolved}: tier {name!r} max_warnings_by_code must be a "
+                "mapping of diagnostic code to budget", str(resolved))
+        if not isinstance(by_section_raw, dict):
+            raise GovernedError(
+                "D4-G120",
+                f"{resolved}: tier {name!r} max_section_warnings must be a "
+                "mapping of assurance section to budget", str(resolved))
+        by_code: List[Tuple[str, int]] = []
+        for code, budget in sorted(by_code_raw.items()):
+            if not CODE_RE.fullmatch(str(code)):
+                raise GovernedError(
+                    "D4-G120",
+                    f"{resolved}: tier {name!r} max_warnings_by_code key "
+                    f"{code!r} is not a governed diagnostic code (D4-Gxxx)",
+                    str(resolved))
+            if not isinstance(budget, int) or isinstance(budget, bool) \
+                    or budget < 0:
+                raise GovernedError(
+                    "D4-G120",
+                    f"{resolved}: tier {name!r} max_warnings_by_code "
+                    f"{code!r} budget must be a non-negative integer",
+                    str(resolved))
+            by_code.append((str(code), int(budget)))
+        by_section: List[Tuple[str, int]] = []
+        for section, budget in sorted(by_section_raw.items()):
+            if section not in SECTION_NAMES:
+                raise GovernedError(
+                    "D4-G120",
+                    f"{resolved}: tier {name!r} max_section_warnings key "
+                    f"{section!r} is not an assurance section name",
+                    str(resolved))
+            if not isinstance(budget, int) or isinstance(budget, bool) \
+                    or budget < 0:
+                raise GovernedError(
+                    "D4-G120",
+                    f"{resolved}: tier {name!r} max_section_warnings "
+                    f"{section!r} budget must be a non-negative integer",
+                    str(resolved))
+            by_section.append((str(section), int(budget)))
         tiers[name] = RiskTier(
             name=name,
             required_sections=sections,
@@ -116,6 +164,8 @@ def load_policy(path: str | Path) -> PolicyFile:
             max_snapshot_age_hours=(
                 float(max_age_raw) if max_age_raw is not None else None
             ),
+            max_warnings_by_code=tuple(by_code),
+            max_section_warnings=tuple(by_section),
         )
     default_tier = str(data["default_tier"])
     if default_tier not in tiers:
@@ -169,6 +219,16 @@ def policy_payload(policy: PolicyFile) -> Dict[str, Any]:
                 "required_sections": list(policy.tiers[name].required_sections),
                 "max_errors": policy.tiers[name].max_errors,
                 "max_warnings": policy.tiers[name].max_warnings,
+                "max_warnings_by_code": {
+                    code: budget
+                    for code, budget in
+                    policy.tiers[name].max_warnings_by_code
+                },
+                "max_section_warnings": {
+                    section: budget
+                    for section, budget in
+                    policy.tiers[name].max_section_warnings
+                },
                 "max_snapshot_age_hours":
                     policy.tiers[name].max_snapshot_age_hours,
             }
@@ -184,7 +244,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Validate or list D4 governance policies (v2.0)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-policy/2.1.1")
+                        version="d4-policy/2.2.0")
     sub = parser.add_subparsers(dest="command")
     validate = sub.add_parser("validate", help="validate a d4.policy.yaml")
     validate.add_argument("--policy", required=True)
@@ -250,8 +310,16 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
                         else str(tier.max_warnings))
             age = ("unbounded" if tier.max_snapshot_age_hours is None
                    else f"{tier.max_snapshot_age_hours}h")
+            by_code = ",".join(
+                f"{code}<={budget}"
+                for code, budget in tier.max_warnings_by_code) or "-"
+            by_section = ",".join(
+                f"{section}<={budget}"
+                for section, budget in tier.max_section_warnings) or "-"
             print(f"  {name}: sections={','.join(tier.required_sections) or '-'} "
                   f"max_errors={tier.max_errors} max_warnings={warnings} "
+                  f"max_warnings_by_code={by_code} "
+                  f"max_section_warnings={by_section} "
                   f"max_snapshot_age_hours={age}")
         if policy.systems:
             for system_id in sorted(policy.systems):

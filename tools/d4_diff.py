@@ -143,7 +143,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Semantic diff of two D4 sidecars (v1.4)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-diff/2.1.1")
+                        version="d4-diff/2.2.0")
     parser.add_argument("--before", required=True)
     parser.add_argument("--after", required=True)
     parser.add_argument("--json", action="store_true")
