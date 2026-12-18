@@ -42,3 +42,26 @@ a.glightbox {
   color: var(--md-default-fg-color--light, #64748b);
   font-size: 0.72rem;
 }
+
+
+/* Layered stack diagram in the open-source products user-guide page. */
+.stack-figure {
+  position: relative;
+  margin: 1.5rem 0;
+}
+
+.stack-diagram {
+  display: block;
+  width: 100%;
+  height: auto;
+  background: #ffffff;
+  border: 1px solid var(--md-default-fg-color--lightest, #d7dce2);
+  border-radius: 0.4rem;
+  cursor: zoom-in;
+}
+
+.stack-figure figcaption {
+  margin-top: 0.5rem;
+  color: var(--md-default-fg-color--light, #64748b);
+  font-size: 0.72rem;
+}

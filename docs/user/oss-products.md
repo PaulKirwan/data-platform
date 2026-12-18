@@ -17,6 +17,13 @@ products below rather than being separate services.
     platform-specific services or libraries written in this repository. The
     third-party OSS projects that power them are listed alongside them.
 
+## Layered stack at a glance
+
+<figure class="stack-figure">
+  <img class="stack-diagram" src="/user/assets/oss-products-stack.svg" alt="Layered stack diagram of the Open Standards Data Platform: ten layers from storage and lakehouse table formats at the bottom, through databases, event streaming, ingestion, compute and SQL gateways, catalog and lineage, observability and operations, query and BI, and application backend APIs, to presentation and documentation at the top." width="1200" height="1482" loading="lazy">
+  <figcaption>Layered view of the open-source stack from storage at the bottom to presentation at the top. Layer numbers match the sections below; solid chips are third-party OSS products or specs and dashed chips are repository services. The diagram is illustrative and highlights selected major products — see the tables below for the complete inventory, versions and duplicate-functionality notes.</figcaption>
+</figure>
+
 ## 1. Storage and lakehouse table formats
 
 | Product | Version / pin | What it does and where it is used |
