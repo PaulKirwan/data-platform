@@ -499,7 +499,7 @@ system:
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
@@ -510,11 +510,11 @@ system:
           plan_refs: ["docs/spikes/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
           name: "TLC Seed Loader"
-          description: "Generates a synthetic NYC-TLC-shaped parquet batch and a deterministic synthetic live feed to trips.raw: event timestamps are preserved as event time, a simulated ingest clock drives processing time, and the replay rate is configurable. Resolves trip schemas against Apicurio before publishing. Real TLC download and replay-from-Bronze are planned; Bronze loading and commit are performed by the pipeline batch job."
+          description: "Downloads pinned NYC TLC monthly parquet datasets over HTTPS with retry/backoff and SHA-256 verification, normalizes them into the trip-event contract (vendor, pickup/dropoff event time, zones, passenger count, distance, fare, deterministic composite trip_key), writes the real TLC batch parquet for the Spark Bronze load, and streams real or synthetic feeds to trips.raw with Apicurio validation and DLQ routing. Its replay mode reads platform.bronze.trips via PyIceberg/UC REST and re-streams a selected pickup-time window onto Kafka (DEC-DP-010)."
           type: "job"
-          tech_stack: ["Python", "pyarrow", "Kafka Client"]
+          tech_stack: ["Python", "pyarrow", "PyIceberg", "Kafka Client"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
@@ -1025,7 +1025,7 @@ system:
   externals:
     - id: EXT-TLC
       name: "NYC TLC Open Data"
-      description: "New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing years of batch history and a replayable live-trip feed. Trip event schemas are the domain contract for every pipeline and app."
+      description: "New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing monthly parquet batch history and a replayable live-trip feed. The loader pins green/yellow May 2024 datasets by URL and SHA-256; trip event schemas are the domain contract for every pipeline and app."
       type: "external_system"
       owner: "NYC Open Data"
 
@@ -1075,13 +1075,14 @@ system:
     - id: REL-TLC-INGEST-01
       source: EXT-TLC
       target: SYS-DATA-PLATFORM.CNT-INGEST
-      label: "Provide public trip datasets (planned real download)"
-      description: "Planned real TLC ingestion: batch parquet history and the replayed live-trip feed defined in DEC-DP-006. The current loader uses a synthetic TLC-shaped stand-in; no TLC download is implemented."
+      label: "Provide public trip datasets"
+      description: "Real TLC ingestion via the pinned tlc_datasets.json catalog (green/yellow monthly parquet on d37ci6vzurychx.cloudfront.net): HTTPS download with exponential-backoff retries, byte-count and SHA-256 verification, contract normalization (61,003 source rows -> 60,994 May 2024 rows) and real TLC batch + streaming feeds. The synthetic stand-in remains opt-in via --source synthetic for offline tests."
       protocol: "HTTPS / Parquet"
       sync: false
       data_classification: "public: open data"
       resilience: "Retry with exponential backoff; checksum-verify datasets"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/tlc-ingestion.md"]
 
     - id: REL-INGEST-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
@@ -1118,12 +1119,12 @@ system:
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       label: "Feed seed trips to the producer"
-      description: "The seed loader's stream mode feeds synthetic TLC trips to the producer path, which validates each payload against the registry before publishing to trips.raw. Real TLC download/replay remains REL-TLC-INGEST-01/REL-INGEST-LAKEHOUSE-03."
+      description: "The seed loader's stream and Bronze-replay modes feed normalized TLC trips to the producer path, which validates each payload against the registry before publishing to trips.raw and routes invalid records to trips.dlq."
       protocol: "In-process / queue"
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
 
     - id: REL-INGEST-UC-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1182,12 +1183,13 @@ system:
     - id: REL-INGEST-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
-      label: "Read Bronze to rebuild event windows (planned)"
-      description: "Planned hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader would re-stream a selected window onto Kafka. The current seed loader generates synthetic trips and does not read Bronze."
+      label: "Read Bronze to rebuild event windows"
+      description: "Hybrid replay path (DEC-DP-010): replay mode reads platform.bronze.trips from Iceberg via Unity Catalog REST + S3 using the read-only serving token, filters an inclusive/exclusive pickup_datetime window, validates and re-streams rows to Kafka (trips.raw or a selected topic) at a configurable rate."
       protocol: "S3 API"
       sync: false
       data_classification: "public: open data"
-      status: planned
+      status: active
+      plan_refs: ["docs/spikes/tlc-ingestion.md"]
 
     # --- pipelines execute on the Spark runtime ---
     - id: REL-PIPELINES-SPARK-01

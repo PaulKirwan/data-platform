@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=fcf0783be983aa593e12ee31924ca358a860ae023817da756cedf9707a7da427 sidecar-sha256=87af9d581c98e2b2335fa08579c234a93b36ad8ca4927ac974f89c14a0e004d8 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=fe41e42a8a38d8a8c8a07b486ff9da71f8e136ca00a4f536763320ab82f92a60 sidecar-sha256=a7040627d792efa60f402f4cfc8a5d219c0f022210ba2aa59e5adc58a10ec583 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -36,7 +36,7 @@ flowchart TD
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect downloaded Parquet exports (read-only) (Kafka wire protocol; S3 API download / local Parquet)"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (planned real download) (HTTPS / Parquet)"| SYS_DATA_PLATFORM
+  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM

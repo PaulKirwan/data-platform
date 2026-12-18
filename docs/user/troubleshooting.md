@@ -118,7 +118,7 @@ and inspect the build log.
 
 Ask it to call `platform_overview` or `get_architecture_entity` and check the
 status. The documentation MCP reports `active` versus `planned`; the
-architecture pages show the same statuses. Real NYC TLC dataset ingestion, for
+architecture pages show the same statuses. Manual ontology curation, for
 example, is planned, not active.
 
 ## Still stuck

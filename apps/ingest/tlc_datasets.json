@@ -1,0 +1,23 @@
+{
+  "catalog_version": "1.0",
+  "datasets": [
+    {
+      "dataset": "green",
+      "month": "2024-05",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/green_tripdata_2024-05.parquet",
+      "filename": "green_tripdata_2024-05.parquet",
+      "bytes": 1453912,
+      "sha256": "aa8b1965ed36f0bda1b342930d5e6f5a89f8fe56d0c6c6d77d9c156b408aa0ea",
+      "description": "NYC TLC green taxi trip records, May 2024 (reference dataset; 61k rows, 1.45 MB)."
+    },
+    {
+      "dataset": "yellow",
+      "month": "2024-05",
+      "url": "https://d37ci6vzurychx.cloudfront.net/trip-data/yellow_tripdata_2024-05.parquet",
+      "filename": "yellow_tripdata_2024-05.parquet",
+      "bytes": 62553128,
+      "sha256": "1974230be2b5a3ea92e47b5eb77f32dbf1de896d81ad8df4ab6faba52749ad23",
+      "description": "NYC TLC yellow taxi trip records, May 2024 (3.7M rows, 60 MB; filters vendors outside the event contract)."
+    }
+  ]
+}

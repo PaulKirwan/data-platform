@@ -231,6 +231,19 @@ lambda and kappa pipelines.
 - **Negative / Accepted costs:** dataset downloads needed on first seed.
 - **Follow-ups:** dataset selection and version pinning.
 
+### Amended 2026-12-18 (real TLC download and normalization)
+
+The dataset is now real TLC monthly parquet, pinned by URL, byte count and
+SHA-256 in `apps/ingest/tlc_datasets.json`. The reference dataset is green taxi
+May 2024 (1.45 MB, 61,003 source rows), with yellow May 2024 also pinned. The
+loader retries HTTPS downloads with exponential backoff, verifies checksums,
+normalizes TLC columns (`VendorID`, `tpep_*`/`lpep_*`, zones, passenger count,
+distance, fare) to the checked-in trip-event contract, drops out-of-month or
+contract-invalid rows (9 rows in May 2024), and derives the deterministic
+composite `trip_key`. Batch and stream default to real TLC data; the synthetic
+stand-in remains opt-in via `--source synthetic`. Evidence:
+`docs/spikes/tlc-ingestion.md`.
+
 ---
 
 ## DEC-DP-007 — High availability demonstrated by a chaos harness
@@ -319,6 +332,15 @@ lambda/kappa comparison is meaningless.
 - **Positive:** the comparison and the monitoring claims rest on defined semantics.
 - **Negative / Accepted costs:** composite keys are a convention, not a physical key.
 - **Follow-ups:** schema definitions for trip events and telemetry.
+
+### Amended 2026-12-18 (Bronze replay implementation)
+
+The loader's `replay` mode reads `platform.bronze.trips` through PyIceberg /
+Unity Catalog REST + S3 using the read-only `svc-serving` token, filters the
+`pickup_datetime` window `[from-time, to-time)`, validates each event and
+re-streams it to Kafka (`trips.raw` or `--topic`) at a configurable rate.
+`REL-INGEST-LAKEHOUSE-03` is active. Evidence:
+`docs/spikes/tlc-ingestion.md`.
 
 ---
 

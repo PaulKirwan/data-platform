@@ -40,10 +40,12 @@ Evidence: `docs/spikes/foundation-verification.md`.
 bash verify-workloads.sh   # requires the foundation up + fetched jars
 ```
 
-Covers: TLC seed loader (batch + stream), Bronze batch load, Kappa streaming
-into Iceberg, serving API (PyIceberg over UC REST), Ossie semantic API +
-validator, ontology build, monitoring agents, OTel collector -> Kafka, and
-the chaos drill. Evidence: `docs/spikes/workload-verification.md`.
+Covers: pinned real TLC download/checksum, real TLC batch + stream seed loader,
+Bronze batch load, Bronze pickup-window replay onto Kafka, Kappa streaming into
+Iceberg, serving API (PyIceberg over UC REST), Ossie semantic API + validator,
+ontology build, monitoring agents, OTel collector -> Kafka, and the chaos
+drill. Evidence: `docs/spikes/workload-verification.md` and
+`docs/spikes/tlc-ingestion.md`.
 
 ```bash
 bash verify-apps.sh   # extended: UIs, event apps, agents, streaming extras

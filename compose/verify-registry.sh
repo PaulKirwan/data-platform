@@ -52,9 +52,12 @@ else
   bad "compatibility rule is not enabled"
 fi
 
+mkdir -p ../data/staging/tlc
+chmod 777 ../data/staging ../data/staging/tlc 2>/dev/null || true
 PRODUCER=$(docker run --rm --network data-platform_default \
+  -v "$(cd .. && pwd)/data/staging:/data" \
   -e SCHEMA_REGISTRY_URL="http://registry:8080" \
-  data-platform/ingest:latest --mode stream --count 5 --rate 50 2>&1)
+  data-platform/ingest:latest --mode stream --source tlc --count 5 --rate 50 2>&1)
 if printf '%s' "$PRODUCER" | grep -q "STREAM-OK produced=5/5 rejected=0"; then
   ok "producer validates against the registry (5/5)"
 else

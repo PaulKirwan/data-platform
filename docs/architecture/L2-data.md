@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=1859c7d963881c96bd742a0743feb37e500e85c75fe50157a2d19f51df717506 sidecar-sha256=f5a4e8c2a43f3fbb0296d3a895554b5d3512b4f117afc1c56e550848fbee041e theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
+<!-- d4-generated: model-sha256=ded55d37cc3d5a9f540c70b7a370e649194a492a950d5062b0668b51d9bff3af sidecar-sha256=2c19d3efe19d0695a1cb641f95b462600c12afeae65ad74f667a63b927657f42 theme-name=default theme-sha256=ebee7304857f4aaeaef291c536c3ad8b8ac55b5ab801d743d07cc28ae878c95e schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/1.7.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -66,7 +66,7 @@ flowchart TD
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (planned real download) (HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
+  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   PER_ENG -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
@@ -79,7 +79,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-LAKEHOUSE-01] Write table files and checkpoints (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03] Publish raw trip events; Consume dead-letter topic (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows (planned) (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads (superseded); Commit quarantine tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
@@ -135,7 +135,7 @@ flowchart TD
 
 - **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
 - **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
-- **[EXT-TLC] NYC TLC Open Data** — New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing years of batch history and a replayable live-trip feed. Trip event schemas are the domain contract for every pipeline and app. Owner: NYC Open Data
+- **[EXT-TLC] NYC TLC Open Data** — New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing monthly parquet batch history and a replayable live-trip feed. The loader pins green/yellow May 2024 datasets by URL and SHA-256; trip event schemas are the domain contract for every pipeline and app. Owner: NYC Open Data
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
 - **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
 - **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
@@ -166,7 +166,7 @@ flowchart TD
 | `[REL-DBCODE-KAFKA-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Browse topics and inspect messages | Kafka wire protocol | async | active |
 | `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | active |
 | `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | active |
-| `[REL-TLC-INGEST-01]` | [EXT-TLC] NYC TLC Open Data | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | Provide public trip datasets (planned real download) | HTTPS / Parquet | async | planned |
+| `[REL-TLC-INGEST-01]` | [EXT-TLC] NYC TLC Open Data | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | Provide public trip datasets | HTTPS / Parquet | async | active |
 | `[REL-ANALYST-SPARK-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Run ad-hoc SQL and analysis | Spark Connect / gRPC | sync | active |
 | `[REL-ENG-SPARK-01, REL-ENG-SPARK-02]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Submit batch Spark jobs; Develop pipelines interactively | Livy REST / HTTPS; Spark Connect / gRPC | sync | active |
 | `[REL-AGENTS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Interrogate tables via Spark SQL | Spark Connect / gRPC | sync | active |
@@ -178,7 +178,7 @@ flowchart TD
 | `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | active |
 | `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
 | `[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Publish raw trip events; Consume dead-letter topic | Kafka wire protocol | async | active |
-| `[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows (planned) | S3 API | async | active |
+| `[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows | S3 API | async | active |
 | `[REL-INGEST-UC-01, REL-INGEST-UC-02]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit Bronze batch loads (superseded); Commit quarantine tables | Iceberg REST / HTTPS | sync | active |
 | `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | active |
 | `[REL-METABASE-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Query semantic cubes over the Postgres protocol | PostgreSQL wire / SQL | sync | active |
@@ -209,4 +209,4 @@ These relationships cross the system boundary and require security review.
 - **[REL-DBCODE-KAFKA-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KAFKA — Browse topics and inspect messages
 - **[REL-DBCODE-KYUUBI-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KYUUBI — Query governed tables over HiveServer2/Thrift
 - **[REL-DBCODE-UC-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-UC — Inspect catalog metadata (read-only)
-- **[REL-TLC-INGEST-01]** EXT-TLC → SYS-DATA-PLATFORM.CNT-INGEST — Provide public trip datasets (planned real download)
+- **[REL-TLC-INGEST-01]** EXT-TLC → SYS-DATA-PLATFORM.CNT-INGEST — Provide public trip datasets

@@ -41,8 +41,8 @@ done
 step "lambda speed layer (kappa-parallel streaming view)"
 docker rm -f verify-producer >/dev/null 2>&1
 docker run $TOKEN_MOUNT $TOKEN_ENV -d --name verify-producer --network data-platform_default \
-  -e SCHEMA_REGISTRY_URL=http://registry:8080 \
-  data-platform/ingest:latest --mode stream --count 60 --rate 10 >/dev/null 2>&1
+  -e SCHEMA_REGISTRY_URL=http://registry:8080 -v "$ROOT/data/staging:/data" \
+  data-platform/ingest:latest --mode stream --source tlc --count 60 --rate 10 >/dev/null 2>&1
 if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
   -v "$ROOT/data/checkpoints:/opt/checkpoints" \
@@ -274,7 +274,7 @@ KAPPA=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
 EXPORTED=$(docker exec data-platform-kyuubi-1 /opt/spark/bin/beeline \
   -u "jdbc:hive2://127.0.0.1:10009/;user=anonymous" --outputformat=tsv2 \
   -e "SELECT COUNT(*) FROM unity.exports.trips_by_vendor;" 2>/dev/null | grep -E "^[0-9]+" | head -1)
-[ "$EXPORTED" = "3" ] && ok "Kyuubi JDBC reads the BI export (3 vendors)" \
+[ -n "$EXPORTED" ] && [ "$EXPORTED" -ge 2 ] 2>/dev/null && ok "Kyuubi JDBC reads the BI export ($EXPORTED vendors)" \
   || bad "Kyuubi export read failed ($EXPORTED)"
 
 step "Flink kappa -> three-way reconciliation"

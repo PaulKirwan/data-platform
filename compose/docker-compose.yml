@@ -291,11 +291,24 @@ services:
         condition: service_healthy
       registry:
         condition: service_healthy
+      unitycatalog:
+        condition: service_started
+      uc-token-init:
+        condition: service_completed_successfully
     volumes:
       - ../data/staging:/data
+      - ../data/uc-tokens:/tokens:ro
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
       SCHEMA_REGISTRY_URL: http://registry:8080
+      TLC_CACHE_DIR: /data/tlc
+      UC_TOKEN_FILE: /tokens/serving.token
+      ICEBERG_URI: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      UC_CATALOG: platform
+      S3_ENDPOINT: http://lakehouse:9000
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      AWS_REGION: ${AWS_REGION}
 
   semantic-api:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC"

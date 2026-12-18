@@ -28,20 +28,6 @@
 - [ ] Add a contract/integration test named `Test_REL_GRAFANA_GRAFANA_01_Behaviour`.
 - [ ] Replace `D4-T-4C1E5962` with the tracker ticket ID in `plan_refs` when filed.
 
-## D4-T-B2D53F06 — [REL-INGEST-LAKEHOUSE-03] Implement Read Bronze to rebuild event windows (planned)
-**Ticket ID:** `D4-T-B2D53F06`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-INGEST-LAKEHOUSE-03`
-**Description:** Planned hybrid replay path (DEC-DP-010): Bronze is the durable log; the loader would re-stream a selected window onto Kafka. The current seed loader generates synthetic trips and does not read Bronze.
-**Required annotation:** `@arch-rel: REL-INGEST-LAKEHOUSE-03`
-**Required test name:** `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-INGEST-LAKEHOUSE-03` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_INGEST_LAKEHOUSE_03_Behaviour`.
-- [ ] Replace `D4-T-B2D53F06` with the tracker ticket ID in `plan_refs` when filed.
-
 ## D4-T-161E4392 — [REL-KYUUBI-FLINK-01] Implement Front Flink SQL engines (experimental)
 **Ticket ID:** `D4-T-161E4392`
 **Type:** Integration Task
@@ -69,18 +55,4 @@
 - [ ] Add `@arch-rel: REL-SEMANTIC-SPARK-01` to the implementation.
 - [ ] Add a contract/integration test named `Test_REL_SEMANTIC_SPARK_01_Behaviour`.
 - [ ] Replace `D4-T-BF542EC1` with the tracker ticket ID in `plan_refs` when filed.
-
-## D4-T-ABA26BD9 — [REL-TLC-INGEST-01] Implement Provide public trip datasets (planned real download)
-**Ticket ID:** `D4-T-ABA26BD9`
-**Type:** Integration Task
-**Status:** planned
-**Traceability:** `REL-TLC-INGEST-01`
-**Description:** Planned real TLC ingestion: batch parquet history and the replayed live-trip feed defined in DEC-DP-006. The current loader uses a synthetic TLC-shaped stand-in; no TLC download is implemented.
-**Required annotation:** `@arch-rel: REL-TLC-INGEST-01`
-**Required test name:** `Test_REL_TLC_INGEST_01_Behaviour`
-**Acceptance criteria:**
-- [ ] Implement the behaviour described above.
-- [ ] Add `@arch-rel: REL-TLC-INGEST-01` to the implementation.
-- [ ] Add a contract/integration test named `Test_REL_TLC_INGEST_01_Behaviour`.
-- [ ] Replace `D4-T-ABA26BD9` with the tracker ticket ID in `plan_refs` when filed.
 

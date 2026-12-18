@@ -29,8 +29,10 @@ capability is available because it appears in a diagram:
 The current agent runtime resolves catalog metadata, semantic metrics,
 ontology entities and serving summaries, grounds tool use in the documentation
 MCP, and supports strictly read-only Spark SQL with `svc-agents` limits and
-audit. Real NYC TLC dataset ingestion is **planned** and still uses the
-synthetic stand-in.
+audit. Real NYC TLC dataset ingestion is active: the loader downloads pinned
+TLC parquet with retry/checksum verification, normalizes it to the trip-event
+contract and can replay a Bronze pickup-time window onto Kafka. See
+[ingestion and Bronze replay](operations/ingestion.md).
 
 ## Safety rules
 

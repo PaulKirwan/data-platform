@@ -23,8 +23,8 @@ APPS="data-platform/apps:latest"
 TOKEN_MOUNT="-v $ROOT/data/uc-tokens:/tokens:ro"
 TOKEN_ENV="-e UC_TOKEN_FILE=/tokens/platform.token -e PYTHONPATH=/app"
 
-mkdir -p ../data/staging ../data/checkpoints
-chmod 777 ../data/staging ../data/checkpoints 2>/dev/null || true
+mkdir -p ../data/staging ../data/staging/tlc ../data/checkpoints
+chmod 777 ../data/staging ../data/staging/tlc ../data/checkpoints 2>/dev/null || true
 
 # Ensure the platform catalog + schemas exist (admin token).
 UC_ADMIN_TOKEN=$(docker exec data-platform-unitycatalog-1 cat etc/conf/token.txt)
@@ -36,13 +36,24 @@ curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/platform
 curl -fsS -X POST http://127.0.0.1:18080/api/2.1/unity-catalog/catalogs/platform/schemas \
   -H "Authorization: Bearer $UC_ADMIN_TOKEN" -H 'Content-Type: application/json' -d '{"name":"kappa"}' >/dev/null 2>&1 || true
 
-step "seed loader (batch parquet)"
+step "real TLC download + batch parquet"
 docker build -q -f "$ROOT/apps/ingest/Dockerfile" -t data-platform/ingest:latest "$ROOT/apps" >/dev/null 2>&1
-if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/data/staging:/data" \
-  data-platform/ingest:latest --mode batch --count 500 2>&1 | grep -E "BATCH-OK" >/dev/null; then
-  ok "batch parquet written"
+rm -f "$ROOT/data/staging/tlc/green_tripdata_2024-05.parquet"
+DOWNLOAD_OUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/data/staging:/data" \
+  data-platform/ingest:latest --mode download --dataset green --month 2024-05 2>&1)
+if printf '%s' "$DOWNLOAD_OUT" | grep -E "TLC-DOWNLOAD-OK dataset=green month=2024-05 .*sha256=[0-9a-f]{64} cached=false" >/dev/null; then
+  ok "pinned real TLC dataset downloaded and checksum verified"
 else
-  bad "batch parquet failed"
+  bad "real TLC download failed"
+  printf '%s\n' "$DOWNLOAD_OUT" | tail -3
+fi
+BATCH_OUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default -v "$ROOT/data/staging:/data" \
+  data-platform/ingest:latest --mode batch --dataset green --month 2024-05 2>&1)
+if printf '%s' "$BATCH_OUT" | grep -E "BATCH-OK rows=60994 .*source=tlc" >/dev/null; then
+  ok "real TLC batch parquet written (61,003 source -> 60,994 contract rows)"
+else
+  bad "real TLC batch parquet failed"
+  printf '%s\n' "$BATCH_OUT" | tail -3
 fi
 
 step "bronze batch load (Spark 4.1 -> UC -> Silo)"
@@ -50,16 +61,55 @@ if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \
   -v "$ROOT/data/staging:/opt/data:ro" -e UC_CATALOG=platform \
   "$SPARK" /opt/spark/bin/spark-submit --master "local[*]" --jars "$SPARK_JARS" \
-  /opt/pipelines/bronze_load.py 2>&1 | grep -E "BRONZE-OK rows=[1-9]" >/dev/null; then
-  ok "bronze.trips loaded"
+  /opt/pipelines/bronze_load.py 2>&1 | grep -E "BRONZE-OK rows=60994" >/dev/null; then
+  ok "bronze.trips loaded from real TLC batch"
 else
   bad "bronze load failed"
+fi
+
+step "bronze replay -> Kafka window (DEC-DP-010)"
+REPLAY_TOPIC=trips.replay.verify
+docker exec data-platform-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
+  --delete --if-exists --topic "$REPLAY_TOPIC" >/dev/null 2>&1 || true
+docker exec data-platform-kafka-1 /opt/kafka/bin/kafka-topics.sh --bootstrap-server localhost:9092 \
+  --create --if-not-exists --topic "$REPLAY_TOPIC" --partitions 1 --replication-factor 1 >/dev/null 2>&1
+sleep 1
+REPLAY_OUT=$(docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
+  -v "$ROOT/data/staging:/data" -v "$ROOT/data/uc-tokens:/tokens:ro" \
+  -e UC_TOKEN_FILE=/tokens/serving.token \
+  -e ICEBERG_URI=http://unitycatalog:8080/api/2.1/unity-catalog/iceberg \
+  -e UC_CATALOG=platform -e S3_ENDPOINT=http://lakehouse:9000 \
+  -e LAKEHOUSE_ROOT_USER -e LAKEHOUSE_ROOT_PASSWORD -e AWS_REGION \
+  data-platform/ingest:latest --mode replay \
+  --from-time 2024-05-01T00:00:00 --to-time 2024-05-01T01:00:00 \
+  --count 20 --rate 50 --topic "$REPLAY_TOPIC" 2>&1)
+if printf '%s' "$REPLAY_OUT" | grep -E "REPLAY-OK produced=20/20 rejected=0 .*source=bronze" >/dev/null; then
+  ok "Bronze replay re-streamed 20 rows from the selected pickup window"
+else
+  bad "Bronze replay failed"
+  printf '%s\n' "$REPLAY_OUT" | tail -3
+fi
+REPLAY_MSG=$(docker exec data-platform-kafka-1 sh -c \
+  "/opt/kafka/bin/kafka-console-consumer.sh --bootstrap-server localhost:9092 \
+   --topic $REPLAY_TOPIC --from-beginning --max-messages 1 --timeout-ms 10000 2>/dev/null" 2>/dev/null)
+if printf '%s' "$REPLAY_MSG" | python3 -c '
+import datetime, json, sys
+event = json.load(sys.stdin)
+pickup = datetime.datetime.fromisoformat(event["pickup_datetime"])
+assert datetime.datetime(2024, 5, 1, 0, 0) <= pickup < datetime.datetime(2024, 5, 1, 1, 0)
+expected = "-".join([str(event["vendor_id"]), event["pickup_datetime"], str(event["pickup_location_id"])])
+assert event["trip_key"] == expected
+' 2>/dev/null; then
+  ok "replayed event is inside the window with a deterministic trip_key"
+else
+  bad "replayed event window/trip_key check failed"
 fi
 
 step "kappa streaming (Kafka -> Iceberg, vended creds)"
 docker rm -f verify-producer >/dev/null 2>&1
 docker run $TOKEN_MOUNT $TOKEN_ENV -d --name verify-producer --network data-platform_default \
-  data-platform/ingest:latest --mode stream --count 150 --rate 10 >/dev/null 2>&1
+  -v "$ROOT/data/staging:/data" \
+  data-platform/ingest:latest --mode stream --source tlc --count 150 --rate 10 >/dev/null 2>&1
 sleep 2
 if docker run $TOKEN_MOUNT $TOKEN_ENV --rm --network data-platform_default \
   -v "$JARS:/opt/jars:ro" -v "$ROOT/apps/pipelines:/opt/pipelines:ro" \

@@ -14,8 +14,8 @@ whose `plan_refs` is empty. The ticket status is the sidecar status:
 
 So an all-`planned` ticket file is not evidence that nothing has been done. It
 means every item still in the file is genuinely open. This reconciliation
-closed the stale items and left 6 open tickets after the orchestration and
-control-plane batch. CI now runs the linter with `--strict-tickets`, so an
+closed the stale items and left 4 open tickets after the real TLC ingestion and
+Bronze replay batch. CI now runs the linter with `--strict-tickets`, so an
 active entity with no `plan_refs` fails the gate.
 
 ## Reconciled in this pass
@@ -44,7 +44,7 @@ Also corrected the loader description: it generates a synthetic TLC-shaped
 batch/feed; real TLC download and replay-from-Bronze are still planned. Removed
 the premature Dagster ontology annotation; that edge has no job yet.
 
-## Remaining work — 6 tickets
+## Remaining work — 4 tickets
 
 The authorization migration is complete: UC enforces privileges, service
 tokens are exchanged through Dex, and Spark/PyIceberg/Trino/Flink/Kyuubi/agents
@@ -72,14 +72,13 @@ chaos API verify Dagster scheduler recovery; and the Portal control plane
 exposes Dex/RBAC-gated job launches, chaos drills and service actions. See
 [`../spikes/control-plane.md`](../spikes/control-plane.md).
 
-### 1. Data/ingest gaps — 2 tickets
+Data ingestion is complete: the loader downloads pinned real TLC parquet
+(green/yellow May 2024) with retry/backoff and SHA-256 verification,
+normalizes the real batch/stream paths to the trip-event contract, and replays
+selected Bronze pickup windows onto Kafka through PyIceberg/UC REST + S3. See
+[`../spikes/tlc-ingestion.md`](../spikes/tlc-ingestion.md).
 
-`REL-TLC-INGEST-01`, `REL-INGEST-LAKEHOUSE-03`.
-
-The reference uses a synthetic TLC stand-in. Real TLC download and
-replay-from-Bronze onto Kafka are not implemented.
-
-### 2. Smaller gaps — 4 tickets
+### 1. Smaller gaps — 4 tickets
 
 `REL-GRAFANA-GRAFANA-01` (provision the Grafana alert rule that fires the
 verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
@@ -88,8 +87,7 @@ verified bridge), `REL-ENG-ONTOLOGY-01` (manual ontology curation surface),
 
 ## Recommended order
 
-1. Data/ingest gaps (real TLC download and replay-from-Bronze).
-2. Smaller gaps (Grafana alert rule, ontology curation, Flink SQL gateway,
+1. Smaller gaps (Grafana alert rule, ontology curation, Flink SQL gateway,
    Spark Thrift semantic path).
 
 Regenerate the ticket file after sidecar changes:

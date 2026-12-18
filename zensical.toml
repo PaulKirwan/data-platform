@@ -28,6 +28,7 @@ nav = [
     { "Operations" = [
       "user/operations/orchestration.md",
       "user/operations/control-plane.md",
+      "user/operations/ingestion.md",
     ] },
     { "Analytics" = [
       "user/analytics/cube-metabase.md",
@@ -89,6 +90,7 @@ nav = [
     "spikes/governance.md",
     "spikes/orchestration.md",
     "spikes/control-plane.md",
+    "spikes/tlc-ingestion.md",
     "spikes/dec-dp-013-stage1.md",
     "spikes/dec-dp-013-stage2.md",
     "spikes/dec-dp-013-stage3.md",

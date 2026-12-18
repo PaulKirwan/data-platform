@@ -75,7 +75,9 @@ bash compose/verify-registry.sh
 ## Retention
 
 Kafka retention is finite and configured per topic. The durable replay log for
-the trip domain is the Bronze Iceberg table, not Kafka. See
+the trip domain is the Bronze Iceberg table, not Kafka. The ingest loader's
+`--mode replay` re-streams a selected Bronze pickup window onto Kafka; see
+[ingestion and Bronze replay](../operations/ingestion.md). See
 [DEC-DP-010](../../decisions.md#dec-dp-010-controlled-lambdakappa-comparison-and-log-retention)
 for the hybrid replay design.
 
