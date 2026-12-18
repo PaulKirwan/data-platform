@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=f05b78da7db814816a901f94c5ae14f603d5e35fed838f4fd8d997ea4cf0f08b sidecar-sha256=8c3039e53f09cb7835e54ce28a45633747064957e1f3a4584eb14a6b6224f52b theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=f05b78da7db814816a901f94c5ae14f603d5e35fed838f4fd8d997ea4cf0f08b sidecar-sha256=8c3039e53f09cb7835e54ce28a45633747064957e1f3a4584eb14a6b6224f52b theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -60,7 +60,7 @@ flowchart TD
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   class SYS_DATA_PLATFORM sysBoundary
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-KAFKA-01, REL-AGENTS-KAFKA-02] Watch telemetry, publish findings and alerts; Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
@@ -79,7 +79,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 18 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 18 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
   SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

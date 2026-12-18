@@ -31,7 +31,7 @@ def index_path(tmp_path):
     )
     assert summary["documents"] > 20
     assert summary["sections"] > 100
-    assert summary["source_count"] == 5
+    assert summary["source_count"] == 6
     return out
 
 

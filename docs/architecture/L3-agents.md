@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=8419cfa85ee9632c7a259e9663e390b901f2e93af70cbc14a8e0fb3650dfdd5b sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=8419cfa85ee9632c7a259e9663e390b901f2e93af70cbc14a8e0fb3650dfdd5b sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=markdown generator=d4-compiler/2.3.0 -->
 # [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-AGENTS`
@@ -55,7 +55,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -.->|"[REL-AGENTS-KAFKA-02] Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 8 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 8 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR -.->|"[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
 ```
 

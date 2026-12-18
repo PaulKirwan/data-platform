@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=5a5458e32f72d8bfb00e01dfd61ea4ac7efb8cc16de740f1a08f088c2b3cb3b6 sidecar-sha256=fb23299c97a83663a840d173713df8354ac5d29874fe20bd236c047c2b9164f0 theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=5a5458e32f72d8bfb00e01dfd61ea4ac7efb8cc16de740f1a08f088c2b3cb3b6 sidecar-sha256=fb23299c97a83663a840d173713df8354ac5d29874fe20bd236c047c2b9164f0 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -60,17 +60,17 @@ flowchart TD
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
   EXT_BI -->|"[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
-  linkStyle 1 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01] 🔒 Browse topics and inspect messages (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  linkStyle 2 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  linkStyle 3 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC
-  linkStyle 4 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
-  linkStyle 5 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   PER_ENG -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=8b70fa0dc45875e155852d233c3250a34f20562bf66399a02b907fd0115aa69c sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=8b70fa0dc45875e155852d233c3250a34f20562bf66399a02b907fd0115aa69c sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=markdown generator=d4-compiler/2.3.0 -->
 # [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-METABASE`
@@ -43,7 +43,7 @@ flowchart TD
   PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
-  linkStyle 2 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP -->|"[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP

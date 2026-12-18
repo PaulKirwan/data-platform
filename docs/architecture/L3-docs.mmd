@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=f75f3f88e8e93382f37cc1575304c348f3e32d5595f9837080e63e9fc6f8fcfc sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=mermaid generator=d4-compiler/2.3.0
+%% d4-generated: model-sha256=f75f3f88e8e93382f37cc1575304c348f3e32d5595f9837080e63e9fc6f8fcfc sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=mermaid generator=d4-compiler/2.3.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
@@ -26,7 +26,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_DOCS sysBoundary
   EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
-  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
   PER_DEV -->|"[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
   PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB

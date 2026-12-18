@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=bb06c6482c1266538049cced66eaa89295d25c7f78f43841488de80e9af4ca8b sidecar-sha256=829cd18032deb88c7324c3712c982d41ca19c3628b733da7a5a6c09bd2fcd72d theme-name=default theme-sha256=aded51ff4bfda0e6ee22d9cd618a480eed2b197c9fc381c0f76b35e0e7e3b157 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=bb06c6482c1266538049cced66eaa89295d25c7f78f43841488de80e9af4ca8b sidecar-sha256=829cd18032deb88c7324c3712c982d41ca19c3628b733da7a5a6c09bd2fcd72d theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.0 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -58,13 +58,13 @@ flowchart TD
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
   EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
-  linkStyle 0 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  linkStyle 1 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  linkStyle 2 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  linkStyle 3 stroke:#DC2626,stroke-width:1.5px,color:#DC2626
+  linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE
   PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
   PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)"| SYS_DATA_PLATFORM_CNT_GRAFANA

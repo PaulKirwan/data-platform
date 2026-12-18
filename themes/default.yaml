@@ -1,5 +1,5 @@
-# D4 project theme (theme_version 1.0): v2.1 default style with wider nodes
-# for long D4 IDs. Only layout.node_width overrides the built-in default.
+# D4 project theme (theme_version 1.0): v2.3 default palette and style with
+# wider nodes for long D4 IDs and print-friendly cross-boundary width (2).
 # Semantic invariants (ID badges, anatomy, status suffixes, async dashes,
 # cross-boundary alerts) are not themeable.
 theme_version: "1.0"
@@ -17,7 +17,7 @@ palette:
   person_internal: {fill: "#EFF6FF", stroke: "#60A5FA", text: "#1D4ED8", border_width: 1.5}
   person_external: {fill: "#FFFBEB", stroke: "#FBBF24", text: "#B45309", border_width: 1.5}
   deprecated: {fill: "#F8FAFC", stroke: "#CBD5E1", text: "#64748B", border_width: 1.5}
-  cross_boundary: {stroke: "#DC2626", text: "#DC2626", width: 1.5}
+  cross_boundary: {stroke: "#DC2626", text: "#DC2626", width: 2}
 
 typography:
   font_family: ["Inter", "Segoe UI", "Roboto", "Helvetica Neue", "Arial", "sans-serif"]

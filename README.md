@@ -53,9 +53,11 @@ and recovery drills.
 
 ## Working with the D4 tooling
 
-D4 **2.1.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
-`docs_dir`, the theme and named views live in `d4.config.yaml` / `d4.views.yaml`;
-governance risk tiers and conformance budgets live in `d4.policy.yaml`.
+D4 **2.3.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+`docs_dir`, the theme (`themes/default.yaml`, with `themes/classic.yaml`
+vendored as an optional pre-v2.1 alternative) and named views live in
+`d4.config.yaml` / `d4.views.yaml`; governance risk tiers, conformance budgets
+and scoped warning budgets live in `d4.policy.yaml`.
 
 ```bash
 # preflight: config, roots, annotations, themes and artifacts
