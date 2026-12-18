@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=d5076b1a34f57e07106350708f95de023ccda2193076ab280861bd259d4bef85 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=plantuml generator=d4-compiler/2.3.0
+' d4-generated: model-sha256=d5076b1a34f57e07106350708f95de023ccda2193076ab280861bd259d4bef85 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SUPABASE target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Component>
 
@@ -55,3 +55,4 @@ Rel(SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_STUDIO, SYS_DATA_PLATFORM_CNT_SUPABASE_CM
 Rel(SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC, SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_REST, "[REL-SUPABASE-REST-01] Upsert mirrored catalog rows (HTTP / Supabase API)", "HTTP / Supabase API")
 Rel(SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_SYNC, SYS_DATA_PLATFORM_CNT_UC, "[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)", "Iceberg REST / UC APIs")
 Rel(SYS_DATA_PLATFORM_CNT_WEBAPP, SYS_DATA_PLATFORM_CNT_SUPABASE_CMP_GATEWAY, "[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)", "HTTP / Supabase API")
+@enduml

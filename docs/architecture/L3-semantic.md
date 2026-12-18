@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=accdd8b25170fe71c6e3dad1f33303282b1ee7ea1ddfad706203345e1b8d2a08 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/2.3.0 -->
+<!-- d4-generated: model-sha256=accdd8b25170fe71c6e3dad1f33303282b1ee7ea1ddfad706203345e1b8d2a08 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=markdown generator=d4-compiler/2.3.1 -->
 # [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SEMANTIC`

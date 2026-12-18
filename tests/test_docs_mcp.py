@@ -46,6 +46,57 @@ def _call(coro):
 # @arch-rel: REL-AGENT-DOCS-01
 
 
+def test_prepare_docs_site_builds_multi_format_tabs(tmp_path):
+    import subprocess
+    import sys
+
+    out = tmp_path / "docs-site"
+    result = subprocess.run(
+        [sys.executable, str(ROOT / "scripts" / "prepare-docs-site.py"),
+         "--source", str(ROOT), "--out", str(out)],
+        capture_output=True,
+        text=True,
+    )
+    assert result.returncode == 0, result.stderr
+    assert "svg_blocks=22 format_tabs=6" in result.stdout
+    tabs = sorted((out / "docs" / "architecture").glob("*.md"))
+    tabbed = [
+        path for path in tabs
+        if '=== "Rendered (SVG)"' in path.read_text(encoding="utf-8")
+    ]
+    assert len(tabbed) == 22
+
+    page = (out / "docs" / "architecture" / "L3-docs.md").read_text(
+        encoding="utf-8"
+    )
+    for needle in (
+        '=== "Rendered (SVG)"',
+        '=== "PlantUML render"',
+        '=== "Structurizr render"',
+        '=== "Mermaid"',
+        '=== "PlantUML source"',
+        '=== "Structurizr DSL"',
+        "/architecture/L3-docs.puml.svg",
+        "/architecture/structurizr-L3-docs.svg",
+        "/architecture/structurizr-L3-docs-key.svg",
+        "/architecture/L3-docs.puml",
+        "/architecture/L3-docs.dsl",
+        "@enduml",
+    ):
+        assert needle in page
+
+    l2 = (out / "docs" / "architecture" / "L2-data.md").read_text(
+        encoding="utf-8"
+    )
+    for needle in (
+        "/architecture/L2-data.puml.svg",
+        "/architecture/structurizr-L2-data.svg",
+        "/architecture/L2-data.puml",
+        "/architecture/L2-data.dsl",
+    ):
+        assert needle in l2
+
+
 def test_mcp_tool_surface(index_path, monkeypatch):
     monkeypatch.setattr(mcp_server, "DB_PATH", index_path)
 

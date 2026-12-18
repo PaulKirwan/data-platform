@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=089add3116374d5810440f8682b97c40616c1c6788dca93b10e7c622500062f2 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-LINEAGE target=plantuml generator=d4-compiler/2.3.0
+' d4-generated: model-sha256=089add3116374d5810440f8682b97c40616c1c6788dca93b10e7c622500062f2 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-LINEAGE target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Component>
 
@@ -34,3 +34,4 @@ Rel(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_DB,
 Rel(SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, "[REL-LINEAGE-WEB-01] Query jobs, datasets and lineage graphs (HTTP / Marquez proxy)", "HTTP / Marquez proxy")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB, "[REL-PORTAL-LINEAGE-01] Link to the lineage UI (HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_SPARK, SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API, "[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)", "OpenLineage HTTP / JSON", $tags="async")
+@enduml

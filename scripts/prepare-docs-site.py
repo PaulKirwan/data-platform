@@ -1,28 +1,38 @@
 #!/usr/bin/env python3
-"""Prepare a Zensical build tree that renders SVG architecture diagrams.
+"""Prepare a Zensical build tree with tabbed multi-format architecture diagrams.
 
 D4 generates Markdown pages with embedded Mermaid blocks. The documentation
-site uses the matching draw.io SVG exports instead, while the committed D4
-Markdown artifacts stay untouched. This script:
+site replaces each architecture page's Mermaid block with content tabs that
+show every compiled representation of the same view:
+
+- the draw.io SVG export (authoritative default tab);
+- the PlantUML SVG render;
+- the Structurizr SVG render (with a link to its notation key);
+- the Mermaid source (live-rendered by Zensical's Mermaid integration);
+- the PlantUML source;
+- the Structurizr DSL source.
+
+The committed D4 Markdown artifacts stay untouched. This script:
 
 1. copies zensical.toml and docs/ into a build staging directory;
 2. copies the sidecar to docs/system.arch.yaml so generated links resolve;
-3. replaces Mermaid blocks on the architecture pages with responsive <img>
-   elements that point at the matching SVG export.
+3. replaces Mermaid blocks on the architecture pages with tabbed diagrams
+   pointing at the matching SVG renders and source artifacts.
 
-Run after `scripts/compile-all.py` and `scripts/export-architecture-svg.sh`.
+Run after `scripts/compile-all.py`, `scripts/export-architecture-svg.sh`,
+`scripts/render-puml-svgs.sh` and `scripts/render-structurizr-svgs.sh`.
 """
 from __future__ import annotations
 
 import argparse
+import html
 import re
 import shutil
 from pathlib import Path
 
 MERMAID_RE = re.compile(r"```mermaid\s*\n.*?\n```", re.DOTALL)
-TITLE_RE = re.compile(r"^#\s+(.+?)\s*$", re.MULTILINE)
 
-# Pages whose Mermaid block is replaced by a draw.io SVG export.
+# Pages whose Mermaid block is replaced by the multi-format tabbed diagram.
 DIAGRAMS = {
     "index.md": ("L1", "System context"),
     "L1.md": ("L1", "System context"),
@@ -49,16 +59,96 @@ DIAGRAMS = {
 }
 
 
-def figure(stem: str, alt: str) -> str:
+def _alt(value: str) -> str:
+    return html.escape(value, quote=True)
+
+
+def drawio_figure(stem: str, alt: str) -> str:
     return f"""<figure class="architecture-figure">
-  <img class="architecture-diagram" src="/architecture/{stem}.svg" alt="{alt}">
+  <img class="architecture-diagram" src="/architecture/{stem}.svg" alt="{_alt(alt)}">
   <figcaption>
-    Click the diagram to open it; click again to zoom and drag to pan. Open the
-    <a href="/architecture/{stem}.svg">SVG</a> directly for the full-size view.
-    Sources: <a href="/architecture/{stem}.drawio">Draw.io</a> ·
-    <a href="/architecture/{stem}.mmd">Mermaid</a>
+    Draw.io SVG render (authoritative default view). Click the diagram to open
+    it; click again to zoom and drag to pan. Open the
+    <a href="/architecture/{stem}.svg">SVG</a> directly. Sources:
+    <a href="/architecture/{stem}.drawio">Draw.io</a> ·
+    <a href="/architecture/{stem}.mmd">Mermaid</a> ·
+    <a href="/architecture/{stem}.puml">PlantUML</a> ·
+    <a href="/architecture/{stem}.dsl">Structurizr DSL</a>.
   </figcaption>
 </figure>"""
+
+
+def puml_figure(stem: str, alt: str) -> str:
+    return f"""<figure class="architecture-figure">
+  <img class="architecture-diagram" src="/architecture/{stem}.puml.svg" alt="{_alt(alt)} — PlantUML render">
+  <figcaption>
+    PlantUML C4 render of the same D4 model (D4 palette/tags; PlantUML
+    1.2024.8). Open <a href="/architecture/{stem}.puml.svg">SVG</a> or
+    <a href="/architecture/{stem}.puml">PlantUML source</a>.
+  </figcaption>
+</figure>"""
+
+
+def structurizr_figure(stem: str, alt: str) -> str:
+    return f"""<figure class="architecture-figure">
+  <img class="architecture-diagram" src="/architecture/structurizr-{stem}.svg" alt="{_alt(alt)} — Structurizr render">
+  <figcaption>
+    Structurizr's rendering of the same model (Structurizr C4 styling, not the
+    D4 theme). Open <a href="/architecture/structurizr-{stem}.svg">SVG</a>,
+    <a href="/architecture/structurizr-{stem}-key.svg">notation key</a> or
+    <a href="/architecture/{stem}.dsl">Structurizr DSL</a>.
+  </figcaption>
+</figure>"""
+
+
+def indent_tab_content(content: str, spaces: int = 4) -> str:
+    prefix = " " * spaces
+    lines = content.rstrip("\n").splitlines()
+    return "\n".join(f"{prefix}{line}" for line in lines)
+
+
+def content_tab(title: str, content: str) -> str:
+    return f'=== "{title}"\n{indent_tab_content(content)}'
+
+
+def fenced_code(language: str, content: str) -> str:
+    return f"```{language}\n{content.rstrip()}\n```"
+
+
+def render_tabs(architecture: Path, stem: str, alt: str) -> str:
+    required = {
+        "Draw.io SVG": architecture / f"{stem}.svg",
+        "Draw.io source": architecture / f"{stem}.drawio",
+        "Mermaid source": architecture / f"{stem}.mmd",
+        "PlantUML source": architecture / f"{stem}.puml",
+        "PlantUML SVG": architecture / f"{stem}.puml.svg",
+        "Structurizr DSL": architecture / f"{stem}.dsl",
+        "Structurizr SVG": architecture / f"structurizr-{stem}.svg",
+        "Structurizr notation key SVG": architecture / f"structurizr-{stem}-key.svg",
+    }
+    missing = [f"{label}: {path.name}" for label, path in required.items()
+               if not path.is_file() or path.stat().st_size == 0]
+    if missing:
+        raise SystemExit(
+            "missing rendered architecture artifact(s): "
+            + ", ".join(missing)
+            + "; run scripts/compile-all.py, scripts/export-architecture-svg.sh, "
+            "scripts/render-puml-svgs.sh and scripts/render-structurizr-svgs.sh"
+        )
+
+    mmd = (architecture / f"{stem}.mmd").read_text(encoding="utf-8")
+    puml = (architecture / f"{stem}.puml").read_text(encoding="utf-8")
+    dsl = (architecture / f"{stem}.dsl").read_text(encoding="utf-8")
+
+    tabs = [
+        ("Rendered (SVG)", drawio_figure(stem, alt)),
+        ("PlantUML render", puml_figure(stem, alt)),
+        ("Structurizr render", structurizr_figure(stem, alt)),
+        ("Mermaid", fenced_code("mermaid", mmd)),
+        ("PlantUML source", fenced_code("plantuml", puml)),
+        ("Structurizr DSL", fenced_code("text", dsl)),
+    ]
+    return "\n\n".join(content_tab(title, content) for title, content in tabs)
 
 
 def prepare(source: Path, out: Path) -> int:
@@ -84,19 +174,18 @@ def prepare(source: Path, out: Path) -> int:
         if md.name not in DIAGRAMS:
             continue
         stem, alt = DIAGRAMS[md.name]
-        svg = architecture / f"{stem}.svg"
-        if not svg.is_file():
-            raise SystemExit(
-                f"missing SVG export {svg}; run scripts/export-architecture-svg.sh"
-            )
         text = md.read_text(encoding="utf-8")
-        new_text, count = MERMAID_RE.subn(figure(stem, alt), text, count=1)
+        tabbed = render_tabs(architecture, stem, alt)
+        new_text, count = MERMAID_RE.subn(lambda _match: tabbed, text, count=1)
         if count == 0:
             raise SystemExit(f"no Mermaid block found in {md}")
         md.write_text(new_text, encoding="utf-8")
         replaced += count
 
-    print(f"DOCS-SITE-PREP-OK staging={out} svg_blocks={replaced}")
+    print(
+        f"DOCS-SITE-PREP-OK staging={out} svg_blocks={replaced} "
+        "format_tabs=6"
+    )
     return 0
 
 

@@ -26,6 +26,14 @@ jobs:
           test -f docs/architecture/L1.svg
           test -f docs/architecture/L3-cube.svg
           test -f docs/architecture/L3-metabase.svg
+          test -f docs/architecture/L3-docs.puml.svg
+          test -f docs/architecture/structurizr-L3-docs.svg
+          test -f docs/architecture/structurizr-L3-docs-key.svg
+          test -f docs/architecture/L2-data.puml.svg
+          test -f docs/architecture/structurizr-L2-data.svg
+          for f in docs/architecture/*.puml; do
+            test "$(tail -n 1 "$f")" = "@enduml"
+          done
       - name: Prepare and build the docs site
         run: |
           python3 scripts/prepare-docs-site.py --source . --out build/docs-site

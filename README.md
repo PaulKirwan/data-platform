@@ -53,7 +53,7 @@ and recovery drills.
 
 ## Working with the D4 tooling
 
-D4 **2.3.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **2.3.1** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
 `docs_dir`, the theme (`themes/default.yaml`, with `themes/classic.yaml`
 vendored as an optional pre-v2.1 alternative) and named views live in
 `d4.config.yaml` / `d4.views.yaml`; governance risk tiers, conformance budgets
@@ -66,12 +66,16 @@ python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
 python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 # export the static SVG diagrams used by the docs site (draw.io CLI)
 bash scripts/export-architecture-svg.sh
+# render the PlantUML and Structurizr SVG tabs (pinned Docker images)
+bash scripts/render-puml-svgs.sh
+bash scripts/render-structurizr-svgs.sh
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 # verify the Zensical nav covers every generated page
 python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
 # build the docs site (strict links, pinned Zensical image)
 bash scripts/build-docs.sh
-# SVG diagram export requires draw.io desktop on PATH (scripts/export-architecture-svg.sh)
+# SVG diagram exports require draw.io desktop on PATH plus Docker for the
+# pinned PlantUML 1.2024.8 and Structurizr 2026.09.19 render images
 # build and verify the docs site + MCP server
 bash compose/verify-docs.sh
 # verify producer OTLP -> collector -> Kafka for logs, metrics, traces and audit

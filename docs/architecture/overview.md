@@ -2,7 +2,7 @@
 
 The source of truth is [`../../system.arch.yaml`](../../system.arch.yaml).
 Diagrams in this directory are compiled views; never edit them by hand.
-D4 **2.1.0** tooling compiles them; project roots and `docs_dir` live in
+D4 **2.3.1** tooling compiles them; project roots and `docs_dir` live in
 [`../../d4.config.yaml`](../../d4.config.yaml).
 
 Start with the generated landing page: [`index.md`](index.md) — it embeds the
@@ -36,17 +36,21 @@ here for review:
 | BaaS Web Application | L3 | `CNT-WEBAPP` | [`L3-webapp.md`](L3-webapp.md) |
 
 Each page embeds the compiled diagram. The repository Markdown pages keep the
-D4-generated Mermaid block; the documentation site renders the matching
-draw.io SVG export instead.
+D4-generated Mermaid block; the documentation site replaces it with tabs for
+all representations of the same view: the Draw.io SVG (authoritative default),
+the PlantUML render, the Structurizr render, the Mermaid source, the PlantUML
+source and the Structurizr DSL.
 
 ## Diagram rendering
 
-The site uses static SVG exports of the `.drawio` views:
+The site uses static SVG exports from the four-format D4 artifacts:
 
 ```bash
 python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
-python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 bash scripts/export-architecture-svg.sh
+bash scripts/render-puml-svgs.sh
+bash scripts/render-structurizr-svgs.sh
 bash scripts/build-docs.sh
 ```
 
@@ -54,17 +58,27 @@ bash scripts/build-docs.sh
 `PATH`, or set `DRAWIO=/path/to/drawio`). Install from the
 [draw.io desktop releases](https://github.com/jgraph/drawio-desktop/releases).
 On a headless machine, run it under Xvfb or with an available display.
-The SVGs are derived artifacts; do not hand-edit them. `prepare-docs-site.py`
-replaces the Mermaid blocks in a staging copy of the architecture pages, so the
-committed D4 Markdown remains deterministic.
+
+`render-puml-svgs.sh` renders every `.puml` source to `<stem>.puml.svg` with
+the pinned `plantuml/plantuml:1.2024.8` image. `render-structurizr-svgs.sh`
+exports every `.dsl` workspace with the pinned
+`structurizr/structurizr:2026.09.19` image and renders the exported PlantUML
+to `structurizr-<stem>.svg` plus a `structurizr-<stem>-key.svg` notation key.
+`build-docs.sh` runs both render steps before `prepare-docs-site.py`.
+
+All SVGs are derived artifacts; do not hand-edit them. `prepare-docs-site.py`
+replaces the Mermaid blocks in a staging copy of the architecture pages with
+content tabs, so the committed D4 Markdown remains deterministic.
 
 ## Compiled artifacts
 
-L1 and L3 views compile to four diagram formats: Mermaid (`.mmd`),
-Draw.io (`.drawio`), PlantUML C4 (`.puml`), and Structurizr (`.dsl`). The L2
-container view is split into **data**, **control/access** and **telemetry**
-views (`L2-data`, `L2-control`, `L2-telemetry`) with Draw.io, Markdown and
-Mermaid outputs, so no single diagram carries the full model density.
+L1, the four filtered L2 views and L3 views compile to four diagram formats:
+Mermaid (`.mmd`), Draw.io (`.drawio`), PlantUML C4 (`.puml`) and Structurizr
+(`.dsl`). The combined L2 container view is split into **data**, **access**,
+**control** and **telemetry** filtered views (`L2-data`, `L2-access`,
+`L2-control`, `L2-telemetry`) declared in `d4.views.yaml`, so no single diagram
+carries the full model density; [`L2.md`](L2.md) is the hand-authored landing
+page that links all four.
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 [`../planning/tickets.md`](../planning/tickets.md). The telemetry flow

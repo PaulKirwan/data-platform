@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.3.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.3.1.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -1054,6 +1054,11 @@ def render_plantuml(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         proto = edge["protocols"][0] if edge["protocols"] else ""
         lines.append(f'Rel({aliases[edge["source"]]}, {aliases[edge["target"]]}, '
                      f'"{label}", "{proto}"{tag_part})')
+
+    # Close the diagram explicitly: PlantUML CLI/server rendering rejects
+    # files without `@enduml` ("No diagram found"), and contract §8.1 shows
+    # the closing tag.
+    lines.append("@enduml")
 
     body = "\n".join(lines) + "\n"
     return f"' {header}\n{body}"

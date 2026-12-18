@@ -28,7 +28,7 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v2.3 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+- D4 v2.3.1 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
   architecture indexes, layered Draw.io layout (with fixed-size Draw.io actor
   glyphs and companion labels), named/filtered views, themes (including
   print-friendly cross-boundary width and the optional `themes/classic.yaml`),
@@ -36,6 +36,10 @@ capabilities; do not assume a planned capability exists.
   risk policy (`d4.policy.yaml`), scoped warning budgets, operational
   conformance and policy-annotated portfolio. The sidecar schema remains
   `1.0`.
+- The documentation site presents tabbed multi-format diagrams (Draw.io SVG,
+  PlantUML render, Structurizr render, Mermaid, PlantUML source and
+  Structurizr DSL) generated from the committed D4 artifacts by
+  `scripts/prepare-docs-site.py`.
 - Keep IDs, statuses, types, and annotations consistent with the D4
   specification.
 - Run the compiler after sidecar changes and the linter before declaring work
@@ -48,6 +52,8 @@ capabilities; do not assume a planned capability exists.
 python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
 python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 bash scripts/export-architecture-svg.sh   # after sidecar changes (draw.io CLI)
+bash scripts/render-puml-svgs.sh          # PlantUML SVG tab renders (Docker)
+bash scripts/render-structurizr-svgs.sh   # Structurizr SVG/key renders (Docker)
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
 python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets

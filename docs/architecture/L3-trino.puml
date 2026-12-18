@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=b4bf4f931f652a2134292ee48131dbb795abd809fa2b75f816d8b0706eda2684 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TRINO target=plantuml generator=d4-compiler/2.3.0
+' d4-generated: model-sha256=b4bf4f931f652a2134292ee48131dbb795abd809fa2b75f816d8b0706eda2684 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-TRINO target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Component>
 
@@ -29,3 +29,4 @@ Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", 
 Rel(SYS_DATA_PLATFORM_CNT_CUBE, SYS_DATA_PLATFORM_CNT_TRINO_CMP_COORDINATOR, "[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)", "Trino HTTP / SQL")
 Rel(SYS_DATA_PLATFORM_CNT_TRINO_CMP_COORDINATOR, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)", "S3 API")
 Rel(SYS_DATA_PLATFORM_CNT_TRINO_CMP_ICEBERG, SYS_DATA_PLATFORM_CNT_UC, "[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)", "Iceberg REST / HTTP")
+@enduml

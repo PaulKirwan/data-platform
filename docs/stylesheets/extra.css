@@ -1,7 +1,15 @@
-/* Architecture diagrams are draw.io SVG exports rendered as responsive images. */
+/* Architecture diagrams are SVG exports rendered as responsive images. */
 .architecture-figure {
   position: relative;
   margin: 1.5rem 0;
+}
+
+.md-typeset .tabbed-set .architecture-figure {
+  margin: 1rem 0 1.25rem;
+}
+
+.md-typeset .tabbed-set .architecture-figure figcaption {
+  margin-top: 0.5rem;
 }
 
 .architecture-figure a.glightbox {

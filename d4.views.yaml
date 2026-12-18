@@ -44,6 +44,92 @@ views:
         - "active"
         - "planned"
 
+  - id: VIEW-L2-DATA-PLANTUML
+    name: L2 data plane
+    sidecar: system.arch.yaml
+    level: 2
+    format: plantuml
+    output: "{docs}/architecture/L2-data.puml"
+    include:
+      protocols:
+        - "File"
+        - "File / Cube model loader"
+        - "File system"
+        - "HTTPS / Parquet"
+        - "HTTP / Supabase API"
+        - "HiveServer2 / Thrift (SASL/PLAIN)"
+        - "HiveServer2 / Thrift (binary)"
+        - "Iceberg REST / HTTP"
+        - "Iceberg REST / HTTPS"
+        - "Iceberg REST / UC APIs"
+        - "In-process / Cube SQL"
+        - "In-process / queue"
+        - "JDBC / Kyuubi Thrift"
+        - "JDBC / Spark Thrift"
+        - "JDBC/ODBC / Kyuubi Thrift"
+        - "Kafka wire protocol"
+        - "Livy REST / HTTPS"
+        - "PostgreSQL wire / SQL"
+        - "PyIceberg / S3"
+        - "S3 API"
+        - "S3 API / DuckDB HTTPFS"
+        - "Spark Connect / gRPC"
+        - "Spark execution"
+        - "Spark internal RPC"
+        - "Trino HTTP / SQL"
+        - "spark-submit / internal RPC"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-DATA-STRUCTURIZR
+    name: L2 data plane
+    sidecar: system.arch.yaml
+    level: 2
+    format: structurizr
+    output: "{docs}/architecture/L2-data.dsl"
+    include:
+      protocols:
+        - "File"
+        - "File / Cube model loader"
+        - "File system"
+        - "HTTPS / Parquet"
+        - "HTTP / Supabase API"
+        - "HiveServer2 / Thrift (SASL/PLAIN)"
+        - "HiveServer2 / Thrift (binary)"
+        - "Iceberg REST / HTTP"
+        - "Iceberg REST / HTTPS"
+        - "Iceberg REST / UC APIs"
+        - "In-process / Cube SQL"
+        - "In-process / queue"
+        - "JDBC / Kyuubi Thrift"
+        - "JDBC / Spark Thrift"
+        - "JDBC/ODBC / Kyuubi Thrift"
+        - "Kafka wire protocol"
+        - "Livy REST / HTTPS"
+        - "PostgreSQL wire / SQL"
+        - "PyIceberg / S3"
+        - "S3 API"
+        - "S3 API / DuckDB HTTPFS"
+        - "Spark Connect / gRPC"
+        - "Spark execution"
+        - "Spark internal RPC"
+        - "Trino HTTP / SQL"
+        - "spark-submit / internal RPC"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
   - id: VIEW-L2-DATA-MARKDOWN
     name: L2 data plane
     sidecar: system.arch.yaml
@@ -131,12 +217,83 @@ views:
         - "planned"
 
   # Access: people, agents, docs, portal navigation and semantic/catalog authoring.
+
   - id: VIEW-L2-ACCESS-DRAWIO
     name: L2 access and documentation
     sidecar: system.arch.yaml
     level: 2
     format: drawio
     output: "{docs}/architecture/L2-access.drawio"
+    include:
+      protocols:
+        - "File / HTTPS"
+        - "Git"
+        - "Git / review"
+        - "HTTPS"
+        - "HTTPS (navigation)"
+        - "HTTPS / JSON"
+        - "HTTPS / OpenAI-compatible JSON"
+        - "HTTP / Marquez proxy"
+        - "In-process"
+        - "MCP / Streamable HTTP"
+        - "Markdown + sidecar / build"
+        - "Markdown / build"
+        - "OIDC / HTTPS"
+        - "S3 API download / local Parquet"
+        - "SQLite"
+        - "SQLite (read-only)"
+        - "in-process (HTML/CSS)"
+        - "read-only bind mount"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-ACCESS-PLANTUML
+    name: L2 access and documentation
+    sidecar: system.arch.yaml
+    level: 2
+    format: plantuml
+    output: "{docs}/architecture/L2-access.puml"
+    include:
+      protocols:
+        - "File / HTTPS"
+        - "Git"
+        - "Git / review"
+        - "HTTPS"
+        - "HTTPS (navigation)"
+        - "HTTPS / JSON"
+        - "HTTPS / OpenAI-compatible JSON"
+        - "HTTP / Marquez proxy"
+        - "In-process"
+        - "MCP / Streamable HTTP"
+        - "Markdown + sidecar / build"
+        - "Markdown / build"
+        - "OIDC / HTTPS"
+        - "S3 API download / local Parquet"
+        - "SQLite"
+        - "SQLite (read-only)"
+        - "in-process (HTML/CSS)"
+        - "read-only bind mount"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-ACCESS-STRUCTURIZR
+    name: L2 access and documentation
+    sidecar: system.arch.yaml
+    level: 2
+    format: structurizr
+    output: "{docs}/architecture/L2-access.dsl"
     include:
       protocols:
         - "File / HTTPS"
@@ -237,12 +394,81 @@ views:
         - "planned"
 
   # Control/delivery: orchestration, execution, ingest, CI/CD and recovery drills.
+
   - id: VIEW-L2-CONTROL-DRAWIO
     name: L2 control and delivery
     sidecar: system.arch.yaml
     level: 2
     format: drawio
     output: "{docs}/architecture/L2-control.drawio"
+    include:
+      protocols:
+        - "Apicurio REST / HTTP"
+        - "CI/CD"
+        - "Docker Compose API"
+        - "Docker exec / Python"
+        - "Docker exec / Spark submit"
+        - "Flink SQL Gateway / REST"
+        - "JDBC / Kyuubi Thrift (Flink SQL engine)"
+        - "HTTP / Prometheus text"
+        - "HTTPS / chaos API"
+        - "HTTPS / orchestrator API"
+        - "HTTPS / webhook"
+        - "In-process / YARN-style pool"
+        - "In-process / webhook"
+        - "OpenLineage HTTP / JSON"
+        - "OTLP/gRPC"
+        - "Prometheus HTTP API"
+        - "pg_dump / pg_restore"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-CONTROL-PLANTUML
+    name: L2 control and delivery
+    sidecar: system.arch.yaml
+    level: 2
+    format: plantuml
+    output: "{docs}/architecture/L2-control.puml"
+    include:
+      protocols:
+        - "Apicurio REST / HTTP"
+        - "CI/CD"
+        - "Docker Compose API"
+        - "Docker exec / Python"
+        - "Docker exec / Spark submit"
+        - "Flink SQL Gateway / REST"
+        - "JDBC / Kyuubi Thrift (Flink SQL engine)"
+        - "HTTP / Prometheus text"
+        - "HTTPS / chaos API"
+        - "HTTPS / orchestrator API"
+        - "HTTPS / webhook"
+        - "In-process / YARN-style pool"
+        - "In-process / webhook"
+        - "OpenLineage HTTP / JSON"
+        - "OTLP/gRPC"
+        - "Prometheus HTTP API"
+        - "pg_dump / pg_restore"
+    exclude:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-CONTROL-STRUCTURIZR
+    name: L2 control and delivery
+    sidecar: system.arch.yaml
+    level: 2
+    format: structurizr
+    output: "{docs}/architecture/L2-control.dsl"
     include:
       protocols:
         - "Apicurio REST / HTTP"
@@ -345,6 +571,36 @@ views:
     level: 2
     format: drawio
     output: "{docs}/architecture/L2-telemetry.drawio"
+    include:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-TELEMETRY-PLANTUML
+    name: L2 telemetry and alerts
+    sidecar: system.arch.yaml
+    level: 2
+    format: plantuml
+    output: "{docs}/architecture/L2-telemetry.puml"
+    include:
+      classifications:
+        - "internal: telemetry"
+        - "internal: alerts"
+        - "internal: prompts and telemetry"
+      statuses:
+        - "active"
+        - "planned"
+
+  - id: VIEW-L2-TELEMETRY-STRUCTURIZR
+    name: L2 telemetry and alerts
+    sidecar: system.arch.yaml
+    level: 2
+    format: structurizr
+    output: "{docs}/architecture/L2-telemetry.dsl"
     include:
       classifications:
         - "internal: telemetry"

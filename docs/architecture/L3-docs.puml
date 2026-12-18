@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=4a1acf367e3236e5edde1d8dc5437d89f31e36fc66583bf19788858cb446ace3 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=plantuml generator=d4-compiler/2.3.0
+' d4-generated: model-sha256=4a1acf367e3236e5edde1d8dc5437d89f31e36fc66583bf19788858cb446ace3 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Component>
 
@@ -45,3 +45,4 @@ Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEW
 Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE, "[REL-DOCS-DOCS-01] Render user guide pages (Markdown / build)", "Markdown / build")
 Rel(SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-DOCS-DOCS-03] Publish static site output (File system)", "File system", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB, "[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))", "HTTPS (navigation)")
+@enduml

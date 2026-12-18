@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/2.3.0
+' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Component>
 
@@ -44,3 +44,4 @@ Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AG
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_UC, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+@enduml
