@@ -266,7 +266,7 @@ def _parser() -> argparse.ArgumentParser:
         description="Evaluate an assurance report against a governance policy (v2.0)",
     )
     parser.add_argument("--version", action="version",
-                        version="d4-conformance/2.1.0")
+                        version="d4-conformance/2.1.1")
     parser.add_argument("--policy", required=True)
     parser.add_argument("--assurance", required=True,
                         help="assurance JSON report")

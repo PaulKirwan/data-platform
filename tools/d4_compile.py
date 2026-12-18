@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.1.0.
+"""D4 Multi-Target Compiler (tools/d4_compile.py), v2.1.1.
 
 Implements docs/compiler.md and
 specification.md §3–§5: deterministic rendering of `.arch.yaml` sidecars
@@ -291,6 +291,13 @@ def render_mermaid(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
 # ------------------------------------------------------------- adapter drawio
 
 
+# Actor glyphs render at a fixed, draw.io-native size (contract §7.1);
+# the full four-part label moves to a companion text cell that keeps the
+# layout box width, so the stick figure is never stretched to node bounds.
+ACTOR_GLYPH_WIDTH = 40
+ACTOR_GLYPH_HEIGHT = 80
+
+
 def _drawio_shape_prefix(shape: str) -> str:
     return {
         "rounded_rectangle": "rounded=1;",
@@ -323,6 +330,12 @@ def drawio_styles(theme: Dict[str, Any]) -> Dict[str, str]:
         style += f"fontColor={palette[key]['text']};{suffix}"
         return style
 
+    def text(key: str) -> str:
+        return (
+            "text;html=1;whiteSpace=wrap;align=center;verticalAlign=top;"
+            f"fontColor={palette[key]['text']};{suffix}"
+        )
+
     styles = {
         "sysBoundary": (
             "rounded=1;dashed=1;dashPattern=4 4;"
@@ -338,6 +351,8 @@ def drawio_styles(theme: Dict[str, Any]) -> Dict[str, str]:
         "external": node("external", shapes["external"]),
         "personInternal": node("person_internal", shapes["person"]),
         "personExternal": node("person_external", shapes["person"]),
+        "personInternalLabel": text("person_internal"),
+        "personExternalLabel": text("person_external"),
         "deprecated": (
             "dashed=1;dashPattern=4 2;"
             f"fillColor={palette['deprecated']['fill']};"
@@ -598,6 +613,20 @@ def _port_style_exact(box, point: Tuple[int, int], side: str,
     return f"{prefix}X={x:.6f};{prefix}Y={y:.6f};"
 
 
+def _glyph_port_style(glyph_box: Box, point: Tuple[int, int],
+                      prefix: str) -> str:
+    """Port fractions for fixed-size actor glyphs (contract §7.1).
+
+    Fractions are relative to the glyph cell but intentionally NOT clamped to
+    ``[0, 1]``: the referenced point is the original layout-box port and may
+    lie outside the smaller glyph. Draw.io resolves such fractions to exact
+    points because the style pins ``exitPerimeter=0``/``entryPerimeter=0``.
+    """
+    fx = (point[0] - glyph_box.x) / glyph_box.width
+    fy = (point[1] - glyph_box.y) / glyph_box.height
+    return f"{prefix}X={fx:.6f};{prefix}Y={fy:.6f};"
+
+
 def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
                   model: Dict[str, Any], level: int, focus: Optional[str],
                   theme: Optional[Dict[str, Any]] = None) -> str:
@@ -634,6 +663,8 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
             f'<mxGeometry x="{box.x}" y="{box.y}" width="{box.width}" '
             f'height="{box.height}" as="geometry"/></mxCell>')
 
+    glyph_boxes: Dict[str, Box] = {}
+
     def add_node(entity: Dict[str, Any], parent: str) -> None:
         node = layout.nodes[entity["id"]]
         box = node.box
@@ -643,8 +674,34 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         else:
             x, y = box.x, box.y
         cid = f"n-{sanitize_alias(entity['id'])}"
-        style = styles[visual_class(entity)] + "html=1;whiteSpace=wrap;"
+        cls = visual_class(entity)
+        style = styles[cls] + "html=1;whiteSpace=wrap;"
         label = esc_attr(html_label(entity, escape=False).replace("<br/>", "<br>"))
+        if (cls in ("personInternal", "personExternal")
+                and theme["shapes"].get("person") == "actor"):
+            # Fixed-size glyph (contract §7.1): horizontally centered,
+            # top-aligned, never stretched to the layout box.
+            width = min(ACTOR_GLYPH_WIDTH, box.width)
+            height = min(ACTOR_GLYPH_HEIGHT, box.height)
+            glyph_x = x + (box.width - width) / 2
+            if glyph_x == int(glyph_x):
+                glyph_x = int(glyph_x)
+            glyph_boxes[entity["id"]] = Box(
+                box.x + (box.width - width) / 2, box.y, width, height)
+            cells.append(
+                f'        <mxCell id="{cid}" value="" style="{style}" '
+                f'vertex="1" parent="{parent}">'
+                f'<mxGeometry x="{glyph_x}" y="{y}" '
+                f'width="{width}" height="{height}" as="geometry"/>'
+                f"</mxCell>")
+            cells.append(
+                f'        <mxCell id="l-{sanitize_alias(entity["id"])}" '
+                f'value="{label}" style="{styles[cls + "Label"]}" '
+                f'vertex="1" parent="{parent}">'
+                f'<mxGeometry x="{x}" y="{y + height}" '
+                f'width="{box.width}" height="{box.height - height}" '
+                f'as="geometry"/></mxCell>')
+            return
         cells.append(
             f'        <mxCell id="{cid}" value="{label}" style="{style}" '
             f'vertex="1" parent="{parent}">'
@@ -703,10 +760,20 @@ def render_drawio(nodes: List[Dict[str, Any]], edges: List[Dict[str, Any]],
         if route is not None:
             source_box = layout.nodes[edge["source"]].box
             target_box = layout.nodes[edge["target"]].box
-            style += _port_style_exact(
-                source_box, route.source_port, route.source_side, "exit")
-            style += _port_style_exact(
-                target_box, route.target_port, route.target_side, "entry")
+            source_glyph = glyph_boxes.get(edge["source"])
+            target_glyph = glyph_boxes.get(edge["target"])
+            if source_glyph is not None:
+                style += _glyph_port_style(
+                    source_glyph, route.source_port, "exit")
+            else:
+                style += _port_style_exact(
+                    source_box, route.source_port, route.source_side, "exit")
+            if target_glyph is not None:
+                style += _glyph_port_style(
+                    target_glyph, route.target_port, "entry")
+            else:
+                style += _port_style_exact(
+                    target_box, route.target_port, route.target_side, "entry")
             style += "exitPerimeter=0;entryPerimeter=0;"
         if edge["sync"]:
             if theme["edges"]["sync_arrow"] == "filled":
