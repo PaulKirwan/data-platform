@@ -187,3 +187,17 @@ bind-mounted `data/portainer/` state directory and publishes HTTP
 `--admin-password` on first initialization); change it before using the
 console beyond the laptop. D4 models it as `CNT-PORTAINER.CMP-CONSOLE` with
 `REL-ENG-PORTAINER-01`; the stack has no dependency on it.
+
+## D4 v2.11.0, Alembic naming and anatomy theme
+
+The platform is now **Alembic** in display names only; `SYS-DATA-PLATFORM`,
+`EXT-CONTROL-PLANE` and every other traceability ID, the repository name and
+the compose/container/network identifiers are unchanged. The vendored D4
+tooling is **v2.11.0** (was v2.3.1) and the project theme is
+`themes/anatomy.yaml`, the v2.11 anatomy candidate with `node_width: 340`.
+Generated pages use the v2.11 page template with the `d4-docs.css` recipe; the
+tabbed multi-format diagram pages are unchanged. The linter reports 0 errors
+and 74 warnings (51 `D4-L057` density, 15 `D4-L031` boundary audit, 7 `D4-L058`
+vertical fit on the Supabase container, 1 `D4-L046`). The running `docs` and
+`docs-mcp` containers still serve the previous build until they are rebuilt.
+

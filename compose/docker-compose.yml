@@ -833,7 +833,7 @@ services:
       MB_DB_DBNAME: ${METABASE_DB_NAME:-metabase}
       MB_DB_USER: ${METABASE_DB_USER:-metabase}
       MB_DB_PASS: ${METABASE_DB_PASSWORD:-change-me-metabase}
-      MB_SITE_NAME: Open Standards Data Platform
+      MB_SITE_NAME: Alembic
       MB_JETTY_PORT: "3000"
       JAVA_TIMEZONE: UTC
       MB_LLM_VLLM_API_BASE_URL: ${LLM_GATEWAY_URL:-http://host.docker.internal:8699/v1}
@@ -1148,7 +1148,7 @@ services:
       GOTRUE_SMTP_PORT: "2500"
       GOTRUE_SMTP_USER: ""
       GOTRUE_SMTP_PASS: ""
-      GOTRUE_SMTP_SENDER_NAME: Open Standards Data Platform
+      GOTRUE_SMTP_SENDER_NAME: Alembic
       GOTRUE_MAILER_URLPATHS_INVITE: /auth/v1/verify
       GOTRUE_MAILER_URLPATHS_CONFIRMATION: /auth/v1/verify
       GOTRUE_MAILER_URLPATHS_RECOVERY: /auth/v1/verify
@@ -1240,8 +1240,8 @@ services:
       PGRST_DB_SCHEMAS: public
       PGRST_DB_MAX_ROWS: "1000"
       PGRST_DB_EXTRA_SEARCH_PATH: public
-      DEFAULT_ORGANIZATION_NAME: Open Standards Data Platform
-      DEFAULT_PROJECT_NAME: Open Standards Data Platform
+      DEFAULT_ORGANIZATION_NAME: Alembic
+      DEFAULT_PROJECT_NAME: Alembic
       OPENAI_API_KEY: ""
       SUPABASE_URL: http://api-gw:8000
       SUPABASE_PUBLIC_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}

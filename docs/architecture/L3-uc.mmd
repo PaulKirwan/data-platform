@@ -1,21 +1,21 @@
-%% d4-generated: model-sha256=78f76f21fa3c73e5008b1c51d5cf30df63b1f5063a7b2d6b3b67cf77e9459c73 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=d8f0bd48606cb28e7d56dc8a715fd08cefcf71cd5f6f0d8ce019fc4bad1aa51a sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_UC["[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog"]
     SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ]</code><br/><b>Governance and ACLs</b><br/><i>[Component: module; Unity Catalog OSS, Dex OIDC]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-DB]</code><br/><b>Catalog Metastore</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end
-  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Data Platform Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Alembic Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
@@ -32,23 +32,24 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_UC sysBoundary
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01] 🔒 Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  style SYS_DATA_PLATFORM_CNT_UC fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01]<br/>🔒 Plan and apply database assets<br/>through Unity Catalog and Iceberg…"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
+  EXT_DBCODE -->|"[REL-DBCODE-UC-01]<br/>🔒 Inspect catalog metadata<br/>(read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads (superseded); Commit quarantine tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01] Harvest catalog metadata (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-08, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Commit observability tables; Commit telemetry rollup tables; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Resolve observability tables via catalog; Publish comparison metrics table; Register external export tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_SUPABASE -->|"[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
-  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
-  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-UC-01] Enforce privileges on every request (In-process)"| SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ
-  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-UC-02] Persist catalog metadata (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01]<br/>Read findings and telemetry for<br/>evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01]<br/>Crash, back up and restore catalog<br/>state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01]<br/>Commit tables via Iceberg REST<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01,REL-INGEST-UC-02]<br/>Commit Bronze batch loads<br/>(superseded); Commit quarantine…"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01]<br/>Harvest catalog metadata (Iceberg<br/>REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01]<br/>[REL-PIPELINES-UC-02]<br/>[REL-PIPELINES-UC-03]<br/>[REL-PIPELINES-UC-04]<br/>[REL-PIPELINES-UC-05]<br/>[REL-PIPELINES-UC-06]<br/>[REL-PIPELINES-UC-07]<br/>[REL-PIPELINES-UC-08]<br/>[REL-PIPELINES-UC-09]<br/>[REL-PIPELINES-UC-10]<br/>Commit streaming micro-batches;…"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01]<br/>[REL-SEMANTIC-UC-02]<br/>Bind metrics to governed tables;…"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01]<br/>Resolve and query governed tables<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01]<br/>Resolve and commit tables via<br/>Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_SUPABASE -->|"[REL-SUPABASE-UC-01]<br/>Harvest governed table inventory<br/>(Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01]<br/>Resolve catalog namespaces and<br/>tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
+  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01]<br/>Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-IDP-01]<br/>Exchange and verify identity tokens<br/>(OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
+  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-LAKEHOUSE-01]<br/>Manage metadata and vend storage<br/>credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-UC-01]<br/>Enforce privileges on every request<br/>(In-process)"| SYS_DATA_PLATFORM_CNT_UC_CMP_AUTHZ
+  SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI -->|"[REL-UC-UC-02]<br/>Persist catalog metadata (PostgreSQL<br/>wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB

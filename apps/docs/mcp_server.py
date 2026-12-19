@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Read-only documentation MCP server for the Open Standards Data Platform.
+"""Read-only documentation MCP server for Alembic.
 
 Serves the index built by build_index.py: FTS5 documentation search, the D4
 architecture graph, decision records and the secret-free connection catalog.
@@ -39,7 +39,7 @@ STOPWORDS = {
 }
 
 INSTRUCTIONS = """\
-You are connected to the Open Standards Data Platform documentation MCP. This
+You are connected to the Alembic documentation MCP. This
 is the authoritative, read-only source for what the platform is, how to use it
 and how to build products on it.
 
@@ -61,7 +61,7 @@ Rules:
 
 mcp = MCPServer(
     "data-platform-docs",
-    title="Open Standards Data Platform — Documentation",
+    title="Alembic — Documentation",
     description="Read-only search and structured lookup over the platform user guide, architecture, decisions and connection catalog.",
     instructions=INSTRUCTIONS,
     version="1.0.0",

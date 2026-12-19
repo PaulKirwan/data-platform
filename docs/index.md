@@ -1,4 +1,4 @@
-# Open Standards Data Platform
+# Alembic
 
 A model data platform built on open source projects and open standards, and
 documented as code with [D4](https://github.com/PaulKirwan/d4-docs). The

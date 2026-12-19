@@ -98,3 +98,39 @@ requests:
     started_at: "2026-12-19T18:45:00Z"
     completed_at: "2026-12-19T20:30:00Z"
     notes: "Bounded local reference integration run under AGENT-DP-BUILDER."
+  - id: RUN-DP-D4V211-01
+    ewp: EWP-DP-D4V211-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "tools/**"
+          - "schema/**"
+          - "skills/d4/**"
+          - "d4_linter.py"
+          - "themes/**"
+          - "d4.config.yaml"
+          - "system.arch.yaml"
+          - "docs/**"
+          - "apps/**"
+          - "compose/**"
+          - "scripts/**"
+          - "zensical.toml"
+          - "README.md"
+        status: done
+        result: "Vendored D4 v2.11.0; renamed display names to Alembic; adopted themes/anatomy.yaml and the d4-docs.css recipe; regenerated artifacts, SVG exports and renders; updated planning, EWP and evidence."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/test_docs_mcp.py"
+        status: done
+        result: "51 host tests passed, 133 skipped (tests/test_docs_mcp.py needs the mcp package that CI installs)."
+      - type: run-lint
+        command: "python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
+        status: done
+        result: "106 targets fresh; linter 0 errors / 74 warnings; docs site build clean with svg_blocks=22 format_tabs=6."
+    approvals: []
+    evidence:
+      - EVD-DP-D4V211-01
+    started_at: "2026-12-19T17:31:18Z"
+    completed_at: "2026-12-19T18:51:18Z"
+    notes: "D4 v2.11.0 upgrade, Alembic display-name rename, anatomy theme and page-template adoption under AGENT-DP-BUILDER."

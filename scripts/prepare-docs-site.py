@@ -93,8 +93,9 @@ def structurizr_figure(stem: str, alt: str) -> str:
     return f"""<figure class="architecture-figure">
   <img class="architecture-diagram" src="/architecture/structurizr-{stem}.svg" alt="{_alt(alt)} — Structurizr render">
   <figcaption>
-    Structurizr's rendering of the same model (Structurizr C4 styling, not the
-    D4 theme). Open <a href="/architecture/structurizr-{stem}.svg">SVG</a>,
+    Structurizr's rendering of the same model: the D4 palette travels in the
+    DSL styles block, while layout and node anatomy are Structurizr's own.
+    Open <a href="/architecture/structurizr-{stem}.svg">SVG</a>,
     <a href="/architecture/structurizr-{stem}-key.svg">notation key</a> or
     <a href="/architecture/{stem}.dsl">Structurizr DSL</a>.
   </figcaption>

@@ -19,7 +19,46 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Any, Dict, Iterable, List, Optional, Sequence, Set, Tuple
 
+from d4_model import node_parts  # noqa: E402
+from d4_readability import BUDGETS  # noqa: E402
+
 Point = Tuple[int, int]
+
+# Actor glyph geometry shared with the Draw.io renderer (contract §7.1).
+# Person nodes rendered with the `actor` shape get a slot tall enough for the
+# glyph plus the full four-part label (one 16 px line per label part), so the
+# label never overflows the slot and edge ports/labels clear the text.
+ACTOR_GLYPH_WIDTH = 40
+ACTOR_GLYPH_HEIGHT = 80
+ACTOR_LINE_HEIGHT = 16
+
+
+def actor_uses_glyph(entity: Dict[str, Any],
+                     theme: Optional[Dict[str, Any]]) -> bool:
+    """True when the node renders as an `umlActor` glyph (default theme)."""
+    if entity.get("kind") != "PER":
+        return False
+    shapes = (theme or {}).get("shapes", {})
+    return shapes.get("person", "actor") == "actor"
+
+
+def actor_label_band(entity: Dict[str, Any]) -> int:
+    """Vertical space the node's label lines need below the glyph."""
+    return max(1, len(node_parts(entity))) * ACTOR_LINE_HEIGHT
+
+
+def node_heights(nodes: Sequence[Dict[str, Any]],
+                 theme: Optional[Dict[str, Any]],
+                 node_height: int) -> Dict[str, int]:
+    """Per-node slot heights; actor slots reserve the label band."""
+    heights: Dict[str, int] = {}
+    for node in nodes:
+        height = node_height
+        if actor_uses_glyph(node, theme):
+            height = max(node_height,
+                         ACTOR_GLYPH_HEIGHT + actor_label_band(node))
+        heights[node["id"]] = height
+    return heights
 
 
 @dataclass(frozen=True)
@@ -215,17 +254,22 @@ def _layer_width(layer: Sequence[str], node_width: int, gap_x: int) -> int:
 
 
 def _place_layers(layers: List[List[str]], node_width: int, node_height: int,
-                  gap_x: int, gap_y: int) -> Tuple[Dict[str, Box], int, int]:
+                  gap_x: int, gap_y: int,
+                  heights: Optional[Dict[str, int]] = None
+                  ) -> Tuple[Dict[str, Box], int, int]:
+    heights = heights or {}
     widths = [_layer_width(layer, node_width, gap_x) for layer in layers]
     max_width = max(widths) if widths else 0
     boxes: Dict[str, Box] = {}
     y = 0
     for layer, width in zip(layers, widths):
+        layer_height = max((heights.get(node, node_height)
+                            for node in layer), default=node_height)
         x = (max_width - width) // 2
         for node in layer:
-            boxes[node] = Box(x, y, node_width, node_height)
+            boxes[node] = Box(x, y, node_width, heights.get(node, node_height))
             x += node_width + gap_x
-        y += node_height + gap_y
+        y += layer_height + gap_y
     height = y - gap_y if layers else 0
     return boxes, max_width, height
 
@@ -263,12 +307,18 @@ def _clean_points(points: Iterable[Point], source: Point,
     return tuple(result)
 
 
-def _row_gap(meta: Tuple[str, int, int, int, int], node_height: int,
-             gap_y: int) -> int:
-    _, _, row, base_y, _ = meta
+def _row_gap(meta: Tuple[str, int, int, int, int], gap_y: int) -> int:
+    """Channel between an outer node's row band and its neighbour row.
+
+    The meta tuple is ``(side, column, row, row_y, row_height)`` where
+    ``row_y``/``row_height`` are side-wide (aligned across columns). Row 0
+    routes through the gap below its row; later rows route through the gap
+    above.
+    """
+    _, _, row, row_y, row_height = meta
     if row > 0:
-        return base_y + row * (node_height + gap_y) - gap_y // 2
-    return base_y + node_height + gap_y // 2
+        return row_y - gap_y // 2
+    return row_y + row_height + gap_y // 2
 
 
 def _route_edge(
@@ -281,7 +331,6 @@ def _route_edge(
     channel_below: Sequence[int],
     left_channel: int,
     right_channel: int,
-    node_height: int,
     gap_x: int,
     gap_y: int,
     padding: int,
@@ -355,7 +404,7 @@ def _route_edge(
     elif s_role == "inner" and t_role == "outer":
         assert s_layer is not None and boundary is not None
         side, _, row, _, _ = outer_meta[tgt]
-        gap = _row_gap(outer_meta[tgt], node_height, gap_y)
+        gap = _row_gap(outer_meta[tgt], gap_y)
         target_side = "top" if row > 0 else "bottom"
         source_port, source_side = _port(s_box, "bottom")
         target_port, target_side = _port(t_box, target_side)
@@ -371,7 +420,7 @@ def _route_edge(
     elif s_role == "outer" and t_role == "inner":
         assert t_layer is not None and boundary is not None
         side, _, row, _, _ = outer_meta[src]
-        gap = _row_gap(outer_meta[src], node_height, gap_y)
+        gap = _row_gap(outer_meta[src], gap_y)
         source_side = "top" if row > 0 else "bottom"
         source_port, source_side = _port(s_box, source_side)
         target_port, target_side = _port(t_box, "bottom")
@@ -407,7 +456,7 @@ def _route_edge(
     elif s_role == "boundary" and t_role == "outer":
         assert boundary is not None
         side, _, row, _, _ = outer_meta[tgt]
-        gap = _row_gap(outer_meta[tgt], node_height, gap_y)
+        gap = _row_gap(outer_meta[tgt], gap_y)
         target_side = "top" if row > 0 else "bottom"
         boundary_x = boundary.x if side == "left" else boundary.right
         port_y = max(boundary.y + title_height + 4,
@@ -423,7 +472,7 @@ def _route_edge(
     elif s_role == "outer" and t_role == "boundary":
         assert boundary is not None
         side, _, row, _, _ = outer_meta[src]
-        gap = _row_gap(outer_meta[src], node_height, gap_y)
+        gap = _row_gap(outer_meta[src], gap_y)
         source_side = "top" if row > 0 else "bottom"
         source_port, source_side = _port(s_box, source_side)
         boundary_x = boundary.x if side == "left" else boundary.right
@@ -446,8 +495,8 @@ def _route_edge(
                 source_port, source_side = _port(s_box, "top")
                 target_port, target_side = _port(t_box, "bottom")
         elif s_side == t_side:
-            gap_s = _row_gap(outer_meta[src], node_height, gap_y)
-            gap_t = _row_gap(outer_meta[tgt], node_height, gap_y)
+            gap_s = _row_gap(outer_meta[src], gap_y)
+            gap_t = _row_gap(outer_meta[tgt], gap_y)
             s_side_port = "top" if s_row > 0 else "bottom"
             t_side_port = "top" if t_row > 0 else "bottom"
             source_port, source_side = _port(s_box, s_side_port)
@@ -504,8 +553,13 @@ def layout_diagram(nodes: Sequence[Dict[str, Any]],
     min_boundary_height = 400
     max_layer_width = int(tokens.get("max_layer_width", 1600))
     outer_max_height = int(tokens.get("outer_max_height", 1200))
+    outer_max_width = int(tokens.get("outer_max_width", 0))
+    body_size = float(((theme or {}).get("typography") or {}).get(
+        "body_size", 12) or 12)
+    viewport_scale = body_size / 12.0
 
     by_id = {node["id"]: node for node in nodes}
+    heights = node_heights(nodes, theme, node_height)
     sys_id = next((node["id"] for node in nodes if node["kind"] == "SYS"),
                   None)
     boundary_id: Optional[str]
@@ -540,7 +594,7 @@ def layout_diagram(nodes: Sequence[Dict[str, Any]],
                 for node in layer}
 
     boxes, inner_width, inner_height = _place_layers(
-        layers, node_width, node_height, gap_x, gap_y)
+        layers, node_width, node_height, gap_x, gap_y, heights)
 
     boundary: Optional[Box] = None
     if boundary_id is not None:
@@ -597,13 +651,51 @@ def layout_diagram(nodes: Sequence[Dict[str, Any]],
                 centres[node_id] = (boundary.right, boundary.cy)
                 sides[node_id] = "right"
 
-        rows_per_column = max(1, outer_max_height // (node_height + gap_y))
         base_y = boundary.y + title_height + padding
         for side in ("left", "right"):
             members = [node for node in outer if sides[node] == side]
             members.sort(key=lambda node: (centres[node][1], node))
-            columns = [members[start:start + rows_per_column]
-                       for start in range(0, len(members), rows_per_column)]
+            # Per-side pitch from the tallest slot on this side, so actor
+            # slots wrap columns with the same clearance as plain nodes.
+            side_pitch = max((heights[node] for node in members),
+                             default=node_height) + gap_y
+            side_rows_per_column = max(1, outer_max_height // side_pitch)
+            if outer_max_width > 0 and members:
+                # Width cap (v2.7, height-aware v2.10): wrap outer columns by
+                # width as well as height, but never stack the columns past
+                # the scaled hard-viewport height budget (048/052 items 3+4
+                # interact) — add columns back instead of growing taller.
+                max_columns = max(1, outer_max_width // (node_width + gap_x))
+                needed_rows = -(-len(members) // max_columns)
+                budget_height = int(
+                    BUDGETS.get(level, BUDGETS[2])["hard_height"]
+                    * viewport_scale)
+                tallest = max(heights[node] for node in members)
+                allowed_rows = 1 + max(0, int(
+                    (budget_height - margin - base_y - tallest)
+                    // side_pitch))
+                if needed_rows <= allowed_rows:
+                    side_rows_per_column = max(side_rows_per_column,
+                                               needed_rows)
+                else:
+                    columns_needed = -(-len(members) // max(1, allowed_rows))
+                    side_rows_per_column = -(-len(members) // columns_needed)
+            columns = [members[start:start + side_rows_per_column]
+                       for start in range(0, len(members),
+                                          side_rows_per_column)]
+            # Side-wide row grid: row r is the r-th node of every column;
+            # its height is the tallest slot in that row across columns, so
+            # row tops (and the routing channels between rows) stay aligned.
+            row_heights: Dict[int, int] = {}
+            for column in columns:
+                for row, node_id in enumerate(column):
+                    row_heights[row] = max(row_heights.get(row, 0),
+                                           heights[node_id])
+            row_y: Dict[int, int] = {}
+            y = base_y
+            for row in sorted(row_heights):
+                row_y[row] = y
+                y += row_heights[row] + gap_y
             for col, column in enumerate(columns):
                 if side == "left":
                     x = (boundary.x - outside_gap - node_width
@@ -613,10 +705,11 @@ def layout_diagram(nodes: Sequence[Dict[str, Any]],
                          + col * (node_width + gap_x))
                 column_x[(side, col)] = x
                 for row, node_id in enumerate(column):
-                    y = base_y + row * (node_height + gap_y)
-                    outer_boxes[node_id] = Box(x, y, node_width, node_height)
-                    outer_meta[node_id] = (side, col, row, base_y,
-                                           rows_per_column)
+                    slot_height = heights[node_id]
+                    outer_boxes[node_id] = Box(x, row_y[row], node_width,
+                                               slot_height)
+                    outer_meta[node_id] = (side, col, row, row_y[row],
+                                           row_heights[row])
 
     all_boxes = list(boxes.values()) + list(outer_boxes.values())
     if boundary is not None:
@@ -686,7 +779,7 @@ def layout_diagram(nodes: Sequence[Dict[str, Any]],
         route = _route_edge(
             edge, infos, outer_meta, column_x, boundary,
             channel_above, channel_below, left_channel, right_channel,
-            node_height, gap_x, gap_y, padding, title_height,
+            gap_x, gap_y, padding, title_height,
         )
         if route is not None:
             routes.append(route)

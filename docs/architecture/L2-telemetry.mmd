@@ -1,16 +1,16 @@
-%% d4-generated: model-sha256=baa4be32abf58469fb322f3ac552404bc0067779d7f11b1397405c3659fa2969 sidecar-sha256=8c3039e53f09cb7835e54ce28a45633747064957e1f3a4584eb14a6b6224f52b theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=08b1029fb3523dc6e9d48b8d15a77b523aa4f12b83203bafe8418a2db744677a sidecar-sha256=e750119f753bfed701c8cebe236d33979d5080a22e3bb18cfac834df21834e88 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
@@ -39,42 +39,43 @@ flowchart TD
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   class SYS_DATA_PLATFORM sysBoundary
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  style SYS_DATA_PLATFORM fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-MODELGW-01]<br/>🔒 Generate completions via<br/>OpenAI-compatible gateway (HTTPS /…"| EXT_MODELGW
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-KAFKA-01, REL-AGENTS-KAFKA-02] Watch telemetry, publish findings and alerts; Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-02] Consume alert topics and route notifications (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-KAFKA-01] Publish alert events (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-METRICS-01] Query platform metrics (Prometheus HTTP API)"| SYS_DATA_PLATFORM_CNT_METRICS
-  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-SERVING-01] Query live and replayed telemetry (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_IDP -.->|"[REL-IDP-TELEMETRY-01] Export OTLP logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_KAFKA -.->|"[REL-KAFKA-TELEMETRY-01] Export broker logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-KAFKA-01]<br/>[REL-AGENTS-KAFKA-02]<br/>Watch telemetry, publish findings…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01]<br/>Read findings and telemetry for<br/>evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01]<br/>Export OTLP drill evidence<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-02]<br/>Consume alert topics and route<br/>notifications (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-KAFKA-01]<br/>Publish alert events (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-METRICS-01]<br/>Query platform metrics (Prometheus<br/>HTTP API)"| SYS_DATA_PLATFORM_CNT_METRICS
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-SERVING-01]<br/>Query live and replayed telemetry<br/>(HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_IDP -.->|"[REL-IDP-TELEMETRY-01]<br/>Export OTLP logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_KAFKA -.->|"[REL-KAFKA-TELEMETRY-01]<br/>Export broker logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01]<br/>Export object-store logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01]<br/>🔒 Use AI features through the<br/>Workbench Model Gateway (HTTPS /…"| EXT_MODELGW
   linkStyle 18 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -.->|"[REL-ONTOLOGY-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_ORCH -.->|"[REL-ORCH-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-03, REL-PIPELINES-KAFKA-04] Consume telemetry streams; Re-emit telemetry to isolated replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-04, REL-PIPELINES-LAKEHOUSE-05, REL-PIPELINES-LAKEHOUSE-07] Write logs, metrics and traces files; Read observability tables for replay windows; Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-08] Commit observability tables; Commit telemetry rollup tables; Resolve observability tables via catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SUPABASE -.->|"[REL-SUPABASE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_TELEMETRY -.->|"[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01]<br/>Scrape platform metrics (HTTP /<br/>Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -.->|"[REL-ONTOLOGY-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_ORCH -.->|"[REL-ORCH-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-03]<br/>[REL-PIPELINES-KAFKA-04]<br/>Consume telemetry streams; Re-emit…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-04]<br/>[REL-PIPELINES-LAKEHOUSE-05]<br/>[REL-PIPELINES-LAKEHOUSE-07]<br/>Write logs, metrics and traces…"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-04]<br/>[REL-PIPELINES-UC-05]<br/>[REL-PIPELINES-UC-08]<br/>Commit observability tables; Commit…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-KAFKA-01]<br/>Read and write streams (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SUPABASE -.->|"[REL-SUPABASE-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_TELEMETRY -.->|"[REL-TELEMETRY-KAFKA-01]<br/>Export telemetry envelopes (Kafka<br/>wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01]<br/>Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY

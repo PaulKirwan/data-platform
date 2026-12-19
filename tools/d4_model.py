@@ -34,6 +34,7 @@ DIAG_CODES = {
     "lint_index_missing": "D4-L045",
     "lint_isolated": "D4-L046",
     "lint_duplicate_in_artifact": "D4-L047",
+    "lint_reader": "D4-L062",
     "lint_schema": "D4-L003",
     "lint_dup": "D4-L001",
     "lint_endpoint": "D4-L004",
@@ -92,7 +93,7 @@ ID_PATTERNS = {
     "REL": re.compile(r"^REL-[A-Z0-9]+(-[A-Z0-9]+)*-[A-Z0-9]+(-[A-Z0-9]+)*-[0-9]{2}$"),
 }
 
-VERSION = "2.3.1"
+VERSION = "2.11.0"
 SCHEMA_VERSION = "1.0"
 GENERATOR = f"d4-compiler/{VERSION}"
 SUPPORTED_TARGETS = ("mermaid", "drawio", "plantuml", "structurizr", "markdown", "architecture-index")
@@ -630,6 +631,7 @@ def provenance_header(model: Dict[str, Any], target: str, level: int,
                       theme: Optional[Dict[str, Any]] = None) -> str:
     focus_field = focus if (level == 3 and focus) else "-"
     theme_fields = ""
+    display_field = ""
     if theme is not None:
         from d4_theme import is_default_theme, theme_name, theme_sha256
 
@@ -638,11 +640,15 @@ def provenance_header(model: Dict[str, Any], target: str, level: int,
                 f" theme-name={theme_name(theme)}"
                 f" theme-sha256={theme_sha256(theme)}"
             )
+        width = int((theme.get("layout") or {}).get("display_width", 0) or 0)
+        if width > 0:
+            display_field = f" display-width={width}"
     return (
         f"d4-generated: model-sha256={model_sha256(model, target, level, focus)} "
         f"sidecar-sha256={sidecar_sha256(model)}{theme_fields} "
         f"schema_version={SCHEMA_VERSION} "
         f"level={level} focus={focus_field} target={target} generator={GENERATOR}"
+        f"{display_field}"
     )
 
 
@@ -712,6 +718,95 @@ def edge_label(edge: Dict[str, Any]) -> str:
     if edge["protocols"]:
         label += f" ({'; '.join(edge['protocols'])})"
     return label
+
+
+def _wrap_words(text: str, max_chars: int, max_lines: int) -> List[str]:
+    words = text.split()
+    lines: List[str] = []
+    current = ""
+    index = 0
+    while index < len(words):
+        word = words[index]
+        if not current:
+            current = word
+            index += 1
+        elif len(current) + 1 + len(word) <= max_chars:
+            current += " " + word
+            index += 1
+        else:
+            lines.append(current)
+            current = ""
+            if len(lines) == max_lines:
+                break
+    if current and len(lines) < max_lines:
+        lines.append(current)
+        index = len(words)
+    if index < len(words) and lines:
+        last = lines[-1]
+        if len(last) >= max_chars:
+            last = last[:max_chars - 1].rstrip()
+        lines[-1] = last + "…"
+    return lines
+
+
+def last_ellipsis(line: str, max_chars: int) -> str:
+    if len(line) <= max_chars:
+        return line
+    return line[:max_chars - 1].rstrip() + "…"
+
+
+def _rel_prefix_lines(rel_ids: Sequence[str], max_chars: int) -> List[str]:
+    groups: List[str] = []
+    current: List[str] = []
+    for rel_id in rel_ids:
+        candidate = current + [rel_id]
+        text = "[" + ",".join(candidate) + "]"
+        if current and len(text) > max_chars:
+            groups.append("[" + ",".join(current) + "]")
+            current = [rel_id]
+        else:
+            current = candidate
+    if current:
+        groups.append("[" + ",".join(current) + "]")
+    return groups
+
+
+def edge_label_lines(edge: Dict[str, Any], max_chars: int = 36,
+                     max_lines: int = 3,
+                     max_action_chars: int = 72) -> List[str]:
+    """Truncated edge label lines shared by every diagram adapter.
+
+    The relationship-ID prefix groups keep every relationship ID visible;
+    the action text wraps to `max_lines` and ellipsizes after
+    `max_action_chars`. The full label remains available via
+    `edge_label` and, where the renderer supports it, a tooltip.
+    """
+    prefix = _rel_prefix_lines(edge["rel_ids"], max_chars)
+    parts: List[str] = []
+    if edge["cross_boundary"]:
+        parts.append("🔒")
+    parts.append("; ".join(edge["labels"]))
+    if edge["protocols"]:
+        parts.append(f"({'; '.join(edge['protocols'])})")
+    suffix = " ".join(part for part in parts if part)
+    if max_action_chars and len(suffix) > max_action_chars:
+        suffix = suffix[:max_action_chars - 1].rstrip() + "…"
+    remaining = max(1, max_lines - len(prefix))
+    body = _wrap_words(suffix, max_chars, remaining)
+    return prefix + body
+
+
+def edge_compact_label_lines(edge: Dict[str, Any],
+                             max_chars: int = 36) -> List[str]:
+    """ID-only edge label for dense placement (v2.9): keeps every
+    relationship ID visible with the minimum footprint; the cross-boundary
+    lock stays on the first line and the full label stays in the renderer
+    tooltip."""
+    lines = _rel_prefix_lines(edge["rel_ids"], max_chars)
+    if edge["cross_boundary"] and lines:
+        lines = list(lines)
+        lines[0] = f"{lines[0]} 🔒"
+    return lines
 
 
 def is_cross_boundary(src: str, tgt: str) -> bool:

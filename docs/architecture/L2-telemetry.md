@@ -1,7 +1,7 @@
-<!-- d4-generated: model-sha256=f05b78da7db814816a901f94c5ae14f603d5e35fed838f4fd8d997ea4cf0f08b sidecar-sha256=8c3039e53f09cb7835e54ce28a45633747064957e1f3a4584eb14a6b6224f52b theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
-# [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
+<!-- d4-generated: model-sha256=b84e831e6f0d31ac98dc64d36c6b5a0d5501a04579717bb1660b6ace51217f0a sidecar-sha256=e750119f753bfed701c8cebe236d33979d5080a22e3bb18cfac834df21834e88 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.11.0 -->
+# Alembic — L2 Container View — L2 telemetry and alerts
 
-**View:** L2 Container View · **Focus:** —
+**View:** L2 Container View · **Named view:** L2 telemetry and alerts · **Traceability:** `SYS-DATA-PLATFORM`
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
 
@@ -9,9 +9,9 @@
 
 ## Overview
 
-This container view shows the deployable/runtime units inside **Open Standards Data Platform**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
+This container view shows the deployable/runtime units inside **Alembic**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
 
-- **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
+- **System:** [SYS-DATA-PLATFORM] Alembic
 - **View:** L2 — Container View
 - **Nodes:** 27 — 1 system, 25 containers, 1 external
 - **Relationships:** 37; **boundary crossings:** 2
@@ -20,17 +20,17 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
@@ -59,153 +59,620 @@ flowchart TD
   end
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   class SYS_DATA_PLATFORM sysBoundary
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  style SYS_DATA_PLATFORM fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-MODELGW-01]<br/>🔒 Generate completions via<br/>OpenAI-compatible gateway (HTTPS /…"| EXT_MODELGW
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-KAFKA-01, REL-AGENTS-KAFKA-02] Watch telemetry, publish findings and alerts; Consume findings stream (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01] Export OTLP drill evidence (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-02] Consume alert topics and route notifications (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-KAFKA-01] Publish alert events (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-METRICS-01] Query platform metrics (Prometheus HTTP API)"| SYS_DATA_PLATFORM_CNT_METRICS
-  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-SERVING-01] Query live and replayed telemetry (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_IDP -.->|"[REL-IDP-TELEMETRY-01] Export OTLP logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_KAFKA -.->|"[REL-KAFKA-TELEMETRY-01] Export broker logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01] Export object-store logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-KAFKA-01]<br/>[REL-AGENTS-KAFKA-02]<br/>Watch telemetry, publish findings…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_AGENTS -.->|"[REL-AGENTS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>and agent action audit (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01]<br/>Read findings and telemetry for<br/>evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_CHAOS -.->|"[REL-CHAOS-TELEMETRY-01]<br/>Export OTLP drill evidence<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-02]<br/>Consume alert topics and route<br/>notifications (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-KAFKA-01]<br/>Publish alert events (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-METRICS-01]<br/>Query platform metrics (Prometheus<br/>HTTP API)"| SYS_DATA_PLATFORM_CNT_METRICS
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-SERVING-01]<br/>Query live and replayed telemetry<br/>(HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_GRAFANA -.->|"[REL-GRAFANA-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_IDP -.->|"[REL-IDP-TELEMETRY-01]<br/>Export OTLP logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_KAFKA -.->|"[REL-KAFKA-TELEMETRY-01]<br/>Export broker logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_KYUUBI -.->|"[REL-KYUUBI-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_LAKEHOUSE -.->|"[REL-LAKEHOUSE-TELEMETRY-01]<br/>Export object-store logs and metrics<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-MODELGW-01]<br/>🔒 Use AI features through the<br/>Workbench Model Gateway (HTTPS /…"| EXT_MODELGW
   linkStyle 18 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01] Scrape platform metrics (HTTP / Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -.->|"[REL-ONTOLOGY-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_ORCH -.->|"[REL-ORCH-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-03, REL-PIPELINES-KAFKA-04] Consume telemetry streams; Re-emit telemetry to isolated replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-04, REL-PIPELINES-LAKEHOUSE-05, REL-PIPELINES-LAKEHOUSE-07] Write logs, metrics and traces files; Read observability tables for replay windows; Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-08] Commit observability tables; Commit telemetry rollup tables; Resolve observability tables via catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SUPABASE -.->|"[REL-SUPABASE-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_TELEMETRY -.->|"[REL-TELEMETRY-KAFKA-01] Export telemetry envelopes (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01] Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_METRICS -->|"[REL-METRICS-SERVING-01]<br/>Scrape platform metrics (HTTP /<br/>Prometheus text)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_METRICS -.->|"[REL-METRICS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -.->|"[REL-NOTEBOOKS-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -.->|"[REL-ONTOLOGY-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_ORCH -.->|"[REL-ORCH-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-03]<br/>[REL-PIPELINES-KAFKA-04]<br/>Consume telemetry streams; Re-emit…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-04]<br/>[REL-PIPELINES-LAKEHOUSE-05]<br/>[REL-PIPELINES-LAKEHOUSE-07]<br/>Write logs, metrics and traces…"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-04]<br/>[REL-PIPELINES-UC-05]<br/>[REL-PIPELINES-UC-08]<br/>Commit observability tables; Commit…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-KAFKA-01]<br/>Read and write streams (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SUPABASE -.->|"[REL-SUPABASE-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_TELEMETRY -.->|"[REL-TELEMETRY-KAFKA-01]<br/>Export telemetry envelopes (Kafka<br/>wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_UC -.->|"[REL-UC-TELEMETRY-01]<br/>Export logs and metrics (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
 ```
+
+## Legend
+
+<span class="d4-chip" style="background:#E2E8F0; border:1.5px solid #64748B; color:#334155">External system</span>
+<span class="d4-chip" style="background:#F8FAFC; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #DB2777; color:#0F172A">Queue</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+<span class="d4-chip" style="border:1.5px solid #DC2626; color:#DC2626">🔒 Cross-boundary</span> — requires security review.
+Dashed connectors are asynchronous (open arrowhead).
 
 ## Nodes
 
-| ID | Name | Kind | Type / technology | Status | Standards |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `[EXT-MODELGW]` | Workbench Model Gateway | External | external_system | — | — |
-| `[SYS-DATA-PLATFORM]` | Open Standards Data Platform | System | — | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
-| `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | active | — |
-| `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | active | — |
-| `[SYS-DATA-PLATFORM.CNT-INGEST]` | Ingestion Gateway | Container | gateway; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LINEAGE]` | OpenLineage Lineage Service | Container | service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-METRICS]` | Metrics Store | Container | database; Prometheus | active | — |
-| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SUPABASE]` | Supabase Application Backend | Container | service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` | Telemetry Collection | Container | gateway; OpenTelemetry Collector | active | — |
-| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
-| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Kind</th><th>Technology</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[EXT-MODELGW]</code></td>
+      <td>Workbench Model Gateway</td>
+      <td>External · External System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM]</code></td>
+      <td>Alembic</td>
+      <td>System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></td>
+      <td>Agent Runtime</td>
+      <td>Container · service</td>
+      <td>Python, HTTP APIs, Model Gateway Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></td>
+      <td>Chaos Harness</td>
+      <td>Container · service</td>
+      <td>Docker Compose, Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></td>
+      <td>Event-Driven Applications</td>
+      <td>Container · service</td>
+      <td>Python, Kafka Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></td>
+      <td>Stream Processing (Flink)</td>
+      <td>Container · service</td>
+      <td>Apache Flink</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></td>
+      <td>Grafana Dashboards</td>
+      <td>Container · ui</td>
+      <td>Grafana</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></td>
+      <td>Identity Provider</td>
+      <td>Container · service</td>
+      <td>Dex</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></td>
+      <td>Ingestion Gateway</td>
+      <td>Container · gateway</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></td>
+      <td>Event Streaming</td>
+      <td>Container · queue</td>
+      <td>Apache Kafka</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></td>
+      <td>SQL Gateway</td>
+      <td>Container · gateway</td>
+      <td>Apache Kyuubi</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></td>
+      <td>Iceberg Lakehouse</td>
+      <td>Container · database</td>
+      <td>pgsty/silo (MinIO fork, S3 API), Apache Iceberg</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></td>
+      <td>OpenLineage Lineage Service</td>
+      <td>Container · service</td>
+      <td>OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></td>
+      <td>Metabase BI</td>
+      <td>Container · ui</td>
+      <td>Metabase 0.65.9.4, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-METRICS]</code></td>
+      <td>Metrics Store</td>
+      <td>Container · database</td>
+      <td>Prometheus</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></td>
+      <td>Notebook Analytics</td>
+      <td>Container · ui</td>
+      <td>JupyterLab, Spark Connect Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></td>
+      <td>Semantic Ontology Layer</td>
+      <td>Container · service</td>
+      <td>Python, SQLite</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></td>
+      <td>Orchestration</td>
+      <td>Container · service</td>
+      <td>Dagster</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></td>
+      <td>Data Pipelines</td>
+      <td>Container · service</td>
+      <td>Apache Spark, Python</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></td>
+      <td>Platform Portal</td>
+      <td>Container · ui</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></td>
+      <td>Semantic Layer</td>
+      <td>Container · service</td>
+      <td>Apache Ossie (YAML spec), Python</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></td>
+      <td>Query Serving App</td>
+      <td>Container · service</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></td>
+      <td>Spark Compute</td>
+      <td>Container · service</td>
+      <td>Apache Spark 4.1, Apache Spark 3.5 (Livy path)</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></td>
+      <td>Supabase Application Backend</td>
+      <td>Container · service</td>
+      <td>Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></td>
+      <td>Telemetry Collection</td>
+      <td>Container · gateway</td>
+      <td>OpenTelemetry Collector</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></td>
+      <td>Unity Catalog</td>
+      <td>Container · service</td>
+      <td>Unity Catalog OSS</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></td>
+      <td>BaaS Web Application</td>
+      <td>Container · ui</td>
+      <td>HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ### Node notes
 
-- **[EXT-MODELGW] Workbench Model Gateway** — OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases. Owner: local-ai-tools / team-workbench
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications** — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)** — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards** — Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider** — Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway** — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service** — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store** — Prometheus time-series store scraping the serving API's /metrics (serving-derived gauges only; Spark/Kafka/catalog metrics stay on the telemetry path) and answering the metrics panels of Grafana. Selected as the core Grafana datasource so metric dashboards have no plugin frontend dependency. Exports its own OTLP telemetry and persists to the bind-mounted data/prometheus store (DEC-DP-009). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend** — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection** — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
+- **Workbench Model Gateway** `[EXT-MODELGW]` · owner: local-ai-tools / team-workbench — OpenAI-compatible model gateway from the local-ai-tools llama.cpp Workbench: fronts local llama.cpp servers and remote OpenAI-compatible providers behind one contract, with model metadata and capacity leases.
+- **Agent Runtime** `[SYS-DATA-PLATFORM.CNT-AGENTS]` · owner: data-platform-team — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models.
+- **Chaos Harness** `[SYS-DATA-PLATFORM.CNT-CHAOS]` · owner: data-platform-team — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009.
+- **Event-Driven Applications** `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` · owner: data-platform-team — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks.
+- **Stream Processing (Flink)** `[SYS-DATA-PLATFORM.CNT-FLINK]` · owner: data-platform-team — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture.
+- **Grafana Dashboards** `[SYS-DATA-PLATFORM.CNT-GRAFANA]` · owner: data-platform-team — Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -&gt; Iceberg -&gt; serving, not Prometheus. Alerting fires webhooks at the alert bridge.
+- **Identity Provider** `[SYS-DATA-PLATFORM.CNT-IDP]` · owner: data-platform-team — Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
+- **Ingestion Gateway** `[SYS-DATA-PLATFORM.CNT-INGEST]` · owner: data-platform-team — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008).
+- **Event Streaming** `[SYS-DATA-PLATFORM.CNT-KAFKA]` · owner: data-platform-team — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023).
+- **SQL Gateway** `[SYS-DATA-PLATFORM.CNT-KYUUBI]` · owner: data-platform-team — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
+- **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
+- **OpenLineage Lineage Service** `[SYS-DATA-PLATFORM.CNT-LINEAGE]` · owner: data-platform-team — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/.
+- **Metabase BI** `[SYS-DATA-PLATFORM.CNT-METABASE]` · owner: data-platform-team — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO.
+- **Metrics Store** `[SYS-DATA-PLATFORM.CNT-METRICS]` · owner: data-platform-team — Prometheus time-series store scraping the serving API's /metrics (serving-derived gauges only; Spark/Kafka/catalog metrics stay on the telemetry path) and answering the metrics panels of Grafana. Selected as the core Grafana datasource so metric dashboards have no plugin frontend dependency. Exports its own OTLP telemetry and persists to the bind-mounted data/prometheus store (DEC-DP-009).
+- **Notebook Analytics** `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` · owner: data-platform-team — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP.
+- **Semantic Ontology Layer** `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` · owner: data-platform-team — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step.
+- **Orchestration** `[SYS-DATA-PLATFORM.CNT-ORCH]` · owner: data-platform-team — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory.
+- **Data Pipelines** `[SYS-DATA-PLATFORM.CNT-PIPELINES]` · owner: data-platform-team — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008.
+- **Platform Portal** `[SYS-DATA-PLATFORM.CNT-PORTAL]` · owner: data-platform-team — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020).
+- **Semantic Layer** `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` · owner: data-platform-team — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency).
+- **Query Serving App** `[SYS-DATA-PLATFORM.CNT-SERVING]` · owner: data-platform-team — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana.
+- **Spark Compute** `[SYS-DATA-PLATFORM.CNT-SPARK]` · owner: data-platform-team — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog.
+- **Supabase Application Backend** `[SYS-DATA-PLATFORM.CNT-SUPABASE]` · owner: data-platform-team — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/.
+- **Telemetry Collection** `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` · owner: data-platform-team — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012.
+- **Unity Catalog** `[SYS-DATA-PLATFORM.CNT-UC]` · owner: data-platform-team — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it.
+- **BaaS Web Application** `[SYS-DATA-PLATFORM.CNT-WEBAPP]` · owner: data-platform-team — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal.
 
 ## Relationships
 
-| Relationship IDs | From | To | Action | Protocol | Sync | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-AGENTS-MODELGW-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [EXT-MODELGW] Workbench Model Gateway | Generate completions via OpenAI-compatible gateway | HTTPS / OpenAI-compatible JSON | sync | active |
-| `[REL-AGENTS-KAFKA-01, REL-AGENTS-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Watch telemetry, publish findings and alerts; Consume findings stream | Kafka wire protocol | async | active |
-| `[REL-AGENTS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces and agent action audit | OTLP/gRPC | async | active |
-| `[REL-AGENTS-UC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Read findings and telemetry for evaluation | Iceberg REST / HTTPS | sync | active |
-| `[REL-CHAOS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP drill evidence | OTLP/gRPC | async | active |
-| `[REL-EVENTAPPS-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume alert topics and route notifications | Kafka wire protocol | async | active |
-| `[REL-EVENTAPPS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-FLINK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-GRAFANA-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Publish alert events | Kafka wire protocol | async | active |
-| `[REL-GRAFANA-METRICS-01]` | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | [SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store | Query platform metrics | Prometheus HTTP API | sync | active |
-| `[REL-GRAFANA-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Query live and replayed telemetry | HTTPS / JSON | sync | active |
-| `[REL-GRAFANA-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-IDP-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs and metrics | OTLP/gRPC | async | active |
-| `[REL-INGEST-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-KAFKA-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export broker logs and metrics | OTLP/gRPC | async | active |
-| `[REL-KYUUBI-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-LAKEHOUSE-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export object-store logs and metrics | OTLP/gRPC | async | active |
-| `[REL-LINEAGE-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-METABASE-MODELGW-01]` | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | [EXT-MODELGW] Workbench Model Gateway | Use AI features through the Workbench Model Gateway | HTTPS / OpenAI-compatible JSON | sync | active |
-| `[REL-METRICS-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Scrape platform metrics | HTTP / Prometheus text | sync | active |
-| `[REL-METRICS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-METRICS] Metrics Store | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-NOTEBOOKS-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-ONTOLOGY-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-ORCH-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-PIPELINES-KAFKA-03, REL-PIPELINES-KAFKA-04]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume telemetry streams; Re-emit telemetry to isolated replay topics | Kafka wire protocol | async | active |
-| `[REL-PIPELINES-LAKEHOUSE-04, REL-PIPELINES-LAKEHOUSE-05, REL-PIPELINES-LAKEHOUSE-07]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write logs, metrics and traces files; Read observability tables for replay windows; Write rollup table files | S3 API | async | active |
-| `[REL-PIPELINES-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-PIPELINES-UC-04, REL-PIPELINES-UC-05, REL-PIPELINES-UC-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit observability tables; Commit telemetry rollup tables; Resolve observability tables via catalog | Iceberg REST / HTTPS | sync | active |
-| `[REL-PORTAL-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-SEMANTIC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-SERVING-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-SPARK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Read and write streams | Kafka wire protocol | async | active |
-| `[REL-SPARK-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-SUPABASE-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
-| `[REL-TELEMETRY-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Export telemetry envelopes | Kafka wire protocol | async | active |
-| `[REL-UC-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export logs and metrics | OTLP/gRPC | async | active |
-| `[REL-WEBAPP-TELEMETRY-01]` | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | [SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection | Export OTLP logs, metrics, traces | OTLP/gRPC | async | active |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>Relationship</th><th>From</th><th>To</th><th>Action</th><th>Protocol</th><th>Sync</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-MODELGW-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Workbench Model Gateway<br><span class="d4-muted"><code>[EXT-MODELGW]</code></span></td>
+      <td>Generate completions via OpenAI-compatible gateway</td>
+      <td>HTTPS / OpenAI-compatible JSON</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-KAFKA-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Watch telemetry, publish findings and alerts</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-KAFKA-02]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume findings stream</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-TELEMETRY-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces and agent action audit</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-UC-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Read findings and telemetry for evaluation</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-TELEMETRY-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP drill evidence</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-EVENTAPPS-KAFKA-02]</code></td>
+      <td>Event-Driven Applications<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume alert topics and route notifications</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-EVENTAPPS-TELEMETRY-01]</code></td>
+      <td>Event-Driven Applications<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-FLINK-TELEMETRY-01]</code></td>
+      <td>Stream Processing (Flink)<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-GRAFANA-KAFKA-01]</code></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Publish alert events</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-GRAFANA-METRICS-01]</code></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Metrics Store<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METRICS]</code></span></td>
+      <td>Query platform metrics</td>
+      <td>Prometheus HTTP API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-GRAFANA-SERVING-01]</code></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Query live and replayed telemetry</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-GRAFANA-TELEMETRY-01]</code></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-IDP-TELEMETRY-01]</code></td>
+      <td>Identity Provider<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs and metrics</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-TELEMETRY-01]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-KAFKA-TELEMETRY-01]</code></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export broker logs and metrics</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-KYUUBI-TELEMETRY-01]</code></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-LAKEHOUSE-TELEMETRY-01]</code></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export object-store logs and metrics</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-LINEAGE-TELEMETRY-01]</code></td>
+      <td>OpenLineage Lineage Service<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-METABASE-MODELGW-01]</code></td>
+      <td>Metabase BI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></span></td>
+      <td>Workbench Model Gateway<br><span class="d4-muted"><code>[EXT-MODELGW]</code></span></td>
+      <td>Use AI features through the Workbench Model Gateway</td>
+      <td>HTTPS / OpenAI-compatible JSON</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-METRICS-SERVING-01]</code></td>
+      <td>Metrics Store<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METRICS]</code></span></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Scrape platform metrics</td>
+      <td>HTTP / Prometheus text</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-METRICS-TELEMETRY-01]</code></td>
+      <td>Metrics Store<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METRICS]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-NOTEBOOKS-TELEMETRY-01]</code></td>
+      <td>Notebook Analytics<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ONTOLOGY-TELEMETRY-01]</code></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ORCH-TELEMETRY-01]</code></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-KAFKA-03]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume telemetry streams</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-KAFKA-04]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Re-emit telemetry to isolated replay topics</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-04]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write logs, metrics and traces files</td>
+      <td>S3 API</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-05]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read observability tables for replay windows</td>
+      <td>S3 API</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-07]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write rollup table files</td>
+      <td>S3 API</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-TELEMETRY-01]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-04]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit observability tables</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-05]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit telemetry rollup tables</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-08]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Resolve observability tables via catalog</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-TELEMETRY-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SEMANTIC-TELEMETRY-01]</code></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SERVING-TELEMETRY-01]</code></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SPARK-KAFKA-01]</code></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Read and write streams</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SPARK-TELEMETRY-01]</code></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SUPABASE-TELEMETRY-01]</code></td>
+      <td>Supabase Application Backend<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-TELEMETRY-KAFKA-01]</code></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Export telemetry envelopes</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-UC-TELEMETRY-01]</code></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export logs and metrics</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-WEBAPP-TELEMETRY-01]</code></td>
+      <td>BaaS Web Application<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></span></td>
+      <td>Telemetry Collection<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code></span></td>
+      <td>Export OTLP logs, metrics, traces</td>
+      <td>OTLP/gRPC</td>
+      <td>async</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ## Boundary crossings
 
 These relationships cross the system boundary and require security review.
 
-- **[REL-AGENTS-MODELGW-01]** SYS-DATA-PLATFORM.CNT-AGENTS → EXT-MODELGW — Generate completions via OpenAI-compatible gateway
-- **[REL-METABASE-MODELGW-01]** SYS-DATA-PLATFORM.CNT-METABASE → EXT-MODELGW — Use AI features through the Workbench Model Gateway
+- **`[REL-AGENTS-MODELGW-01]`** SYS-DATA-PLATFORM.CNT-AGENTS → EXT-MODELGW — Generate completions via OpenAI-compatible gateway
+- **`[REL-METABASE-MODELGW-01]`** SYS-DATA-PLATFORM.CNT-METABASE → EXT-MODELGW — Use AI features through the Workbench Model Gateway

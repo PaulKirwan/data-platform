@@ -2,7 +2,7 @@ schema_version: "1.0"
 
 system:
   id: SYS-DATA-PLATFORM
-  name: "Open Standards Data Platform"
+  name: "Alembic"
   description: >-
     Reference implementation of a modern data platform built entirely on open
     source projects and open standards: Apache Kafka for event streaming,
@@ -1291,7 +1291,7 @@ system:
       sla: "best effort (local workstation)"
 
     - id: EXT-CONTROL-PLANE
-      name: "Data Platform Control Plane"
+      name: "Alembic Control Plane"
       description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md."
       type: "external_system"
       owner: "data-platform-team"

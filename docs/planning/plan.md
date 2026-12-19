@@ -10,7 +10,7 @@
 
 ## 1. Objective
 
-Keep the Open Standards Data Platform operable, secure, observable and
+Keep Alembic operable, secure, observable and
 integrated with the external control plane by maintaining explicit plans,
 tracked tasks, progress logs, EWP/evidence/execution artifacts and generated
 tickets for every increment — not only build-time spike notes.
@@ -75,13 +75,21 @@ tickets for every increment — not only build-time spike notes.
   init containers exited 0; Portainer UI/API reachable on loopback with the
   12-character admin login; `scripts/build-docs.sh` strict build clean.
 
-### Phase C — D4 v2.9.0 adoption and documentation polish (pending)
+### Phase C — D4 v2.11.0 adoption, Alembic naming and anatomy theme (delivered 2026-12-19)
 
-- Evaluate and adopt upstream D4 v2.9.0 tooling/page-template/CSS changes for
-  the data-platform repo while preserving tabbed diagram pages, docs build and
-  all D4 gates; update planning/evidence and `docs/versions.md`.
-- **Verification:** compile/determinism/tickets, docs nav/build, lint,
-  conformance and host tests green after upgrade.
+- Vendored upstream D4 v2.11.0 tooling, schema and skill; adopted the v2.11 page
+  template (name-first titles with view names, `d4-table` hooks, flat
+  relationships, node-note cards, legend) with the `d4-docs.css` recipe in the
+  site stylesheet; kept the tabbed diagram pages.
+- Renamed product display names to Alembic (sidecar names, docs, site title,
+  compose display names, MCP/API/UI titles). Traceability IDs, repository names
+  and infrastructure identifiers are unchanged.
+- Adopted the v2.11 anatomy candidate as the project theme
+  (`themes/anatomy.yaml`, `node_width: 340`) and regenerated all 106 targets,
+  the Draw.io SVG exports and the PlantUML/Structurizr renders.
+- **Verification:** compile/determinism/tickets, docs nav/build, linter
+  (0 errors), policy/contracts/EWP/evidence/execution, assurance/conformance
+  and host tests green after the upgrade.
 
 ### Phase D — Operational hardening and release readiness (pending)
 

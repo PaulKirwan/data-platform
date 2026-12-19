@@ -19,7 +19,7 @@ records:
   - path: ../spikes/governance.md
     sha256: ad3b1979b0ee6e85e56654635ab3a620a88723529259ea9b0d8d223c8b83dbdd
   - path: ../../d4.agents.yaml
-    sha256: 27d51e8ae9df38f865051e1c706e254859e9901a09d340162f07ecc6bb021fc5
+    sha256: bd592bb3a37121ee0ee1e883a9ecb9fe12fd459a6d81b1404114518e566b3178
   - path: ../../d4.registry.yaml
     sha256: 05640c91f7e0380adcc12077f57a096d020acfd0016c0cf61ea543175350143a
   - path: d4-v17.ewp.yaml

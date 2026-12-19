@@ -1,14 +1,14 @@
-%% d4-generated: model-sha256=f75f3f88e8e93382f37cc1575304c348f3e32d5595f9837080e63e9fc6f8fcfc sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=f75f3f88e8e93382f37cc1575304c348f3e32d5595f9837080e63e9fc6f8fcfc sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_DOCS["[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site"]
     SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS]</code><br/><b>Architecture Documentation</b><br/><i>[Component: module; D4 compiled views, Markdown]</i>"]:::component
@@ -25,16 +25,17 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_DOCS sysBoundary
-  EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  style SYS_DATA_PLATFORM_CNT_DOCS fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  EXT_AGENT -->|"[REL-AGENT-DOCS-01]<br/>🔒 Retrieve documentation context<br/>(MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
-  PER_DEV -->|"[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
-  PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-05] Index architecture and reference content (Markdown + sidecar / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-06] Publish search and entity index (SQLite (read-only))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-04] Index user guide content (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-02] Render architecture and reference pages (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-01] Render user guide pages (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
-  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -.->|"[REL-DOCS-DOCS-03] Publish static site output (File system)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  PER_ANALYST -->|"[REL-ANALYST-DOCS-01]<br/>Read getting-started and SQL<br/>connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  PER_DEV -->|"[REL-DEV-DOCS-01]<br/>Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  PER_ENG -->|"[REL-ENG-DOCS-01]<br/>Read the user guide and architecture<br/>docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01]<br/>Ground tool use in platform<br/>documentation (MCP / Streamable…"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-05]<br/>Index architecture and reference<br/>content (Markdown + sidecar / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-06]<br/>Publish search and entity index<br/>(SQLite (read-only))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX -->|"[REL-DOCS-DOCS-04]<br/>Index user guide content (Markdown /<br/>build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-02]<br/>Render architecture and reference<br/>pages (Markdown / build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -->|"[REL-DOCS-DOCS-01]<br/>Render user guide pages (Markdown /<br/>build)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_USERGUIDE
+  SYS_DATA_PLATFORM_CNT_DOCS_CMP_SITE -.->|"[REL-DOCS-DOCS-03]<br/>Publish static site output (File<br/>system)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01]<br/>Link to the documentation site<br/>(HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB

@@ -55,9 +55,9 @@ if [ "$HAS_SETUP" != "true" ]; then
         last_name: $last,
         email: $email,
         password: $password,
-        site_name: "Open Standards Data Platform"
+        site_name: "Alembic"
       },
-      prefs: {site_name: "Open Standards Data Platform", allow_tracking: false}
+      prefs: {site_name: "Alembic", allow_tracking: false}
     }')
   curl -fsS -X POST "$METABASE_URL/api/setup" \
     -H 'Content-Type: application/json' -d "$PAYLOAD" >/dev/null

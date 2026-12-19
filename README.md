@@ -1,4 +1,4 @@
-# Open Standards Data Platform
+# Alembic
 
 A model implementation of a modern data platform built entirely on open
 source projects and open standards — explored, documented with

@@ -1,14 +1,14 @@
-%% d4-generated: model-sha256=e515f05d9c0d28b0a6f730d9bb6d115e7cda2d63440adf1ad9ef4ae6a992af56 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=e515f05d9c0d28b0a6f730d9bb6d115e7cda2d63440adf1ad9ef4ae6a992af56 sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_SPARK["[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute"]
     SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
@@ -32,23 +32,24 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SPARK sysBoundary
-  EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
+  style SYS_DATA_PLATFORM_CNT_SPARK fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  EXT_BI -->|"[REL-BI-SPARK-01]<br/>🔒 Query Spark SQL over JDBC (JDBC /<br/>Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
-  PER_ENG -->|"[REL-ENG-SPARK-02] Develop pipelines interactively (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
-  PER_ENG -->|"[REL-ENG-SPARK-01] Submit batch Spark jobs (Livy REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (reference path) (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT -->|"[REL-SPARK-SPARK-02] Execute decoupled sessions on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY -->|"[REL-SPARK-SPARK-01] Submit submitted jobs to the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-KAFKA-01] Read and write streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LAKEHOUSE-01] Read and write table data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH -->|"[REL-SPARK-SPARK-03] Execute JDBC queries on the cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  PER_ANALYST -->|"[REL-ANALYST-SPARK-01]<br/>Run ad-hoc SQL and analysis (Spark<br/>Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  PER_ENG -->|"[REL-ENG-SPARK-02]<br/>Develop pipelines interactively<br/>(Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  PER_ENG -->|"[REL-ENG-SPARK-01]<br/>Submit batch Spark jobs (Livy REST /<br/>HTTPS)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01]<br/>Interrogate tables via Spark SQL<br/>(Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01]<br/>Crash and restart for recovery<br/>drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-SPARK-01]<br/>Launch and pool Spark SQL engines<br/>(spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01]<br/>Execute Spark sessions from<br/>notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01]<br/>Submit scheduled Spark jobs (Docker<br/>exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01]<br/>Execute batch, streaming and<br/>maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01]<br/>Execute metric expressions via Spark<br/>SQL (reference path) (JDBC / Spark…"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT -->|"[REL-SPARK-SPARK-02]<br/>Execute decoupled sessions on the<br/>cluster (Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY -->|"[REL-SPARK-SPARK-01]<br/>Submit submitted jobs to the cluster<br/>(Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-KAFKA-01]<br/>Read and write streams (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LAKEHOUSE-01]<br/>Read and write table data files (S3<br/>API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -.->|"[REL-SPARK-LINEAGE-01]<br/>Emit OpenLineage run events<br/>(OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME -->|"[REL-SPARK-UC-01]<br/>Resolve and commit tables via<br/>Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH -->|"[REL-SPARK-SPARK-03]<br/>Execute JDBC queries on the cluster<br/>(Spark internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_RUNTIME

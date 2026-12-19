@@ -91,15 +91,17 @@
   - [x] Update nav/docs build and CI to validate platform EWP/evidence/execution artifacts
 - **Notes:** Corrects the earlier gap where data-platform relied on `status.md`/spike pages without dedicated plan/tasks/progress tracking.
 
-### [DP-T-008] Adopt upstream D4 v2.9.0 tooling and page-template/CSS changes
+### [DP-T-008] Adopt upstream D4 v2.11.0 tooling, page template, Alembic naming and anatomy theme
 
-- **Status:** todo
-- **Traceability:** `SYS-DATA-PLATFORM` / `docs/versions.md`
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM` / `docs/versions.md` / `EWP-DP-D4V211-01`
 - **Depends on:** DP-T-004
 - **Acceptance:**
-  - [ ] Vendor v2.9.0 tooling/schema/scripts preserving tabbed diagram site behavior; copy publishing CSS recipe; recompile pages and verify docs build/MCP
-  - [ ] Update plan/tasks/progress/evidence/versions docs and rerun all D4/test gates
-- **Notes:** Control-plane repo already upgraded to v2.9.0; data-platform remains on v2.3.1 pending this task.
+  - [x] Vendor v2.11.0 tooling/schema/skill preserving tabbed diagram site behavior; copy the publishing CSS recipe; recompile pages and verify the docs build
+  - [x] Rename display names to Alembic without touching traceability IDs or infrastructure identifiers
+  - [x] Adopt `themes/anatomy.yaml` (v2.11 anatomy candidate with `node_width: 340`) and regenerate all artifacts, SVG exports and PlantUML/Structurizr renders
+  - [x] Update plan/tasks/progress/status/evidence/versions docs and rerun all D4/test gates
+- **Notes:** Supersedes the earlier v2.9.0 target. The control-plane repository adopted the same standard in `EWP-CONTROL-PLANE-06`.
 
 ### [DP-T-010] Portainer container management UI
 
@@ -117,9 +119,9 @@
 | Metric | Count |
 | :--- | :--- |
 | Total tasks | 9 |
-| Done | 6 |
+| Done | 7 |
 | In progress | 1 |
-| Todo | 2 |
+| Todo | 1 |
 | Blocked | 0 |
 
 ## Done definition

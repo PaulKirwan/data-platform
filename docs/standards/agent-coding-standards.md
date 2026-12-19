@@ -1,4 +1,4 @@
-# Agent Engineering and Coding Standards — Open Standards Data Platform
+# Agent Engineering and Coding Standards — Alembic
 
 These instructions apply to every human and agent contributing to the
 `data-platform` repository. They complement `AGENTS.md`, `system.arch.yaml`,

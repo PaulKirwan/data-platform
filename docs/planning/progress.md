@@ -8,6 +8,36 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-19 (latest) — D4 v2.11.0 adoption, Alembic naming and anatomy theme
+
+**Status after session:** on-track
+
+### Completed
+
+- [x] `DP-T-008` (D4-first) — Vendored the D4 v2.11.0 compiler, linter, schema and skill (`tools/`, `d4_linter.py`, `schema/`, `skills/d4/SKILL.md`); the project `scripts/compile-all.py` keeps its relative-depth check mode.
+- [x] Renamed product display names to Alembic: sidecar `system.name` and the control-plane external, README, docs, site title/description/copyright, compose display names (Metabase, Supabase SMTP/organization/project), docs MCP title and instruction text, web-app title/eyebrow/footer and the layered-stack SVG. Traceability IDs, repository names and infrastructure identifiers are unchanged; `compose/verify-docs.sh` and `compose/setup-metabase.sh` were updated to the new name.
+- [x] Adopted the v2.11 anatomy candidate as the project theme (`themes/anatomy.yaml`: white class cards on a tinted canvas, reader-first left-aligned anatomy, chip edge labels, muted slate connectors) with `node_width: 340`; `d4.config.yaml` points at it. A `node_height: 120` trial cleared the new `D4-L058` vertical-fit warnings but pushed `L2-data` past the hard viewport, so the default height is kept and the seven warnings are accepted.
+- [x] Adopted the v2.11 page template with the `d4-docs.css` recipe (`docs/stylesheets/d4-docs.css`, added to `extra_css`); corrected the Structurizr tab caption, which still claimed the render does not use the D4 theme.
+- [x] Regenerated all 106 targets and tickets, re-exported the 21 Draw.io SVGs and re-rendered the PlantUML and Structurizr SVGs; docs site build clean (`svg_blocks=22 format_tabs=6`).
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None.
+
+### Next Session
+
+1. Rebuild and restart the `docs` / `docs-mcp` containers so the running site and MCP serve the renamed, regenerated documentation, then run `compose/verify-docs.sh`.
+2. Reader-profile sizing for the published docs (v2.10 made it lint-clean; 17 of 21 views stay below 9 px at 688 px, so it needs a decision).
+3. Phase D operational hardening and release readiness.
+
+### Evidence Added
+
+- `EVD-DP-D4V211-01`: D4 v2.11.0 upgrade, rename, anatomy theme and page-template verification (compile freshness, determinism, tickets, docs nav/build, linter, policy/contracts/EWP/evidence/execution, assurance/conformance, host tests).
+
 ## 2026-12-19 (later) — Portainer container management UI
 
 **Status after session:** on-track

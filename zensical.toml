@@ -1,15 +1,15 @@
 [project]
-site_name = "Open Standards Data Platform"
+site_name = "Alembic"
 site_url = "http://127.0.0.1:8086"
-site_description = "User guide, architecture documentation and agent knowledge for the Open Standards Data Platform."
+site_description = "User guide, architecture documentation and agent knowledge for Alembic."
 site_author = "data-platform-team"
-copyright = "Open Standards Data Platform — reference implementation"
+copyright = "Alembic — reference implementation"
 docs_dir = "docs"
 site_dir = "site"
 strict = true
 repo_url = "https://github.com/PaulKirwan/data-platform"
 repo_name = "PaulKirwan/data-platform"
-extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/extra.css", "stylesheets/d4-docs.css"]
 nav = [
   { "Home" = "index.md" },
   { "User guide" = [

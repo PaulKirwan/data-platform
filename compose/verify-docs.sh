@@ -55,7 +55,7 @@ for _ in $(seq 1 60); do
 done
 
 step "static site"
-check_body "$DOCS_URL/" "Open Standards Data Platform" "home page serves"
+check_body "$DOCS_URL/" "Alembic" "home page serves"
 check_body "$DOCS_URL/user/" "User guide" "user guide serves"
 check_body "$DOCS_URL/user/connecting/kyuubi/" "Kyuubi SQL gateway" "Kyuubi connection recipe serves"
 check_body "$DOCS_URL/user/operations/lineage-supabase/" "Lineage and Supabase" "lineage and Supabase guide serves"

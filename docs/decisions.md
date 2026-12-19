@@ -1,4 +1,4 @@
-# Decision Log: Open Standards Data Platform
+# Decision Log: Alembic
 
 **Log ID prefix:** DEC-DP
 **Maintained by:** data-platform-team

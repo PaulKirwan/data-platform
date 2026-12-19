@@ -1,6 +1,6 @@
 # Open source products in the platform stack
 
-The Open Standards Data Platform is built from open-source projects and open
+Alembic is built from open-source projects and open
 standards. This page is a human-readable inventory of the products in the
 running reference stack, grouped in layers from **storage** at the bottom to
 **presentation** at the top. Exact pinned versions and their constraints are in
@@ -20,7 +20,7 @@ products below rather than being separate services.
 ## Layered stack at a glance
 
 <figure class="stack-figure">
-  <img class="stack-diagram" src="/user/assets/oss-products-stack.svg" alt="Layered stack diagram of the Open Standards Data Platform: ten layers from storage and lakehouse table formats at the bottom, through databases, event streaming, ingestion, compute and SQL gateways, catalog and lineage, observability and operations, query and BI, and application backend APIs, to presentation and documentation at the top." width="1200" height="1482" loading="lazy">
+  <img class="stack-diagram" src="/user/assets/oss-products-stack.svg" alt="Layered stack diagram of Alembic: ten layers from storage and lakehouse table formats at the bottom, through databases, event streaming, ingestion, compute and SQL gateways, catalog and lineage, observability and operations, query and BI, and application backend APIs, to presentation and documentation at the top." width="1200" height="1482" loading="lazy">
   <figcaption>Layered view of the open-source stack from storage at the bottom to presentation at the top. Layer numbers match the sections below; solid chips are third-party OSS products or specs and dashed chips are repository services. The diagram is illustrative and highlights selected major products — see the tables below for the complete inventory, versions and duplicate-functionality notes.</figcaption>
 </figure>
 

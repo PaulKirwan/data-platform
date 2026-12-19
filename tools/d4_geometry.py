@@ -263,27 +263,83 @@ def _path_midpoint(points: Sequence[Point]) -> Point:
 
 
 def canvas_size(path: str | Path) -> Tuple[float, float]:
-    """Bounding size of every vertex and waypoint in a Draw.io file."""
+    """Bounding size of every vertex, waypoint, and edge label in a
+    Draw.io file (v2.7 includes edge-label boxes; v2.10 includes negative
+    extents via min as well as max so it tracks the published bounds)."""
     vertices, edges = parse_drawio(path)
-    max_x = 0.0
-    max_y = 0.0
+    min_x = min_y = float("inf")
+    max_x = max_y = float("-inf")
+
+    def extend(x: float, y: float) -> None:
+        nonlocal min_x, min_y, max_x, max_y
+        min_x = min(min_x, x)
+        min_y = min(min_y, y)
+        max_x = max(max_x, x)
+        max_y = max(max_y, y)
+
     for vertex in vertices.values():
-        max_x = max(max_x, vertex.box.right)
-        max_y = max(max_y, vertex.box.bottom)
+        extend(vertex.box.x, vertex.box.y)
+        extend(vertex.box.right, vertex.box.bottom)
     for edge in edges:
         for x, y in edge.points:
-            max_x = max(max_x, x)
-            max_y = max(max_y, y)
-    return max_x, max_y
+            extend(x, y)
+        # Edge labels can extend past the routed path; include their
+        # estimated boxes so geometry-based bounds track published bounds.
+        lines = _plain_text(edge.label or edge.value)
+        if not lines:
+            continue
+        if len(edge.points) >= 2:
+            midpoint = _path_point(edge.points, edge.label_position)
+        else:
+            source = vertices.get(edge.source)
+            target = vertices.get(edge.target)
+            if source is None or target is None:
+                continue
+            midpoint = ((source.box.cx + target.box.cx) / 2,
+                        (source.box.cy + target.box.cy) / 2)
+        width = max(len(line) for line in lines) * 6.5
+        height = len(lines) * 16.0
+        cx = midpoint[0] + edge.label_offset[0]
+        cy = midpoint[1] + edge.label_offset[1]
+        extend(cx - width / 2, cy - height / 2)
+        extend(cx + width / 2, cy + height / 2)
+    if min_x == float("inf"):
+        return 0.0, 0.0
+    return max_x - min_x, max_y - min_y
+
+
+def _endpoint_text_band(vertex: Vertex, scale: float) -> Optional[Box]:
+    """Estimated text area inside an endpoint node's box (v2.9.1).
+
+    D4-L061 skips an edge's own endpoints for whole-box overlap because a
+    label may touch the border next to its port; but a label covering the
+    endpoint's text (the node's HTML label) hides the very node it points
+    at. The band is horizontally inset 4 px and vertically centred, sized
+    by the node's estimated label lines.
+    """
+    lines = _plain_text(vertex.value)
+    if not lines:
+        return None
+    height = max(1.0, len(lines) * 16.0 * scale)
+    height = min(height, max(1.0, vertex.box.height - 8.0))
+    width = max(1.0, vertex.box.width - 8.0)
+    return Box(vertex.box.x + 4.0,
+               vertex.box.cy - height / 2.0,
+               width, height)
 
 
 def geometry_findings(path: str | Path,
-                      max_label_chars: int = 36) -> List[Tuple[str, str, str]]:
+                      max_label_chars: int = 36,
+                      body_size: float = 12.0
+                      ) -> List[Tuple[str, str, str]]:
     """Return (code, severity, message) readability findings."""
     vertices, edges = parse_drawio(path)
     findings: List[Tuple[str, str, str]] = []
 
-    char_width = 6.5
+    # Character and line metrics scale with the theme body size (6.5 px and
+    # 16 px are the 12 px defaults).
+    scale = body_size / 12.0
+    char_width = 6.5 * scale
     for vertex in vertices.values():
         if vertex.is_container:
             continue
@@ -297,6 +353,34 @@ def geometry_findings(path: str | Path,
                 "D4-L058", "warning",
                 f"{vertex.id}: label is wider than its box "
                 f"({widest} chars vs {int(vertex.box.width)} px)",
+            ))
+        # v2.10: also estimate vertical fit — wrapped label lines against the
+        # box height (review 055: at 14 px a long tech stack wraps past the
+        # node's bottom edge).
+        available = max(1.0, vertex.box.width - 16.0)
+        wrapped = 0
+        for line in lines:
+            words = line.split()
+            if not words:
+                wrapped += 1
+                continue
+            current = 0.0
+            wrapped += 1
+            for word in words:
+                word_width = len(word) * char_width
+                if current and current + char_width + word_width <= available:
+                    current += char_width + word_width
+                else:
+                    if current:
+                        wrapped += 1
+                    current = word_width
+        needed = wrapped * 16.0 * scale
+        if needed > vertex.box.height:
+            findings.append((
+                "D4-L058", "warning",
+                f"{vertex.id}: label wraps taller than its box "
+                f"({wrapped} lines ≈ {needed:.0f} px vs "
+                f"{int(vertex.box.height)} px box)",
             ))
 
     label_boxes: List[Tuple[str, Box]] = []
@@ -329,7 +413,7 @@ def geometry_findings(path: str | Path,
             midpoint = (midpoint[0] + edge.label_offset[0],
                         midpoint[1] + edge.label_offset[1])
             width = max(len(line) for line in lines) * char_width
-            height = len(lines) * 16.0
+            height = len(lines) * 16.0 * scale
             left = midpoint[0] - width / 2
             top = midpoint[1] - height / 2
             label_box = Box(left, top, width, height)
@@ -346,6 +430,23 @@ def geometry_findings(path: str | Path,
                     findings.append((
                         "D4-L061", "error",
                         f"{edge.id}: label overlaps {vertex.id}",
+                    ))
+                    break
+            # v2.9.1: an edge label must not cover its own endpoint's text
+            # band either (review 054 — previously invisible to the gate).
+            for endpoint_id in (edge.source, edge.target):
+                endpoint = vertices.get(endpoint_id)
+                if endpoint is None or endpoint.is_container:
+                    continue
+                band = _endpoint_text_band(endpoint, scale)
+                if band is None:
+                    continue
+                if (label_box.x < band.right and band.x < label_box.right
+                        and label_box.y < band.bottom
+                        and band.y < label_box.bottom):
+                    findings.append((
+                        "D4-L061", "error",
+                        f"{edge.id}: label overlaps {endpoint_id} text",
                     ))
                     break
 

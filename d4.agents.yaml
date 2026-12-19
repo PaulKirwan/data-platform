@@ -24,6 +24,8 @@ agents:
         - "themes/**"
         - "schema/**"
         - "tools/**"
+        - "d4_linter.py"
+        - "skills/d4/**"
         - "src/**"
         - "system.arch.yaml"
         - "d4.views.yaml"

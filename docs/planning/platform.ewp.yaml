@@ -298,3 +298,115 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-19T20:30:00Z"
+  - id: EWP-DP-D4V211-01
+    title: "D4 v2.11.0 adoption, Alembic display-name rename and anatomy theme"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-19"
+    updated: "2026-12-19"
+    intent: "Bring the data platform onto D4 v2.11.0 (budget-aware label placement,
+      page template, reader-profile consistency and the endpoint text-band gate),
+      rename the product to Alembic in display names only, adopt the v2.11 anatomy
+      candidate as the project theme and publish the generated pages with the
+      d4-docs.css recipe."
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+        - SYS-DATA-PLATFORM.CNT-WEBAPP
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+      relationships: []
+    constraints:
+      - "Display names only: traceability IDs, repository names and infrastructure identifiers are unchanged."
+      - "Vendored D4 tooling matches upstream v2.11.0; the project compile-all check mode keeps its relative-depth behaviour."
+      - "Theme tokens come from the upstream anatomy candidate plus node_width 340; semantic invariants are untouched."
+      - "All generated artifacts, SVG exports and renders are regenerated, deterministic and fresh; the linter reports no errors."
+    tasks:
+      - id: T-01
+        title: "Vendor D4 v2.11.0 compiler, linter, schema and skill"
+        status: done
+        acceptance: "tools/, d4_linter.py, schema/ and skills/d4 match upstream v2.11.0; docs/versions.md and the config comment are updated."
+      - id: T-02
+        title: "Rename display names to Alembic"
+        status: done
+        acceptance: "Sidecar names, docs, site title, compose display names, docs MCP and web-app titles say Alembic; IDs and infrastructure identifiers are unchanged; verify-docs.sh and setup-metabase.sh use the new name."
+      - id: T-03
+        title: "Adopt the anatomy candidate theme"
+        status: done
+        acceptance: "themes/anatomy.yaml is the configured project theme and loads under the v2.11 theme schema."
+      - id: T-04
+        title: "Adopt the page template and CSS recipe"
+        status: done
+        acceptance: "docs/stylesheets/d4-docs.css is in extra_css, generated pages carry the d4-table hooks and legend, and the Structurizr tab caption no longer claims the D4 theme is absent."
+      - id: T-05
+        title: "Regenerate and validate"
+        status: done
+        acceptance: "106 targets and tickets fresh and deterministic, SVG exports and PlantUML/Structurizr renders regenerated, docs build clean, linter 0 errors, all D4 governance gates and host tests green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Vendored D4 tooling is v2.11.0 and the project compiles, lints and validates."
+        verification: ci
+      - id: AC-02
+        text: "No old product display names remain outside generated artifacts and traceability IDs are unchanged."
+        verification: manual
+      - id: AC-03
+        text: "Generated diagrams use the anatomy theme and the published pages use the v2.11 page template with its CSS recipe."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: ci
+        description: "D4 doctor, compile freshness, determinism, tickets, docs nav and build, policy, contracts, agents, EWP/evidence/execution, scan, runtime, drift, registry, assurance, conformance, portfolio and linter pass"
+        required: true
+      - id: EVR-02
+        type: test
+        description: "Host pytest suite passes (tests/test_docs_mcp.py needs the mcp package, which CI installs)"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - data-platform
+      paths:
+        allow:
+          - "src/**"
+          - "apps/**"
+          - "tests/**"
+          - "contracts/**"
+          - "docs/**"
+          - "iac/**"
+          - "compose/**"
+          - "scripts/**"
+          - "tools/**"
+          - "schema/**"
+          - "skills/**"
+          - "themes/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "d4.config.yaml"
+          - "d4_linter.py"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "**/.env"
+          - "**/*.pem"
+          - "**/*.key"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T17:31:18Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T18:51:18Z"

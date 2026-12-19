@@ -1,39 +1,39 @@
-%% d4-generated: model-sha256=26d05d14b8f0fa3444669be93f2bb110b9bb087e0cb312162acd0104bd3f5a2f sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=f80461212f6f3ff8733ce37523010e15f42ccd5bf236989baf3228ee80b7aabf sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]:::sysBoundary
+  SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]:::sysBoundary
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
-  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Data Platform Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Alembic Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   EXT_MODELGW["<code>[EXT-MODELGW]</code><br/><b>Workbench Model Gateway</b><br/><i>[External System]</i>"]:::external
   EXT_TLC["<code>[EXT-TLC]</code><br/><b>NYC TLC Open Data</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
-  EXT_AGENT -->|"[REL-AGENT-DOCS-01, REL-AGENT-SEMANTIC-01] 🔒 Retrieve documentation context; Fetch AI-ready semantic context (MCP / Streamable HTTP; HTTPS / JSON)"| SYS_DATA_PLATFORM
+  EXT_AGENT -->|"[REL-AGENT-DOCS-01]<br/>[REL-AGENT-SEMANTIC-01]<br/>🔒 Retrieve documentation context;…"| SYS_DATA_PLATFORM
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query Spark SQL over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
+  EXT_BI -->|"[REL-BI-KYUUBI-01]<br/>[REL-BI-SEMANTIC-01,REL-BI-SPARK-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01, REL-CONTROL-PLANE-KEYVAULT-01, REL-CONTROL-PLANE-UC-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims; Resolve secret:// credential references through the keyvault broker API; Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (OIDC / HTTPS; HTTPS / keyvault broker API; HTTPS / JSON)"| SYS_DATA_PLATFORM
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01]<br/>[REL-CONTROL-PLANE-KEYVAULT-01]<br/>[REL-CONTROL-PLANE-UC-01]<br/>🔒 Authenticate users and product…"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM
+  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01]<br/>[REL-DBCODE-UC-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect downloaded Parquet exports (read-only) (Kafka wire protocol; S3 API download / local Parquet)"| SYS_DATA_PLATFORM
+  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01]<br/>[REL-DBCODE-LAKEHOUSE-01]<br/>🔒 Browse topics and inspect…"| SYS_DATA_PLATFORM
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM
+  EXT_TLC -.->|"[REL-TLC-INGEST-01]<br/>🔒 Provide public trip datasets<br/>(HTTPS / Parquet)"| SYS_DATA_PLATFORM
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  PER_DEV -->|"[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01, REL-DEV-SUPABASE-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models; Build applications against Supabase APIs (Git; HTTPS; CI/CD)"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-LINEAGE-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAINER-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Inspect Spark lineage; Author and run notebooks; Curate ontology relations; Manage the local container stack; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Docker Engine API; Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM
-  SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)"| EXT_MODELGW
+  PER_ANALYST -->|"[REL-ANALYST-CUBE-01]<br/>[REL-ANALYST-DOCS-01]<br/>[REL-ANALYST-GRAFANA-01]<br/>[REL-ANALYST-METABASE-01]<br/>[REL-ANALYST-PORTAL-01]<br/>[REL-ANALYST-SERVING-01]<br/>[REL-ANALYST-SPARK-01]<br/>Explore cubes and metrics; Read…"| SYS_DATA_PLATFORM
+  PER_DEV -->|"[REL-DEV-CUBE-01,REL-DEV-DOCS-01]<br/>[REL-DEV-EVENTAPPS-01]<br/>[REL-DEV-PORTAL-01]<br/>[REL-DEV-SEMANTIC-01]<br/>[REL-DEV-SUPABASE-01]<br/>Author Cube data models; Read API…"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01,REL-ENG-DOCS-01]<br/>[REL-ENG-LINEAGE-01]<br/>[REL-ENG-NOTEBOOKS-01]<br/>[REL-ENG-ONTOLOGY-01]<br/>[REL-ENG-PORTAINER-01]<br/>[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]<br/>[REL-ENG-SPARK-02]<br/>Trigger recovery drills; Read the…"| SYS_DATA_PLATFORM
+  SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01]<br/>[REL-METABASE-MODELGW-01]<br/>🔒 Generate completions via…"| EXT_MODELGW
   linkStyle 9 stroke:#DC2626,stroke-width:2px,color:#DC2626
