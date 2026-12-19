@@ -1731,3 +1731,84 @@ new relationships are `planned` with `plan_refs` to the integration page.
   deployment-request and Flowable workflow-task interfaces documented in
   `docs/spikes/control-plane-integration.md` §6; platform-side implementation
   remains additive and pending.
+
+---
+
+## DEC-DP-030 — Provider-neutral KeyVault capability with OpenBao behind a broker sidecar
+
+- **Date:** 2026-12-19
+- **Status:** accepted (local reference broker + OpenBao backend implemented; production hardening follow-ups recorded)
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-KEYVAULT`,
+  `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER`,
+  `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO`,
+  `REL-KEYVAULT-KEYVAULT-01`, `REL-KEYVAULT-IDP-01`,
+  `REL-CONTROL-PLANE-KEYVAULT-01`, `docs/spikes/keyvault-broker.md`
+
+### Context
+
+The control plane and platform services now need durable, centralized
+credential/secret resolution for Git provider tokens, product service-principal
+client credentials, Flowable credentials and future adapter secrets. Directly
+embedding a specific secret manager SDK or giving applications direct access to
+a keyvault service would lock the platform into one provider, widen the secret
+exposure boundary, and make rotation/audit inconsistent. OpenBao (Apache-2.0,
+Vault-compatible KV/API) is the preferred open-source backend, but the platform
+must be able to swap to another keyvault/provider later.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Provider-neutral broker API/sidecar (FastAPI) with OpenBao first backend | Applications only know `secret://` + HTTP broker contract; swap providers behind adapter; central auth/prefix scoping/audit/redaction; no direct keyvault network exposure | one more sidecar/API to operate; broker availability is a dependency |
+| 2 | Applications call OpenBao/Vault API directly | no broker hop | lock-in to OpenBao API/auth; each app needs provider client/token policy; wide secret access; harder audit/rotation |
+| 3 | Per-app env files / compose `.env` only | simplest for local samples | not a keyvault capability; secret sprawl, no rotation/audit/provider swap |
+| 4 | Cloud-managed secret manager first (AWS/Azure/GCP) | managed operations | account/cost/vendor lock; not portable for the open reference stack |
+
+### Decision
+
+Adopt option 1. Implement `CNT-KEYVAULT` with:
+
+- a **provider-neutral broker API/sidecar** (`apps/keyvault_broker`) exposing
+  `POST /v1/secrets/resolve` (`{"reference": "secret://<path>"}` →
+  `{"value": "..."}`) and a public `/health`; callers authenticate with
+  Dex/OIDC bearer tokens, are checked against configurable client/group
+  allowlists and secret path-prefix allowlists, and failures are fail-closed;
+- a swappable `SecretProvider` interface with **OpenBao KV v2** as the first
+  implementation (`OpenBaoProvider`, pinned image `openbao/openbao:2.7.4`);
+  the provider is selected by configuration (`SECRET_MANAGER_PROVIDER`, default
+  `openbao`) so a future provider adapter can be swapped without changing
+  clients/broker routes;
+- **no direct client access to OpenBao**: OpenBao has no published host port in
+  the reference compose stack and is reachable only on the internal compose
+  network by the broker using its own broker credential (`OPENBAO_TOKEN`,
+  operator-supplied via env/secret store); all application/control-plane secret
+  reads go through the broker API;
+- audit/telemetry emit resolved references/paths and actor subject only, never
+  secret values or broker/provider tokens; the broker returns values only in the
+  authenticated response body and never caches/logs them;
+- the control plane consumes secrets only through its provider-neutral
+  `HttpSecretBrokerClient` (`secrets/broker.py`) using `secret://...` references;
+  local-development environment fallbacks remain explicit and must not be used
+  for production credentials.
+
+The local reference runs OpenBao in dev mode for a lightweight loopback stack.
+Production hardening (tracked as follow-ups) requires durable raft/file storage
+on a bind mount with auto-unseal/AppRole, short-lived/periodic broker tokens,
+lease/TTL-aware caching, rotation/break-glass procedures, and TLS between
+broker, providers and clients.
+
+### Consequences
+
+- **Positive:** one stable secret contract for platform services and the
+  external control plane; OpenBao is an implementation detail; least-privilege
+  path-prefix scoping, OIDC authentication, auditability and provider
+  portability are built in from the start.
+- **Negative / Accepted costs:** broker becomes a critical runtime dependency
+  for secret consumers (cached/rotated availability and HA are follow-ups);
+  local dev-mode OpenBao is ephemeral and not production-safe; an extra
+  sidecar/container and tests to operate.
+- **Follow-ups:** production OpenBao storage/auto-unseal/AppRole/TLS,
+  secret rotation and break-glass runbook, broker rate limiting/caching,
+  seed/bootstrap automation through governed admin flow, and provider adapter
+  conformance tests for an alternative backend.

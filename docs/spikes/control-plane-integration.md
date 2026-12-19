@@ -148,3 +148,16 @@ Unity Catalog/Iceberg REST product-principal grants plus read-only
 trust/lineage observation feeds. These remain additive follow-ups; no
 platform runtime configuration changes are implied by the control-plane
 release itself.
+
+## 7. KeyVault broker boundary (OpenBao behind provider-neutral broker)
+
+The control plane resolves credential references only through the platform
+keyvault broker sidecar (`DEC-DP-030`, `docs/spikes/keyvault-broker.md`), never
+via direct OpenBao/provider SDK access. The broker exposes
+`POST /v1/secrets/resolve` for `secret://<path>` references; callers
+authenticate with OIDC tokens and are constrained by client/group allowlists
+and path-prefix scoping (control-plane references use the `control-plane/`
+namespace). OpenBao 2.7.4 is the first backend behind a swappable provider
+adapter, reachable only on the internal platform network. This lets the
+platform replace OpenBao with another keyvault provider without changing the
+control plane or application clients.

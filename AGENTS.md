@@ -40,6 +40,13 @@ Use `platform_overview` first, then `search_docs`/`fetch_doc`,
 `get_data_product_guide`. The server reports `active` versus `planned`
 capabilities; do not assume a planned capability exists.
 
+
+- **D4-first is mandatory:** before building, deploying or running verification
+  for any behavioral or architecture change, update the D4 sidecar
+  (`system.arch.yaml`), hand-written architecture/decision/ops docs, contracts
+  and EWP/plan artifacts and recompile generated views/tickets. Never build
+  first and retrofit documentation afterward.
+
 ## Rules
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated

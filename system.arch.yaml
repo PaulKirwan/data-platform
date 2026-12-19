@@ -1200,6 +1200,30 @@ system:
           status: active
           plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-KEYVAULT
+      name: "KeyVault and Secret Broker"
+      description: "Provider-neutral keyvault capability fronted by a broker API/sidecar. Applications resolve secret:// references only through the authenticated, prefix-scoped broker API; OpenBao is the first backend behind a swappable provider adapter and is reachable only on the internal compose network. The broker validates OIDC caller tokens, avoids returning or logging secret values in audit/telemetry, and keeps provider credentials out of clients so the backend can be swapped without application changes."
+      type: "service"
+      tech_stack: ["FastAPI", "OpenBao 2.7.4", "OIDC / Dex", "Python"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/keyvault-broker.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+          name: "KeyVault Broker API"
+          description: "FastAPI sidecar/broker exposing POST /v1/secrets/resolve for secret:// references. Authenticates callers with Dex/OIDC userinfo, checks configurable client/group allowlists and path prefixes, resolves via a provider interface (OpenBao first), audits resolved references without values, and fails closed on provider/auth errors."
+          type: "gateway"
+          tech_stack: ["FastAPI", "Python", "OIDC / Dex"]
+          status: active
+          plan_refs: ["docs/spikes/keyvault-broker.md"]
+        - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO
+          name: "OpenBao Secret Provider"
+          description: "OpenBao 2.7.4 KV v2 backend behind the provider adapter; bound only to the internal compose network and accessed exclusively by the broker using its own broker credential. The local reference runs dev mode; production hardens with raft/file storage, auto-unseal/AppRole and rotation (DEC-DP-030)."
+          type: "service"
+          tech_stack: ["OpenBao 2.7.4", "KV v2", "HTTP API"]
+          status: active
+          plan_refs: ["docs/spikes/keyvault-broker.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
       description: "Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path."
@@ -3310,3 +3334,40 @@ system:
       resilience: "Idempotent apply; retry with backoff; fail closed on authorization error"
       status: planned
       plan_refs: ["docs/spikes/control-plane-integration.md"]
+
+    # --- keyvault broker capability (provider-neutral, OpenBao backend) ---
+    - id: REL-KEYVAULT-KEYVAULT-01
+      source: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+      target: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO
+      label: "Resolve secret references through the provider adapter API"
+      description: "The broker maps secret://<path> references to the configured provider (OpenBao KV v2 first) using its own broker credential; clients never receive provider URLs, tokens or direct network access. Swapping the provider changes only the adapter implementation."
+      protocol: "HTTP / OpenBao API"
+      sync: true
+      data_classification: "confidential: secret values"
+      resilience: "Fail closed on provider/auth errors; values never logged or exported as telemetry/audit attributes"
+      status: active
+      plan_refs: ["docs/spikes/keyvault-broker.md"]
+
+    - id: REL-KEYVAULT-IDP-01
+      source: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+      target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
+      label: "Validate broker caller OIDC tokens and allowlist claims"
+      description: "Broker callers present Dex/OIDC bearer tokens; the broker validates userinfo/issuer/expiry and checks configured client/group allowlists plus secret path prefixes before resolving a reference."
+      protocol: "OIDC / HTTPS / userinfo"
+      sync: true
+      data_classification: "confidential: identity claims"
+      resilience: "Fail closed on missing/invalid token or disallowed caller/prefix"
+      status: active
+      plan_refs: ["docs/spikes/keyvault-broker.md"]
+
+    - id: REL-CONTROL-PLANE-KEYVAULT-01
+      source: EXT-CONTROL-PLANE
+      target: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+      label: "Resolve secret:// credential references through the keyvault broker API"
+      description: "The control plane's provider-neutral secret broker client resolves git/service-principal/Flowable credential references via POST /v1/secrets/resolve; OpenBao/provider details remain behind the platform broker."
+      protocol: "HTTPS / keyvault broker API"
+      sync: true
+      data_classification: "confidential: secret references and values"
+      resilience: "Fail closed; OIDC-authenticated, prefix-scoped; no direct OpenBao access from control plane"
+      status: active
+      plan_refs: ["docs/spikes/keyvault-broker.md", "docs/spikes/control-plane-integration.md"]

@@ -17,6 +17,12 @@ These instructions apply to every human and agent contributing to the
 - Docker Compose, Bash verification scripts, Git, D4 v2.3.1 architecture/docs
 - SQL/JSON Schema/OpenAPI contracts and OIDC/OAuth 2.0 identity
 
+- **D4-first is mandatory:** before building, deploying or running verification
+  for any behavioral or architecture change, update the D4 sidecar
+  (`system.arch.yaml`), hand-written architecture/decision/ops docs, contracts
+  and EWP/plan artifacts and recompile generated views/tickets. Never build
+  first and retrofit documentation afterward.
+
 ## 2. Strict TDD: red → green → refactor
 
 TDD is mandatory for every behavioral change in `apps/`, pipelines, scripts

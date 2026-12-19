@@ -1401,5 +1401,56 @@ services:
       timeout: 5s
       retries: 12
 
+  openbao:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO"
+    profiles: ["apps", "keyvault"]
+    image: docker.io/openbao/openbao:2.7.4
+    # Local reference only: dev mode is ephemeral; production uses raft/file
+    # storage + auto-unseal/AppRole/TLS (DEC-DP-030). No host port is
+    # published so only keyvault-broker on the internal network can reach it.
+    command: ["server", "-dev", "-dev-root-token-id=${OPENBAO_DEV_ROOT_TOKEN}", "-dev-listen-address=0.0.0.0:8200"]
+    environment:
+      BAO_ADDR: http://0.0.0.0:8200
+    networks:
+      default:
+    healthcheck:
+      test: ["CMD-SHELL", "bao status -address=http://127.0.0.1:8200 >/dev/null || exit 1"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  keyvault-broker:
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER"
+    profiles: ["apps", "keyvault"]
+    image: data-platform/apps:latest
+    command: ["uvicorn", "apps.keyvault_broker.app:app", "--host", "0.0.0.0", "--port", "8205"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+    environment:
+      PYTHONPATH: /app
+      SECRET_MANAGER_PROVIDER: openbao
+      OPENBAO_URL: http://openbao:8200
+      OPENBAO_KV_MOUNT: secret
+      OPENBAO_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN}
+      DEX_USERINFO_URL: http://dex:5556/userinfo
+      DEX_ISSUER: http://dex:5556
+      KEYVAULT_ALLOWED_CLIENTS: svc-control-plane,svc-platform
+      KEYVAULT_ALLOWED_GROUPS: control-plane-deployers,platform-admins
+      KEYVAULT_ALLOWED_PREFIXES: control-plane/
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    depends_on:
+      openbao:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${KEYVAULT_BROKER_PORT:-8205}:8205"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8205/health', timeout=2).read()\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
 volumes:
   flink-dist:

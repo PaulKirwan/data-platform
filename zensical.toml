@@ -98,6 +98,7 @@ nav = [
     "spikes/orchestration.md",
     "spikes/control-plane.md",
     "spikes/control-plane-integration.md",
+    "spikes/keyvault-broker.md",
     "spikes/tlc-ingestion.md",
     "spikes/smaller-gaps.md",
     "spikes/lineage-supabase.md",

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=6a6670e30d60baecf47ad79ff8d3fe1c86614139d737d842432074742621660b sidecar-sha256=b452cd94a9efaed522075f99fa732a432de3a7b52aa2cf2b97bc66e80c00c916 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.3.1 -->
+<!-- d4-generated: model-sha256=c31bcb07ea86be51c884df12fa7f64ca3bc1204971190a93216dbf8aab7e30e8 sidecar-sha256=2bd657b9b12751b5fbf5380a9913ca15d5a15a334699d7f8992ef16b620b11c4 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.3.1 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -33,7 +33,7 @@ flowchart TD
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query Spark SQL over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01, REL-CONTROL-PLANE-UC-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims; Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (OIDC / HTTPS; HTTPS / JSON)"| SYS_DATA_PLATFORM
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01, REL-CONTROL-PLANE-KEYVAULT-01, REL-CONTROL-PLANE-UC-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims; Resolve secret:// credential references through the keyvault broker API; Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (OIDC / HTTPS; HTTPS / keyvault broker API; HTTPS / JSON)"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626

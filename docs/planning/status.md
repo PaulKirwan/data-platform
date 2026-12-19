@@ -152,3 +152,14 @@ python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
 python3 tools/d4_compile.py tickets --arch system.arch.yaml --out docs/planning/tickets.md
 python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --strict-tickets
 ```
+
+## KeyVault broker capability
+
+`SYS-DATA-PLATFORM.CNT-KEYVAULT` adds a provider-neutral secret broker sidecar
+(FastAPI `POST /v1/secrets/resolve`, OIDC-authenticated, prefix-scoped) with
+**OpenBao 2.7.4** as the first KV v2 backend behind a swappable provider
+adapter (`DEC-DP-030`, `docs/spikes/keyvault-broker.md`). OpenBao is internal
+to the compose network; applications and the external control plane resolve
+`secret://` references only through the broker API. The local reference uses
+OpenBao dev mode; production raft/auto-unseal/AppRole/TLS and rotation are
+explicit follow-ups.
