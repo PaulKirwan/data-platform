@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=c92695fd25ffd6097c3d1c33589d34da2c874dfd16c47b08bd2163af05dee53e sidecar-sha256=e564297dea387a2b974aed14bd780b36830166d9661d2b2607a091c5c5413f89 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/2.3.1 -->
+<!-- d4-generated: model-sha256=12535a591057eafdc26c8eceef3544942ed56c012116e3f099de667f254c9715 sidecar-sha256=b452cd94a9efaed522075f99fa732a432de3a7b52aa2cf2b97bc66e80c00c916 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/2.3.1 -->
 # [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC`
@@ -13,8 +13,8 @@ This component view focuses on **Unity Catalog**. It shows the container's compo
 
 - **System:** Open Standards Data Platform
 - **View:** L3 — Component View
-- **Nodes:** 19 — 15 containers, 3 components, 1 external
-- **Relationships:** 17; **boundary crossings:** 1
+- **Nodes:** 20 — 15 containers, 3 components, 2 externals
+- **Relationships:** 18; **boundary crossings:** 2
 
 ## Diagram
 
@@ -35,6 +35,7 @@ flowchart TD
     SYS_DATA_PLATFORM_CNT_UC_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-DB]</code><br/><b>Catalog Metastore</b><br/><i>[Component: module; PostgreSQL]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI["<code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code><br/><b>Iceberg REST Catalog API</b><br/><i>[Component: gateway; Iceberg REST Catalog OpenAPI]</i>"]:::component
   end
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Data Platform Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
@@ -51,8 +52,10 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_UC sysBoundary
-  EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01] 🔒 Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC_CMP_DB
+  linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
   SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
@@ -75,6 +78,7 @@ flowchart TD
 
 | ID | Name | Kind | Type / technology | Status | Standards |
 | :--- | :--- | :--- | :--- | :--- | :--- |
+| `[EXT-CONTROL-PLANE]` | Data Platform Control Plane | External | external_system | — | OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x |
 | `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
 | `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
 | `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python, FastAPI | active | — |
@@ -97,6 +101,7 @@ flowchart TD
 
 ### Node notes
 
+- **[EXT-CONTROL-PLANE] Data Platform Control Plane** — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md. Owner: data-platform-team
 - **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
 - **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
 - **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
@@ -121,6 +126,7 @@ flowchart TD
 
 | Relationship IDs | From | To | Action | Protocol | Sync | Status |
 | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `[REL-CONTROL-PLANE-UC-01]` | [EXT-CONTROL-PLANE] Data Platform Control Plane | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals | HTTPS / JSON | sync | planned |
 | `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC.CMP-DB] Catalog Metastore | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | active |
 | `[REL-AGENTS-UC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI] Iceberg REST Catalog API | Read findings and telemetry for evaluation | Iceberg REST / HTTPS | sync | active |
 | `[REL-CHAOS-UC-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Crash, back up and restore catalog state | Docker Compose API | sync | active |
@@ -143,4 +149,5 @@ flowchart TD
 
 These relationships cross the system boundary and require security review.
 
+- **[REL-CONTROL-PLANE-UC-01]** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI — Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals
 - **[REL-DBCODE-UC-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-UC.CMP-DB — Inspect catalog metadata (read-only)

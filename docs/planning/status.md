@@ -87,6 +87,19 @@ fronted using a shared Flink 1.19.2 distribution while the kappa cluster stays
 Spark 4.1 Thrift Server (`engine=spark-thrift`). See
 [`../spikes/smaller-gaps.md`](../spikes/smaller-gaps.md).
 
+## Multi-product control plane (separate repository)
+
+The multi-product asset/deployment control plane is a separate project
+(`../data-platform-control-plane`, `SYS-CONTROL-PLANE`). Requirements that
+live in this platform repository — OIDC security-group claims and product
+service principals, OTLP ingestion, Unity Catalog/Iceberg database adapter and
+product trust observations — are recorded in
+[`../spikes/control-plane-integration.md`](../spikes/control-plane-integration.md)
+and `DEC-DP-029`. The planned flows are modelled as `EXT-CONTROL-PLANE` with
+`REL-CONTROL-PLANE-IDP-01` and `REL-CONTROL-PLANE-UC-01`; OTLP ingestion is
+recorded there and modelled as `REL-API-DATAPLATFORM-01` from the control-plane
+side.
+
 ## OpenLineage, Supabase and D4 v2.3.1
 
 The latest increment adds OpenLineage/Marquez lineage and a self-hosted

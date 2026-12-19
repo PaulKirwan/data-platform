@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=bb06c6482c1266538049cced66eaa89295d25c7f78f43841488de80e9af4ca8b sidecar-sha256=829cd18032deb88c7324c3712c982d41ca19c3628b733da7a5a6c09bd2fcd72d theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
+<!-- d4-generated: model-sha256=5fa7662c3b2c5bf55f850a661108a862f772c5c444015343d86d8c0d550e46c7 sidecar-sha256=3d1b39bc64ba73ed0a1a5a2a2deee58691c051879bf05618e87949c829ae5567 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
 # [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
 
 **View:** L2 Container View · **Focus:** —
@@ -13,8 +13,8 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 - **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
 - **View:** L2 — Container View
-- **Nodes:** 25 — 1 system, 18 containers, 3 externals, 3 persons
-- **Relationships:** 41; **boundary crossings:** 4
+- **Nodes:** 26 — 1 system, 18 containers, 4 externals, 3 persons
+- **Relationships:** 43; **boundary crossings:** 6
 
 ## Diagram
 
@@ -52,6 +52,7 @@ flowchart TD
   end
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Data Platform Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
@@ -63,8 +64,12 @@ flowchart TD
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01] 🔒 Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_UC
+  linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE
   PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
   PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)"| SYS_DATA_PLATFORM_CNT_GRAFANA
@@ -110,6 +115,7 @@ flowchart TD
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | `[EXT-AGENT]` | AI Agents | External | external_system | — | — |
 | `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
+| `[EXT-CONTROL-PLANE]` | Data Platform Control Plane | External | external_system | — | OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x |
 | `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
 | `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
 | `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
@@ -138,6 +144,7 @@ flowchart TD
 
 - **[EXT-AGENT] AI Agents** — External LLM applications fetching AI-ready semantic context from the semantic API. Owner: external
 - **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
+- **[EXT-CONTROL-PLANE] Data Platform Control Plane** — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md. Owner: data-platform-team
 - **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
 - **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
 - **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
@@ -168,6 +175,8 @@ flowchart TD
 | `[REL-AGENT-DOCS-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Retrieve documentation context | MCP / Streamable HTTP | sync | active |
 | `[REL-AGENT-SEMANTIC-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch AI-ready semantic context | HTTPS / JSON | sync | active |
 | `[REL-BI-SEMANTIC-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch Ossie semantic models | HTTPS / JSON | sync | active |
+| `[REL-CONTROL-PLANE-IDP-01]` | [EXT-CONTROL-PLANE] Data Platform Control Plane | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Authenticate users and product service principals and resolve OIDC security-group claims | OIDC / HTTPS | sync | planned |
+| `[REL-CONTROL-PLANE-UC-01]` | [EXT-CONTROL-PLANE] Data Platform Control Plane | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals | HTTPS / JSON | sync | planned |
 | `[REL-DBCODE-LAKEHOUSE-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Inspect downloaded Parquet exports (read-only) | S3 API download / local Parquet | async | active |
 | `[REL-ANALYST-CUBE-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Explore cubes and metrics | HTTPS / JSON | sync | active |
 | `[REL-ANALYST-DOCS-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Read getting-started and SQL connection guides | HTTPS | sync | active |
@@ -214,4 +223,6 @@ These relationships cross the system boundary and require security review.
 - **[REL-AGENT-DOCS-01]** EXT-AGENT → SYS-DATA-PLATFORM.CNT-DOCS — Retrieve documentation context
 - **[REL-AGENT-SEMANTIC-01]** EXT-AGENT → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch AI-ready semantic context
 - **[REL-BI-SEMANTIC-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch Ossie semantic models
+- **[REL-CONTROL-PLANE-IDP-01]** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-IDP — Authenticate users and product service principals and resolve OIDC security-group claims
+- **[REL-CONTROL-PLANE-UC-01]** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-UC — Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals
 - **[REL-DBCODE-LAKEHOUSE-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-LAKEHOUSE — Inspect downloaded Parquet exports (read-only)

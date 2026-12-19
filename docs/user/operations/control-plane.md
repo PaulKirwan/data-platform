@@ -1,5 +1,11 @@
 # Control plane and chaos API
 
+> **Scope:** this page describes the **Platform Portal** operations control
+> plane at <http://127.0.0.1:8005> (jobs/drills/services). The separate
+> multi-product asset/deployment control plane (`SYS-CONTROL-PLANE`) lives in
+> `../data-platform-control-plane`; platform-side requirements are in
+> [`../../spikes/control-plane-integration.md`](../../spikes/control-plane-integration.md).
+
 The Platform Portal exposes a small, IdP/RBAC-gated control plane at
 <http://127.0.0.1:8005>. It can trigger allow-listed Dagster jobs, rebuild the
 ontology graph, run recovery drills and start/stop/restart compose services.

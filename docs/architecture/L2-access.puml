@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=22b28ef0879754a90c99647670da505193bc675d5111b5335af432c2b6bb6b50 sidecar-sha256=829cd18032deb88c7324c3712c982d41ca19c3628b733da7a5a6c09bd2fcd72d theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/2.3.1
+' d4-generated: model-sha256=abf93c3d039947a42ceeb093cfdf40e01458ea9495492f6f919a115df5546223 sidecar-sha256=3d1b39bc64ba73ed0a1a5a2a2deee58691c051879bf05618e87949c829ae5567 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Container>
 
@@ -40,6 +40,7 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
 }
 System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
 System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
+System_Ext(EXT_CONTROL_PLANE, "[EXT-CONTROL-PLANE] Data Platform Control Plane", "external_system", $tags="d4_ext")
 System_Ext(EXT_DBCODE, "[EXT-DBCODE] DBCode Database Client", "external_system", $tags="d4_ext")
 Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
@@ -48,6 +49,8 @@ Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)", "MCP / Streamable HTTP", $tags="cross_boundary")
 Rel(EXT_AGENT, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(EXT_BI, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
+Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM_CNT_IDP, "[REL-CONTROL-PLANE-IDP-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims (OIDC / HTTPS)", "OIDC / HTTPS", $tags="cross_boundary")
+Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM_CNT_UC, "[REL-CONTROL-PLANE-UC-01] 🔒 Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (HTTPS / JSON)", "HTTPS / JSON", $tags="cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)", "S3 API download / local Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)", "HTTPS / JSON")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)", "HTTPS")

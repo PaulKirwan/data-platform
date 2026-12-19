@@ -1249,6 +1249,16 @@ system:
       owner: "local-ai-tools / team-workbench"
       sla: "best effort (local workstation)"
 
+    - id: EXT-CONTROL-PLANE
+      name: "Data Platform Control Plane"
+      description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md."
+      type: "external_system"
+      owner: "data-platform-team"
+      standards:
+        - "OIDC Core 1.0"
+        - "OpenAPI 3.1"
+        - "OpenTelemetry 1.x"
+
   persons:
     - id: PER-ENG
       name: "Data Engineer"
@@ -3276,3 +3286,27 @@ system:
       data_classification: "internal: telemetry"
       status: active
       plan_refs: ["docs/spikes/supabase-frontend.md"]
+
+    # --- multi-product control plane integration (separate repo) ---
+    - id: REL-CONTROL-PLANE-IDP-01
+      source: EXT-CONTROL-PLANE
+      target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
+      label: "Authenticate users and product service principals and resolve OIDC security-group claims"
+      description: "Control-plane OIDC verification expects issuer/audience/JWKS, user identity and per-product service-principal client credentials carrying security-group claims mapped to project profiles (docs/spikes/control-plane-integration.md)."
+      protocol: "OIDC / HTTPS"
+      sync: true
+      data_classification: "confidential: identity tokens and security-group claims"
+      resilience: "Fail closed; cache JWKS and rotate signing keys"
+      status: planned
+      plan_refs: ["docs/spikes/control-plane-integration.md"]
+
+    - id: REL-CONTROL-PLANE-UC-01
+      source: EXT-CONTROL-PLANE
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+      label: "Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: catalog and deployment metadata"
+      resilience: "Idempotent apply; retry with backoff; fail closed on authorization error"
+      status: planned
+      plan_refs: ["docs/spikes/control-plane-integration.md"]

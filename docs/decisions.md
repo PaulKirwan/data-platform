@@ -1672,3 +1672,57 @@ against the live stack.
 - **Follow-ups:** add Storage upload/download and Realtime subscription demos;
   add write workflows under RLS policies; consider a framework or module
   bundling if the UI grows; add user-management flows and tests.
+
+
+---
+
+## DEC-DP-029 — Cross-project control plane integration requirements
+
+- **Date:** 2026-12-19
+- **Status:** accepted (design requirements; platform-side implementation pending)
+- **Deciders:** data-platform-team
+- **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-IDP-01`,
+  `REL-CONTROL-PLANE-UC-01`, `docs/spikes/control-plane-integration.md`
+
+### Context
+
+The multi-product control plane is a separate repository with its own D4
+sidecar (`SYS-CONTROL-PLANE`). It relies on platform capabilities that live in
+this repository: OIDC identity with security groups and product-aligned service
+principals, OTLP telemetry/audit ingestion, Unity Catalog/Iceberg operations for
+the database adapter, and product trust/health observations. Without recording
+these requirements in the platform project, the two repositories could drift on
+identity claims, service-principal scope or observability contracts.
+
+### Decision
+
+Record the cross-project integration contract in
+`docs/spikes/control-plane-integration.md` and model the future control plane
+as planned external system `EXT-CONTROL-PLANE` with three planned flows into
+the platform OIDC provider, telemetry collector and Unity Catalog REST API. The
+platform will implement requirements additively in follow-up increments:
+
+- Dex/OIDC must emit `groups`/security-group claims and support per-product
+  service principals (multiple principals per product) while preserving current
+  Portal/chaos RBAC;
+- the collector must accept control-plane OTLP/HTTP logs/metrics/traces/audit
+  with `d4.arch_id` and actor/principal attributes under existing redaction;
+- Unity Catalog/Iceberg REST must accept product-scoped service-principal
+  tokens/grants for the database deployment adapter and provide read-only
+  trust/lineage observations for control-plane product cards.
+
+No platform runtime configuration changes are made by this decision alone; all
+new relationships are `planned` with `plan_refs` to the integration page.
+
+### Consequences
+
+- **Positive:** requirements live with the platform architecture; both D4
+  models remain self-contained/offline; planned flows show up in the system
+  boundary without falsely claiming active integration.
+- **Negative / Accepted costs:** platform Dex/collector/UC follow-up changes
+  are still required for the control plane to integrate end to end; group
+  claim names and product-principal provisioning must be coordinated across
+  both repositories.
+- **Follow-ups:** implement group-claims and product service-principal
+  provisioning; add collector control-plane dashboards/tests; add product
+  principal grants and trust/lineage metadata for the database adapter.
