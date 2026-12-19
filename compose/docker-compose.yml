@@ -10,6 +10,7 @@ name: data-platform
 
 services:
   lakehouse:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-LAKEHOUSE"
     image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
     command: server /data --console-address ":9001"
@@ -34,6 +35,7 @@ services:
       retries: 12
 
   lakehouse-init:
+    restart: on-failure
     # ArchID = "SYS-DATA-PLATFORM.CNT-LAKEHOUSE"
     image: docker.io/pgsty/silo:RELEASE.2026-10-26T00-00-00Z
     depends_on:
@@ -51,6 +53,7 @@ services:
       LAKEHOUSE_HOST: ${LAKEHOUSE_HOST}
 
   ucdb:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-DB"
     image: docker.io/library/postgres:16.9
     environment:
@@ -68,6 +71,7 @@ services:
       retries: 12
 
   unitycatalog:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC"
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI"
     # ArchID = "SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ"
@@ -103,6 +107,7 @@ services:
       - "127.0.0.1:18080:8080"
 
   kafka:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER"
     image: docker.io/apache/kafka:3.9.0
@@ -132,6 +137,7 @@ services:
       retries: 12
 
   kafka-init:
+    restart: on-failure
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER"
     image: docker.io/apache/kafka:3.9.0
     depends_on:
@@ -146,6 +152,7 @@ services:
   # --- application workloads (profiles) -------------------------------------
 
   registry-db:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY"
     profiles: ["apps", "jobs"]
     image: docker.io/library/postgres:16.9
@@ -162,6 +169,7 @@ services:
       retries: 12
 
   registry:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY"
     profiles: ["apps", "jobs"]
     image: apicurio/apicurio-registry-sql:2.6.13.Final
@@ -183,6 +191,7 @@ services:
       retries: 18
 
   dex:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-IDP"
     # ArchID = "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC"
     image: dexidp/dex:v2.46.1-alpine
@@ -207,6 +216,7 @@ services:
       retries: 12
 
   uc-token-init:
+    restart: on-failure
     # ArchID = "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC"
     image: python:3.12-slim
     command:
@@ -234,6 +244,7 @@ services:
         condition: service_started
 
   dagster:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
     profiles: ["apps"]
@@ -261,6 +272,7 @@ services:
       retries: 18
 
   dagster-daemon:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
     profiles: ["apps"]
     build: { context: ../apps/orchestration }
@@ -283,6 +295,7 @@ services:
         condition: service_healthy
 
   ingest:
+    restart: "no"
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
     profiles: ["jobs"]
     build: { context: ../apps, dockerfile: ingest/Dockerfile }
@@ -311,6 +324,7 @@ services:
       AWS_REGION: ${AWS_REGION}
 
   semantic-api:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE"
     profiles: ["apps"]
@@ -333,6 +347,7 @@ services:
       - "127.0.0.1:8001:8000"
 
   trino:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-TRINO"
     # ArchID = "SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR"
     # ArchID = "SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG"
@@ -366,6 +381,7 @@ services:
       retries: 18
 
   cube:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE.CMP-API"
     # ArchID = "SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL"
@@ -401,6 +417,7 @@ services:
       retries: 12
 
   serving:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI"
     profiles: ["apps"]
@@ -431,6 +448,7 @@ services:
       - "127.0.0.1:8002:8002"
 
   otel-collector:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR"
     profiles: ["observability", "apps", "jobs", "compute"]
     image: otel/opentelemetry-collector-contrib:0.120.0
@@ -444,6 +462,7 @@ services:
       - "127.0.0.1:4318:4318"
 
   telemetry-agent:
+    restart: unless-stopped
     # Infrastructure log/stats/probe exporter; part of CNT-TELEMETRY.
     profiles: ["apps", "compute"]
     image: data-platform/apps:latest
@@ -464,6 +483,7 @@ services:
         condition: service_started
 
   spark-connect:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT"
     profiles: ["compute"]
@@ -484,6 +504,7 @@ services:
       - "127.0.0.1:15002:15002"
 
   livy:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY"
     profiles: ["compute"]
@@ -501,6 +522,7 @@ services:
       - "127.0.0.1:8998:8998"
 
   kyuubi:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KYUUBI"
     # ArchID = "SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER"
     profiles: ["compute"]
@@ -534,6 +556,7 @@ services:
       - "127.0.0.1:10009:10009"
 
   flink-dist-init:
+    restart: on-failure
     # Populate the shared Flink distribution used by the experimental
     # Kyuubi Flink SQL engine (CNT-KYUUBI.CMP-SERVER -> CNT-FLINK.CMP-RUNTIME).
     # Kyuubi 1.9 supports Flink 1.16-1.19; the kappa cluster stays 1.20.5.
@@ -545,6 +568,7 @@ services:
       - flink-dist:/opt/flink
 
   flink-jobmanager:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME"
     profiles: ["compute"]
@@ -569,6 +593,7 @@ services:
       - "127.0.0.1:8081:8081"
 
   flink-taskmanager:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME"
     profiles: ["compute"]
     image: flink:1.20.5-scala_2.12-java17
@@ -590,6 +615,7 @@ services:
         condition: service_started
 
   spark-sts:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH"
     profiles: ["compute"]
@@ -612,6 +638,7 @@ services:
       - "127.0.0.1:10000:10000"
 
   jupyter:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER"
     profiles: ["apps"]
@@ -629,6 +656,7 @@ services:
       - "127.0.0.1:8888:8888"
 
   portal:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL"
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW"
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY"
@@ -675,6 +703,7 @@ services:
       - "127.0.0.1:8005:8005"
 
   chaos-api:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-CHAOS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER"
     profiles: ["apps"]
@@ -700,6 +729,7 @@ services:
       retries: 12
 
   docs:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB"
@@ -722,6 +752,7 @@ services:
       retries: 6
 
   docs-mcp:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX"
     # ArchID = "SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP"
@@ -746,6 +777,7 @@ services:
       retries: 6
 
   metabase-db:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB"
     profiles: ["apps"]
@@ -763,6 +795,7 @@ services:
       retries: 12
 
   metabase:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP"
     profiles: ["apps"]
@@ -799,6 +832,7 @@ services:
       retries: 18
 
   prometheus:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS"
     # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB"
     profiles: ["apps"]
@@ -814,6 +848,7 @@ services:
       - "127.0.0.1:9090:9090"
 
   grafana:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS"
     profiles: ["apps"]
@@ -833,6 +868,7 @@ services:
       - "127.0.0.1:13000:3000"
 
   alert-bridge:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA"
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE"
     profiles: ["apps"]
@@ -852,6 +888,7 @@ services:
       - "127.0.0.1:8003:8003"
 
   ontology-api:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY"
     # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH"
     profiles: ["apps"]
@@ -878,6 +915,7 @@ services:
       - "127.0.0.1:8004:8004"
 
   marquez-db:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB"
     profiles: ["apps"]
     image: docker.io/library/postgres:16.9
@@ -894,6 +932,7 @@ services:
       retries: 12
 
   marquez:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API"
     profiles: ["apps"]
@@ -922,6 +961,7 @@ services:
       retries: 18
 
   marquez-web:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB"
     profiles: ["apps"]
     image: marquezproject/marquez-web:0.51.1
@@ -943,6 +983,7 @@ services:
 
   # --- Supabase self-hosted application backend (DEC-DP-026) ---------------
   supabase-db-init:
+    restart: on-failure
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB"
     profiles: ["apps"]
     image: alpine:3.20
@@ -961,6 +1002,7 @@ services:
       - ../data:/data
 
   supabase-db:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB"
     profiles: ["apps"]
@@ -1002,6 +1044,7 @@ services:
       retries: 12
 
   supabase-gateway:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE"
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY"
     profiles: ["apps"]
@@ -1046,6 +1089,7 @@ services:
       retries: 12
 
   supabase-auth:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH"
     profiles: ["apps"]
     image: supabase/gotrue:v2.199.0
@@ -1095,6 +1139,7 @@ services:
       retries: 12
 
   supabase-rest:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST"
     profiles: ["apps"]
     image: postgrest/postgrest:v14.18
@@ -1123,6 +1168,7 @@ services:
       retries: 12
 
   supabase-meta:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO"
     profiles: ["apps"]
     image: supabase/postgres-meta:v0.100.1
@@ -1148,6 +1194,7 @@ services:
       retries: 12
 
   supabase-studio:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO"
     profiles: ["apps"]
     image: supabase/studio:2026.11.30-sha-2135b29
@@ -1196,6 +1243,7 @@ services:
       start_period: 20s
 
   supabase-storage:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE"
     profiles: ["apps"]
     image: supabase/storage-api:v1.98.7
@@ -1229,13 +1277,14 @@ services:
       supabase-imgproxy:
         condition: service_started
     healthcheck:
-      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5000/status"]
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://127.0.0.1:5000/status"]
       timeout: 5s
       interval: 5s
       retries: 12
       start_period: 10s
 
   supabase-imgproxy:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE"
     profiles: ["apps"]
     image: ghcr.io/imgproxy/imgproxy:v4.0.25
@@ -1258,6 +1307,7 @@ services:
       retries: 12
 
   supabase-realtime:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME"
     profiles: ["apps"]
     image: supabase/realtime:v2.177.1
@@ -1301,6 +1351,7 @@ services:
       start_period: 10s
 
   supabase-functions:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS"
     profiles: ["apps"]
     image: supabase/edge-runtime:v1.79.2
@@ -1340,6 +1391,7 @@ services:
       retries: 12
 
   supabase-supavisor:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER"
     profiles: ["apps"]
     image: supabase/supavisor:2.10.2
@@ -1382,6 +1434,7 @@ services:
       start_period: 30s
 
   webapp:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP"
     # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA"
     profiles: ["apps"]
@@ -1402,6 +1455,7 @@ services:
       retries: 12
 
   openbao:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT"
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO"
     profiles: ["apps", "keyvault"]
@@ -1409,7 +1463,7 @@ services:
     # Local reference only: dev mode is ephemeral; production uses raft/file
     # storage + auto-unseal/AppRole/TLS (DEC-DP-030). No host port is
     # published so only keyvault-broker on the internal network can reach it.
-    command: ["server", "-dev", "-dev-root-token-id=${OPENBAO_DEV_ROOT_TOKEN}", "-dev-listen-address=0.0.0.0:8200"]
+    command: ["server", "-dev", "-dev-root-token-id=${OPENBAO_DEV_ROOT_TOKEN:-change-me-openbao-dev-root-token}", "-dev-listen-address=0.0.0.0:8200"]
     environment:
       BAO_ADDR: http://0.0.0.0:8200
     networks:
@@ -1421,6 +1475,7 @@ services:
       retries: 12
 
   keyvault-broker:
+    restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT"
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER"
     profiles: ["apps", "keyvault"]
@@ -1434,7 +1489,7 @@ services:
       SECRET_MANAGER_PROVIDER: openbao
       OPENBAO_URL: http://openbao:8200
       OPENBAO_KV_MOUNT: secret
-      OPENBAO_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN}
+      OPENBAO_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN:-change-me-openbao-dev-root-token}
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
       KEYVAULT_ALLOWED_CLIENTS: svc-control-plane,svc-platform

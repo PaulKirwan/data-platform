@@ -203,3 +203,13 @@ launches are covered by `docs/spikes/control-plane.md` and `verify-apps.sh`.
   for the UC server's SDK.
 - When the application workloads land (pipelines, serving, agents), the D4
   sidecar statuses flip `planned` → `active` with their annotations/tests.
+
+### Start, stop and restart
+
+`.env.example` sets `COMPOSE_PROFILES=apps,compute,keyvault`, so from this
+directory `docker compose up -d`, `docker compose start` and
+`docker compose restart` operate on all long-running platform containers,
+including the keyvault broker/OpenBao services. Long-running services use
+`restart: unless-stopped`; one-shot init containers exit 0 after seeding
+buckets/topics/tokens/config. `docker compose --profile jobs up -d ingest`
+runs the optional ingestion job explicitly.

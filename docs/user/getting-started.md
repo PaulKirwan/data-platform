@@ -15,11 +15,21 @@ deployment.
 ```bash
 cd compose
 cp .env.example .env
-docker compose --profile apps --profile compute up -d
+docker compose up -d
+# or bring existing containers back online:
+docker compose start
+docker compose restart
 ```
 
-The `apps` profile includes the documentation site and the documentation MCP
-server. The `compute` profile includes Spark Connect, Livy, Kyuubi and Flink.
+`compose/.env.example` sets `COMPOSE_PROFILES=apps,compute,keyvault` so plain
+`docker compose up -d`, `docker compose start` and `docker compose restart`
+include all long-running platform containers (apps, compute and the OpenBao/
+keyvault broker capability). One-shot init containers (`lakehouse-init`,
+`kafka-init`, `uc-token-init`, `flink-dist-init`, `supabase-db-init`) run and
+exit 0; long-running services carry `restart: unless-stopped` so they come back
+automatically after a Docker/host restart. The optional `jobs` service (`ingest`)
+is started explicitly for batch/stream runs. To limit a shell to a subset, set
+`COMPOSE_PROFILES=apps` (or `compute`) or pass `--profile` explicitly.
 
 !!! note "Spark client jars"
     Some compute and workload paths need the pinned Spark/Iceberg client jars.
