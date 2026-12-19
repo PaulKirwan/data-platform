@@ -53,9 +53,9 @@ requests:
         status: done
         result: "D4 model/docs first, then the Portainer compose service, bcrypt reference credential and operator documentation."
       - type: run-tests
-        command: "cd compose && docker compose config --quiet && docker compose up -d portainer && curl API/UI checks && POST /api/auth admin/admin"
+        command: "cd compose && docker compose config --quiet && docker compose up -d portainer && curl API/UI checks && POST /api/auth admin/<12-char reference password> && PUT /api/users/1/passwd"
         status: done
-        result: "Portainer API status 200, HTTPS UI 200 and admin/admin auth returned a JWT (316 chars) on loopback."
+        result: "Portainer API status 200 and HTTPS UI 200 on loopback; admin auth returned a JWT; password rotated to the 12-character reference (204) and re-authenticated."
       - type: run-lint
         command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
         status: done

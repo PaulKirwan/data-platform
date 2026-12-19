@@ -25,7 +25,7 @@
         "tool": "pytest + compose + scripts/build-docs.sh",
         "tool_version": "pytest-9.2.0",
         "generated_at": "2026-12-19T16:35:56Z",
-        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
+        "sidecar_sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7"
       },
       "artifacts": [
         {
@@ -45,12 +45,12 @@
         },
         {
           "path": "platform.ewp.yaml",
-          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
+          "sha256": "642db453d220ca30cbb26af57fc5921dae72a4e765a0225c433e0e6f49afa420",
           "description": "Completed EWP package for KeyVault and compose reliability"
         },
         {
           "path": "platform.execution.yaml",
-          "sha256": "ae58a1704e6d3d7fc8d574f656fbad96fe72be2ab581b1686997d307590df26f",
+          "sha256": "ae68d1fde6de3ed2a7f28e0904bcfeb1f8d0282949b7372304d163ef00c52b3c",
           "description": "Completed execution request for the bounded agent run"
         },
         {
@@ -70,17 +70,17 @@
         },
         {
           "path": "../../compose/docker-compose.yml",
-          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
+          "sha256": "7d68ff791f795060025f64481ad9873b93161ae6cf28cdf675288caa865671a9",
           "description": "Compose restart policies, OpenBao/broker services and healthcheck fix"
         },
         {
           "path": "../../compose/.env.example",
-          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
+          "sha256": "1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48",
           "description": "COMPOSE_PROFILES and OpenBao placeholder configuration"
         },
         {
           "path": "../../system.arch.yaml",
-          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
+          "sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7",
           "description": "D4 sidecar with CNT-KEYVAULT and relationships"
         }
       ],
@@ -111,7 +111,7 @@
         "tool": "pytest + docker compose + provision/verify scripts + live control-plane e2e drill",
         "tool_version": "pytest-9.2.0",
         "generated_at": "2026-12-19T17:18:29Z",
-        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
+        "sidecar_sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7"
       },
       "artifacts": [
         {
@@ -141,7 +141,7 @@
         },
         {
           "path": "../../compose/docker-compose.yml",
-          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
+          "sha256": "7d68ff791f795060025f64481ad9873b93161ae6cf28cdf675288caa865671a9",
           "description": "Compose Dex product-principal env wiring and platform services"
         },
         {
@@ -156,12 +156,12 @@
         },
         {
           "path": "../../compose/.env.example",
-          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
+          "sha256": "1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48",
           "description": "Local placeholder env values including product service-principal secrets"
         },
         {
           "path": "../../system.arch.yaml",
-          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
+          "sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7",
           "description": "D4 sidecar with active control-plane OIDC and UC relationships"
         },
         {
@@ -171,27 +171,27 @@
         },
         {
           "path": "platform.ewp.yaml",
-          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
+          "sha256": "642db453d220ca30cbb26af57fc5921dae72a4e765a0225c433e0e6f49afa420",
           "description": "Completed EWP package for local control-plane identity/UC integration"
         },
         {
           "path": "platform.execution.yaml",
-          "sha256": "ae58a1704e6d3d7fc8d574f656fbad96fe72be2ab581b1686997d307590df26f",
+          "sha256": "ae68d1fde6de3ed2a7f28e0904bcfeb1f8d0282949b7372304d163ef00c52b3c",
           "description": "Completed bounded execution request"
         },
         {
           "path": "plan.md",
-          "sha256": "ef9debf1e15c0ee0466d4aecfa993edf685ad68e51bbf269b19a1a45c2f0a620",
+          "sha256": "3e15f93c28d9bf7e520c438bbf489fc882590b250fd023080937934f0df2570a",
           "description": "Updated data-platform plan for delivered local reference integration"
         },
         {
           "path": "tasks.md",
-          "sha256": "f2022a35e81948820fa6103166108b21483d6e4f73f7106ac536af2ae774e2c9",
+          "sha256": "98ea816fc7e36ff75b35d62b452952da9b0505af76986e2fa4e2bfae7131cad4",
           "description": "Updated task statuses and acceptance evidence"
         },
         {
           "path": "status.md",
-          "sha256": "df39071fc879162c8ee0000da63629ddf3b6cf5a969bf4cd7555bc90104a5122",
+          "sha256": "2e4e33cf42e34ffc02ffa311fb275f6626d844f763ba051208e704501850996e",
           "description": "Updated reconciled status for control-plane integration"
         }
       ],
@@ -212,53 +212,53 @@
           "EWP-DP-PORTAINER-01"
         ]
       },
-      "command": "docker compose config -q && docker compose up -d portainer && curl http://127.0.0.1:9002/api/system/status && curl -k https://127.0.0.1:9443/ && POST /api/auth admin/admin",
-      "result": "compose config valid; portainer container started (apps profile, loopback 9002/9443, Docker socket + data/portainer bind); HTTP API status endpoint 200; HTTPS UI 200; admin/admin auth returned a 316-character JWT; docs/spikes/portainer.md and version matrix updated; D4 views/tickets recompiled and checks green.",
+      "command": "docker compose config -q && docker compose up -d portainer && curl http://127.0.0.1:9002/api/system/status && curl -k https://127.0.0.1:9443/ && POST /api/auth admin/<12-char reference password> && PUT /api/users/1/passwd",
+      "result": "compose config valid; portainer container started (apps profile, loopback 9002/9443, Docker socket + data/portainer bind); HTTP API status endpoint 200; HTTPS UI 200; admin auth returned a JWT; password rotated to the 12-character reference (204), the new credential authenticates and the old one is rejected (422); local Docker environment registered with 83 containers visible; docs/spikes/portainer.md and version matrix updated; D4 views/tickets recompiled and checks green.",
       "provenance": {
         "tool": "docker compose + curl",
         "tool_version": "compose-v2 / curl",
-        "generated_at": "2026-12-19T17:19:37Z",
-        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
+        "generated_at": "2026-12-19T17:30:54Z",
+        "sidecar_sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7"
       },
       "artifacts": [
         {
           "path": "../spikes/portainer.md",
-          "sha256": "d2b354403a3424a44163a10be2c21c1a231ecc4a37b42c10cea49b88e5229079",
+          "sha256": "99a1a6b677aa673485dd605e7310f1186c651f4fc54c42bfcca2e4a14d6be4b7",
           "description": "Portainer local reference capability page and verification commands"
         },
         {
           "path": "../../compose/docker-compose.yml",
-          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
+          "sha256": "7d68ff791f795060025f64481ad9873b93161ae6cf28cdf675288caa865671a9",
           "description": "Portainer service in apps profile with loopback ports, Docker socket and data/portainer state"
         },
         {
           "path": "../../compose/.env.example",
-          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
+          "sha256": "1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48",
           "description": "Portainer admin password bcrypt hash placeholder"
         },
         {
           "path": "../../compose/README.md",
-          "sha256": "bad065c1e55d6686a673e3fa91215a18170f4b9fc7ca4a1631cabc5af3911821",
+          "sha256": "55771424843b4493f55858b6a466a8d79d3d0ad1bf77c3b0c3aca851ae0b43d8",
           "description": "Compose README updated for Portainer console"
         },
         {
           "path": "../../docs/versions.md",
-          "sha256": "d9784d74d53a406df86aa505c9c72b4f250d4d0ae22bdbe014727fe023004475",
+          "sha256": "f0af7d429546634b4aafd827fcc673193f4478d5a98349b7163d1ba114981338",
           "description": "Version matrix updated with Portainer CE 2.45.6"
         },
         {
           "path": "../../system.arch.yaml",
-          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
+          "sha256": "c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7",
           "description": "D4 sidecar CNT-PORTAINER/CMP-CONSOLE and REL-ENG-PORTAINER-01 model"
         },
         {
           "path": "platform.ewp.yaml",
-          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
+          "sha256": "642db453d220ca30cbb26af57fc5921dae72a4e765a0225c433e0e6f49afa420",
           "description": "EWP package for Portainer increment"
         },
         {
           "path": "tasks.md",
-          "sha256": "f2022a35e81948820fa6103166108b21483d6e4f73f7106ac536af2ae774e2c9",
+          "sha256": "98ea816fc7e36ff75b35d62b452952da9b0505af76986e2fa4e2bfae7131cad4",
           "description": "Task DP-T-010 acceptance and summary"
         }
       ],

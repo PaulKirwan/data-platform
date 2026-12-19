@@ -109,8 +109,8 @@
 - **Acceptance:**
   - [x] D4 sidecar models `CNT-PORTAINER`/`CMP-CONSOLE` and `REL-ENG-PORTAINER-01` with `plan_refs`; views recompiled before the compose change
   - [x] Compose `portainer` service (`portainer/portainer-ce:2.45.6`, `apps` profile) mounts the Docker socket and `data/portainer/`, publishes loopback HTTP `:9002` and HTTPS `:9443`
-  - [x] Reference admin credential admin/admin (bcrypt hash in git-ignored `.env`; placeholder hash in `.env.example`), documented in the spike page and version matrix
-  - [x] Verified compose config, Portainer API/UI reachability and admin/admin API login
+  - [x] Reference admin credential with a 12-character password (bcrypt hash in git-ignored `.env`; placeholder hash in `.env.example`), documented in the spike page and version matrix
+  - [x] Verified compose config, Portainer API/UI reachability and admin API login with the 12-character reference password
 
 ## Summary
 

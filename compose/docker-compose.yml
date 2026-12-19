@@ -741,9 +741,10 @@ services:
     # @arch-rel: REL-ENG-PORTAINER-01
     profiles: ["apps"]
     image: portainer/portainer-ce:2.45.6
-    # Initial admin password is a bcrypt hash (admin/admin in the local
-    # reference); it is applied only when data/portainer/ is empty. The local
-    # Docker environment is registered explicitly from the mounted socket.
+    # Initial admin password is a bcrypt hash (local reference credential,
+    # documented in docs/spikes/portainer.md); it is applied only when
+    # data/portainer/ is empty. The local Docker environment is registered
+    # explicitly from the mounted socket.
     command: ["--admin-password", "${PORTAINER_ADMIN_PASSWORD_HASH}", "--host", "unix:///var/run/docker.sock"]
     volumes:
       # Root-equivalent local management access: loopback-only ports.

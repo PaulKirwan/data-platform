@@ -19,13 +19,14 @@ entries; corrections are new entries referencing the old one.
   declared view/ticket, then added the `portainer` compose service
   (`portainer/portainer-ce:2.45.6`, `apps` profile) with the Docker socket,
   `data/portainer/` durable state and loopback HTTP `:9002` / HTTPS `:9443`.
-- [x] Reference admin credential admin/admin: bcrypt hash supplied through the
-  git-ignored `.env` (`PORTAINER_ADMIN_PASSWORD_HASH`), placeholder hash in
-  `.env.example`, documented in `docs/spikes/portainer.md` and the version
-  matrix.
+- [x] Reference admin credential with a 12-character password: bcrypt hash
+  supplied through the git-ignored `.env`
+  (`PORTAINER_ADMIN_PASSWORD_HASH`), placeholder hash in `.env.example`,
+  documented in `docs/spikes/portainer.md` and the version matrix.
 - [x] Verified compose config, HTTP `200` on `/api/system/status`, HTTPS UI
-  `200`, `POST /api/auth` returns a JWT for admin/admin, and the console sees
-  the local Docker environment (83 containers through the mounted socket).
+  `200`, `POST /api/auth` returns a JWT for admin with the 12-character
+  reference password, and the console sees the local Docker environment
+  (83 containers through the mounted socket).
 - [x] D4 doctor/linter green (0 errors, 67 warnings), strict docs build clean,
   nav updated for the new spike page.
 
@@ -46,6 +47,10 @@ entries; corrections are new entries referencing the old one.
 
 - `EVD-DP-PORTAINER-01`: Portainer compose/API/UI and admin login checks plus
   the D4/docs gates.
+
+**Correction:** this entry supersedes the duplicate Portainer entry below; the
+reference admin password was rotated to 12 characters (see the Credentials
+section of `docs/spikes/portainer.md`).
 
 ## 2026-12-19 — Portainer container management UI
 

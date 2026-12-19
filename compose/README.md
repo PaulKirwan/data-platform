@@ -105,8 +105,8 @@ self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
   `SUPABASE_URL`/`SUPABASE_ANON_KEY`; also linked from the portal.
 - Portainer: http://127.0.0.1:9002 (or https://127.0.0.1:9443) - container
   management UI for the local Docker stack; the reference admin credential is
-  admin/admin from the git-ignored `.env` (change it before non-local use);
-  state under `data/portainer/`.
+  `admin` / `Portainer-12` (12 characters, local only - change it before
+  non-local use); state under `data/portainer/`.
 - Grafana: http://127.0.0.1:13000 (anonymous admin; Platform folder,
   "Trips — live curated view" dashboard; core Prometheus datasource backed
   by the Metrics Store scraping the serving API `/metrics`)

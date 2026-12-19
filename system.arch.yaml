@@ -1202,7 +1202,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAINER
       name: "Container Management UI"
-      description: "Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference initializes the admin account as admin/admin from the git-ignored .env; change it before any non-local use."
+      description: "Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference admin credential is documented in docs/spikes/portainer.md; change it before any non-local use."
       type: "ui"
       tech_stack: ["Portainer CE 2.45.6"]
       owner: "data-platform-team"
@@ -1808,7 +1808,7 @@ system:
       source: PER-ENG
       target: SYS-DATA-PLATFORM.CNT-PORTAINER
       label: "Manage the local container stack"
-      description: "Operators open the loopback-only Portainer console to inspect logs and start/stop/restart platform containers and stacks through the mounted Docker socket. The reference admin account is admin/admin from the git-ignored .env and is not a production credential."
+      description: "Operators open the loopback-only Portainer console to inspect logs and start/stop/restart platform containers and stacks through the mounted Docker socket. The reference admin credential is documented in docs/spikes/portainer.md and is not a production credential."
       protocol: "Docker Engine API"
       sync: true
       data_classification: "internal: container and stack metadata"

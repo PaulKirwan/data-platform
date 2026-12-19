@@ -129,7 +129,7 @@ packages:
         - REL-ENG-PORTAINER-01
     constraints:
       - "Ports bind to 127.0.0.1 only; the Docker socket mount is root-equivalent and accepted only for a local console."
-      - "The reference admin/admin credential lives only in the git-ignored .env; .env.example carries a bcrypt hash placeholder."
+      - "The reference admin credential (12-character password) is supplied through the git-ignored .env; .env.example carries only a bcrypt hash placeholder."
       - "No platform service depends on Portainer; it is an operator convenience surface."
     tasks:
       - id: T-01
@@ -143,10 +143,10 @@ packages:
       - id: T-03
         title: "Verify the console and document the reference credential"
         status: done
-        acceptance: "compose config valid; API/UI reachable; admin/admin login returns a JWT; spike page, version matrix and compose README updated."
+        acceptance: "compose config valid; API/UI reachable; admin login with the 12-character reference password returns a JWT; spike page, version matrix and compose README updated."
     acceptance_criteria:
       - id: AC-01
-        text: "Portainer runs in the local stack on loopback with durable state and the reference admin/admin login."
+        text: "Portainer runs in the local stack on loopback with durable state and the reference admin login (12-character password)."
         verification: manual
       - id: AC-02
         text: "The D4 model, compiled views, tickets and planning artifacts stay consistent and all D4 gates pass."

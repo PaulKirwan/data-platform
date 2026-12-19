@@ -67,13 +67,13 @@ tickets for every increment — not only build-time spike notes.
   consistent OpenBao token fallback, fixed `supabase-storage` IPv4 healthcheck.
 - **Portainer management UI (`DP-T-010`, done):** loopback-only Portainer CE
   2.45.6 (`CNT-PORTAINER`, `apps` profile) with Docker socket access and
-  `data/portainer/` state; the reference admin credential is admin/admin from
-  the git-ignored `.env`. D4 (`REL-ENG-PORTAINER-01`) and the spike page were
-  written before the compose service.
+  `data/portainer/` state; the reference admin credential uses a 12-character
+  password from the git-ignored `.env`. D4 (`REL-ENG-PORTAINER-01`) and the
+  spike page were written before the compose service.
 - **Verification:** compose config validation; `docker compose restart` and
   `stop`/`start` leave 49 long-running services running/healthy and 5 one-shot
-  init containers exited 0; Portainer UI/API reachable on loopback with
-  admin/admin login; `scripts/build-docs.sh` strict build clean.
+  init containers exited 0; Portainer UI/API reachable on loopback with the
+  12-character admin login; `scripts/build-docs.sh` strict build clean.
 
 ### Phase C — D4 v2.9.0 adoption and documentation polish (pending)
 

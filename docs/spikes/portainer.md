@@ -58,10 +58,11 @@ Portainer ignores `--admin-password` after the admin account exists.
 
 ## Credentials
 
-The local reference uses **admin / admin**. This is a deliberately weak,
-local-only credential for a loopback-bound console with Docker socket access.
-Change it in the Portainer UI (or reset `data/portainer/` and set a new hash)
-before using the console on any shared or networked host.
+The local reference uses **admin / Portainer-12** (12 characters). This is a
+deliberately weak, local-only credential for a loopback-bound console with
+Docker socket access. Change it in the Portainer UI (or reset
+`data/portainer/` and set a new hash) before using the console on any shared or
+networked host.
 
 ## Verification
 
@@ -73,14 +74,16 @@ curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:9002/api/system/status
 curl -ks -o /dev/null -w '%{http_code}\n' https://127.0.0.1:9443/
 curl -fsS -X POST http://127.0.0.1:9002/api/auth \
   -H 'Content-Type: application/json' \
-  -d '{"Username":"admin","Password":"admin"}'
+  -d '{"Username":"admin","Password":"Portainer-12"}'
 ```
 
 Observed on 2026-12-19: compose config valid; HTTP status `200`; HTTPS UI
-`200`; the auth call returns a JWT for `admin`. No healthcheck is declared in
-compose: the Portainer image is a static Go binary with no shell or HTTP client,
-so an in-container probe cannot be expressed reliably; the external checks
-above are the verification.
+`200`; the auth call returns a JWT for `admin`. The admin password was then
+rotated to the 12-character reference with `PUT /api/users/1/passwd` (`204`);
+the new credential authenticates and the previous one is rejected (`422`). No
+healthcheck is declared in compose: the Portainer image is a static Go binary
+with no shell or HTTP client, so an in-container probe cannot be expressed
+reliably; the external checks above are the verification.
 
 ### First login / local environment
 

@@ -182,7 +182,8 @@ container management console in the `apps` profile
 (`docs/spikes/portainer.md`, `DP-T-010`). It mounts the Docker socket and the
 bind-mounted `data/portainer/` state directory and publishes HTTP
 `127.0.0.1:9002` and HTTPS `127.0.0.1:9443`. The reference admin credential is
-**admin/admin** from the git-ignored `.env` (bcrypt hash passed to
+**admin** with the 12-character reference password from the git-ignored
+`.env` (bcrypt hash passed to
 `--admin-password` on first initialization); change it before using the
 console beyond the laptop. D4 models it as `CNT-PORTAINER.CMP-CONSOLE` with
 `REL-ENG-PORTAINER-01`; the stack has no dependency on it.
