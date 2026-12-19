@@ -1,0 +1,37 @@
+execution_version: "1.0"
+
+requests:
+  - id: RUN-DP-KEYVAULT-01
+    ewp: EWP-DP-KEYVAULT-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "apps/keyvault_broker/**"
+          - "tests/test_keyvault_broker.py"
+          - "compose/docker-compose.yml"
+          - "compose/.env.example"
+          - "compose/README.md"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "d4.agents.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        status: done
+        result: "KeyVault broker/OpenBao provider sidecar, compose restart/start reliability and data-platform planning/tracking baseline implemented; D4-first rule and artifacts updated."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/test_docs_mcp.py"
+        status: done
+        result: "73 passed, 109 skipped; keyvault broker tests covered provider contract, OIDC auth, prefix scoping, fail-closed errors and redaction."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor ok; linter 0 errors; runtime drift clean; assurance 36 warnings within policy; conformance conformant; strict docs build clean."
+    approvals: []
+    evidence:
+      - EVD-DP-KEYVAULT-01
+    started_at: "2026-12-19T16:00:00Z"
+    completed_at: "2026-12-19T17:30:00Z"
+    notes: "Bounded KeyVault + compose operability + planning baseline run under AGENT-DP-BUILDER; no deploy/delete/network actions requested."

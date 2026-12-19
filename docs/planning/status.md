@@ -1,7 +1,11 @@
-# Planning status — reconciled 2026-12-18
+# Planning status — reconciled 2026-12-19
 
 This page is the hand-maintained status layer over the generated
-[`tickets.md`](tickets.md). The generated file is not edited by hand.
+[`tickets.md`](tickets.md), with detailed delivery planning tracked in
+[`plan.md`](plan.md), [`tasks.md`](tasks.md) and [`progress.md`](progress.md),
+and governed-intent/evidence/execution artifacts in
+`platform.ewp.yaml`, `platform.evidence.yaml` and `platform.execution.yaml`.
+The generated ticket file is not edited by hand.
 
 ## Why the open tickets are all "planned"
 

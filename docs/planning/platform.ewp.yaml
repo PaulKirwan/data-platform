@@ -1,0 +1,110 @@
+ewp_version: "1.0"
+
+packages:
+  - id: EWP-DP-KEYVAULT-01
+    title: "Provider-neutral KeyVault broker capability and compose start/restart reliability"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-19"
+    updated: "2026-12-19"
+    intent: |
+      Deliver a platform keyvault capability with OpenBao as the first backend
+      behind a provider-neutral broker API/sidecar so clients and the control
+      plane can resolve secret:// references without provider lock-in, and make
+      docker compose up/start/restart bring all long-running platform services
+      online reliably. Also establish the data-platform plan/tasks/progress,
+      EWP/evidence/execution and ticket maintenance baseline.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-KEYVAULT
+      components:
+        - SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+        - SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO
+      relationships:
+        - REL-KEYVAULT-KEYVAULT-01
+        - REL-KEYVAULT-IDP-01
+        - REL-CONTROL-PLANE-KEYVAULT-01
+    constraints:
+      - "No OpenBao or provider SDK embedded in applications; all client access uses the authenticated, prefix-scoped broker API."
+      - "No secret values or broker/provider tokens in logs, audit, telemetry, docs, git or manifests."
+      - "OpenBao has no host port; broker is loopback/internal; local dev-mode placeholder tokens are not production credentials."
+      - "Compose start/restart must restore all long-running services; one-shot init containers exit 0; no secrets committed."
+    tasks:
+      - id: T-01
+        title: "Implement provider-neutral keyvault broker and OpenBao provider adapter"
+        status: done
+        acceptance: "POST /v1/secrets/resolve and /health implemented; OIDC caller auth/allowlists/prefix scope, fail-closed errors, no-store responses, audit/metrics without values, OpenBao KV v2 adapter and tests pass."
+      - id: T-02
+        title: "Add OpenBao and broker compose services and env placeholders"
+        status: done
+        acceptance: "OpenBao 2.7.4 internal-only; broker loopback with healthcheck; consistent token placeholder; DEC-DP-030/spike/version/D4 model updated before implementation."
+      - id: T-03
+        title: "Make compose start/restart bring all platform containers online"
+        status: done
+        acceptance: "Restart policies, COMPOSE_PROFILES default, OpenBao token fallback and supabase-storage healthcheck fixed; verified restart and stop/start with 49 long-running services running/healthy and 5 init containers exited 0."
+      - id: T-04
+        title: "Establish data-platform plan/tasks/progress/EWP/evidence/execution tracking baseline"
+        status: done
+        acceptance: "plan.md, tasks.md, progress.md, platform.ewp/evidence/execution, nav/README/status links and CI validation added; docs build and D4 gates green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Keyvault broker authenticates callers, scopes prefixes, fails closed and never leaks secret values/tokens."
+        verification: test
+      - id: AC-02
+        text: "OpenBao is accessible only through the provider-neutral broker API and can be swapped behind the adapter interface."
+        verification: test
+      - id: AC-03
+        text: "docker compose start and restart bring all long-running platform services online."
+        verification: manual
+      - id: AC-04
+        text: "Planning/tracking EWP, evidence, execution, tasks, progress and generated tickets validate and docs build remains clean."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Host tests and keyvault broker tests pass"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 compile/drift/assurance/conformance/linter and docs build checks pass"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "apps/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "d4.agents.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/spikes/keyvault-broker.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T16:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T17:30:00Z"

@@ -1,0 +1,97 @@
+# Plan: Data Platform Operations, Integration and Governance Delivery
+
+**Related:** [Tasks](tasks.md) · [Progress log](progress.md) · [Status](status.md) · [Generated tickets](tickets.md) · [Decisions](../decisions.md) · [Architecture](../architecture/index.md) · [`system.arch.yaml`](../../system.arch.yaml)
+
+**Plan ID:** PLAN-DP-01
+**Status:** in-progress
+**Author:** data-platform-team
+**Date:** 2026-12-19
+**Traceability:** `SYS-DATA-PLATFORM` / `CNT-*` / `REL-*`
+
+## 1. Objective
+
+Keep the Open Standards Data Platform operable, secure, observable and
+integrated with the external control plane by maintaining explicit plans,
+tracked tasks, progress logs, EWP/evidence/execution artifacts and generated
+tickets for every increment — not only build-time spike notes.
+
+## 2. Operating principles
+
+- **D4-first:** before building, deploying or verifying a behavioral or
+  architecture change, update `system.arch.yaml`, hand-written docs/decisions,
+  contracts and planning artifacts, then recompile views/tickets.
+- **Track every increment:** update `plan.md`, `tasks.md`, `progress.md`,
+  EWP/evidence/execution artifacts and `status.md`; never rely on ad-hoc chat or
+  commit messages as the tracking record.
+- **Governance gates:** `d4_doctor`, compile/determinism, tickets freshness,
+  policy, contracts, agent profiles/runtime, EWP/evidence/execution, assurance,
+  conformance and strict linter must pass; docs nav/build and host tests must
+  stay green.
+- **Security and fail-closed defaults:** no secrets in git/docs/manifests/logs;
+  keyvault access only through the provider-neutral broker; OIDC/RBAC and
+  audit/telemetry on mutations; compose restart/start must restore all
+  long-running platform services.
+
+## 3. Workstreams and phases
+
+### Phase A — Control-plane integration foundations (in progress)
+
+- **KeyVault broker capability:** provider-neutral broker sidecar (`CNT-KEYVAULT`)
+  exposing `POST /v1/secrets/resolve`, OpenBao 2.7.4 first backend behind a
+  swappable provider adapter, OIDC caller auth, allowlists and path-prefix
+  scoping, OpenBao internal-only, no secret values in telemetry/audit.
+- **Remaining integration requirements (`DEC-DP-029`):** Dex OIDC
+  security-group claims and per-product service principals; collector
+  ingestion/dashboards/alerts for control-plane OTLP/audit; Unity Catalog/
+  Iceberg product-principal grants and read-only trust/lineage observations.
+  Interface details are in
+  [`docs/spikes/control-plane-integration.md`](../spikes/control-plane-integration.md).
+- **Verification:** `tests/test_keyvault_broker.py`; broker auth/prefix/error
+  tests; control-plane `HttpSecretBrokerClient` compatibility; future compose
+  smoke with seeded OpenBao secret.
+
+### Phase B — Compose operability and restart reliability (done)
+
+- Ensure `docker compose up -d`, `docker compose start` and `docker compose
+  restart` bring all long-running platform services online:
+  `COMPOSE_PROFILES=apps,compute,keyvault` in `.env.example`, restart policies,
+  consistent OpenBao token fallback, fixed `supabase-storage` IPv4 healthcheck.
+- **Verification:** compose config validation; `docker compose restart` and
+  `stop`/`start` leave 49 long-running services running/healthy and 5 one-shot
+  init containers exited 0; `scripts/build-docs.sh` strict build clean.
+
+### Phase C — D4 v2.9.0 adoption and documentation polish (pending)
+
+- Evaluate and adopt upstream D4 v2.9.0 tooling/page-template/CSS changes for
+  the data-platform repo while preserving tabbed diagram pages, docs build and
+  all D4 gates; update planning/evidence and `docs/versions.md`.
+- **Verification:** compile/determinism/tickets, docs nav/build, lint,
+  conformance and host tests green after upgrade.
+
+### Phase D — Operational hardening and release readiness (pending)
+
+- OpenBao production hardening (raft/file storage on bind mount,
+  auto-unseal/AppRole/TLS, rotation/break-glass runbook, broker caching/rate
+  limits); backup/restore and chaos drills for new durable state; provider
+  adapter swap conformance test.
+- **Verification:** hardened compose/test profile, chaos/backup evidence,
+  updated runbooks and DEC-DP-030 follow-ups closed.
+
+## 4. Rollout and verification gates
+
+- [x] Planning/tasks/progress/EWP/evidence/execution and tickets/docs links
+  remain maintained for the KeyVault and compose increments.
+- [x] Compose start/restart reliability verified across all profiles.
+- [x] Host tests, docs build, D4 doctor/linter/drift/assure/conformance green.
+- [ ] Phase A remaining OIDC/OTLP/UC integration increments complete.
+- [ ] Phase C D4 v2.9.0 adoption complete.
+- [ ] Phase D hardening and release checklist complete.
+
+## 5. Risks
+
+| Risk | Mitigation |
+| :--- | :--- |
+| Planning artifacts drift from implementation | Require plan/tasks/progress/EWP/evidence/ticket updates in every increment and CI validation. |
+| Compose profiles or failed services leave the stack partially offline | `COMPOSE_PROFILES` default, restart policies, healthchecks and start/restart verification. |
+| KeyVault provider coupling or secret leakage | Broker provider interface, OIDC/prefix scoping, redaction, no value logging, swap adapter tests. |
+| OIDC/OTLP/UC integration gaps block control-plane deployments | Tracked in `DEC-DP-029` and `docs/spikes/control-plane-integration.md`; implement additively behind contracts. |

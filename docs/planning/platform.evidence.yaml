@@ -1,0 +1,90 @@
+{
+  "evidence_version": "1.0",
+  "records": [
+    {
+      "id": "EVD-DP-KEYVAULT-01",
+      "type": "test",
+      "status": "pass",
+      "subject": {
+        "architecture": [
+          "SYS-DATA-PLATFORM",
+          "SYS-DATA-PLATFORM.CNT-KEYVAULT",
+          "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER",
+          "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO",
+          "REL-KEYVAULT-KEYVAULT-01",
+          "REL-KEYVAULT-IDP-01",
+          "REL-CONTROL-PLANE-KEYVAULT-01"
+        ],
+        "ewp": [
+          "EWP-DP-KEYVAULT-01"
+        ]
+      },
+      "command": "python3 -m pytest -q --ignore=tests/test_docs_mcp.py && docker compose restart/start verification && bash scripts/build-docs.sh",
+      "result": "73 passed, 109 skipped; keyvault broker tests pass; compose restart and stop/start leave 49 long-running containers running/healthy with 5 init containers exited 0; strict docs build clean; D4 drift clean, assurance 36 warnings within policy, conformance conformant, linter 0 errors.",
+      "provenance": {
+        "tool": "pytest + compose + scripts/build-docs.sh",
+        "tool_version": "pytest-9.2.0",
+        "generated_at": "2026-12-19T16:35:56Z",
+        "sidecar_sha256": "524351bbd0e3a92132c3f4b0aba57d587eea46a55db48b7e8c6d0258e6ff6be5"
+      },
+      "artifacts": [
+        {
+          "path": "../spikes/keyvault-broker.md",
+          "sha256": "d774ada0b10a2bb7ea1b560e0c7900b2c18ab77c6ff3ff98287d8a7486058dd3",
+          "description": "KeyVault broker/OpenBao decision and verification page"
+        },
+        {
+          "path": "../user/getting-started.md",
+          "sha256": "e95316f2085de0012898c73acfaeed6f37a921c72f693cac330682571f04a50c",
+          "description": "Start/restart and COMPOSE_PROFILES documentation"
+        },
+        {
+          "path": "../decisions.md",
+          "sha256": "9e577139aabde385ca728605b8be905527637ca04d3538fccc730ce988258409",
+          "description": "DEC-DP-030 provider-neutral keyvault broker decision"
+        },
+        {
+          "path": "platform.ewp.yaml",
+          "sha256": "50c9a5c5a014b57f7e029cf042e587288a882ea7f5ae3d3d1331f61e974c33dd",
+          "description": "Completed EWP package for KeyVault and compose reliability"
+        },
+        {
+          "path": "platform.execution.yaml",
+          "sha256": "b88976ea61d9b1020f1b4cdc20cac94c94c0ed69798af10c1e8f1799b0846276",
+          "description": "Completed execution request for the bounded agent run"
+        },
+        {
+          "path": "../../apps/keyvault_broker/app.py",
+          "sha256": "f3b4a5a8b068332789a3115f2fa8a6f2116ef6223f2d26454f4cdd5e35d4f3ca",
+          "description": "Provider-neutral broker API implementation"
+        },
+        {
+          "path": "../../apps/keyvault_broker/provider.py",
+          "sha256": "e314f61f1ef7f7cac74b9b583dd5fbd02d653f09d86401e22f58969f621dcdad",
+          "description": "Swappable OpenBao KV v2 provider adapter"
+        },
+        {
+          "path": "../../tests/test_keyvault_broker.py",
+          "sha256": "4ef0f554a50b1fd238ff00577045cf744b8737f74d57b2248bc5032675603a09",
+          "description": "Broker/provider tests"
+        },
+        {
+          "path": "../../compose/docker-compose.yml",
+          "sha256": "ed63e0e0825d3150a1d33cf62acd2c10e0579e22b3ded17b03108146b9909e2a",
+          "description": "Compose restart policies, OpenBao/broker services and healthcheck fix"
+        },
+        {
+          "path": "../../compose/.env.example",
+          "sha256": "e00825290c13c02154a7cd611c6eabe1d157a9702bb9bd9d629181fe9edcedbd",
+          "description": "COMPOSE_PROFILES and OpenBao placeholder configuration"
+        },
+        {
+          "path": "../../system.arch.yaml",
+          "sha256": "524351bbd0e3a92132c3f4b0aba57d587eea46a55db48b7e8c6d0258e6ff6be5",
+          "description": "D4 sidecar with CNT-KEYVAULT and relationships"
+        }
+      ],
+      "notes": "Host tests skip optional live integration; keyvault live authenticated resolve requires seeded OpenBao secret and Dex token (follow-up). Production OpenBao hardening tracked in DP-T-006."
+    }
+  ]
+}

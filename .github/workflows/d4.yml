@@ -41,12 +41,16 @@ jobs:
           python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content
           python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/registry.evidence.yaml
           python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
+          python3 tools/d4.py ewp validate --ewp docs/planning/platform.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/platform.evidence.yaml --strict
+          python3 tools/d4.py evidence validate --evidence docs/planning/platform.evidence.yaml --arch system.arch.yaml --ewp docs/planning/platform.ewp.yaml --contracts d4.contracts.yaml --strict
       - name: Agent execution governance
         run: |
           python3 tools/d4.py agents validate --agents d4.agents.yaml --strict
           python3 tools/d4.py ewp validate --ewp docs/planning/d4-v17.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/d4-v17.evidence.yaml --strict
           python3 tools/d4.py execute validate --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml --strict
           python3 tools/d4.py execute check --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml
+          python3 tools/d4.py execute validate --execution docs/planning/platform.execution.yaml --agents d4.agents.yaml --ewp docs/planning/platform.ewp.yaml --evidence docs/planning/platform.evidence.yaml --strict
+          python3 tools/d4.py execute check --execution docs/planning/platform.execution.yaml --agents d4.agents.yaml --ewp docs/planning/platform.ewp.yaml --evidence docs/planning/platform.evidence.yaml
       - name: Annotation scan, runtime drift, assurance and portfolio
         run: |
           mkdir -p build/d4
@@ -66,10 +70,10 @@ jobs:
           python3 tools/d4.py assure --arch system.arch.yaml \
             --src src --src apps --tests tests --iac iac --iac compose \
             --contracts d4.contracts.yaml \
-            --ewp docs/planning/d4-v17.ewp.yaml \
-            --evidence docs/planning/d4-v17.evidence.yaml \
+            --ewp docs/planning/platform.ewp.yaml \
+            --evidence docs/planning/platform.evidence.yaml \
             --agents d4.agents.yaml \
-            --execution docs/planning/d4-v17.execution.yaml \
+            --execution docs/planning/platform.execution.yaml \
             --snapshot build/d4/runtime.yaml --max-age-hours 24 \
             --out build/d4/assure.json --json >/dev/null
           # Conformance is a blocking gate: it must stay within the declared

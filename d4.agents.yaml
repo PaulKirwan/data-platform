@@ -31,6 +31,8 @@ agents:
         - "d4.agents.yaml"
         - "d4.registry.yaml"
         - "README.md"
+        - "AGENTS.md"
+        - "zensical.toml"
       deny:
         - "**/secrets/**"
         - "compose/.env"

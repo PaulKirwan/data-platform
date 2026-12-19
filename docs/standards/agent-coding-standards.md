@@ -161,7 +161,13 @@ with logic, web-app client code and tests.
   bounded health polls, print per-check outcomes and exit non-zero on failure.
 - D4 IaC linkage uses `ArchID = "..."`/`arch_id = "..."` tags where applicable.
 
-## 10. D4 documentation and repository workflow
+## 10. D4 documentation
+
+- **Maintain planning and tracking artifacts for every increment:** update
+  `docs/planning/plan.md`, `tasks.md`, `progress.md`, `status.md`, the relevant
+  EWP/evidence/execution files and generated `tickets.md` before declaring work
+  complete; do not rely on status/spike pages or commit messages alone.
+ and repository workflow
 
 - `system.arch.yaml` is the source of truth; never hand-edit generated `.mmd`,
   `.drawio`, `.puml`, `.dsl`, `.md` architecture pages or `.svg` exports.

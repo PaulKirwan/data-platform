@@ -45,9 +45,12 @@ and recovery drills.
 | [`docs/user/analytics/cube-metabase.md`](docs/user/analytics/cube-metabase.md) | Cube semantic layer + Metabase BI guide |
 | [`docs/architecture/index.md`](docs/architecture/index.md) | Generated architecture landing page |
 | [`docs/architecture/`](docs/architecture/overview.md) | Compiled views: Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages |
+| [`docs/planning/plan.md`](docs/planning/plan.md) | Delivery plan, phases, verification gates and risks |
+| [`docs/planning/tasks.md`](docs/planning/tasks.md) | Tracked task backlog with architecture traceability and acceptance criteria |
+| [`docs/planning/progress.md`](docs/planning/progress.md) | Dated progress log (newest first) for every work session |
 | [`docs/planning/status.md`](docs/planning/status.md) | Reconciled status and remaining workstreams |
 | [`docs/planning/tickets.md`](docs/planning/tickets.md) | Compiled work breakdown (generated) |
-| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…027) |
+| [`docs/decisions.md`](docs/decisions.md) | Architecture decision log (DEC-DP-001…030) |
 | [`docs/telemetry-schema.md`](docs/telemetry-schema.md) | Telemetry topic/envelope contract (pre-build) |
 | [`docs/versions.md`](docs/versions.md) | Version matrix and pre-build integration spike checklist |
 
@@ -98,6 +101,10 @@ mkdir -p build/d4
 python3 tools/d4.py scan --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --report-out build/d4/scan.json --json
 python3 tools/d4.py agents validate --agents d4.agents.yaml --strict
 python3 tools/d4.py execute check --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml
+python3 tools/d4.py ewp validate --ewp docs/planning/platform.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/platform.evidence.yaml --strict
+python3 tools/d4.py evidence validate --evidence docs/planning/platform.evidence.yaml --arch system.arch.yaml --ewp docs/planning/platform.ewp.yaml --contracts d4.contracts.yaml --strict
+python3 tools/d4.py execute validate --execution docs/planning/platform.execution.yaml --agents d4.agents.yaml --ewp docs/planning/platform.ewp.yaml --evidence docs/planning/platform.evidence.yaml --strict
+python3 tools/d4.py execute check --execution docs/planning/platform.execution.yaml --agents d4.agents.yaml --ewp docs/planning/platform.ewp.yaml --evidence docs/planning/platform.evidence.yaml
 python3 scripts/collect-runtime.py --arch system.arch.yaml --compose compose/docker-compose.yml --contracts d4.contracts.yaml --inventory compose --out build/d4/runtime.yaml
 python3 tools/d4.py runtime validate --runtime build/d4/runtime.yaml --arch system.arch.yaml --contracts d4.contracts.yaml
 python3 tools/d4.py drift --runtime build/d4/runtime.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --json --out build/d4/drift.json

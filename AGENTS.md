@@ -47,6 +47,12 @@ capabilities; do not assume a planned capability exists.
   and EWP/plan artifacts and recompile generated views/tickets. Never build
   first and retrofit documentation afterward.
 
+
+- **Maintain planning and tracking artifacts for every increment:** update
+  `docs/planning/plan.md`, `tasks.md`, `progress.md`, `status.md`, the relevant
+  EWP/evidence/execution files and generated `tickets.md` before declaring work
+  complete; do not rely on status/spike pages or commit messages alone.
+
 ## Rules
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
