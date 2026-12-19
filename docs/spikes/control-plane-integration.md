@@ -6,7 +6,7 @@
   relationships `REL-CONTROL-PLANE-IDP-01` and `REL-CONTROL-PLANE-UC-01`
   (OTLP ingestion is recorded here as a requirement and is already modelled
   from the control-plane side as `REL-API-DATAPLATFORM-01`)
-- status: control-plane Stage 2 substrate delivered (v0.2.0, OpenAPI 0.2.0); platform-side implementation pending for OIDC groups/product principals, OTLP dashboards and UC/trust observation adapter
+- status: local reference integration delivered (Dex users/groups/PKCE client + product service-principal clients, UC provisioning, control-plane v0.4.0 base working lifecycle verified end to end); OTLP dashboards, automated trust/lineage feed, production IdP federation and OpenBao hardening remain follow-ups
 
 The multi-product control plane lives in its own repository with its own D4
 sidecar (`SYS-CONTROL-PLANE`, see
@@ -29,12 +29,17 @@ to versioned project profiles. Requirements on the platform IdP:
   (a product may have multiple principals, e.g. deploy/runtime/serve), with
   client-credentials tokens carrying the same security-group claim model and
   scoped audiences/scopes.
-- Current platform limitation: Dex is configured with shared per-service
-  clients (`svc-platform`, `svc-serving`, `svc-agents`) and the mockCallback
-  connector; `groups` claims and per-product service principals are not yet
-  provisioned. The existing Portal/chaos RBAC continues to work until an
-  additive platform increment provisions group claims/product clients and
-  preserves current roles.
+- **Implemented in the local reference:** Dex enables the local password DB
+  with static reference users carrying `groups` claims (`alice` builder, `bob`
+  deployer, `carol` approver, `viewer` viewer; password `password` is a
+  loopback-only placeholder), a public `control-plane` client for
+  Authorization Code + PKCE (redirect `http://127.0.0.1:8101/callback`), and
+  per-product client-credentials clients (`product-orders-*`,
+  `product-catalog-*`, `product-analytics-*`) whose tokens carry
+  `clientCredentialsClaims.groups` (`product-deployers`/`product-runtimes`).
+  Existing `svc-platform`, `svc-serving`, `svc-agents` and Portal/chaos RBAC
+  are preserved. Production workstation IdP federation and dynamic product
+  client onboarding remain follow-ups.
 
 ## 2. Observability and audit ingestion
 
@@ -56,24 +61,26 @@ and `kind=audit` events to the platform collector:
 `REL-CONTROL-PLANE-UC-01` — the first deployment adapter plans and provisions
 database assets through Unity Catalog and Iceberg REST:
 
-- Product deploy service principals need OIDC token exchange and least-privilege
-  UC grants scoped to their project/workspace assets, rather than the shared
-  `svc-platform` identity.
-- UC/Iceberg operations must support contract/classification/DQ metadata and
-  record audit/lineage events (with product principal as `executed_as`).
-- The platform must expose read-only catalog/lineage/health observations needed
-  by control-plane product trust cards (owner/contract, freshness, quality,
-  health, OpenLineage provenance).
+- **Implemented in the local reference:** `compose/provision-uc-authz.sh`
+  creates UC users for product deploy/runtime principals via their Dex subjects
+  and grants catalog privileges (no shared `svc-platform` credentials for
+  product deployments). The control plane exchanges product-principal Dex
+  tokens at `/api/1.0/unity-control/auth/tokens`, creates Iceberg
+  namespaces/tables via `/api/2.1/unity-catalog/iceberg`, applies governance
+  properties and runtime SELECT grants, and drops tables/empty namespaces on
+  rollback. Finer per-schema scoping and automated read-only trust/lineage
+  observation feeds remain `DP-T-007` follow-ups.
 
 ## 4. Product trust observations
 
 Control-plane trust cards (`CONTRACT-CONTROL-PLANE-PRODUCT-TRUST`) require
 platform signals for freshness/last-successful-run, quality/quarantine,
-service health and lineage/provenance. The platform-side target is to expose
-or emit these from serving/Grafana/OpenTelemetry/OpenLineage/Marquez/Unity
-Catalog without giving the control plane write access beyond its adapters.
-Missing or stale observations must remain explicit (`unknown`/`stale`), not
-coerced to healthy.
+service health and lineage/provenance. The local reference drill publishes
+timestamped observations through `POST /api/v1/trust/snapshots` and verifies
+explicit `trusted`/`fresh` vs fail-closed statuses. An automated platform-side
+read-only feed from serving/Grafana/OpenTelemetry/OpenLineage/Marquez/Unity
+Catalog remains a `DP-T-007` follow-up; missing or stale observations must stay
+explicit (`unknown`/`stale`), never coerced to healthy.
 
 ## 5. Isolation and future deployment targets
 
@@ -96,9 +103,10 @@ The platform sidecar models the future consumer as an external system:
 The OTLP ingestion requirement is recorded here and modelled on the
 control-plane side as `REL-API-DATAPLATFORM-01`; a platform-side relationship
 can be added when the telemetry L3 view is split/budgeted (adding another
-external node exceeds its density budget). Both modelled flows are `planned`
-and linked to this page; no platform runtime behaviour changes solely from
-adding the model.
+external node exceeds its density budget). `REL-CONTROL-PLANE-IDP-01` and
+`REL-CONTROL-PLANE-UC-01` are now `active` with `plan_refs` to this page and
+the platform planning tasks; OTLP collector dashboard/redaction tests remain
+`DP-T-006`.
 
 ## 6. Control-plane Stage 2 substrate interface (delivered in control-plane v0.2.0)
 
@@ -161,3 +169,47 @@ namespace). OpenBao 2.7.4 is the first backend behind a swappable provider
 adapter, reachable only on the internal platform network. This lets the
 platform replace OpenBao with another keyvault provider without changing the
 control plane or application clients.
+
+## 8. Base working control-plane local reference (delivered 2026-12-19)
+
+The platform-side identity and Unity Catalog integration now supports a base
+working control plane end to end:
+
+- **Dex (`CNT-IDP`):** local reference static users with project-profile
+  `groups` claims and password/auth-code support, public `control-plane` PKCE
+  client, and product service-principal clients with client-credentials group
+  claims (`iac/dex/config.template.yaml`, `iac/dex/entrypoint.sh`,
+  `compose/.env.example`). Local values are loopback placeholders only.
+- **Unity Catalog (`CNT-UC`):** `compose/provision-uc-authz.sh` creates UC
+  identities/grants for `svc-platform`, `svc-serving`, `svc-agents` and the
+  product deploy/runtime clients; `compose/verify-idp.sh` verifies discovery,
+  Dex tokens, human groups claim, product group claim, UC enforcement, token
+  exchange and catalog reads.
+- **Control plane side:** sibling repository `../data-platform-control-plane`
+  v0.4.0 provides service-principal registration, deterministic plan/apply/
+  rollback, Flowable 8.0.0 approval tasks, React/TypeScript UI, a durable
+  bootstrap, and a repeatable drill (`scripts/control-plane-e2e.py`). It joins
+  the external `data-platform_default` network and uses the platform Dex
+  issuer/JWKS, UC token-exchange endpoint and Iceberg REST endpoint.
+
+Verification performed on 2026-12-19 against this running platform stack:
+
+- `python3 -m pytest -q --ignore=tests/test_docs_mcp.py`: **75 passed, 109
+  skipped** including new Dex/control-plane config tests.
+- `bash compose/provision-uc-authz.sh`: **18 passed, 0 failed** (existing
+  platform identities plus six product service principals).
+- `bash compose/verify-idp.sh`: **9 passed, 0 failed** including human groups
+  token and product `product-deployers` group claim.
+- Live control-plane drill: created project/workspace/two service principals/
+  two linked governed tables, planned and applied through Flowable approval as
+  `product-orders-runtime`, verified UC governance properties and runtime
+  SELECT grants, recorded a trusted/fresh trust card, approved rollback and
+  verified tables + empty namespace were removed, then deleted project
+  metadata (`E2E-OK`). Browser-style OIDC Authorization Code + PKCE login
+  through Dex to the control-plane callback and API auth was also verified.
+
+Remaining follow-ups are tracked in `docs/planning/tasks.md`: OTLP collector
+control-plane ingestion/dashboards and OpenBao production hardening
+(`DP-T-006`), automated read-only trust/lineage observation feed and finer
+per-schema principal scoping (`DP-T-007`), production workstation IdP
+federation, and data-platform D4 v2.9.0 adoption (`DP-T-008`).

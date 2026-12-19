@@ -108,3 +108,193 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-19T17:30:00Z"
+  - id: EWP-DP-PORTAINER-01
+    title: "Portainer container management UI for the local stack"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-19"
+    updated: "2026-12-19"
+    intent: |
+      Add a loopback-only Portainer CE console so operators can inspect and
+      manage the local Docker stack without memorizing compose profiles, while
+      keeping the architecture model and planning artifacts in step (D4-first).
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-PORTAINER
+      components:
+        - SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE
+      relationships:
+        - REL-ENG-PORTAINER-01
+    constraints:
+      - "Ports bind to 127.0.0.1 only; the Docker socket mount is root-equivalent and accepted only for a local console."
+      - "The reference admin/admin credential lives only in the git-ignored .env; .env.example carries a bcrypt hash placeholder."
+      - "No platform service depends on Portainer; it is an operator convenience surface."
+    tasks:
+      - id: T-01
+        title: "Model Portainer in D4 and compile views before the compose change"
+        status: done
+        acceptance: "CNT-PORTAINER/CMP-CONSOLE and REL-ENG-PORTAINER-01 carry plan_refs; views and tickets recompiled; linter clean."
+      - id: T-02
+        title: "Add the Portainer compose service and reference credentials"
+        status: done
+        acceptance: "portainer/portainer-ce:2.45.6 in the apps profile with Docker socket, data/portainer state, loopback 9002/9443 and bcrypt admin hash from .env."
+      - id: T-03
+        title: "Verify the console and document the reference credential"
+        status: done
+        acceptance: "compose config valid; API/UI reachable; admin/admin login returns a JWT; spike page, version matrix and compose README updated."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Portainer runs in the local stack on loopback with durable state and the reference admin/admin login."
+        verification: manual
+      - id: AC-02
+        text: "The D4 model, compiled views, tickets and planning artifacts stay consistent and all D4 gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: manual
+        description: "Compose config plus Portainer API/UI and admin login checks"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 compile/drift/assurance/conformance/linter and docs build checks pass"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/spikes/portainer.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T19:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T20:00:00Z"
+  - id: EWP-DP-CPINT-01
+    title: "Local control-plane reference identity and Unity Catalog integration"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-19"
+    updated: "2026-12-19"
+    intent: |
+      Enable the external control plane to authenticate local reference users
+      and product service principals through Dex with OIDC groups claims,
+      provision product-principal Unity Catalog identities/grants, and run a
+      live end-to-end create -> plan -> approve -> apply -> verify -> rollback
+      drill against the platform stack.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-IDP
+        - SYS-DATA-PLATFORM.CNT-UC
+      components:
+        - SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
+        - SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+        - SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ
+      relationships:
+        - REL-CONTROL-PLANE-IDP-01
+        - REL-CONTROL-PLANE-UC-01
+    constraints:
+      - "Local reference users/product principals use placeholder dev credentials only; no secrets committed to git, docs, sidecar or logs."
+      - "Preserve existing svc-platform/svc-serving/svc-agents and Portal/chaos RBAC behavior; add product principals additively."
+      - "Unity Catalog authorization remains enabled; product deployments use product-aligned Dex clients and token exchange, not shared svc-platform credentials."
+      - "D4-first and strict TDD governance artifacts remain updated."
+    tasks:
+      - id: T-01
+        title: "Add Dex local users with groups, PKCE control-plane client and product service-principal group claims"
+        status: done
+        acceptance: "Dex template renders and serves password/auth-code PKCE tokens with groups and product client-credentials tokens; config tests and verify-idp updates pass."
+      - id: T-02
+        title: "Provision product deploy/runtime Unity Catalog identities and grants"
+        status: done
+        acceptance: "provision-uc-authz.sh creates UC users/grants for product principals and leaves existing platform identities intact."
+      - id: T-03
+        title: "Support live control-plane end-to-end drill and rollback verification"
+        status: done
+        acceptance: "Control-plane create/plan/approve/apply/verify/rollback works against platform UC; resulting table/grants are observable and resources removed on rollback; evidence recorded."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Dex issues real OIDC tokens with security-group claims for local users and product service principals without breaking existing identities."
+        verification: test
+      - id: AC-02
+        text: "Unity Catalog grants product principals scoped token-exchange access and the control plane can create/delete governed Iceberg tables."
+        verification: manual
+      - id: AC-03
+        text: "Live end-to-end control-plane drill passes and is recorded in planning/evidence docs."
+        verification: manual
+      - id: AC-04
+        text: "D4 docs/sidecar checks, host tests and docs build remain green."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Platform pytest tests for Dex/control-plane config and existing suites pass"
+        required: true
+      - id: EVR-02
+        type: manual
+        description: "Live Dex/UC/control-plane drill evidence captured"
+        required: true
+      - id: EVR-03
+        type: ci
+        description: "D4 compile/drift/assurance/conformance/linter and strict docs build pass"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "compose/**"
+          - "iac/**"
+          - "tests/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "d4.agents.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/spikes/control-plane-integration.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T18:45:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T20:30:00Z"

@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=6d82eca82e2d92427881dd2beb840a0fa12edc0eba853d01518e2385682e1f97 sidecar-sha256=7a9185ec591d6f47992ed66f985a755658cab6c19296817e3d18b8a411761788 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/2.3.1
+' d4-generated: model-sha256=5fe5ebea16460f9c1bf77cd13795fcd7a0284273918e295a7734a6384443fc21 sidecar-sha256=7e9f4fe97944b939f296c9e9e1e56b9e766364e7596bad956655dc091bd6f593 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=plantuml generator=d4-compiler/2.3.1
 @startuml
 !include <C4/C4_Container>
 
@@ -29,14 +29,17 @@ System_Boundary(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Plat
   Container(SYS_DATA_PLATFORM_CNT_LINEAGE, "[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service", "service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI", "ui; Metabase 0.65.9.4, PostgreSQL 16.9", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration", "service; Dagster", $tags="d4_container")
+  Container(SYS_DATA_PLATFORM_CNT_PORTAINER, "[SYS-DATA-PLATFORM.CNT-PORTAINER] Container Management UI", "ui; Portainer CE 2.45.6", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App", "service; Python, FastAPI", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
   Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
 }
 Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
 
 Rel(PER_DEV, SYS_DATA_PLATFORM_CNT_EVENTAPPS, "[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)", "CI/CD")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAINER, "[REL-ENG-PORTAINER-01] Manage the local container stack (Docker Engine API)", "Docker Engine API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_LAKEHOUSE, "[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)", "Docker Compose API")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_METABASE, "[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)", "pg_dump / pg_restore")

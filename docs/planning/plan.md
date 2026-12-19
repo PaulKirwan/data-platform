@@ -34,7 +34,7 @@ tickets for every increment — not only build-time spike notes.
 
 ## 3. Workstreams and phases
 
-### Phase A — Control-plane integration foundations (in progress)
+### Phase A — Control-plane integration foundations (local reference delivered)
 
 - **KeyVault broker capability:** provider-neutral broker sidecar (`CNT-KEYVAULT`)
   exposing `POST /v1/secrets/resolve`, OpenBao 2.7.4 first backend behind a
@@ -46,9 +46,18 @@ tickets for every increment — not only build-time spike notes.
   Iceberg product-principal grants and read-only trust/lineage observations.
   Interface details are in
   [`docs/spikes/control-plane-integration.md`](../spikes/control-plane-integration.md).
+  **Delivered (`DP-T-005`, `DP-T-009`):** local reference Dex static users with
+  OIDC `groups` claims, public `control-plane` PKCE client, per-product
+  service-principal clients with client-credentials group claims, UC product
+  principal identity/privilege provisioning, and a live control-plane
+  create -> plan -> approve -> apply -> verify -> rollback -> teardown drill
+  against the platform stack. `DP-T-007` product-principal UC grants are
+  verified; automated trust/lineage observation feed and finer per-schema
+  scoping remain; OTLP collector dashboards/hardening remain `DP-T-006`.
 - **Verification:** `tests/test_keyvault_broker.py`; broker auth/prefix/error
-  tests; control-plane `HttpSecretBrokerClient` compatibility; future compose
-  smoke with seeded OpenBao secret.
+  tests; `tests/test_control_plane_integration_config.py`; `verify-idp.sh`
+  (9/9), `provision-uc-authz.sh` (18/0) and live control-plane e2e drill
+  (`EVD-DP-CPINT-01`).
 
 ### Phase B — Compose operability and restart reliability (done)
 
@@ -56,9 +65,15 @@ tickets for every increment — not only build-time spike notes.
   restart` bring all long-running platform services online:
   `COMPOSE_PROFILES=apps,compute,keyvault` in `.env.example`, restart policies,
   consistent OpenBao token fallback, fixed `supabase-storage` IPv4 healthcheck.
+- **Portainer management UI (`DP-T-010`, done):** loopback-only Portainer CE
+  2.45.6 (`CNT-PORTAINER`, `apps` profile) with Docker socket access and
+  `data/portainer/` state; the reference admin credential is admin/admin from
+  the git-ignored `.env`. D4 (`REL-ENG-PORTAINER-01`) and the spike page were
+  written before the compose service.
 - **Verification:** compose config validation; `docker compose restart` and
   `stop`/`start` leave 49 long-running services running/healthy and 5 one-shot
-  init containers exited 0; `scripts/build-docs.sh` strict build clean.
+  init containers exited 0; Portainer UI/API reachable on loopback with
+  admin/admin login; `scripts/build-docs.sh` strict build clean.
 
 ### Phase C — D4 v2.9.0 adoption and documentation polish (pending)
 
@@ -82,8 +97,10 @@ tickets for every increment — not only build-time spike notes.
 - [x] Planning/tasks/progress/EWP/evidence/execution and tickets/docs links
   remain maintained for the KeyVault and compose increments.
 - [x] Compose start/restart reliability verified across all profiles.
+- [x] Portainer management UI added to the stack (D4-first) and verified on loopback.
 - [x] Host tests, docs build, D4 doctor/linter/drift/assure/conformance green.
-- [ ] Phase A remaining OIDC/OTLP/UC integration increments complete.
+- [x] Phase A local reference OIDC groups/PKCE/product principals, UC product-principal grants and base control-plane lifecycle verified end to end (`DP-T-005`, `DP-T-009`).
+- [ ] Phase A remaining OTLP collector dashboards/OpenBao hardening (`DP-T-006`) and automated trust/lineage observation feed (`DP-T-007`).
 - [ ] Phase C D4 v2.9.0 adoption complete.
 - [ ] Phase D hardening and release checklist complete.
 

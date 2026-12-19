@@ -205,3 +205,8 @@ workload verification (docs/spikes/workload-verification.md) are listed here.
 # @arch-rel: REL-WEBAPP-SUPABASE-01
 # @arch-rel: REL-PORTAL-WEBAPP-01
 # @arch-rel: REL-WEBAPP-TELEMETRY-01
+
+# Portainer container management UI (operator surface, docs/spikes/portainer.md).
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAINER
+# @arch-id: SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE
+# @arch-rel: REL-ENG-PORTAINER-01

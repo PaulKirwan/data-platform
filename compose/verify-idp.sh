@@ -50,6 +50,48 @@ print(json.loads(base64.urlsafe_b64decode(payload)).get("aud", ""))
 [ "$AUDIENCE" = "svc-serving" ] \
   && ok "token audience is svc-serving" || bad "unexpected audience: $AUDIENCE"
 
+HUMAN_RESPONSE=$(curl -fsS -X POST "$DEX_URL/token" \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'grant_type=password' \
+  --data-urlencode 'username=alice@data-platform.local' \
+  --data-urlencode 'password=password' \
+  --data-urlencode 'client_id=control-plane' \
+  --data-urlencode 'scope=openid profile email groups' 2>/dev/null)
+if printf '%s' "$HUMAN_RESPONSE" | python3 -c '
+import base64, json, sys
+token = json.load(sys.stdin).get("access_token", "")
+if not token: raise SystemExit(1)
+payload = token.split(".")[1]
+payload += "=" * (-len(payload) % 4)
+claims = json.loads(base64.urlsafe_b64decode(payload))
+assert claims.get("aud") == "control-plane", claims
+assert "product-builders" in claims.get("groups", []), claims
+' 2>/dev/null; then
+  ok "local user OIDC token has control-plane audience and groups claim"
+else
+  bad "local user OIDC token missing audience/groups"
+fi
+
+PRODUCT_RESPONSE=$(curl -fsS -X POST "$DEX_URL/token" \
+  -H 'Content-Type: application/x-www-form-urlencoded' \
+  --data-urlencode 'grant_type=client_credentials' \
+  --data-urlencode 'client_id=product-orders-deploy' \
+  --data-urlencode "client_secret=${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}" \
+  --data-urlencode 'scope=openid groups' 2>/dev/null)
+if printf '%s' "$PRODUCT_RESPONSE" | python3 -c '
+import base64, json, sys
+token = json.load(sys.stdin).get("access_token", "")
+payload = token.split(".")[1]
+payload += "=" * (-len(payload) % 4)
+claims = json.loads(base64.urlsafe_b64decode(payload))
+assert claims.get("aud") == "product-orders-deploy", claims
+assert "product-deployers" in claims.get("groups", []), claims
+' 2>/dev/null; then
+  ok "product service-principal token has product-deployers group claim"
+else
+  bad "product service-principal token missing group claim"
+fi
+
 AUTHZ=$(docker exec data-platform-unitycatalog-1 \
   sh -c 'grep "^server.authorization=" etc/conf/server.properties' 2>/dev/null)
 [ "$AUTHZ" = "server.authorization=enable" ] \

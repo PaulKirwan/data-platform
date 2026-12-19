@@ -1679,7 +1679,7 @@ against the live stack.
 ## DEC-DP-029 — Cross-project control plane integration requirements
 
 - **Date:** 2026-12-19
-- **Status:** accepted (requirements recorded; control-plane Stage 2 substrate v0.2.0 delivered; platform-side implementation pending)
+- **Status:** accepted (local reference Dex groups/PKCE/product principals and UC provisioning delivered; control-plane base working lifecycle verified; OTLP dashboards, automated trust feeds and production hardening remain follow-ups)
 - **Deciders:** data-platform-team
 - **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-IDP-01`,
   `REL-CONTROL-PLANE-UC-01`, `docs/spikes/control-plane-integration.md`
@@ -1711,8 +1711,17 @@ platform will implement requirements additively in follow-up increments:
   tokens/grants for the database deployment adapter and provide read-only
   trust/lineage observations for control-plane product cards.
 
-No platform runtime configuration changes are made by this decision alone; all
-new relationships are `planned` with `plan_refs` to the integration page.
+The local reference implementation is additive: Dex static reference users
+with `groups` claims, a public `control-plane` PKCE client and per-product
+service-principal clients (`product-orders-*`, `product-catalog-*`,
+`product-analytics-*`) with client-credentials group claims; UC product
+principal identity/privilege provisioning via `provision-uc-authz.sh`; and
+`REL-CONTROL-PLANE-IDP-01` / `REL-CONTROL-PLANE-UC-01` are active with
+`plan_refs` to the integration page. Existing `svc-platform`, `svc-serving`,
+`svc-agents` and Portal/chaos RBAC remain intact. Production workstation IdP
+federation, OTLP collector control-plane dashboards/alerts, automated
+read-only trust/lineage observation feeds and OpenBao hardening remain
+follow-ups (`DP-T-006`, `DP-T-007`).
 
 ### Consequences
 
@@ -1723,14 +1732,15 @@ new relationships are `planned` with `plan_refs` to the integration page.
   are still required for the control plane to integrate end to end; group
   claim names and product-principal provisioning must be coordinated across
   both repositories.
-- **Follow-ups:** implement group-claims and product service-principal
-  provisioning; add collector control-plane dashboards/tests; add product
-  principal grants and trust/lineage metadata for the database adapter. The
-  control-plane Stage 2 release (v0.2.0, OpenAPI 0.2.0) exposes the contracted
-  project/workspace/asset, catalog/trust-card, signed Git sync/webhook,
-  deployment-request and Flowable workflow-task interfaces documented in
-  `docs/spikes/control-plane-integration.md` §6; platform-side implementation
-  remains additive and pending.
+- **Follow-ups:** collector control-plane dashboards/tests and production
+  OpenBao hardening (`DP-T-006`); automated read-only platform trust/lineage
+  observation feed and finer per-schema product-principal scoping (`DP-T-007`);
+  production workstation IdP federation replacing local static users. The
+  control plane v0.4.0 exposes the contracted service-principal, catalog/trust
+  card, signed Git sync/webhook, deployment/plan/rollback and Flowable
+  workflow-task interfaces; the local reference create → plan → approve →
+  apply → verify → rollback drill passed against this platform stack (see
+  `docs/spikes/control-plane-integration.md` §8).
 
 ---
 

@@ -1200,6 +1200,23 @@ system:
           status: active
           plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-PORTAINER
+      name: "Container Management UI"
+      description: "Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference initializes the admin account as admin/admin from the git-ignored .env; change it before any non-local use."
+      type: "ui"
+      tech_stack: ["Portainer CE 2.45.6"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["docs/spikes/portainer.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE
+          name: "Portainer Console"
+          description: "Web UI and API over the Docker Engine API: environment, container, stack, image and volume views with lifecycle actions and logs. HTTP :9000 and HTTPS :9443 inside the container, published on loopback host ports 9002 and 9443."
+          type: "service"
+          tech_stack: ["Portainer CE", "Docker Engine API"]
+          status: active
+          plan_refs: ["docs/spikes/portainer.md"]
+
     - id: SYS-DATA-PLATFORM.CNT-KEYVAULT
       name: "KeyVault and Secret Broker"
       description: "Provider-neutral keyvault capability fronted by a broker API/sidecar. Applications resolve secret:// references only through the authenticated, prefix-scoped broker API; OpenBao is the first backend behind a swappable provider adapter and is reachable only on the internal compose network. The broker validates OIDC caller tokens, avoids returning or logging secret values in audit/telemetry, and keeps provider credentials out of clients so the backend can be swapped without application changes."
@@ -1786,6 +1803,17 @@ system:
       sync: true
       status: active
       plan_refs: ["docs/spikes/workload-verification.md"]
+
+    - id: REL-ENG-PORTAINER-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-PORTAINER
+      label: "Manage the local container stack"
+      description: "Operators open the loopback-only Portainer console to inspect logs and start/stop/restart platform containers and stacks through the mounted Docker socket. The reference admin account is admin/admin from the git-ignored .env and is not a production credential."
+      protocol: "Docker Engine API"
+      sync: true
+      data_classification: "internal: container and stack metadata"
+      status: active
+      plan_refs: ["docs/spikes/portainer.md"]
 
     - id: REL-DEV-SEMANTIC-01
       source: PER-DEV

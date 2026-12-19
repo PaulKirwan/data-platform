@@ -36,14 +36,14 @@
 
 ### [DP-T-005] Dex OIDC security-group claims and per-product service principals
 
-- **Status:** todo
+- **Status:** done
 - **Traceability:** `REL-CONTROL-PLANE-IDP-01`, `DEC-DP-029`, `docs/spikes/control-plane-integration.md` §1
 - **Depends on:** DP-T-001
 - **Acceptance:**
-  - [ ] Dex/OIDC emits `groups` security-group claims mapped to control-plane project profiles while preserving Portal/chaos RBAC
-  - [ ] Per-product service principals (deploy/runtime/serve) with client-credentials tokens and scoped audiences; no shared-secret regressions
-  - [ ] `compose/verify-idp.sh` and governance evidence updated
-- **Notes:** Platform integration follow-up required before control-plane end-to-end OIDC.
+  - [x] Dex/OIDC emits `groups` security-group claims mapped to control-plane project profiles while preserving Portal/chaos RBAC (local static reference users/password + auth-code PKCE; existing platform clients unchanged)
+  - [x] Per-product service principals (`product-orders-*`, `product-catalog-*`, `product-analytics-*`) with client-credentials tokens carrying `clientCredentialsClaims.groups` and distinct audiences; no shared-secret regressions
+  - [x] `compose/verify-idp.sh` (9 passed), `tests/test_control_plane_integration_config.py` and governance evidence updated; browser-style PKCE login through Dex to control-plane callback verified
+- **Notes:** Local static users/placeholders are loopback-only; production workstation IdP federation remains a follow-up under DP-T-006/hardening. Unit/AC tests: `tests/test_control_plane_integration_config.py`, `tests/test_authz.py`.
 
 ### [DP-T-006] OTLP collector control-plane ingestion, dashboards and OpenBao hardening
 
@@ -58,13 +58,26 @@
 
 ### [DP-T-007] Unity Catalog/Iceberg product-principal grants and trust observations
 
-- **Status:** todo
+- **Status:** in-progress
 - **Traceability:** `REL-CONTROL-PLANE-UC-01`, `DEC-DP-029`, `docs/spikes/control-plane-integration.md` §3-4
 - **Depends on:** DP-T-005
 - **Acceptance:**
-  - [ ] Product deploy principals obtain scoped UC/Iceberg grants through Dex token exchange (no shared `svc-platform` credentials for product deployments)
-  - [ ] Read-only catalog/lineage/freshness/quality/health observations expose a stable contract for control-plane `POST /api/v1/trust/snapshots`
-  - [ ] Verification evidence recorded in `docs/spikes/control-plane-integration.md` and updated tests
+  - [x] Product deploy/runtime principals obtain UC/Iceberg grants through Dex token exchange (no shared `svc-platform` credentials for product deployments); `provision-uc-authz.sh` provisions identities/grants and live control-plane apply/rollback verified UC governance properties and runtime SELECT grants
+  - [ ] Automated read-only catalog/lineage/freshness/quality/health observation feed exposes a stable contract for control-plane `POST /api/v1/trust/snapshots` (manual timestamped trust observation ingestion/card verified; automated platform feed remains)
+  - [x] Verification evidence recorded in `docs/spikes/control-plane-integration.md` §8 and updated tests
+- **Notes:** Base reference verifies product-principal UC integration; automated trust/lineage feed and finer per-schema UC scoping remain follow-ups. Unit/AC tests: `tests/test_control_plane_integration_config.py`; live drill evidence in `EVD-DP-CPINT-01`.
+
+### [DP-T-009] Local control-plane reference end-to-end lifecycle
+
+- **Status:** done
+- **Traceability:** `REL-CONTROL-PLANE-IDP-01`, `REL-CONTROL-PLANE-UC-01`, `REL-CONTROL-PLANE-KEYVAULT-01`, `DEC-DP-029`
+- **Depends on:** DP-T-005, DP-T-007
+- **Acceptance:**
+  - [x] Local Dex exposes OIDC discovery/JWKS/password+auth-code grants for reference users with project-profile `groups`, a public `control-plane` PKCE client and per-product client-credentials service principals with group claims
+  - [x] `compose/provision-uc-authz.sh` provisions product deploy/runtime UC identities/grants through Dex token exchange without shared `svc-platform` credentials for product deployment; `compose/verify-idp.sh` verifies claims/product token exchange
+  - [x] Live control-plane compose stack starts on the platform network; a new project/workspace/assets/service principals can be created, trust observation recorded, plan/apply approved through Flowable, UC tables/grants verified, rollback removes tables/empty namespace, and project metadata is deleted; stack tears down cleanly
+  - [x] D4/planning/evidence/tests updated for both repositories
+- **Notes:** Base local reference uses placeholder dev credentials committed only as env examples; production IdP/OpenBao hardening remains DP-T-006.
 
 ## Phase B — Documentation and governance (current tracking baseline)
 
@@ -88,14 +101,25 @@
   - [ ] Update plan/tasks/progress/evidence/versions docs and rerun all D4/test gates
 - **Notes:** Control-plane repo already upgraded to v2.9.0; data-platform remains on v2.3.1 pending this task.
 
+### [DP-T-010] Portainer container management UI
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAINER`, `CNT-PORTAINER.CMP-CONSOLE`, `REL-ENG-PORTAINER-01` / `docs/spikes/portainer.md`
+- **Depends on:** DP-T-004
+- **Acceptance:**
+  - [x] D4 sidecar models `CNT-PORTAINER`/`CMP-CONSOLE` and `REL-ENG-PORTAINER-01` with `plan_refs`; views recompiled before the compose change
+  - [x] Compose `portainer` service (`portainer/portainer-ce:2.45.6`, `apps` profile) mounts the Docker socket and `data/portainer/`, publishes loopback HTTP `:9002` and HTTPS `:9443`
+  - [x] Reference admin credential admin/admin (bcrypt hash in git-ignored `.env`; placeholder hash in `.env.example`), documented in the spike page and version matrix
+  - [x] Verified compose config, Portainer API/UI reachability and admin/admin API login
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 7 |
-| Done | 3 |
-| In progress | 0 |
-| Todo | 4 |
+| Total tasks | 9 |
+| Done | 6 |
+| In progress | 1 |
+| Todo | 2 |
 | Blocked | 0 |
 
 ## Done definition

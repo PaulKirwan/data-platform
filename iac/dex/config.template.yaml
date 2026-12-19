@@ -17,7 +17,62 @@ oauth2:
     - client_credentials
     - authorization_code
     - refresh_token
+    - password
+  passwordConnector: local
   skipApprovalScreen: true
+# Local reference users for the control-plane OIDC login/API flows. Credentials
+# are local-only dev placeholders (password: "password"); never reuse outside
+# the loopback reference stack. Groups map to versioned control-plane profiles.
+enablePasswordDB: true
+staticPasswords:
+  - email: alice@data-platform.local
+    hash: "$2a$10$9ESHLgW9pPpkIpZUofCsEuRDE4BBsKc6/xuB/dE3i5i8PZRUBftVa"
+    username: alice
+    name: Alice Builder
+    emailVerified: true
+    preferredUsername: alice
+    groups:
+      - product-builders
+    userID: "11111111-1111-1111-1111-111111111111"
+  - email: bob@data-platform.local
+    hash: "$2a$10$9ESHLgW9pPpkIpZUofCsEuRDE4BBsKc6/xuB/dE3i5i8PZRUBftVa"
+    username: bob
+    name: Bob Deployer
+    emailVerified: true
+    preferredUsername: bob
+    groups:
+      - product-deployers
+    userID: "22222222-2222-2222-2222-222222222222"
+  - email: carol@data-platform.local
+    hash: "$2a$10$9ESHLgW9pPpkIpZUofCsEuRDE4BBsKc6/xuB/dE3i5i8PZRUBftVa"
+    username: carol
+    name: Carol Approver
+    emailVerified: true
+    preferredUsername: carol
+    groups:
+      - platform-approvers
+    userID: "33333333-3333-3333-3333-333333333333"
+  - email: viewer@data-platform.local
+    hash: "$2a$10$9ESHLgW9pPpkIpZUofCsEuRDE4BBsKc6/xuB/dE3i5i8PZRUBftVa"
+    username: viewer
+    name: Vera Viewer
+    emailVerified: true
+    preferredUsername: viewer
+    groups:
+      - platform-viewers
+    userID: "44444444-4444-4444-4444-444444444444"
+  - email: admin@data-platform.local
+    hash: "$2a$10$9ESHLgW9pPpkIpZUofCsEuRDE4BBsKc6/xuB/dE3i5i8PZRUBftVa"
+    username: admin
+    name: Platform Admin
+    emailVerified: true
+    preferredUsername: admin
+    groups:
+      - platform-admins
+      - product-builders
+      - product-deployers
+      - platform-approvers
+    userID: "55555555-5555-5555-5555-555555555555"
 staticClients:
   - id: unitycatalog
     name: Unity Catalog
@@ -34,3 +89,48 @@ staticClients:
   - id: svc-agents
     name: Agents
     secret: ${DEX_AGENTS_CLIENT_SECRET}
+  - id: control-plane
+    name: Control Plane UI/API (public PKCE client)
+    public: true
+    redirectURIs:
+      - http://127.0.0.1:8101/callback
+      - http://localhost:8101/callback
+      - http://127.0.0.1:5173/callback
+  # Product-aligned service principals (product orders/catalog/analytics);
+  # local reference clients with group claims mapped to control-plane profiles.
+  - id: product-orders-deploy
+    name: Product orders deploy principal
+    secret: ${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-deployers
+  - id: product-orders-runtime
+    name: Product orders runtime principal
+    secret: ${DEX_PRODUCT_ORDERS_RUNTIME_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-runtimes
+  - id: product-catalog-deploy
+    name: Product catalog deploy principal
+    secret: ${DEX_PRODUCT_CATALOG_DEPLOY_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-deployers
+  - id: product-catalog-runtime
+    name: Product catalog runtime principal
+    secret: ${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-runtimes
+  - id: product-analytics-deploy
+    name: Product analytics deploy principal
+    secret: ${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-deployers
+  - id: product-analytics-runtime
+    name: Product analytics runtime principal
+    secret: ${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - product-runtimes

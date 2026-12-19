@@ -81,12 +81,40 @@ provision() { # name, client-id, secret, read-write
   echo "    principal=$sub external_id=$client"
 }
 
+provision_product() { # name, client-id, secret
+  local name=$1 client=$2 secret=$3 sub
+  sub=$(subject "$client" "$secret")
+  if [ -z "$sub" ]; then
+    bad "$name: could not obtain a Dex subject"
+    return
+  fi
+  uc "user create --name '$name' --email '$sub' --external_id '$client'" >/dev/null \
+    && ok "$name: product principal user created" || ok "$name: product principal already present"
+  # Base logical-isolation grants: product principals create their own
+  # namespaces/tables through the control plane; finer per-schema scoping is
+  # tracked as a DP-T-007 follow-up.
+  grant catalog platform "$sub" 'USE CATALOG'
+  grant catalog platform "$sub" 'SELECT'
+  grant catalog platform "$sub" 'MODIFY'
+  grant catalog platform "$sub" 'CREATE SCHEMA'
+  ok "$name: product principal catalog grants applied"
+  echo "    principal=$sub external_id=$client"
+}
+
 step() { echo "== $1"; }
 
 step "provision service identities"
 provision "Svc Platform" svc-platform "${DEX_PLATFORM_CLIENT_SECRET:?}" 1
 provision "Svc Serving" svc-serving "${DEX_SERVING_CLIENT_SECRET:?}" 0
 provision "Svc Agents" svc-agents "${DEX_AGENTS_CLIENT_SECRET:?}" 0
+
+step "provision product service principals"
+provision_product "Product Orders Deploy" product-orders-deploy "${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}"
+provision_product "Product Orders Runtime" product-orders-runtime "${DEX_PRODUCT_ORDERS_RUNTIME_CLIENT_SECRET:-change-me-product-orders-runtime}"
+provision_product "Product Catalog Deploy" product-catalog-deploy "${DEX_PRODUCT_CATALOG_DEPLOY_CLIENT_SECRET:-change-me-product-catalog-deploy}"
+provision_product "Product Catalog Runtime" product-catalog-runtime "${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET:-change-me-product-catalog-runtime}"
+provision_product "Product Analytics Deploy" product-analytics-deploy "${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET:-change-me-product-analytics-deploy}"
+provision_product "Product Analytics Runtime" product-analytics-runtime "${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET:-change-me-product-analytics-runtime}"
 
 echo
 echo "uc authz provisioning: $PASS passed, $FAIL failed"

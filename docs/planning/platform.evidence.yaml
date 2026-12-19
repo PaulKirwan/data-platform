@@ -25,7 +25,7 @@
         "tool": "pytest + compose + scripts/build-docs.sh",
         "tool_version": "pytest-9.2.0",
         "generated_at": "2026-12-19T16:35:56Z",
-        "sidecar_sha256": "524351bbd0e3a92132c3f4b0aba57d587eea46a55db48b7e8c6d0258e6ff6be5"
+        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
       },
       "artifacts": [
         {
@@ -40,17 +40,17 @@
         },
         {
           "path": "../decisions.md",
-          "sha256": "9e577139aabde385ca728605b8be905527637ca04d3538fccc730ce988258409",
+          "sha256": "b361240241d77abfb5afc998a0d08107103967cae960aecf8a77382268439a59",
           "description": "DEC-DP-030 provider-neutral keyvault broker decision"
         },
         {
           "path": "platform.ewp.yaml",
-          "sha256": "50c9a5c5a014b57f7e029cf042e587288a882ea7f5ae3d3d1331f61e974c33dd",
+          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
           "description": "Completed EWP package for KeyVault and compose reliability"
         },
         {
           "path": "platform.execution.yaml",
-          "sha256": "b88976ea61d9b1020f1b4cdc20cac94c94c0ed69798af10c1e8f1799b0846276",
+          "sha256": "ae58a1704e6d3d7fc8d574f656fbad96fe72be2ab581b1686997d307590df26f",
           "description": "Completed execution request for the bounded agent run"
         },
         {
@@ -70,21 +70,199 @@
         },
         {
           "path": "../../compose/docker-compose.yml",
-          "sha256": "ed63e0e0825d3150a1d33cf62acd2c10e0579e22b3ded17b03108146b9909e2a",
+          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
           "description": "Compose restart policies, OpenBao/broker services and healthcheck fix"
         },
         {
           "path": "../../compose/.env.example",
-          "sha256": "e00825290c13c02154a7cd611c6eabe1d157a9702bb9bd9d629181fe9edcedbd",
+          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
           "description": "COMPOSE_PROFILES and OpenBao placeholder configuration"
         },
         {
           "path": "../../system.arch.yaml",
-          "sha256": "524351bbd0e3a92132c3f4b0aba57d587eea46a55db48b7e8c6d0258e6ff6be5",
+          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
           "description": "D4 sidecar with CNT-KEYVAULT and relationships"
         }
       ],
       "notes": "Host tests skip optional live integration; keyvault live authenticated resolve requires seeded OpenBao secret and Dex token (follow-up). Production OpenBao hardening tracked in DP-T-006."
+    },
+    {
+      "id": "EVD-DP-CPINT-01",
+      "type": "manual",
+      "status": "pass",
+      "subject": {
+        "architecture": [
+          "SYS-DATA-PLATFORM",
+          "SYS-DATA-PLATFORM.CNT-IDP",
+          "SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC",
+          "SYS-DATA-PLATFORM.CNT-UC",
+          "SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI",
+          "SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ",
+          "REL-CONTROL-PLANE-IDP-01",
+          "REL-CONTROL-PLANE-UC-01"
+        ],
+        "ewp": [
+          "EWP-DP-CPINT-01"
+        ]
+      },
+      "command": "python3 -m pytest -q --ignore=tests/test_docs_mcp.py && docker compose config -q && bash compose/provision-uc-authz.sh && bash compose/verify-idp.sh && control-plane scripts/control-plane-e2e.py && live Dex PKCE login check",
+      "result": "75 passed, 109 skipped host tests including Dex/control-plane config tests; compose config valid; provision-uc-authz.sh 18 passed/0 failed; verify-idp.sh 9 passed/0 failed (human groups + product group claim + UC token exchange/read); live control-plane e2e drill E2E-OK created project/workspace/principals/assets, planned 2 creates, applied via Flowable approval as product-orders-runtime, verified Unity Catalog governance properties and runtime SELECT grants, recorded trusted/fresh trust card, rolled back tables + empty namespace with status rolled_back, deleted project metadata; browser-style OIDC Authorization Code + PKCE login through Dex callback to API auth succeeded; D4/doc checks refreshed.",
+      "provenance": {
+        "tool": "pytest + docker compose + provision/verify scripts + live control-plane e2e drill",
+        "tool_version": "pytest-9.2.0",
+        "generated_at": "2026-12-19T17:18:29Z",
+        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
+      },
+      "artifacts": [
+        {
+          "path": "../spikes/control-plane-integration.md",
+          "sha256": "701b0685238a69e6dda9de318ed7252f29b7f6f5895472ec75ca236d8616a826",
+          "description": "Cross-project integration requirements and local reference drill evidence (\u00a78)"
+        },
+        {
+          "path": "../decisions.md",
+          "sha256": "b361240241d77abfb5afc998a0d08107103967cae960aecf8a77382268439a59",
+          "description": "DEC-DP-029 updated for delivered local reference integration and remaining follow-ups"
+        },
+        {
+          "path": "../../tests/test_control_plane_integration_config.py",
+          "sha256": "33fa6fcd0070ed3778403787549f1618a9314b6b0cbe88b092ff7dca5950bef9",
+          "description": "Dex/control-plane config and product-principal provisioning tests"
+        },
+        {
+          "path": "../../iac/dex/config.template.yaml",
+          "sha256": "40cbc256ab64f836051b1b5419056098739985caf75d56abf3ae35cdabd73f4b",
+          "description": "Dex local users/groups, public control-plane PKCE client and product service-principal clients"
+        },
+        {
+          "path": "../../iac/dex/entrypoint.sh",
+          "sha256": "18e81119171eeda997e3072d72e727dd1fcd23ac0ea868fd4099c5dd1ee929a0",
+          "description": "Dex secret rendering for product service-principal clients"
+        },
+        {
+          "path": "../../compose/docker-compose.yml",
+          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
+          "description": "Compose Dex product-principal env wiring and platform services"
+        },
+        {
+          "path": "../../compose/provision-uc-authz.sh",
+          "sha256": "dc956d5aca63f505c755024b2c932ce1d5c7cc918d348662dcabd2e640e3e938",
+          "description": "Product deploy/runtime Unity Catalog identity and grant provisioning"
+        },
+        {
+          "path": "../../compose/verify-idp.sh",
+          "sha256": "1f9682953aac350ecedd63cc3c295b25acdc46da0f10cc4a438c3b95c21d4456",
+          "description": "Dex human/product group claim, token exchange and UC verification checks"
+        },
+        {
+          "path": "../../compose/.env.example",
+          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
+          "description": "Local placeholder env values including product service-principal secrets"
+        },
+        {
+          "path": "../../system.arch.yaml",
+          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
+          "description": "D4 sidecar with active control-plane OIDC and UC relationships"
+        },
+        {
+          "path": "../../d4.agents.yaml",
+          "sha256": "baef579431981167f068268768de0dd2e3f959e6d2bbe7f623e4fd1977bbff5a",
+          "description": "Builder agent profile allowlist including iac paths for governance check"
+        },
+        {
+          "path": "platform.ewp.yaml",
+          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
+          "description": "Completed EWP package for local control-plane identity/UC integration"
+        },
+        {
+          "path": "platform.execution.yaml",
+          "sha256": "ae58a1704e6d3d7fc8d574f656fbad96fe72be2ab581b1686997d307590df26f",
+          "description": "Completed bounded execution request"
+        },
+        {
+          "path": "plan.md",
+          "sha256": "ef9debf1e15c0ee0466d4aecfa993edf685ad68e51bbf269b19a1a45c2f0a620",
+          "description": "Updated data-platform plan for delivered local reference integration"
+        },
+        {
+          "path": "tasks.md",
+          "sha256": "f2022a35e81948820fa6103166108b21483d6e4f73f7106ac536af2ae774e2c9",
+          "description": "Updated task statuses and acceptance evidence"
+        },
+        {
+          "path": "status.md",
+          "sha256": "df39071fc879162c8ee0000da63629ddf3b6cf5a969bf4cd7555bc90104a5122",
+          "description": "Updated reconciled status for control-plane integration"
+        }
+      ],
+      "notes": "Local Dex static users/product-principal secrets and the local reference password are loopback placeholders only. Remaining follow-ups: OTLP dashboards/OpenBao hardening (DP-T-006), automated read-only trust/lineage feed + finer per-schema UC scoping (DP-T-007), production workstation IdP federation, D4 v2.9.0 adoption (DP-T-008)."
+    },
+    {
+      "id": "EVD-DP-PORTAINER-01",
+      "type": "manual",
+      "status": "pass",
+      "subject": {
+        "architecture": [
+          "SYS-DATA-PLATFORM",
+          "SYS-DATA-PLATFORM.CNT-PORTAINER",
+          "SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE",
+          "REL-ENG-PORTAINER-01"
+        ],
+        "ewp": [
+          "EWP-DP-PORTAINER-01"
+        ]
+      },
+      "command": "docker compose config -q && docker compose up -d portainer && curl http://127.0.0.1:9002/api/system/status && curl -k https://127.0.0.1:9443/ && POST /api/auth admin/admin",
+      "result": "compose config valid; portainer container started (apps profile, loopback 9002/9443, Docker socket + data/portainer bind); HTTP API status endpoint 200; HTTPS UI 200; admin/admin auth returned a 316-character JWT; docs/spikes/portainer.md and version matrix updated; D4 views/tickets recompiled and checks green.",
+      "provenance": {
+        "tool": "docker compose + curl",
+        "tool_version": "compose-v2 / curl",
+        "generated_at": "2026-12-19T17:19:37Z",
+        "sidecar_sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba"
+      },
+      "artifacts": [
+        {
+          "path": "../spikes/portainer.md",
+          "sha256": "d2b354403a3424a44163a10be2c21c1a231ecc4a37b42c10cea49b88e5229079",
+          "description": "Portainer local reference capability page and verification commands"
+        },
+        {
+          "path": "../../compose/docker-compose.yml",
+          "sha256": "806942933bfd41127e0af460d15f2e58509477974594be06305fb714df944914",
+          "description": "Portainer service in apps profile with loopback ports, Docker socket and data/portainer state"
+        },
+        {
+          "path": "../../compose/.env.example",
+          "sha256": "88d7559bcd6f688c3ea71676a9e9bafc00d3af1d1c617c0d871e8ee693985996",
+          "description": "Portainer admin password bcrypt hash placeholder"
+        },
+        {
+          "path": "../../compose/README.md",
+          "sha256": "bad065c1e55d6686a673e3fa91215a18170f4b9fc7ca4a1631cabc5af3911821",
+          "description": "Compose README updated for Portainer console"
+        },
+        {
+          "path": "../../docs/versions.md",
+          "sha256": "d9784d74d53a406df86aa505c9c72b4f250d4d0ae22bdbe014727fe023004475",
+          "description": "Version matrix updated with Portainer CE 2.45.6"
+        },
+        {
+          "path": "../../system.arch.yaml",
+          "sha256": "102e2d97c38c3152635217c192b04edfd465f4f5694f020a79f32ec3f8d13dba",
+          "description": "D4 sidecar CNT-PORTAINER/CMP-CONSOLE and REL-ENG-PORTAINER-01 model"
+        },
+        {
+          "path": "platform.ewp.yaml",
+          "sha256": "889d97d1bccb833c6d294926d4bf23701eb0640fc594446e8ecc9b84f6bbe051",
+          "description": "EWP package for Portainer increment"
+        },
+        {
+          "path": "tasks.md",
+          "sha256": "f2022a35e81948820fa6103166108b21483d6e4f73f7106ac536af2ae774e2c9",
+          "description": "Task DP-T-010 acceptance and summary"
+        }
+      ],
+      "notes": "Local reference admin/admin and Docker socket mount are loopback-only placeholders/operator conveniences, not production controls."
     }
   ]
 }

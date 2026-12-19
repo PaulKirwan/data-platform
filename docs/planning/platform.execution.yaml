@@ -35,3 +35,66 @@ requests:
     started_at: "2026-12-19T16:00:00Z"
     completed_at: "2026-12-19T17:30:00Z"
     notes: "Bounded KeyVault + compose operability + planning baseline run under AGENT-DP-BUILDER; no deploy/delete/network actions requested."
+
+  - id: RUN-DP-PORTAINER-01
+    ewp: EWP-DP-PORTAINER-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "system.arch.yaml"
+          - "compose/docker-compose.yml"
+          - "compose/.env.example"
+          - "compose/README.md"
+          - "docs/**"
+          - "zensical.toml"
+          - "README.md"
+        status: done
+        result: "D4 model/docs first, then the Portainer compose service, bcrypt reference credential and operator documentation."
+      - type: run-tests
+        command: "cd compose && docker compose config --quiet && docker compose up -d portainer && curl API/UI checks && POST /api/auth admin/admin"
+        status: done
+        result: "Portainer API status 200, HTTPS UI 200 and admin/admin auth returned a JWT (316 chars) on loopback."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
+        status: done
+        result: "D4 doctor/linter/EWP/evidence/execution and strict docs build green."
+    approvals: []
+    evidence:
+      - EVD-DP-PORTAINER-01
+    started_at: "2026-12-19T19:00:00Z"
+    completed_at: "2026-12-19T20:35:00Z"
+    notes: "Bounded local stack management-UI run under AGENT-DP-BUILDER; no deploy beyond the local compose stack."
+
+  - id: RUN-DP-CPINT-01
+    ewp: EWP-DP-CPINT-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "compose/**"
+          - "iac/**"
+          - "tests/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "README.md"
+          - "AGENTS.md"
+        status: done
+        result: "Dex local users/groups, control-plane PKCE client, product service-principal clients and UC provisioning implemented; live control-plane create-plan-approve-apply-verify-rollback-teardown drill passed."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/test_docs_mcp.py"
+        status: done
+        result: "75 passed, 109 skipped host tests including new Dex/control-plane config tests."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 docs checks/assurance/conformance/linter and strict docs build green."
+    approvals: []
+    evidence:
+      - EVD-DP-CPINT-01
+    started_at: "2026-12-19T18:45:00Z"
+    completed_at: "2026-12-19T20:30:00Z"
+    notes: "Bounded local reference integration run under AGENT-DP-BUILDER."

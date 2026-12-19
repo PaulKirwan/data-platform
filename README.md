@@ -136,6 +136,7 @@ With the `apps` and `compute` profiles running:
 - OpenLineage lineage UI (Marquez): <http://127.0.0.1:13003>
 - Supabase Studio / API gateway: <http://127.0.0.1:54321>
 - BaaS web app: <http://127.0.0.1:13005>
+- Portainer container UI: <http://127.0.0.1:9002> (HTTPS <https://127.0.0.1:9443>)
 - User guide: [`docs/user/index.md`](docs/user/index.md)
 - Agent client setup: [`docs/user/agents/mcp.md`](docs/user/agents/mcp.md)
 

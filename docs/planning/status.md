@@ -102,15 +102,22 @@ product trust observations — are recorded in
 and `DEC-DP-029`. The planned flows are modelled as `EXT-CONTROL-PLANE` with
 `REL-CONTROL-PLANE-IDP-01` and `REL-CONTROL-PLANE-UC-01`; OTLP ingestion is
 recorded there and modelled as `REL-API-DATAPLATFORM-01` from the control-plane
-side. The control-plane repo has delivered its governance/identity baseline and
-Stage 2 substrate (v0.2.0, OpenAPI 0.2.0): PostgreSQL schema/migrations,
-catalog/trust cards with explicit fresh/stale/unknown and quality/health
-statuses, fail-closed publish/deploy gates, signed Git manifest sync/webhooks
-and canvas PR export, and Flowable BPMN workflow task/deployer interfaces. The
-concrete interface and remaining platform-side OIDC group claims, OTLP
-dashboard and Unity Catalog/product-principal/trust observation work are tracked
-in [`../spikes/control-plane-integration.md`](../spikes/control-plane-integration.md);
-no platform runtime configuration changes are implied by this status update.
+side. The local reference platform integration is now implemented and verified:
+Dex exposes local reference users with `groups` claims, a public
+`control-plane` PKCE client and per-product service-principal clients with
+client-credentials group claims; `provision-uc-authz.sh` provisions product UC
+identities/grants; `verify-idp.sh` passes 9/9; and the control-plane v0.4.0
+base working lifecycle (project -> workspace -> service principals -> linked
+governed assets -> trust observations -> deterministic plan -> Flowable
+approval/apply as product principal -> UC table/properties/grant verification
+-> rollback table/namespace removal -> project teardown, plus browser PKCE login)
+passed live (`docs/spikes/control-plane-integration.md` §8,
+`EVD-DP-CPINT-01`). Remaining follow-ups are OTLP collector dashboards and
+OpenBao production hardening (`DP-T-006`), automated read-only trust/lineage
+observation feed plus finer per-schema UC scoping (`DP-T-007`), production
+workstation IdP federation, and data-platform D4 v2.9.0 adoption (`DP-T-008`).
+See [`../spikes/control-plane-integration.md`](../spikes/control-plane-integration.md)
+and `docs/planning/tasks.md`.
 
 ## OpenLineage, Supabase and D4 v2.3.1
 
@@ -167,3 +174,15 @@ to the compose network; applications and the external control plane resolve
 `secret://` references only through the broker API. The local reference uses
 OpenBao dev mode; production raft/auto-unseal/AppRole/TLS and rotation are
 explicit follow-ups.
+
+## Portainer container management UI
+
+`SYS-DATA-PLATFORM.CNT-PORTAINER` adds Portainer CE 2.45.6 as a loopback-only
+container management console in the `apps` profile
+(`docs/spikes/portainer.md`, `DP-T-010`). It mounts the Docker socket and the
+bind-mounted `data/portainer/` state directory and publishes HTTP
+`127.0.0.1:9002` and HTTPS `127.0.0.1:9443`. The reference admin credential is
+**admin/admin** from the git-ignored `.env` (bcrypt hash passed to
+`--admin-password` on first initialization); change it before using the
+console beyond the laptop. D4 models it as `CNT-PORTAINER.CMP-CONSOLE` with
+`REL-ENG-PORTAINER-01`; the stack has no dependency on it.

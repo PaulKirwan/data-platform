@@ -201,6 +201,12 @@ services:
       DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET:-change-me-dex-platform}
       DEX_SERVING_CLIENT_SECRET: ${DEX_SERVING_CLIENT_SECRET:-change-me-dex-serving}
       DEX_AGENTS_CLIENT_SECRET: ${DEX_AGENTS_CLIENT_SECRET:-change-me-dex-agents}
+      DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET: ${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}
+      DEX_PRODUCT_ORDERS_RUNTIME_CLIENT_SECRET: ${DEX_PRODUCT_ORDERS_RUNTIME_CLIENT_SECRET:-change-me-product-orders-runtime}
+      DEX_PRODUCT_CATALOG_DEPLOY_CLIENT_SECRET: ${DEX_PRODUCT_CATALOG_DEPLOY_CLIENT_SECRET:-change-me-product-catalog-deploy}
+      DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET: ${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET:-change-me-product-catalog-runtime}
+      DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET: ${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET:-change-me-product-analytics-deploy}
+      DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET: ${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET:-change-me-product-analytics-runtime}
       DEX_CLIENT_CREDENTIAL_GRANT_ENABLED_BY_DEFAULT: "true"
     volumes:
       - ../iac/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
@@ -727,6 +733,25 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+
+  portainer:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAINER"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE"
+    # @arch-rel: REL-ENG-PORTAINER-01
+    profiles: ["apps"]
+    image: portainer/portainer-ce:2.45.6
+    # Initial admin password is a bcrypt hash (admin/admin in the local
+    # reference); it is applied only when data/portainer/ is empty. The local
+    # Docker environment is registered explicitly from the mounted socket.
+    command: ["--admin-password", "${PORTAINER_ADMIN_PASSWORD_HASH}", "--host", "unix:///var/run/docker.sock"]
+    volumes:
+      # Root-equivalent local management access: loopback-only ports.
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../data/portainer:/data
+    ports:
+      - "127.0.0.1:9002:9000"
+      - "127.0.0.1:9443:9443"
 
   docs:
     restart: unless-stopped
