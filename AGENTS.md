@@ -6,7 +6,23 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 
 - [D4 skill](https://github.com/PaulKirwan/d4-docs/blob/main/skills/d4/SKILL.md)
 - [Architecture notes](docs/architecture/overview.md)
+- [Agent engineering and coding standards](docs/standards/agent-coding-standards.md)
 - [`system.arch.yaml`](system.arch.yaml)
+
+## Mandatory TDD and engineering standards
+
+- **Strict TDD red → green → refactor is mandatory** for every behavioral
+  change in apps, pipelines, scripts and web-app client code: write the focused
+  failing test first, implement the minimal change to pass and then refactor
+  with tests green. Never weaken, delete or skip tests to pass.
+- Follow the detailed stack rules in
+  [`docs/standards/agent-coding-standards.md`](docs/standards/agent-coding-standards.md):
+  Python/FastAPI conventions, Spark/Flink/Kafka/Iceberg data rules, PostgreSQL
+  and durable-state rules, vanilla ES-module web client safety, contract and
+  compatibility checks, OTLP/audit/security rules, Compose/Bash/IaC hygiene and
+  D4 documentation governance.
+- Security tests for auth/RBAC denials, redaction, contract/DQ failures and
+  fail-closed paths are required alongside positive tests.
 
 ## Documentation MCP
 

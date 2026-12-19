@@ -74,6 +74,7 @@ nav = [
   { "Reference" = [
     "telemetry-schema.md",
     "versions.md",
+    "standards/agent-coding-standards.md",
   ] },
   { "Planning" = [
     "planning/status.md",
