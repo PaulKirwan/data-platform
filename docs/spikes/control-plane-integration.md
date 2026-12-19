@@ -6,7 +6,7 @@
   relationships `REL-CONTROL-PLANE-IDP-01` and `REL-CONTROL-PLANE-UC-01`
   (OTLP ingestion is recorded here as a requirement and is already modelled
   from the control-plane side as `REL-API-DATAPLATFORM-01`)
-- status: design requirements recorded; platform-side implementation pending
+- status: control-plane Stage 2 substrate delivered (v0.2.0, OpenAPI 0.2.0); platform-side implementation pending for OIDC groups/product principals, OTLP dashboards and UC/trust observation adapter
 
 The multi-product control plane lives in its own repository with its own D4
 sidecar (`SYS-CONTROL-PLANE`, see
@@ -99,3 +99,52 @@ can be added when the telemetry L3 view is split/budgeted (adding another
 external node exceeds its density budget). Both modelled flows are `planned`
 and linked to this page; no platform runtime behaviour changes solely from
 adding the model.
+
+## 6. Control-plane Stage 2 substrate interface (delivered in control-plane v0.2.0)
+
+The control-plane repository now ships its Stage 0-2 baseline under
+`src/control_plane/` with contracted/proven endpoints that platform integration
+work can target:
+
+- **Projects, workspaces and assets:** `/api/v1/projects`,
+  `/api/v1/projects/{projectId}/workspaces`,
+  `/api/v1/workspaces/{workspaceId}/assets`, `/api/v1/assets/{assetId}` with
+  server-side OIDC security-group/project-profile RBAC and optimistic
+  concurrency (`If-Match` asset version).
+- **Product trust cards and snapshots:** `/api/v1/catalog/assets` and
+  `/api/v1/catalog/assets/{assetId}` expose explicit owner/contract/version,
+  classification, lifecycle, freshness (`fresh`/`stale`/`unknown`),
+  quality (`passing`/`failing`/`unknown`), health
+  (`healthy`/`degraded`/`unhealthy`/`unknown`), trust status
+  (`trusted`/`trusted-with-warnings`/`untrusted`/`draft`), lineage/provenance
+  and publish/deploy gate decisions. Platform observers can publish timestamped
+  observations to `POST /api/v1/trust/snapshots` using a product service
+  principal with `database.write` (or a builder with `asset.write`); missing or
+  stale observations remain explicitly unknown/stale rather than healthy.
+- **Git deployability:** `/api/v1/project-syncs` imports declarative
+  `Project` manifests at a pinned 40-character commit SHA with provenance;
+  `/api/v1/git/webhooks/{provider}` accepts only HMAC-SHA256 signed,
+  replay-protected webhooks for registered repository connections and only
+  enqueues a commit-pinned sync; canvas edits export a validated manifest as
+  a reviewable pull request. Credentials stay environment/secret-store
+  references only.
+- **Workflow engine:** Flowable Open Source 8.0.0 approval/lifecycle workflows
+  use Git-versioned BPMN definitions under `src/control_plane/workflow/`
+  (approved subset validation), with `/api/v1/workflows/definitions`,
+  `/api/v1/workflows/tasks` and task completion via the control-plane API.
+  Apply/rollback requests fail closed on engine outage without auto-approval;
+  initiator/executed-as identity, rationale and process-definition version are
+  audited and correlated to deployment/audit IDs.
+- **Metadata and audit:** versioned PostgreSQL schema (`postgres:16.9`) with
+  forward/rollback migrations, append-only `audit_events`, trust snapshots and
+  deployment/Git/workflow correlation; reference compose stack in
+  `iac/compose.yaml` pins PostgreSQL 16.9 and Flowable OSS 8.0.0.
+
+Remaining platform-side work for this integration remains as recorded in
+sections 1-4 above: Dex security-group claims and per-product service
+principals, collector ingestion/dashboards for control-plane OTLP/audit
+signals (including `trust.snapshot.*`/workflow/deployment metrics), and
+Unity Catalog/Iceberg REST product-principal grants plus read-only
+trust/lineage observation feeds. These remain additive follow-ups; no
+platform runtime configuration changes are implied by the control-plane
+release itself.

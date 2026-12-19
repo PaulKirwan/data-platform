@@ -1679,7 +1679,7 @@ against the live stack.
 ## DEC-DP-029 — Cross-project control plane integration requirements
 
 - **Date:** 2026-12-19
-- **Status:** accepted (design requirements; platform-side implementation pending)
+- **Status:** accepted (requirements recorded; control-plane Stage 2 substrate v0.2.0 delivered; platform-side implementation pending)
 - **Deciders:** data-platform-team
 - **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-IDP-01`,
   `REL-CONTROL-PLANE-UC-01`, `docs/spikes/control-plane-integration.md`
@@ -1725,4 +1725,9 @@ new relationships are `planned` with `plan_refs` to the integration page.
   both repositories.
 - **Follow-ups:** implement group-claims and product service-principal
   provisioning; add collector control-plane dashboards/tests; add product
-  principal grants and trust/lineage metadata for the database adapter.
+  principal grants and trust/lineage metadata for the database adapter. The
+  control-plane Stage 2 release (v0.2.0, OpenAPI 0.2.0) exposes the contracted
+  project/workspace/asset, catalog/trust-card, signed Git sync/webhook,
+  deployment-request and Flowable workflow-task interfaces documented in
+  `docs/spikes/control-plane-integration.md` §6; platform-side implementation
+  remains additive and pending.

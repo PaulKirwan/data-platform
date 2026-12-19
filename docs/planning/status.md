@@ -98,7 +98,15 @@ product trust observations — are recorded in
 and `DEC-DP-029`. The planned flows are modelled as `EXT-CONTROL-PLANE` with
 `REL-CONTROL-PLANE-IDP-01` and `REL-CONTROL-PLANE-UC-01`; OTLP ingestion is
 recorded there and modelled as `REL-API-DATAPLATFORM-01` from the control-plane
-side.
+side. The control-plane repo has delivered its governance/identity baseline and
+Stage 2 substrate (v0.2.0, OpenAPI 0.2.0): PostgreSQL schema/migrations,
+catalog/trust cards with explicit fresh/stale/unknown and quality/health
+statuses, fail-closed publish/deploy gates, signed Git manifest sync/webhooks
+and canvas PR export, and Flowable BPMN workflow task/deployer interfaces. The
+concrete interface and remaining platform-side OIDC group claims, OTLP
+dashboard and Unity Catalog/product-principal/trust observation work are tracked
+in [`../spikes/control-plane-integration.md`](../spikes/control-plane-integration.md);
+no platform runtime configuration changes are implied by this status update.
 
 ## OpenLineage, Supabase and D4 v2.3.1
 
