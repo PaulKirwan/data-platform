@@ -8,6 +8,34 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-20 — Zava PostgreSQL-to-Bronze Dagster ingestion job (delivered, DP-T-018)
+
+**Status after session:** delivered — platform-owned `zava_bronze_ingestion` job registered, packaged and verified through control-plane trigger
+
+### Completed
+
+- [x] Added `DEC-DP-035`, `DP-T-018`, `EWP-DP-ZAVAINGEST-01`, `RUN-DP-ZAVAINGEST-01` and stale-token-safe UC exchange in Dagster.
+- [x] Added `src/alembic_platform/streaming/ingest/zava_bronze.py` with source discovery (excluding vector/embedding tables), ingestion metadata columns and PyIceberg overwrite to `platform.zava_bronze.<table>`.
+- [x] Added psycopg to ingest image, registered `zava_bronze_ingestion` job + schedule in Dagster definitions, wired compose KeyVault/UC/lakehouse/source env and mounts, and granted `svc-platform` access on `zava_bronze`.
+- [x] Rebuilt ingest/dagster images, ran the job live and verified Bronze tables in Unity Catalog and Zava Test 07 trigger.
+- [x] Updated docs/evidence/planning and D4 gates.
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None.
+
+### Next Session
+
+1. Continue Zava acceptance Tests 09–14 against control-plane v1.2.5 + platform ingestion job.
+
+### Evidence Added
+
+- `EVD-DP-ZAVAINGEST-01`: job registration, host tests, compose config, live ingestion rows/tables and control-plane trigger evidence.
+
 ## 2026-12-20 — D4 v2.14.0 tooling adoption (delivered)
 
 **Status after session:** delivered — both repositories now vendor D4 v2.14.0

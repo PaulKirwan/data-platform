@@ -2031,3 +2031,47 @@ check that gallery icons are distinct).
   plane, while component tiles remain recognisable by technology. No runtime
   CDN is introduced; all assets are vendored. The documentation/icon README and
   portal verification evidence are updated alongside the assets.
+
+
+## DEC-DP-035 — Platform-owned PostgreSQL-to-Bronze Dagster ingestion job
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`, `SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER`, `DP-T-018`
+
+### Context
+
+Zava feedback `from-zava/013` found the control-plane pipeline asset trigger
+correctly listed a configured Dagster job but no platform job existed for the
+Zava PostgreSQL source, so `launchRun` returned `pipeline_job_not_found`. The
+platform owns Dagster job code; project/control-plane UIs author pipeline
+assets and parameters, not arbitrary executable job code.
+
+### Decision
+
+- Register `zava_bronze_ingestion` (and `zava_bronze_ingestion_schedule` at
+  02:00 UTC) in the platform Dagster definitions. The job resolves the
+  configured `secret://` reference through the KeyVault broker with an OIDC
+  client-credentials token for `svc-platform`, reads non-vector base tables
+  from the configured PostgreSQL schema, and writes each table to Iceberg
+  under `<catalog>.<schema>.<table>` (defaults `platform.zava_bronze.<table>`)
+  with `_source_table`, `_source_system`, `_ingested_at` and
+  `_ingestion_run_id` metadata columns.
+- Package the ingestion script in the `data-platform/ingest` image with
+  `psycopg`; wire Dagster's compose service to the KeyVault broker, UC token
+  exchange and lakehouse credentials. Job code remains platform-authored and
+  versioned; control-plane pipeline assets reference registered job names and
+  parameters.
+- Grant `svc-platform` UC schema/table privileges on `platform.zava_bronze` in
+  the authorization provisioning script so the platform ingestion identity can
+  materialize project Bronze tables.
+
+### Consequences
+
+The control-plane pipeline asset trigger can launch real, audited ingestion
+runs with run history and Bronze tables in Unity Catalog/Iceberg. Source
+secrets remain transient environment values in the platform/Dagster boundary
+and are redacted from logs/errors; the default job targets the local Zava
+reference, and other sources require platform job code/config additions.
+  - [x] documented

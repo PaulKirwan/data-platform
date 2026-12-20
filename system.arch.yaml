@@ -564,7 +564,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
-      description: "Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
+      description: "Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export, ontology-rebuild and PostgreSQL-to-Bronze ingestion workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect, the ontology rebuild through the ontology API over HTTPS/JSON and the secret-broker-authenticated Zava Bronze ingestion container. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory."
       type: "service"
       tech_stack: ["Dagster"]
       owner: "data-platform-team"
@@ -573,11 +573,11 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
           name: "Job Scheduler"
-          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance, ontology_rebuild and daily_platform jobs. The daily_platform_schedule cron is 02:00 UTC and includes the ontology rebuild; runs and retries are recorded in data/orch/."
+          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance, ontology_rebuild, zava_bronze_ingestion and daily_platform jobs. The daily_platform_schedule and zava_bronze_ingestion_schedule crons are 02:00 UTC; runs and retries are recorded in data/orch/."
           type: "service"
           tech_stack: ["Dagster"]
           status: active
-          plan_refs: ["docs/evidence/orchestration.md"]
+          plan_refs: ["docs/evidence/orchestration.md", "docs/evidence/zava-bronze-ingestion.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-INGEST
       name: "Ingestion Gateway"
@@ -586,7 +586,7 @@ system:
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md"]
+      plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md", "docs/evidence/zava-bronze-ingestion.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
@@ -601,7 +601,7 @@ system:
           type: "job"
           tech_stack: ["Python", "pyarrow", "PyIceberg", "Kafka Client"]
           status: active
-          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md"]
+          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md", "docs/evidence/zava-bronze-ingestion.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."

@@ -937,3 +937,85 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-20T13:45:00Z"
+  - id: EWP-DP-ZAVAINGEST-01
+    title: "Zava PostgreSQL-to-Bronze Dagster ingestion job"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Register a platform-owned Dagster ingestion job for the Zava PostgreSQL
+      source, package the ingestion script, wire KeyVault/UC/lakehouse
+      settings and verify control-plane-triggered Bronze ingestion.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-ORCH
+        - SYS-DATA-PLATFORM.CNT-INGEST
+      components:
+        - SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
+        - SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+    tasks:
+      - id: T-01
+        title: "Register zava_bronze_ingestion Dagster job and schedule"
+        status: done
+        acceptance: "Job appears in Dagster GraphQL inventory and executes with RUN_SUCCESS."
+      - id: T-02
+        title: "Package zava_bronze.py with psycopg and bronze Iceberg writer"
+        status: done
+        acceptance: "8 source tables/665,828 rows written to platform.zava_bronze with metadata columns."
+      - id: T-03
+        title: "Wire compose env, secret broker auth, UC exchange and grants; verify trigger"
+        status: done
+        acceptance: "Control-plane Trigger pipeline run returns 201 and Zava Test 07 passes live."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Zava source tables ingest into governed Bronze Iceberg tables with metadata."
+        verification: test
+      - id: AC-02
+        text: "Control-plane pipeline trigger launches the registered platform job."
+        verification: manual
+      - id: AC-03
+        text: "Host tests, compose config, docs build and D4 gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "tests/streaming/test_zava_bronze.py, live job/table checks, Zava Test 07"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/doc/test gates green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T16:20:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T16:45:00Z"

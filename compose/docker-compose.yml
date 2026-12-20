@@ -267,9 +267,25 @@ services:
       ONTOLOGY_URL: http://ontology-api:8004
       DEX_URL: http://dex:5556
       DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET}
+      KEYVAULT_BROKER_URL: http://keyvault-broker:8205
+      UC_TOKEN_FILE: /tokens/platform.token
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      ZAVA_SOURCE_SECRET_REF: ${ZAVA_SOURCE_SECRET_REF:-secret://control-plane/zava/postgres}
+      ZAVA_POSTGRES_HOST: ${ZAVA_POSTGRES_HOST:-zava-postgres}
+      ZAVA_POSTGRES_PORT: ${ZAVA_POSTGRES_PORT:-5432}
+      ZAVA_POSTGRES_DB: ${ZAVA_POSTGRES_DB:-zava}
+      ZAVA_POSTGRES_SCHEMA: ${ZAVA_POSTGRES_SCHEMA:-retail}
+      ZAVA_POSTGRES_USER: ${ZAVA_POSTGRES_USER:-postgres}
+      ZAVA_BRONZE_CATALOG: ${ZAVA_BRONZE_CATALOG:-platform}
+      ZAVA_BRONZE_SCHEMA: ${ZAVA_BRONZE_SCHEMA:-zava_bronze}
+      INGEST_IMAGE: ${INGEST_IMAGE:-data-platform/ingest:latest}
+      INGEST_NETWORK: ${INGEST_NETWORK:-data-platform_default}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
+      - ../data/uc-tokens:/tokens:ro
       - ../iac/compute/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
       - ../src/alembic_platform/compute/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
@@ -294,9 +310,25 @@ services:
       ONTOLOGY_URL: http://ontology-api:8004
       DEX_URL: http://dex:5556
       DEX_PLATFORM_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET}
+      KEYVAULT_BROKER_URL: http://keyvault-broker:8205
+      UC_TOKEN_FILE: /tokens/platform.token
+      LAKEHOUSE_ROOT_USER: ${LAKEHOUSE_ROOT_USER}
+      LAKEHOUSE_ROOT_PASSWORD: ${LAKEHOUSE_ROOT_PASSWORD}
+      AWS_REGION: ${AWS_REGION:-us-east-1}
+      ZAVA_SOURCE_SECRET_REF: ${ZAVA_SOURCE_SECRET_REF:-secret://control-plane/zava/postgres}
+      ZAVA_POSTGRES_HOST: ${ZAVA_POSTGRES_HOST:-zava-postgres}
+      ZAVA_POSTGRES_PORT: ${ZAVA_POSTGRES_PORT:-5432}
+      ZAVA_POSTGRES_DB: ${ZAVA_POSTGRES_DB:-zava}
+      ZAVA_POSTGRES_SCHEMA: ${ZAVA_POSTGRES_SCHEMA:-retail}
+      ZAVA_POSTGRES_USER: ${ZAVA_POSTGRES_USER:-postgres}
+      ZAVA_BRONZE_CATALOG: ${ZAVA_BRONZE_CATALOG:-platform}
+      ZAVA_BRONZE_SCHEMA: ${ZAVA_BRONZE_SCHEMA:-zava_bronze}
+      INGEST_IMAGE: ${INGEST_IMAGE:-data-platform/ingest:latest}
+      INGEST_NETWORK: ${INGEST_NETWORK:-data-platform_default}
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
+      - ../data/uc-tokens:/tokens:ro
       - ../iac/compute/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
       - ../src/alembic_platform/compute/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
@@ -308,6 +340,7 @@ services:
     restart: "no"
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
     profiles: ["jobs"]
+    image: data-platform/ingest:latest
     build: { context: ../src, dockerfile: alembic_platform/streaming/ingest/Dockerfile }
     depends_on:
       kafka:
