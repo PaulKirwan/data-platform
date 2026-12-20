@@ -764,3 +764,21 @@ relationship, external and person; filter by stage when filing.
   `display_width`, monochrome tints) and v2.13/v2.14 shared label metrics,
   regenerate architecture artifacts/SVGs/tickets, and keep D4/assurance/
   conformance plus backend/UI/compose gates green.
+
+## 10. P0 authentication hook-order fix (delivered, v1.2.3)
+
+- Execute `CP-T-144` / `DEC-CP-029` from the Zava acceptance bug: keep all
+  hooks above the authenticated/logged-out early return, add a callback-login
+  regression test, redeploy v1.2.3, and confirm the live OIDC login flow with
+  Zava Playwright Test 01.
+
+
+## 11. Zava acceptance feedback release (delivered, v1.2.4)
+
+- Execute `CP-T-145`–`CP-T-149` / `DEC-CP-030` from Zava feedback 004–011:
+  project description/edit/profile guidance, full asset metadata and
+  kind-specific config + edit path + clean link payloads, governed source
+  connections with `secret://` validation/discovery, governed pipeline
+  ingestion triggers with history, task inbox auto-refresh and builder
+  deployment fetch gating. Bump to v1.2.4, regenerate contracts/D4 artifacts,
+  rebuild/redeploy the stack and re-run Zava acceptance tests live.
