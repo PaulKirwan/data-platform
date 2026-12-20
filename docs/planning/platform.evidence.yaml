@@ -588,7 +588,7 @@ records:
     sha256: b6f489f8fad56f80bec29e3079be1bcba3d008d3626ae57e89e75d6e7395cde8
     description: Snapshot sync/check TDD test
   - path: ../../tests/docs/test_docs_mcp.py
-    sha256: 6e9c675f1631918aa78d783d74e158dd7e392e4c60195dc380019671e7978c05
+    sha256: 38014613de1703c499ad4e0ace126aaa7542eaea521918e2569b9f3255a5ab6f
     description: Docs MCP/domain path/prepare tests updated
   - path: ../../compose/verify/docs/verify-docs.sh
     sha256: 377961617eaaf330f7e9d7cdc7faaded5da1613ef3d0cbf51f9f1f21664f613e
@@ -827,16 +827,16 @@ records:
     sha256: 495321752b97ae4b4e34d1b97e7f4aa84ff4a80dc22dc9cb06ffb5fceedf6656
     description: Anatomy theme refreshed from v2.12+ candidate tokens
   - path: ../../scripts/d4/compile-all.py
-    sha256: d59a0e7a9c7f60a94ad58888b1cf0c209bec7a9309ec984706e490876bc4017c
+    sha256: 7ac58c5151bf5faac7dcf575c939591fe54d6b500d55018a2a7970c55bbf1466
     description: Domain-mapped compile-all updated to v2.14.0
   - path: ../../scripts/d4/check-determinism.py
-    sha256: bad53e3b51d084071668323bd6a3df6a46d4be967ae7d69553d1e4da7c160320
+    sha256: 91dcf08f07198f036ecd4968aee21b8ee0f78b1d6d52d8e41233dd9624a2ce4d
     description: Domain-mapped determinism check updated
   - path: ../../scripts/docs/check-docs-nav.py
-    sha256: 5547cb538ad7224d9c572cf553006a7a7d23c3eb878552a850b57d2828c39b1f
+    sha256: 12a3271d269f3a765295c0097a6699c35a38c0de033bfd8688d7bf5e97f7c709
     description: Domain-mapped docs nav check updated
   - path: ../../scripts/docs/check-doc-links.py
-    sha256: 40d9518ca86684c784a3989e5a3a51b6b390af7b49416664a408a0b2816a26da
+    sha256: 59b2514edc40a8f07de0b48237a6cae05bc77b8d774741fe8f5526703b2608c4
     description: Domain-mapped docs link check updated
   - path: ../../.github/workflows/d4.yml
     sha256: b80a67eb81fd80d2eda8097e1580a4c1fd4f8607490501a74c56520cb332d8ba

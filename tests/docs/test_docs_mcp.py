@@ -52,7 +52,7 @@ def test_prepare_docs_site_builds_multi_format_tabs(tmp_path):
 
     out = tmp_path / "docs-site"
     result = subprocess.run(
-        [sys.executable, str(ROOT / "scripts" / "prepare-docs-site.py"),
+        [sys.executable, str(ROOT / "scripts" / "docs" / "prepare-docs-site.py"),
          "--source", str(ROOT), "--out", str(out)],
         capture_output=True,
         text=True,

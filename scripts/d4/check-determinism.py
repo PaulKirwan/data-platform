@@ -4,7 +4,7 @@
 Deterministic: targets are processed in `(level, format, focus, output)` order.
 
 Usage:
-    python3 scripts/check-determinism.py --arch system.arch.yaml
+    python3 scripts/d4/check-determinism.py --arch system.arch.yaml
 """
 
 from __future__ import annotations

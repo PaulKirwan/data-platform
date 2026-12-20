@@ -7,7 +7,7 @@ Checks that:
 - every local nav entry resolves to an existing file.
 
 Usage:
-    python3 scripts/check-docs-nav.py \
+    python3 scripts/docs/check-docs-nav.py \
       --arch system.arch.yaml \
       --config d4.config.yaml \
       --zensical zensical.toml

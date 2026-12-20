@@ -4,7 +4,7 @@
 Deterministic: files and broken targets are reported in sorted order.
 
 Usage:
-    python3 scripts/check-doc-links.py [--root PATH] [--quiet]
+    python3 scripts/docs/check-doc-links.py [--root PATH] [--quiet]
 """
 
 from __future__ import annotations
@@ -75,7 +75,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
 
     root = pathlib.Path(args.root).resolve() if args.root else \
-        pathlib.Path(__file__).resolve().parent.parent
+        pathlib.Path(__file__).resolve().parents[2]
     files = local_files(root)
     broken = check(root)
     if broken and not args.quiet:

@@ -2,8 +2,8 @@
 # Validate Structurizr DSL artifacts with the official CLI in Docker.
 #
 # Usage:
-#   scripts/check-structurizr.sh [file.dsl ...]
-#   scripts/check-structurizr.sh --required
+#   scripts/d4/check-structurizr.sh [file.dsl ...]
+#   scripts/d4/check-structurizr.sh --required
 #
 # Defaults to every examples/**/*.dsl file. Without Docker the check is skipped
 # unless --required is passed.
