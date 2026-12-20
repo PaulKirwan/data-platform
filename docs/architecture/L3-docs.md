@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=f4b594b15f5bec5b1914c017cd66a0559c27c759268dd8ca22c3e95f2c3e162b sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=markdown generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=f4b594b15f5bec5b1914c017cd66a0559c27c759268dd8ca22c3e95f2c3e162b sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DOCS target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # Documentation Site — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-DOCS` · **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS`
@@ -20,16 +20,16 @@ This component view focuses on **Documentation Site**. It shows the container's 
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_DOCS["[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site"]
     SYS_DATA_PLATFORM_CNT_DOCS_CMP_ARCHVIEWS["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS]</code><br/><b>Architecture Documentation</b><br/><i>[Component: module; D4 compiled views, Markdown]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_DOCS_CMP_INDEX["<code>[SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX]</code><br/><b>Documentation Index Builder</b><br/><i>[Component: job; Python, SQLite FTS5, PyYAML]</i>"]:::component
@@ -45,7 +45,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_PORTAL["<code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code><br/><b>Platform Portal</b><br/><i>[Container: ui; Python, FastAPI]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_DOCS sysBoundary
-  style SYS_DATA_PLATFORM_CNT_DOCS fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  style SYS_DATA_PLATFORM_CNT_DOCS fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
   EXT_AGENT -->|"[REL-AGENT-DOCS-01]<br/>🔒 Retrieve documentation context<br/>(MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_MCP
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-DOCS-01]<br/>Read getting-started and SQL<br/>connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS_CMP_WEB
@@ -63,11 +63,11 @@ flowchart TD
 
 ## Legend
 
-<span class="d4-chip" style="background:#F8FAFC; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
-<span class="d4-chip" style="background:#E2E8F0; border:1.5px solid #64748B; color:#334155">External system</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #2563EB; color:#0F172A">Container</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #0284C7; color:#0F172A">Component</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#CBD5E1; border:1.5px solid #64748B; color:#334155">External system</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#BAE6FD; border:1.5px solid #0284C7; color:#0F172A">Component</span>
 <span class="d4-chip" style="border:1.5px solid #DC2626; color:#DC2626">🔒 Cross-boundary</span> — requires security review.
 Dashed connectors are asynchronous (open arrowhead).
 

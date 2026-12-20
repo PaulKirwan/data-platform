@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=302b6eaf5cb52ad43aadb54e74921dbb89ec8711e5efdafa1a3c478b448d2832 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=302b6eaf5cb52ad43aadb54e74921dbb89ec8711e5efdafa1a3c478b448d2832 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SPARK target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # Spark Compute — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-SPARK` · **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK`
@@ -20,16 +20,16 @@ This component view focuses on **Spark Compute**. It shows the container's compo
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_SPARK["[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute"]
     SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT]</code><br/><b>Spark Connect Server</b><br/><i>[Component: service; Spark Connect (gRPC)]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SPARK_CMP_LIVY["<code>[SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY]</code><br/><b>Livy Server</b><br/><i>[Component: service; Apache Livy]</i>"]:::component
@@ -52,7 +52,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SPARK sysBoundary
-  style SYS_DATA_PLATFORM_CNT_SPARK fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  style SYS_DATA_PLATFORM_CNT_SPARK fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
   EXT_BI -->|"[REL-BI-SPARK-01]<br/>🔒 Query Spark SQL over JDBC (JDBC /<br/>Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_STH
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-SPARK-01]<br/>Run ad-hoc SQL and analysis (Spark<br/>Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK_CMP_CONNECT
@@ -77,13 +77,13 @@ flowchart TD
 
 ## Legend
 
-<span class="d4-chip" style="background:#F8FAFC; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
-<span class="d4-chip" style="background:#E2E8F0; border:1.5px solid #64748B; color:#334155">External system</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #2563EB; color:#0F172A">Container</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #DB2777; color:#0F172A">Queue</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #0284C7; color:#0F172A">Component</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#CBD5E1; border:1.5px solid #64748B; color:#334155">External system</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#FFE4E6; border:1.5px solid #DB2777; color:#0F172A">Queue</span>
+<span class="d4-chip" style="background:#C7D2FE; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+<span class="d4-chip" style="background:#BAE6FD; border:1.5px solid #0284C7; color:#0F172A">Component</span>
 <span class="d4-chip" style="border:1.5px solid #DC2626; color:#DC2626">🔒 Cross-boundary</span> — requires security review.
 Dashed connectors are asynchronous (open arrowhead).
 

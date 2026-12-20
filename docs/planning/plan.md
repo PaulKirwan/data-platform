@@ -154,6 +154,14 @@ platform provides the environment-aware deployment target.
 - Execute `DP-T-016` under `EWP-DP-BRAND-01` / `DEC-DP-034`; validate with
   focused tests, docs build/verify and portal API/HTML/assets smoke checks.
 
+### Phase H — D4 v2.14.0 tooling adoption (delivered)
+
+- Refresh vendored tooling/schema/skills/harness wrappers to D4 v2.14.0,
+  adopt the v2.12+ anatomy candidate tokens (`auto_node_height`,
+  `display_width`, monochrome tints) and v2.13/v2.14 label metrics; regenerate
+  views/tickets/SVG renders and keep CI/docs/test gates green under domain
+  script paths.
+
 ## 4. Rollout and verification gates
 
 - [x] Planning/tasks/progress/EWP/evidence/execution and tickets/docs links
@@ -168,6 +176,7 @@ platform provides the environment-aware deployment target.
 - [x] Phase E delivered (`EWP-DP-PHASEE-01`, `DEC-DP-032`, `DP-T-011` to `DP-T-014`): platform Deployment API/shared engine, Forgejo/Woodpecker Git/CI testbed, control-plane Git proposal/promotion flows and dual-workflow live drill.
 - [x] Phase F domain-aligned repository/docs reorganization and control-plane architecture publication delivered (`DP-T-015`, `EWP-DP-REORG-01`, `DEC-DP-033`): code under `src/alembic_platform/<domain>/`, docs by domain, user/operator delivery guides, published control-plane D4 snapshot with six-format tabs and MCP indexing; docs verify 32/32, host tests 59 passed/133 skipped, D4 gates green.
 - [x] Phase G platform logo adoption and portal technology icon fix delivered (`DP-T-016`, `EWP-DP-BRAND-01`, `DEC-DP-034`): canonical `alembic-logo.png` in docs/portal/control-plane branding; portal gallery shows distinct technology-specific icons; host tests 64 passed/133 skipped, docs verify 34/34, D4 gates green.
+- [x] Phase H D4 v2.14.0 tooling adoption delivered (`DP-T-017`, `EWP-DP-D4V214-01`): vendored tools/schema/skills/theme refreshed, domain script paths preserved, views/SVGs regenerated, D4 gates and docs/test verification green.
 
 ## 5. Risks
 

@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # Cube Core Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-CUBE` · **Traceability:** `SYS-DATA-PLATFORM.CNT-CUBE`
@@ -20,16 +20,16 @@ This component view focuses on **Cube Core Semantic Layer**. It shows the contai
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_CUBE["[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer"]
     SYS_DATA_PLATFORM_CNT_CUBE_CMP_API["<code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-API]</code><br/><b>Cube API</b><br/><i>[Component: service; Cube Core, Node.js]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL["<code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]</code><br/><b>Cube Data Model</b><br/><i>[Component: module; Cube YAML, Git]</i>"]:::component
@@ -44,7 +44,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TRINO["<code>[SYS-DATA-PLATFORM.CNT-TRINO]</code><br/><b>Trino Query Engine</b><br/><i>[Container: gateway; Trino 484, Iceberg REST Catalog, S3 file system]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_CUBE sysBoundary
-  style SYS_DATA_PLATFORM_CNT_CUBE fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  style SYS_DATA_PLATFORM_CNT_CUBE fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01]<br/>Explore cubes and metrics (HTTPS /<br/>JSON)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API
   PER_DEV -->|"[REL-DEV-CUBE-01]<br/>Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-CUBE-01]<br/>Load cube definitions (File / Cube<br/>model loader)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
@@ -59,11 +59,11 @@ flowchart TD
 
 ## Legend
 
-<span class="d4-chip" style="background:#F8FAFC; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #2563EB; color:#0F172A">Container</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #0284C7; color:#0F172A">Component</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#BAE6FD; border:1.5px solid #0284C7; color:#0F172A">Component</span>
+<span class="d4-chip" style="background:#C7D2FE; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
 
 ## Nodes
 

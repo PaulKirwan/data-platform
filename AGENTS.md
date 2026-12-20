@@ -56,7 +56,7 @@ capabilities; do not assume a planned capability exists.
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v2.11.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+- D4 v2.14.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
   architecture indexes, layered Draw.io layout (with fixed-size Draw.io actor
   glyphs and companion labels), named/filtered views, themes (including
   print-friendly cross-boundary width and the optional `themes/classic.yaml`),
@@ -69,7 +69,9 @@ capabilities; do not assume a planned capability exists.
   Structurizr DSL) generated from the committed D4 artifacts by
   `scripts/docs/prepare-docs-site.py`.
 - Keep IDs, statuses, types, and annotations consistent with the D4
-  specification.
+  specification. The anatomy theme follows the v2.12+ candidate tokens
+  (monochrome tints, `auto_node_height`, `display_width`) and the v2.13/v2.14
+  shared label metrics and monospace/padding-aware width estimates.
 - Run the compiler after sidecar changes and the linter before declaring work
   done.
 - Do not commit secrets or customer data in the sidecar or docs.

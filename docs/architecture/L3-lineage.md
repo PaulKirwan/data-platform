@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=2165bdbcc478df4f4ee2a7be1bde0dc00482027c6ec351a56d014b47ba35ec8b sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-LINEAGE target=markdown generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=2165bdbcc478df4f4ee2a7be1bde0dc00482027c6ec351a56d014b47ba35ec8b sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-LINEAGE target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # OpenLineage Lineage Service — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-LINEAGE` · **Traceability:** `SYS-DATA-PLATFORM.CNT-LINEAGE`
@@ -20,16 +20,16 @@ This component view focuses on **OpenLineage Lineage Service**. It shows the con
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_LINEAGE["[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service"]
     SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API["<code>[SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API]</code><br/><b>Marquez API</b><br/><i>[Component: service; Marquez 0.51.1, OpenLineage HTTP API]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_DB["<code>[SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB]</code><br/><b>Marquez Metadata Store</b><br/><i>[Component: module; PostgreSQL 16.9]</i>"]:::component
@@ -40,7 +40,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SPARK["<code>[SYS-DATA-PLATFORM.CNT-SPARK]</code><br/><b>Spark Compute</b><br/><i>[Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_LINEAGE sysBoundary
-  style SYS_DATA_PLATFORM_CNT_LINEAGE fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  style SYS_DATA_PLATFORM_CNT_LINEAGE fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
   PER_ENG -->|"[REL-ENG-LINEAGE-01]<br/>Inspect Spark lineage (HTTPS)"| SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_WEB
   SYS_DATA_PLATFORM_CNT_LINEAGE -.->|"[REL-LINEAGE-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_API -->|"[REL-LINEAGE-DB-01]<br/>Persist dataset and job lineage<br/>(PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_LINEAGE_CMP_DB
@@ -51,10 +51,10 @@ flowchart TD
 
 ## Legend
 
-<span class="d4-chip" style="background:#F8FAFC; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #2563EB; color:#0F172A">Container</span>
-<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #0284C7; color:#0F172A">Component</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#BAE6FD; border:1.5px solid #0284C7; color:#0F172A">Component</span>
 Dashed connectors are asynchronous (open arrowhead).
 
 ## Nodes

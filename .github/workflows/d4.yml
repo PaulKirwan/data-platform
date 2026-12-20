@@ -55,7 +55,7 @@ jobs:
         run: |
           mkdir -p build/d4
           python3 tools/d4.py scan --arch system.arch.yaml \
-            --src src --src apps --tests tests --iac iac --iac compose \
+            --src src --tests tests --iac iac --iac compose \
             --report-out build/d4/scan.json --json >/dev/null
           python3 scripts/d4/collect-runtime.py --arch system.arch.yaml \
             --compose compose/docker-compose.yml --contracts d4.contracts.yaml \
@@ -68,7 +68,7 @@ jobs:
           python3 tools/d4.py registry verify --registry d4.registry.yaml \
             --json --out build/d4/registry.json >/dev/null
           python3 tools/d4.py assure --arch system.arch.yaml \
-            --src src --src apps --tests tests --iac iac --iac compose \
+            --src src --tests tests --iac iac --iac compose \
             --contracts d4.contracts.yaml \
             --ewp docs/planning/platform.ewp.yaml \
             --evidence docs/planning/platform.evidence.yaml \

@@ -87,7 +87,7 @@ views:
 ```
 
 ```bash
-python3 scripts/d4/compile-all.py --arch system.arch.yaml --views d4.views.yaml
+python3 scripts/compile-all.py --arch system.arch.yaml --views d4.views.yaml
 ```
 
 A 14-node L3 view should have no overlapping labels. A 25-container/100+-edge

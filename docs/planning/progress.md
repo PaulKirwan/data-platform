@@ -8,6 +8,34 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-20 — D4 v2.14.0 tooling adoption (delivered)
+
+**Status after session:** delivered — both repositories now vendor D4 v2.14.0
+
+### Completed
+
+- [x] Refreshed data-platform vendored tooling/schema/skills/harness wrappers from upstream D4 v2.14.0 (tools, schema, `d4_linter.py`, skill/harness copies, and domain-mapped `scripts/d4/*` / `scripts/docs/*` scripts with preserved root calculations).
+- [x] Updated `themes/anatomy.yaml` to the v2.14 anatomy candidate (tinted class cards, `auto_node_height: true` / `max_node_height: 136`, `display_width: 688`, `node_width: 340`) and regenerated all declared views, SVGs and tickets.
+- [x] Updated `.github/workflows/d4.yml`, `README.md`, `AGENTS.md`, `docs/reference/versions.md` for v2.14.0 and the domain-layout roots (`--src src` only).
+- [x] Verification: D4 doctor/compile/determinism/tickets/contracts/policy/EWP/evidence/execution/linter, assurance/conformance, docs nav/build/MCP and host tests pass; evidence hashes refreshed.
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None.
+
+### Next Session
+
+1. Track future D4 releases using the upstream manifest/`d4_init.py --update` mapping; keep the anatomy candidate tokens aligned with upstream.
+
+### Evidence Added
+
+- `EVD-DP-D4V214-01`: tooling/theme refresh, regenerated artifacts, tests, docs and D4 gates on v2.14.0.
+- `EVD-DP-D4V214-02`: assurance/conformance and CI-gate verification.
+
 ## 2026-12-20 — Platform logo and portal technology icons (delivered)
 
 **Status after session:** delivered — platform logo adopted across docs/portal/control-plane and portal technology icons fixed and live-verified

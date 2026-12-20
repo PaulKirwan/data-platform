@@ -850,3 +850,90 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-20T13:20:00Z"
+  - id: EWP-DP-D4V214-01
+    title: "D4 v2.14.0 tooling, theme and gate adoption"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Adopt the latest upstream D4 release (v2.14.0) in data-platform: refresh
+      vendored tools/schema/skills/harness wrappers, adopt the v2.12+ anatomy
+      theme tokens and v2.13/v2.14 label metrics, regenerate artifacts and keep
+      CI/docs/test gates green with the domain script layout.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+    tasks:
+      - id: T-01
+        title: "Vendor D4 v2.14.0 tooling, schema, skills and harnesses"
+        status: done
+        acceptance: "tools/schema/skills/harness wrappers refreshed; domain-mapped scripts preserved with correct roots."
+      - id: T-02
+        title: "Adopt v2.14 anatomy theme and regenerate artifacts"
+        status: done
+        acceptance: "theme tokens refreshed, all views/SVGs/tickets regenerated, docs nav/build preserved."
+      - id: T-03
+        title: "Verify gates, update docs and evidence"
+        status: done
+        acceptance: "host tests, docs verify, D4 doctor/compile/determinism/tickets/contracts/policy/EWP/evidence/execution/linter and assurance/conformance green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Vendored D4 version is v2.14.0 and sidecar schema remains 1.0."
+        verification: test
+      - id: AC-02
+        text: "Generated architecture artifacts and docs remain fresh and deterministic."
+        verification: ci
+      - id: AC-03
+        text: "All D4, docs and test gates pass with refreshed evidence."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Host tests and docs verification pass"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 gates and assurance/conformance pass"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "tools/**"
+          - "schema/**"
+          - "skills/**"
+          - "scripts/**"
+          - "themes/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - ".github/workflows/d4.yml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/reference/versions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:30:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:45:00Z"

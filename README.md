@@ -56,7 +56,7 @@ and recovery drills.
 
 ## Working with the D4 tooling
 
-D4 **2.11.0** is vendored in `tools/`, `schema/` and `scripts/`. Project roots,
+D4 **2.14.0** is vendored in `tools/`, `schema/`, `skills/` and `scripts/`. Project roots,
 `docs_dir`, the theme (`themes/default.yaml`, with `themes/classic.yaml`
 vendored as an optional pre-v2.1 alternative) and named views live in
 `d4.config.yaml` / `d4.views.yaml`; governance risk tiers, conformance budgets
@@ -98,7 +98,7 @@ python3 tools/d4.py ewp validate --ewp docs/planning/registry.ewp.yaml --arch sy
 python3 tools/d4.py evidence validate --evidence docs/planning/registry.evidence.yaml --arch system.arch.yaml --ewp docs/planning/registry.ewp.yaml --contracts d4.contracts.yaml
 # annotation scan, execution governance and continuous assurance (D4 v1.7)
 mkdir -p build/d4
-python3 tools/d4.py scan --arch system.arch.yaml --src src --src apps --tests tests --iac iac --iac compose --report-out build/d4/scan.json --json
+python3 tools/d4.py scan --arch system.arch.yaml --src src --tests tests --iac iac --iac compose --report-out build/d4/scan.json --json
 python3 tools/d4.py agents validate --agents d4.agents.yaml --strict
 python3 tools/d4.py execute check --execution docs/planning/d4-v17.execution.yaml --agents d4.agents.yaml --ewp docs/planning/d4-v17.ewp.yaml --evidence docs/planning/d4-v17.evidence.yaml
 python3 tools/d4.py ewp validate --ewp docs/planning/platform.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/platform.evidence.yaml --strict

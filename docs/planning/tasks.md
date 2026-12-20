@@ -184,12 +184,23 @@
   - [x] Add focused tests/docs/evidence and rerun host tests, docs build/verify, portal image/API smoke and D4 gates
 - **Notes:** Portal live page was still served by the pre-reorg container with an empty old `apps` mount, causing every gallery card to fall back to the generic platform glyph; new compose/code uses `src` and technology-specific icons.
 
+### [DP-T-017] Adopt D4 v2.14.0 tooling, theme tokens and gates
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM`, `SYS-DATA-PLATFORM.CNT-DOCS` / `docs/reference/versions.md`
+- **Depends on:** DP-T-015, DP-T-016
+- **Acceptance:**
+  - [x] Refresh vendored D4 tooling/schema/skills/harness wrappers to upstream v2.14.0 (preserving the domain script paths and root calculations)
+  - [x] Refresh `themes/anatomy.yaml` from the v2.14 anatomy candidate (tinted classes, `auto_node_height`, `display_width: 688`, `node_width: 340`) and regenerate all D4 artifacts/tickets
+  - [x] Update workflow/README/AGENTS/version references for the domain layout and v2.14.0; rerun D4 gates, docs build/verification, assurance/conformance and tests
+- **Notes:** Latest upstream release is v2.14.0 (monospace/padding-aware anatomy width estimate); sidecar schema remains 1.0.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 15 |
-| Done | 9 |
+| Total tasks | 16 |
+| Done | 10 |
 | In progress | 1 |
 | Todo | 5 |
 | Blocked | 0 |

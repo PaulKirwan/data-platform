@@ -19,7 +19,7 @@ records:
   - path: ../evidence/governance.md
     sha256: ec5130d75e7b735f4b4e8dfe90b4660eda26cf46099c4ca40743f409ed200abe
   - path: ../../d4.agents.yaml
-    sha256: b7eb77ad6a8bf8586d87f5ff581f141e021dca142c8c673c6b8ca429cd641add
+    sha256: 1c1b15112ef6adc8731bc49e5cce5c0ea053fa58d85d9b2e9990432e07343fa1
   - path: ../../d4.registry.yaml
     sha256: 05640c91f7e0380adcc12077f57a096d020acfd0016c0cf61ea543175350143a
   - path: d4-v17.ewp.yaml

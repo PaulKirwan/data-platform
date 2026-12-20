@@ -4,9 +4,9 @@
 Deterministic: targets are processed in `(level, format, focus, output)` order.
 
 Usage:
-    python3 scripts/d4/compile-all.py --arch system.arch.yaml
-    python3 scripts/d4/compile-all.py --arch system.arch.yaml --check
-    python3 scripts/d4/compile-all.py --arch system.arch.yaml --dry-run
+    python3 scripts/compile-all.py --arch system.arch.yaml
+    python3 scripts/compile-all.py --arch system.arch.yaml --check
+    python3 scripts/compile-all.py --arch system.arch.yaml --dry-run
 """
 
 from __future__ import annotations
@@ -169,15 +169,7 @@ def main(argv: list[str] | None = None) -> int:
 
     config_arg = str(config_path) if config_path else None
     failed = False
-    # Check mode must preserve the output path depth relative to the sidecar:
-    # generated Markdown embeds a relative link back to the sidecar. A sibling
-    # temp root of docs_dir gives the same relative depth without touching
-    # committed artifacts.
-    project_root_path = pathlib.Path(project_root).resolve() if project_root else pathlib.Path.cwd()
-    docs_base = (project_root_path / docs_dir).resolve()
-    check_parent = docs_base.parent if docs_base != project_root_path else project_root_path
-    with tempfile.TemporaryDirectory(prefix=".d4-compile-", dir=str(check_parent)) as tmp:
-        temp_root = pathlib.Path(tmp)
+    with tempfile.TemporaryDirectory(prefix="d4-compile-") as tmp:
         for index, job in enumerate(jobs):
             target = job["target"]
             output = job["output"]
@@ -185,12 +177,7 @@ def main(argv: list[str] | None = None) -> int:
             if job["view"]:
                 label = f"{job['view']} ({label})"
             if args.check:
-                try:
-                    relative_output = job["committed"].resolve().relative_to(docs_base)
-                except ValueError:
-                    relative_output = pathlib.Path(f"{index}.out")
-                temporary = temp_root / relative_output
-                temporary.parent.mkdir(parents=True, exist_ok=True)
+                temporary = pathlib.Path(tmp) / f"{index}.out"
                 code = compile_target(
                     job["arch"], target, str(temporary), args.dry_run,
                     config_arg, job["view"], job["views"],
