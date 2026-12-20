@@ -73,7 +73,10 @@ are adopted with a clean runtime/drift pilot. See
 Orchestration and the control plane are complete: Dagster runs
 `ontology_rebuild_job` (also in `daily_platform`) and the platform-owned
 `zava_bronze_ingestion` job (PostgreSQL source → `platform.zava_bronze.*`
-Iceberg with JWT/OIDC KeyVault broker secret resolution); `scripts/operations/drill.sh` drill 8 and the
+Iceberg with JWT/OIDC KeyVault broker secret resolution), followed by
+`zava_silver_transformation`/`zava_gold_transformation` jobs (Silver cleansing
++ DQ and Gold dimensional/metrics models, triggerable from the control-plane
+Transformations dialog); `scripts/operations/drill.sh` drill 8 and the
 chaos API verify Dagster scheduler recovery; and the Portal control plane
 exposes Dex/RBAC-gated job launches, chaos drills and service actions. See
 [`../spikes/control-plane.md`](../evidence/control-plane.md).

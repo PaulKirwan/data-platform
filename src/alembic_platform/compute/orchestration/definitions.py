@@ -227,6 +227,69 @@ def zava_bronze_ingestion_op() -> str:
     return logs
 
 
+def _run_zava_transform_container(layer: str) -> str:
+    environment = {
+        "UC_TOKEN": _uc_token(),
+        "ICEBERG_URI": os.environ.get(
+            "ICEBERG_URI",
+            "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg",
+        ),
+        "S3_ENDPOINT": os.environ.get("S3_ENDPOINT", "http://lakehouse:9000"),
+        "LAKEHOUSE_ROOT_USER": os.environ.get("LAKEHOUSE_ROOT_USER", ""),
+        "LAKEHOUSE_ROOT_PASSWORD": os.environ.get("LAKEHOUSE_ROOT_PASSWORD", ""),
+        "AWS_REGION": os.environ.get("AWS_REGION", "us-east-1"),
+        "ZAVA_PLATFORM_CATALOG": os.environ.get(
+            "ZAVA_BRONZE_CATALOG", "platform"
+        ),
+        "ZAVA_TRANSFORM_RUN_ID": f"dagster-zava-{layer}",
+    }
+    import docker
+
+    client = docker.from_env()
+    container = client.containers.create(
+        INGEST_IMAGE,
+        entrypoint=["python", "/app/zava_transformations.py", "--layer", layer],
+        environment=environment,
+        network=INGEST_NETWORK,
+    )
+    try:
+        container.start()
+        result = container.wait(timeout=600)
+        logs = container.logs(stdout=True, stderr=True).decode(
+            errors="replace"
+        )
+    finally:
+        try:
+            container.remove(force=True)
+        except Exception:  # noqa: BLE001 - best-effort cleanup
+            pass
+    status_code = result.get("StatusCode", 1) if isinstance(result, dict) else 1
+    if status_code != 0:
+        raise RuntimeError(
+            f"zava {layer} transformation container exited {status_code}: "
+            f"{logs[-2000:]}"
+        )
+    return logs
+
+
+@op
+def zava_silver_transformation_op() -> str:
+    started = time.time_ns()
+    logs = _run_zava_transform_container("silver")
+    get_dagster_logger().info(logs[-2000:])
+    _emit_job("zava_silver_transformation", started)
+    return logs
+
+
+@op
+def zava_gold_transformation_op() -> str:
+    started = time.time_ns()
+    logs = _run_zava_transform_container("gold")
+    get_dagster_logger().info(logs[-2000:])
+    _emit_job("zava_gold_transformation", started)
+    return logs
+
+
 @op
 def smoke_container() -> str:
     client = docker.from_env()
@@ -347,6 +410,16 @@ def zava_bronze_ingestion() -> None:
 
 
 @job
+def zava_silver_transformation() -> None:
+    zava_silver_transformation_op()
+
+
+@job
+def zava_gold_transformation() -> None:
+    zava_gold_transformation_op()
+
+
+@job
 def daily_platform() -> None:
     publish_exports()
     reconcile()
@@ -362,6 +435,8 @@ definitions = Definitions(
         maintenance_job,
         ontology_rebuild_job,
         zava_bronze_ingestion,
+        zava_silver_transformation,
+        zava_gold_transformation,
         daily_platform,
     ],
     schedules=[
@@ -375,6 +450,18 @@ definitions = Definitions(
             name="zava_bronze_ingestion_schedule",
             job=zava_bronze_ingestion,
             cron_schedule="0 2 * * *",
+            execution_timezone="UTC",
+        ),
+        ScheduleDefinition(
+            name="zava_silver_transformation_schedule",
+            job=zava_silver_transformation,
+            cron_schedule="15 2 * * *",
+            execution_timezone="UTC",
+        ),
+        ScheduleDefinition(
+            name="zava_gold_transformation_schedule",
+            job=zava_gold_transformation,
+            cron_schedule="30 2 * * *",
             execution_timezone="UTC",
         ),
     ],

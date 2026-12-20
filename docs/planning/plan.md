@@ -195,3 +195,9 @@ platform provides the environment-aware deployment target.
   platform-owned `zava_bronze_ingestion` Dagster job, package the Postgres ->
   Bronze Iceberg script, wire KeyVault/UC/lakehouse platform settings, add UC
   privileges for `zava_bronze`, and verify control-plane-triggered ingestion.
+
+### Phase J — Silver/Gold transformation jobs and transformation trigger (delivered)
+
+- Implement `DP-T-019` / `DEC-DP-036` / `EWP-DP-ZAVATRANSFORM-01`: platform
+  Silver and Gold transformation jobs/schedules, DQ results, metric models,
+  control-plane transformation trigger/history UI, UC grants and live tests.

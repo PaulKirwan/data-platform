@@ -8,6 +8,34 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-20 — Silver/Gold transformation jobs and control-plane trigger (delivered, DP-T-019)
+
+**Status after session:** delivered — Silver/Gold transformations materialize in Unity Catalog and are triggerable from the control-plane UI
+
+### Completed
+
+- [x] Added `DEC-DP-036`, `DP-T-019`, `EWP-DP-ZAVATRANSFORM-01` and `RUN-DP-ZAVATRANSFORM-01`.
+- [x] Added `zava_transformations.py` packaged into the ingest image; Silver cleanses/conforms 8 subjects with DQ records and Gold builds facts/dimensions/metrics/DQ in `platform.zava_silver`/`platform.zava_gold`.
+- [x] Registered `zava_silver_transformation`/`zava_gold_transformation` Dagster jobs and schedules; added UC grants on Silver/Gold schemas.
+- [x] Added control-plane transformation-run API/table/UI dialog with Silver/Gold triggers, rationale, history, RBAC and audit.
+- [x] Live ran transformations, verified tables/metrics/DQ; Zava Test 09/11 verified.
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None.
+
+### Next Session
+
+1. Continue Zava acceptance Tests 12/14.
+
+### Evidence Added
+
+- `EVD-DP-ZAVATRANSFORM-01`: transformation unit tests, live Dagster runs, Silver/Gold table/metrics/DQ verification and control-plane trigger tests.
+
 ## 2026-12-20 — Zava PostgreSQL-to-Bronze Dagster ingestion job (delivered, DP-T-018)
 
 **Status after session:** delivered — platform-owned `zava_bronze_ingestion` job registered, packaged and verified through control-plane trigger

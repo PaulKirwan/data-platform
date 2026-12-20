@@ -25,10 +25,13 @@ Dagster state (SQLite runs, schedules and event logs) is bind-mounted at
 | `maintenance_job` | Iceberg maintenance Spark job | ~15–30 s |
 | `ontology_rebuild_job` | authenticated `POST /rebuild` to the ontology API | seconds |
 | `zava_bronze_ingestion` | PostgreSQL source tables → `platform.zava_bronze.<table>` Iceberg with ingestion metadata | seconds–minutes |
+| `zava_silver_transformation` | Bronze → Silver cleansing, lookups, `dates`, DQ results in `platform.zava_silver` | seconds |
+| `zava_gold_transformation` | Silver → Gold facts/dimensions, metric tables and DQ results in `platform.zava_gold` | seconds |
 | `daily_platform` | exports → reconcile → maintenance → ontology rebuild | minutes |
 
 `daily_platform_schedule` and `zava_bronze_ingestion_schedule` run at **02:00
-UTC** every day. The daemon must be running for schedules to fire. Jobs can
+UTC**; `zava_silver_transformation_schedule` at 02:15 UTC and
+`zava_gold_transformation_schedule` at 02:30 UTC every day. The daemon must be running for schedules to fire. Jobs can
 also be launched through the Portal control plane or the control-plane UI
 pipeline ingestion trigger; see [`control-plane.md`](../../delivery/guides/control-plane.md).
 
@@ -46,6 +49,10 @@ runtime dependencies:
 - The Spark jobs submit to `data-platform-spark-connect-1`, which mounts
   `src/alembic_platform/compute/pipelines/` and the Iceberg jars.
 - `smoke_job` proves the Docker socket path with a one-shot container.
+- `zava_silver_transformation` and `zava_gold_transformation` run the
+  platform transformation script through the ingest image; the control-plane
+  **Transformations** dialog triggers both with durable run history, rationale
+  and audit.
 - `zava_bronze_ingestion` resolves `secret://control-plane/zava/postgres`
   through the KeyVault broker with a `svc-platform` OIDC token and launches a
   one-shot `data-platform/ingest:latest` container that copies the configured
