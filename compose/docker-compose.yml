@@ -685,6 +685,7 @@ services:
       - ../:/repo:ro
       - /dev/null:/repo/compose/.env:ro
     environment:
+      PYTHONPATH: /app/src
       ARCH_FILE: /repo/system.arch.yaml
       COMPOSE_FILE: /repo/compose/docker-compose.yml
       VERSIONS_FILE: /repo/docs/reference/versions.md
@@ -908,6 +909,7 @@ services:
     volumes:
       - ../src:/app/src:ro
     environment:
+      PYTHONPATH: /app/src
       KAFKA_BOOTSTRAP: kafka:9092
       ALERT_TOPIC: alerts
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318

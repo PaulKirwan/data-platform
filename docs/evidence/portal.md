@@ -1,6 +1,6 @@
 # Platform Portal verification (DEC-DP-020)
 
-- date: 2026-12-06
+- date: 2026-12-20 (updated for DEC-DP-034 branding/icon fixes; original 2026-12-06)
 - service: `portal` (compose profile `apps`), `http://127.0.0.1:8005`
 
 ## Verified
@@ -9,10 +9,10 @@
 | :--- | :--- |
 | Landing page renders the system overview (name, description, counts, standards) | ✓ |
 | Navigation cards: Grafana, Jupyter, Silo console, Serving/Semantic/Ontology API docs, Livy, UC REST | ✓ |
-| Component gallery: one flip tile per container (21), name + technology icon | ✓ |
+| Component gallery: one flip tile per container, name + technology-specific icon | ✓ |
 | Click / keyboard activation spins a tile to the technology + role overview | ✓ |
 | Reduced-motion mode disables the spin; tiles are real buttons with `aria-pressed` | ✓ |
-| 21 vendored icons served from `/static/icons` (no runtime CDN) | ✓ |
+| Vendored technology icons served from `/static/icons` (no runtime CDN), with Alembic logo for header/favicon and unknown fallback | ✓ |
 | `/api/gallery` JSON (name, technology, icon, summary, full description) | ✓ |
 | `/api/config`: 19 compose services with image, profiles, ports, env **keys only** | ✓ |
 | Secret redaction: no `.env` values present in any response | ✓ |
@@ -28,10 +28,21 @@
   (or focusing and pressing Enter/Space) rotates the tile 180° to the
   technology and a concise role summary. The full description stays in the
   sidecar and `/api/gallery`, and is available as the tile's hover title.
-- **Icons are vendored** under `src/alembic_platform/serving/portal/static/icons/` (Simple Icons
-  CC0 brand marks plus custom glyphs) so the portal works offline. Mapping is
-  by container ID with a keyword fallback and a platform glyph, so a new
-  container never renders a broken icon.
+- **Icons are vendored** under `src/alembic_platform/serving/portal/static/icons/`
+  (Simple Icons CC0 brand marks plus custom glyphs) so the portal works offline.
+  Mapping is explicit by container ID (including Trino, Portainer, KeyVault,
+  Forgejo, Woodpecker CI and Platform Deployment) with a keyword fallback.
+  The header, favicon and unknown-technology fallback use the Alembic platform
+  logo (`src/alembic_platform/serving/portal/static/alembic-logo.png`),
+  mirrored from the control-plane docs asset and shared with the docs site
+  (`docs/assets/alembic-logo.png`) and control-plane UI. Gallery cards must
+  resolve technology-specific icons and all referenced assets must be served;
+  `compose/verify/serving/verify-apps.sh` checks the icon mapping and logo.
+- **Reorg/container note (DEC-DP-034):** after the domain reorganization, the
+  pre-reorg portal container still mounted the removed `apps/` tree and fell
+  back to the generic platform glyph for every card. The compose service now
+  mounts `src/` with `PYTHONPATH=/app/src`; recreate the portal container after
+  path changes so the live page serves the technology-specific icons.
 - **Role summaries** are sentence-bounded to 42 words for the tile back; the
   full text is never lost (API + sidecar).
 - The read-only landing/registry core has no Docker socket. The control plane

@@ -1077,7 +1077,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
-      description: "Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020)."
+      description: "Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020/034)."
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -1093,7 +1093,7 @@ system:
           plan_refs: ["docs/evidence/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
           name: "Component Gallery"
-          description: "Landing-page gallery of flip tiles, one per platform container: the front shows the component name and its technology icon; clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture."
+          description: "Landing-page gallery of flip tiles, one per platform container: the front shows the component name and a technology-specific vendored icon (Trino, Forgejo, Portainer, KeyVault, Woodpecker, Deployment and existing technology marks mapped explicitly by container ID, with keyword fallback); clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. The Alembic platform logo is used only for branding and unknown-technology fallback, never as the icon for every card. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture."
           type: "service"
           tech_stack: ["Python", "FastAPI", "CSS 3D transforms"]
           status: active
@@ -1115,7 +1115,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-DOCS
       name: "Documentation Site"
-      description: "Zensical-generated static documentation site published as a loopback-only container. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
+      description: "Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
       type: "ui"
       tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0", "MCP Python SDK 2.3.0", "SQLite FTS5", "nginx", "Docker Compose"]
       owner: "data-platform-team"

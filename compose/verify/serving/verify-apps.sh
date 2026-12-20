@@ -577,6 +577,29 @@ printf '%s' "$LANDING_HTML" | grep -E 'rotateY\(180deg\)' >/dev/null \
   && ok "flip animation + reduced-motion fallback present" || bad "flip CSS missing"
 MISSING_ICONS=$(printf '%s' "$GALLERY_JSON" | python3 -c 'import json,sys; [print(t["icon_url"]) for t in json.load(sys.stdin)["tiles"]]' 2>/dev/null | sort -u | while read -r url; do curl -fsS -o /dev/null "http://127.0.0.1:8005$url" || echo "$url"; done)
 [ -z "$MISSING_ICONS" ] && ok "all gallery icons served" || bad "missing icons: $MISSING_ICONS"
+printf '%s' "$GALLERY_JSON" | python3 -c '
+import json, sys
+tiles = json.load(sys.stdin).get("tiles", [])
+by_id = {t["id"]: t["icon_url"] for t in tiles}
+expected = {
+  "SYS-DATA-PLATFORM.CNT-LAKEHOUSE": "/static/icons/iceberg.svg",
+  "SYS-DATA-PLATFORM.CNT-KAFKA": "/static/icons/apachekafka.svg",
+  "SYS-DATA-PLATFORM.CNT-TRINO": "/static/icons/trino.svg",
+  "SYS-DATA-PLATFORM.CNT-PORTAINER": "/static/icons/portainer.svg",
+  "SYS-DATA-PLATFORM.CNT-KEYVAULT": "/static/icons/keyvault.svg",
+  "SYS-DATA-PLATFORM.CNT-SOURCECONTROL": "/static/icons/forgejo.svg",
+  "SYS-DATA-PLATFORM.CNT-CICD": "/static/icons/woodpecker.svg",
+  "SYS-DATA-PLATFORM.CNT-DEPLOYMENT": "/static/icons/deployment.svg",
+}
+assert len(tiles) == len(by_id)
+assert len({t["icon_url"] for t in tiles}) >= 20
+assert all(by_id.get(k) == v for k, v in expected.items())
+assert all(t["icon_url"].startswith("/static/icons/") for t in tiles)
+' 2>/dev/null && ok "gallery uses technology-specific icons (not one shared logo)" || bad "gallery icon mapping regression"
+printf '%s' "$LANDING_HTML" | grep -q 'src="/static/alembic-logo.png"' \
+  && printf '%s' "$LANDING_HTML" | grep -q 'href="/static/alembic-logo.png"' \
+  && curl -fsS -o /dev/null http://127.0.0.1:8005/static/alembic-logo.png \
+  && ok "portal header/favicon use the Alembic platform logo" || bad "platform logo header/favicon missing"
 CONFIG_JSON=$(curl -fsS http://127.0.0.1:8005/api/config 2>/dev/null)
 printf '%s' "$CONFIG_JSON" | python3 -c '
 import json, re, sys

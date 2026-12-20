@@ -8,6 +8,39 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-20 — Platform logo and portal technology icons (delivered)
+
+**Status after session:** delivered — platform logo adopted across docs/portal/control-plane and portal technology icons fixed and live-verified
+
+### Completed
+
+- [x] Recorded `DEC-DP-034` and `DP-T-016` with `EWP-DP-BRAND-01` / `RUN-DP-BRAND-01`; updated portal/docs sidecar descriptions and compiled/gated before code changes.
+
+### Completed
+
+- [x] Copied/committed `alembic-logo.png` from the control-plane docs directory into `docs/assets/alembic-logo.png`, portal `static/alembic-logo.png`, and control-plane UI public assets; configured Zensical `logo`/`favicon`, portal header/favicon/platform fallback and control-plane top-bar brand/favicon.
+- [x] Fixed portal technology icon resolution: explicit per-container mappings and vendored icons for Trino, Forgejo, Portainer, KeyVault, Woodpecker CI and Platform Deployment (plus existing marks); Alembic logo is used only for branding and unknown-technology fallback. Added focused TDD tests for docs branding and portal gallery icon/asset resolution.
+- [x] Fixed compose portal/alert-bridge `PYTHONPATH=/app/src` for the domain-layout src mount and recreated the live portal container; live `/api/gallery` returned 33 tiles with 30 distinct technology icon URLs, all `/static/icons/*.svg`, and landing HTML includes the Alembic logo header/favicon.
+- [x] Updated portal verification (`verify-apps.sh`), docs verification (`verify-docs.sh` checks logo asset/header), README/icon docs, evidence and control-plane brand decision `DEC-CP-028`.
+- [x] Verification: host tests 64 passed/133 skipped; docs build clean (`svg_blocks=30 format_tabs=6`); live docs/MCP verification 34 passed/0 failed; D4 gates green.
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None.
+
+### Next Session
+
+1. Use the Alembic logo consistently in future docs/portal/control-plane surfaces; keep portal gallery mappings explicit for new containers.
+
+### Evidence Added
+
+- `EVD-DP-BRAND-01`: focused branding/portal icon tests, host suite, docs build and live docs/portal verification.
+- `EVD-DP-BRAND-02`: D4 gates/evidence refresh for branding change.
+
 ## 2026-12-20 — Domain-aligned repository and documentation reorganization (delivered)
 
 **Status after session:** delivered — code, tests, configs, scripts, docs, user guides and published control-plane architecture reorganized by domain

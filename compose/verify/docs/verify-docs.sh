@@ -56,6 +56,8 @@ done
 
 step "static site"
 check_body "$DOCS_URL/" "Alembic" "home page serves"
+check_body "$DOCS_URL/" "alembic-logo.png" "site header/favicon use the Alembic platform logo"
+check_status "$DOCS_URL/assets/alembic-logo.png" "platform logo asset serves"
 check_body "$DOCS_URL/domains/" "Platform domains" "domain guide serves"
 check_body "$DOCS_URL/domains/compute/guides/kyuubi/" "Kyuubi SQL gateway" "Kyuubi connection recipe serves"
 check_body "$DOCS_URL/domains/serving/guides/lineage-supabase/" "Lineage and Supabase" "lineage and Supabase guide serves"

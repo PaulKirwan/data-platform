@@ -172,12 +172,24 @@
   - [x] Full tests, compose config, strict docs build, docs MCP and D4 gates/evidence updated
 - **Notes:** Shared domain model: storage, streaming/ingestion, compute/query, catalog/governance, semantics/analytics, serving/applications, observability/operations, agents/AI, delivery/deployment, documentation/DX.
 
+### [DP-T-016] Platform logo adoption and portal technology icon resolution
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL`, `CNT-PORTAL.CMP-GALLERY`, `CNT-DOCS.CMP-SITE` / `DEC-DP-034`
+- **Depends on:** DP-T-010, DP-T-015
+- **Acceptance:**
+  - [x] D4-first decision/sidecar/planning/EWP/execution updated and views/tickets gated before code
+  - [x] Copy `alembic-logo.png` from control-plane docs into platform docs assets and portal/control-plane static assets; configure docs site logo/favicon, portal header/favicon, control-plane brand
+  - [x] Fix/verify portal technology icon resolution: explicit mappings and vendored icons for every known container; Alembic logo only for branding/unknown fallback; recreate portal container on new src mount and verify distinct icons served
+  - [x] Add focused tests/docs/evidence and rerun host tests, docs build/verify, portal image/API smoke and D4 gates
+- **Notes:** Portal live page was still served by the pre-reorg container with an empty old `apps` mount, causing every gallery card to fall back to the generic platform glyph; new compose/code uses `src` and technology-specific icons.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 14 |
-| Done | 8 |
+| Total tasks | 15 |
+| Done | 9 |
 | In progress | 1 |
 | Todo | 5 |
 | Blocked | 0 |

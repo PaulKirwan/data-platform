@@ -99,6 +99,7 @@ ICON_BY_ID = {
     "SYS-DATA-PLATFORM.CNT-SPARK": "apachespark",
     "SYS-DATA-PLATFORM.CNT-KYUUBI": "kyuubi",
     "SYS-DATA-PLATFORM.CNT-FLINK": "apacheflink",
+    "SYS-DATA-PLATFORM.CNT-TRINO": "trino",
     "SYS-DATA-PLATFORM.CNT-ORCH": "dagster",
     "SYS-DATA-PLATFORM.CNT-INGEST": "fastapi",
     "SYS-DATA-PLATFORM.CNT-PIPELINES": "apachespark",
@@ -116,7 +117,12 @@ ICON_BY_ID = {
     "SYS-DATA-PLATFORM.CNT-METABASE": "metabase",
     "SYS-DATA-PLATFORM.CNT-AGENTS": "agents",
     "SYS-DATA-PLATFORM.CNT-CHAOS": "docker",
+    "SYS-DATA-PLATFORM.CNT-PORTAINER": "portainer",
     "SYS-DATA-PLATFORM.CNT-IDP": "openid",
+    "SYS-DATA-PLATFORM.CNT-KEYVAULT": "keyvault",
+    "SYS-DATA-PLATFORM.CNT-SOURCECONTROL": "forgejo",
+    "SYS-DATA-PLATFORM.CNT-CICD": "woodpecker",
+    "SYS-DATA-PLATFORM.CNT-DEPLOYMENT": "deployment",
     "SYS-DATA-PLATFORM.CNT-LINEAGE": "openlineage",
     "SYS-DATA-PLATFORM.CNT-SUPABASE": "supabase",
     "SYS-DATA-PLATFORM.CNT-WEBAPP": "webapp",
@@ -146,7 +152,16 @@ ICON_RULES = (
     ("marquez", "openlineage"),
     ("openlineage", "openlineage"),
     ("python", "python"),
+    ("trino", "trino"),
+    ("portainer", "portainer"),
+    ("keyvault", "keyvault"),
+    ("+forgejo", "forgejo"),
+    ("woodpecker", "woodpecker"),
+    ("deployment", "deployment"),
 )
+
+PLATFORM_LOGO_SLUG = "alembic-logo"
+PLATFORM_LOGO_URL = "/static/alembic-logo.png"
 
 app = FastAPI(title="Platform Portal")
 install_fastapi(app, "portal", "SYS-DATA-PLATFORM.CNT-PORTAL")
@@ -211,14 +226,23 @@ def redact_env_keys(keys: list[str]) -> dict:
 
 
 def icon_for(container: dict) -> str:
-    """Resolve a technology icon slug for a container, with safe fallback."""
+    """Resolve a technology-specific icon slug, with the platform logo fallback."""
     slug = ICON_BY_ID.get(container.get("id", ""))
     if not slug:
         blob = " ".join(
             [container.get("name", ""), *container.get("tech_stack", [])]
         ).lower()
-        slug = next((candidate for needle, candidate in ICON_RULES if needle in blob), "platform")
-    return slug if (STATIC / "icons" / f"{slug}.svg").is_file() else "platform"
+        slug = next((candidate for needle, candidate in ICON_RULES if needle in blob), None)
+    if slug and (STATIC / "icons" / f"{slug}.svg").is_file():
+        return slug
+    return PLATFORM_LOGO_SLUG
+
+
+def icon_url_for(slug: str) -> str:
+    """Return the served URL for a resolved icon slug."""
+    if slug == PLATFORM_LOGO_SLUG:
+        return PLATFORM_LOGO_URL
+    return f"/static/icons/{slug}.svg"
 
 
 def summarize(text: str, limit: int = 42) -> str:
@@ -247,7 +271,7 @@ def gallery() -> list[dict]:
                 "type": container.get("type"),
                 "status": container.get("status", "active"),
                 "icon": slug,
-                "icon_url": f"/static/icons/{slug}.svg",
+                "icon_url": icon_url_for(slug),
             }
         )
     return tiles
@@ -511,7 +535,8 @@ STYLE = """
 * { box-sizing: border-box; }
 body { font-family: ui-sans-serif, system-ui, -apple-system, sans-serif; margin: 0; background: #0f172a; color: #e2e8f0; }
 main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 56px; }
-h1 { margin: 0 0 4px; font-size: 28px; }
+h1 { margin: 0 0 4px; font-size: 28px; display: flex; align-items: center; gap: 12px; }
+.brand-logo { width: 40px; height: 40px; object-fit: contain; flex: none; }
 h2 { font-size: 18px; margin: 36px 0 4px; }
 .about { max-width: 80ch; margin: 0 0 8px; }
 .about p { line-height: 1.7; color: #cbd5e1; font-size: 15px; margin: 0 0 10px; }
@@ -669,8 +694,9 @@ def landing() -> str:
     return f"""<!doctype html>
 <html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{escape(o['name'])}</title>
+<link rel="icon" type="image/png" href="{PLATFORM_LOGO_URL}">
 <style>{STYLE}</style></head><body><main>
-<h1>{escape(o['name'])}</h1><div class="about">{about}</div>
+<h1><img class="brand-logo" src="{PLATFORM_LOGO_URL}" alt="Alembic logo" width="40" height="40">{escape(o['name'])}</h1><div class="about">{about}</div>
 <div class="stats">
 <div><b>{o['containers']}</b><span>containers</span></div><div><b>{o['components']}</b><span>components</span></div>
 <div><b>{o['relationships']}</b><span>relationships</span></div><div><b>{len(o['standards'])}</b><span>standards</span></div>

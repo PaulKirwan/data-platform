@@ -66,7 +66,7 @@
     "architecture/structurizr-L3-deployer.svg": "2da5f4bc3dfc0f571f0a85a2ec786f1200bf1d321596587dbe86dbf2f2fc422f",
     "architecture/structurizr-L3-workflow-key.svg": "b246f94bae459ba6c4bd3c27d8116e8528d69ea8d5e71cee2cb4e89e10d085a4",
     "architecture/structurizr-L3-workflow.svg": "b5a6520849d61263e13948f684fcf26aeeaacdc53b406b2d6ac3df91561defd9",
-    "decisions.md": "7caeea480d63c2f7a1b80b3bbdce5d3ba0367f49f4028c9d2ea469fa00a2598a",
+    "decisions.md": "d5104d26a02ff4a94071769e73ed5f917ed0e58ba8d542b2c8dedd0d5fdf58ce",
     "index.md": "9fc714f11d420bcf535eece8a1b2789704da47f1e8e2d516de3612d563df4f48",
     "operations/observability-audit-contract.md": "482bbace0630a2e33e2c2579d84cdc53b26f328a1df877a6c12cd4b91cb49968",
     "operations/release-checklist.md": "cf018a6cf5a1381ddd301f2a135b6fa781c8e7c346460bcdf2600f8c8062cf4c",
@@ -88,7 +88,7 @@
     "system.arch.yaml": "d7799b7db479dc4e79631d278be6d0bf1e6ce598cfadb2572cf2ae297d40ed0a"
   },
   "snapshot": "control-plane",
-  "source_commit": "1dce70cc31eb2443544d7cd4c75c587361605324",
+  "source_commit": "edf022edd4f402cf276d1105adc578a87baae1a6",
   "source_domain": "delivery/control-plane",
   "source_repository": "data-platform-control-plane"
 }

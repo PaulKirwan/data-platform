@@ -224,3 +224,33 @@ requests:
     started_at: "2026-12-20T12:00:00Z"
     completed_at: "2026-12-20T12:50:00Z"
     notes: "Domain-aligned repository/docs reorganization and control-plane architecture publication under AGENT-DP-BUILDER."
+  - id: RUN-DP-BRAND-01
+    ewp: EWP-DP-BRAND-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "docs/**"
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        status: done
+        result: "Adopted alembic-logo.png in docs/portal/control-plane branding; added explicit technology icons for all known containers; fixed portal/alert-bridge PYTHONPATH and recreated portal; added tests/docs/evidence."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && bash scripts/docs/build-docs.sh && bash compose/verify/docs/verify-docs.sh"
+        status: done
+        result: "Host tests 64 passed/133 skipped; docs build clean; live docs/MCP verification 34/34; live portal gallery 33 tiles/30 distinct tech icons; all assets served."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/tickets/contracts/EWP/evidence/execution/linter and docs nav/sync checks green."
+    approvals: []
+    evidence:
+      - EVD-DP-BRAND-01
+      - EVD-DP-BRAND-02
+    started_at: "2026-12-20T13:00:00Z"
+    completed_at: "2026-12-20T13:20:00Z"
+    notes: "Platform logo adoption and portal technology icon fix under AGENT-DP-BUILDER."

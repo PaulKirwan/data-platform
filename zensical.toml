@@ -187,6 +187,8 @@ nav = [
 
 
 [project.theme]
+logo = "assets/alembic-logo.png"
+favicon = "assets/alembic-logo.png"
 features = [
   "navigation.tabs",
   "navigation.sections",

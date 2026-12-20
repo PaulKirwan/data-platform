@@ -1994,3 +1994,40 @@ delivery and documentation) need a consistent code and documentation structure.
   roots/artifact globs and documentation links change together with full test and
   D4 evidence. The repository becomes navigable by domain while D4 generated paths
   remain deterministic and the documentation build stays self-contained.
+
+## DEC-DP-034 — Alembic platform logo and technology-specific portal icons
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL`, `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY`, `SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE`, `DP-T-016`
+
+### Context
+
+A new canonical brand asset, `alembic-logo.png`, was provided in the control
+plane docs directory. The documentation site had no configured logo/favicon,
+and the Platform Portal gallery could show the generic platform glyph for many
+or all cards instead of technology-specific marks (missing per-container icon
+mappings, a stale portal container after the repository move, and no explicit
+check that gallery icons are distinct).
+
+### Decision
+
+- Adopt `alembic-logo.png` as the canonical Alembic platform logo for the
+  documentation site header/favicon, the Platform Portal header/favicon and
+  unknown-technology fallback, and the control-plane UI brand.
+- Keep technology-specific icons for portal component tiles. Map every known
+  container explicitly (including Trino, Portainer, KeyVault, Forgejo,
+  Woodpecker CI and Platform Deployment) to a vendored local icon; use
+  keyword rules only as a compatibility fallback and the platform logo only for
+  genuinely unknown technologies.
+- Verify with focused tests and portal docs verification that gallery tiles
+  resolve distinct technology icons, every referenced asset is served, and the
+  platform logo is present in the site/portal headers.
+
+### Consequences
+
+- Branding is consistent across the documentation site, portal and control
+  plane, while component tiles remain recognisable by technology. No runtime
+  CDN is introduced; all assets are vendored. The documentation/icon README and
+  portal verification evidence are updated alongside the assets.

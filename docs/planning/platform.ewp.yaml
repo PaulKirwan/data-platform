@@ -372,7 +372,6 @@ packages:
       paths:
         allow:
           - "src/**"
-          - "src/**"
           - "tests/**"
           - "contracts/**"
           - "docs/**"
@@ -726,7 +725,6 @@ packages:
       paths:
         allow:
           - "src/**"
-          - "src/**"
           - "tests/**"
           - "config/**"
           - "contracts/**"
@@ -760,3 +758,95 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-20T12:50:00Z"
+  - id: EWP-DP-BRAND-01
+    title: "Alembic platform logo adoption and portal technology-specific icons"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Adopt the provided alembic-logo.png as the canonical platform logo for the
+      docs site, portal and control-plane brand, and fix portal gallery icon
+      resolution so each known platform container displays its technology-specific
+      vendored icon rather than a shared generic platform glyph.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-PORTAL
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+        - SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+    constraints:
+      - "Vendored assets only; no runtime CDN dependency."
+      - "Technology-specific icons for all known containers; platform logo only for branding and unknown-technology fallback."
+      - "No secrets or credentials in docs/assets/static files; loopback-only reference."
+      - "Strict D4-first, TDD red->green, docs/portal/control-plane verification and refreshed evidence."
+    tasks:
+      - id: T-01
+        title: "Adopt platform logo in docs, portal and control-plane brand"
+        status: done
+        acceptance: "alembic-logo.png copied/tracked from control-plane docs; docs Zensical logo/favicon configured; portal header/favicon/fallback and control-plane UI brand updated and served."
+      - id: T-02
+        title: "Fix and test portal technology icon resolution"
+        status: done
+        acceptance: "Explicit per-container mappings and vendored icons; focused tests assert distinct technology icons and existing assets; live portal container recreated and API/HTML verification shows technology-specific icons."
+      - id: T-03
+        title: "Update docs/evidence and gates"
+        status: done
+        acceptance: "Portal/icon README and evidence updated; host tests, docs build/verify, portal verification and D4 gates green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Alembic platform logo is shown in docs site, portal and control-plane header/favicon."
+        verification: test
+      - id: AC-02
+        text: "Portal component gallery resolves technology-specific icons for every known container and serves all assets."
+        verification: test
+      - id: AC-03
+        text: "Docs, tests, evidence and D4 gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Focused branding/portal icon tests and host test suite"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "Docs build/MCP, portal live verification, D4 gates and evidence"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "docs/**"
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:20:00Z"

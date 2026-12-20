@@ -18,6 +18,9 @@ docs and D4 sidecar, so the human site and agent knowledge cannot drift.
   architecture links for each logical platform domain.
 - **Connections** under `docs/connecting/` hold the cross-domain connection
   matrix, DBCode setup and secret-free `sources.yaml` catalog.
+- **Branding:** the site header and favicon use the Alembic platform logo from
+  `docs/assets/alembic-logo.png`, shared with the Platform Portal and
+  control-plane brand.
 - **Architecture** under `docs/architecture/` is compiled from
   `system.arch.yaml` by D4; never edit generated diagrams or pages by hand.
 - **Control plane** architecture is published from the sibling
