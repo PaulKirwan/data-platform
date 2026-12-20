@@ -66,8 +66,8 @@
     "architecture/structurizr-L3-deployer.svg": "bca13200f3206749ee8c3669560e8ab17e2385eb82c240c5acbca7897173ddd4",
     "architecture/structurizr-L3-workflow-key.svg": "b8318e5bbf43978e276b955c23aac845a7a3051ee6e2a1d431cd184c5c1d5970",
     "architecture/structurizr-L3-workflow.svg": "95eb6cea772b41fc6f9a90c297c83bfeb1699d923879b6ae5dd5d0e11cd5336a",
-    "decisions.md": "0aa9b2194d72c0c299c4626270f94cee84cf070f9767bbb368dec6918f5fc522",
-    "index.md": "6f97dcc8fb0659398e94851705173de1655c9fe313583f2202fd9dbf3393bf9e",
+    "decisions.md": "9e431538ff913547a4ce576813188b6868239c82028a7ba3042723ca87b93ff4",
+    "index.md": "41cdd6fa03b75fc6aa0e88f3c924240d803af2cc0ade32994141281603163384",
     "operations/observability-audit-contract.md": "482bbace0630a2e33e2c2579d84cdc53b26f328a1df877a6c12cd4b91cb49968",
     "operations/release-checklist.md": "cf018a6cf5a1381ddd301f2a135b6fa781c8e7c346460bcdf2600f8c8062cf4c",
     "operations/runbooks/README.md": "12c2136b68a05bba105ae98175a15cb7b68c0c67ec247bc7ca93a6d89b804979",
@@ -79,16 +79,16 @@
     "operations/runbooks/identity-provider.md": "ece643b693a5f25c65a0a8cdc4aaaa8fc9ab2c58d3174fcddbb81f252075785f",
     "operations/runbooks/postgresql-backup-restore.md": "acdfe4a22e968695e2ef04f295360c274007c0b76034a11c6a88b4a9b5dbbbe1",
     "operations/runbooks/secret-key-rotation.md": "5533185878ef899b2dccd6c6d8fa15cf154c142f9ea565ff52e62a6ce1d3fbbe",
-    "planning/control-plane-plan.md": "5d414f6eb2ab57a751430b51de824579ee67af78f9e0504a4a7db3cd6d15f8d3",
-    "planning/progress-control-plane.md": "2e7b6498baef01d7e8900452a05f65c1fd4ae7fbf4f37f4c6360a4f608136dcf",
-    "planning/tasks-control-plane.md": "424cdbc206b6c957ec9847ff9c3de7dbd04f054c5b0a1d8748f9fda2acaa3afe",
+    "planning/control-plane-plan.md": "47afcd8c7d665d1a4a83cf80e6632607c17c4d54484db938b25fc6bc6430754b",
+    "planning/progress-control-plane.md": "d3ca23ca3ac20d4c808fe1350ece7fae99fac44768a10690e023d549dee77dbe",
+    "planning/tasks-control-plane.md": "1b8e6bcc8462190ca3c2f2e4a71423675a669f3e0ca1e348c790f4878e3ae7d2",
     "planning/tickets.md": "1c72c7de9547bff25ad7fbf3da4590064866b70747af7b3bfb5b3c418f14a07c",
     "security/threat-model.md": "75e75a15ff0905ee9cf692d547e950b33f78a7b7176179d3dde5dcc3f6310542",
     "standards/agent-coding-standards.md": "686962cc538449d626cd13b22ed99b5ca666fc959212ee05d636f862df930d5a",
-    "system.arch.yaml": "65487bdc988a9863f41cbbfa4183248a6eed1504e647c9be469ea3d8f1f1b672"
+    "system.arch.yaml": "549dd03620c38cf2cf3009021db6ae3505f0a9d8e801b7517ea0fe6a7f4269d2"
   },
   "snapshot": "control-plane",
-  "source_commit": "0b84f3223b09a9dfc809f0675cb173535775ee56",
+  "source_commit": "72c6d466aae98681ac7778f971bfb59bf59f8d61",
   "source_domain": "delivery/control-plane",
   "source_repository": "data-platform-control-plane"
 }

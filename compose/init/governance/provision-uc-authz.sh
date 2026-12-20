@@ -19,7 +19,7 @@ fi
 UC_CONTAINER=data-platform-unitycatalog-1
 UC_BASE=${UC_BASE:-http://127.0.0.1:18080/api/2.1/unity-catalog}
 ADMIN_TOKEN=$(docker exec "$UC_CONTAINER" cat etc/conf/token.txt)
-SCHEMAS=(bronze exports kappa kappa_flink lambda obs ops quarantine zava_bronze)
+SCHEMAS=(bronze exports kappa kappa_flink lambda obs ops quarantine zava_bronze zava_silver zava_gold)
 PASS=0; FAIL=0
 ok()  { echo "  ✓ $1"; PASS=$((PASS+1)); }
 bad() { echo "  ✗ $1"; FAIL=$((FAIL+1)); }

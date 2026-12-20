@@ -2075,3 +2075,43 @@ secrets remain transient environment values in the platform/Dagster boundary
 and are redacted from logs/errors; the default job targets the local Zava
 reference, and other sources require platform job code/config additions.
   - [x] documented
+
+
+## DEC-DP-036 — Platform Silver/Gold transformation jobs and control-plane transformation trigger
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`, `SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER`, `DP-T-019`
+
+### Context
+
+Zava feedback `from-zava/015` found no Silver or Gold transformation jobs or
+control-plane transformation authoring/trigger UI after Bronze ingestion was
+delivered. Bronze tables are populated in `platform.zava_bronze.*`; Silver
+`customers/products/product_categories/stores/orders/order_items/inventory/dates`
+and Gold facts/dimensions/metrics were absent, leaving Tests 09/11/12/14
+blocked.
+
+### Decision
+
+- Add platform-owned Dagster jobs `zava_silver_transformation` and
+  `zava_gold_transformation` with 02:15/02:30 UTC schedules, packaged in the
+  ingest image (`zava_transformations.py`). Silver cleanses/validates Bronze,
+  preserves source identifiers and records per-table `dq_results`; Gold builds
+  the dimensional model, business metrics and Gold DQ results in
+  `platform.zava_gold.*`. Transformation code remains platform-owned/versioned;
+  the control-plane UI authors pipeline assets and triggers registered jobs.
+- Add control-plane transformation-run endpoints/table/UI
+  (`POST/GET /api/v1/workspaces/{workspaceId}/transformations`) so the
+  Workspace **Transformations** dialog can trigger Silver/Gold jobs with
+  rationale, audit and durable run history.
+- Grant `svc-platform` UC privileges on `zava_silver`/`zava_gold` and verify
+  live transformation outputs/DQ results and Zava Test 09/11.
+
+### Consequences
+
+Silver and Gold tables are produced and observable in Unity Catalog; every
+run leaves audited transformation history and DQ results. New layers or
+sources require platform-owned transformation code/config; arbitrary user SQL
+execution remains outside the reference control plane.

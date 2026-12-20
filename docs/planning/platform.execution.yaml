@@ -317,3 +317,32 @@ requests:
     started_at: "2026-12-20T16:20:00Z"
     completed_at: "2026-12-20T16:45:00Z"
     notes: "Zava PostgreSQL-to-Bronze Dagster ingestion job under AGENT-DP-BUILDER."
+  - id: RUN-DP-ZAVATRANSFORM-01
+    ewp: EWP-DP-ZAVATRANSFORM-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+        status: done
+        result: "Added zava_transformations.py, Dagster Silver/Gold jobs/schedules, UC grants, docs/evidence and tests."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && bash scripts/docs/build-docs.sh && (cd ../zava-data && npm run test:e2e:09)"
+        status: done
+        result: "Host tests 71 passed/133 skipped; compose/docs green; Silver/Gold jobs success; Zava Test 09 passed."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/tickets/EWP/evidence/execution/linter/docs nav green."
+    approvals: []
+    evidence:
+      - EVD-DP-ZAVATRANSFORM-01
+      - EVD-DP-ZAVATRANSFORM-02
+    started_at: "2026-12-20T18:40:00Z"
+    completed_at: "2026-12-20T19:15:00Z"
+    notes: "Zava Silver/Gold transformations under AGENT-DP-BUILDER."

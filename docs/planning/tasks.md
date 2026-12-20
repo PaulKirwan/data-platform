@@ -208,12 +208,24 @@
   - [x] Update docs/evidence/planning/D4 gates
 - **Notes:** Job code remains platform-owned/versioned; the control-plane UI authors pipeline assets referencing registered jobs. Vector/embedding tables are excluded from Bronze ingestion.
 
+### [DP-T-019] Zava Silver/Gold transformation Dagster jobs and transformation trigger
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`, `SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER` / `DEC-DP-036` / `EWP-DP-ZAVATRANSFORM-01`
+- **Depends on:** DP-T-018
+- **Acceptance:**
+  - [x] Register `zava_silver_transformation` and `zava_gold_transformation` Dagster jobs + schedules and package `zava_transformations.py`
+  - [x] Silver conforms 8 Zava subjects with DQ results; Gold builds facts/dimensions/metrics/DQ results in `platform.zava_silver`/`platform.zava_gold`
+  - [x] Add control-plane transformation-run API/UI trigger with durable history, audit and RBAC
+  - [x] Wire UC grants, live run/table verification and Zava Test 09/11 verification; docs/evidence/D4 gates
+- **Notes:** Transformation job code is platform-owned; control-plane UI exposes a Transformations dialog for Silver/Gold trigger/rationale/history.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 17 |
-| Done | 15 |
+| Total tasks | 18 |
+| Done | 16 |
 | In progress | 1 |
 | Todo | 1 |
 | Blocked | 0 |

@@ -94,3 +94,20 @@ endpoint (pipeline asset job name `zava_bronze_ingestion`) or scheduled at
   columns plus `_source_table`, `_source_system`, `_ingested_at` and
   `_ingestion_run_id`.
 - Evidence: [`../../evidence/zava-bronze-ingestion.md`](../../../evidence/zava-bronze-ingestion.md).
+
+## Zava Silver and Gold transformations
+
+Platform-owned Dagster jobs `zava_silver_transformation` (02:15 UTC) and
+`zava_gold_transformation` (02:30 UTC) run `zava_transformations.py` in the
+ingest image:
+
+- Silver validates/conforms Bronze into `platform.zava_silver.<subject>` with
+  preserved source identifiers, coalesced discounts, flagged future orders,
+  `dates`, `product_categories`, and `dq_results`.
+- Gold builds `fact_sales`, `fact_orders`, `fact_inventory`, `dim_*`,
+  `sales_by_*`, `inventory_summary`, `metrics_overview` and `dq_results` in
+  `platform.zava_gold`.
+- The control-plane Workspace **Transformations** dialog calls
+  `POST /api/v1/workspaces/{workspaceId}/transformations` (`target= silver|gold`)
+  and records durable transformation run history with rationale, initiator and
+  audit; see[`../../evidence/zava-silver-gold-transformations.md`](../../../evidence/zava-silver-gold-transformations.md).

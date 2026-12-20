@@ -1019,3 +1019,75 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-20T16:45:00Z"
+  - id: EWP-DP-ZAVATRANSFORM-01
+    title: "Zava Silver/Gold transformation jobs and control-plane trigger"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Deliver platform Silver/Gold transformation jobs, DQ/metrics models,
+      control-plane transformation triggers and live verification.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-ORCH
+        - SYS-DATA-PLATFORM.CNT-INGEST
+      components:
+        - SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
+        - SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+    tasks:
+      - id: T-01
+        title: "Silver/Gold transformation script and Dagster jobs"
+        status: done
+        acceptance: "Both jobs/schedules registered and successful live."
+      - id: T-02
+        title: "Control-plane transformation trigger API/UI"
+        status: done
+        acceptance: "Workspace Transformations dialog triggers jobs; history/audit persisted."
+      - id: T-03
+        title: "UC grants, DQ/metrics verification and Zava Test 09"
+        status: done
+        acceptance: "Unity Catalog tables/DQ/metrics verified; Test 09 passed live."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Silver and Gold layers are materialized in Unity Catalog with DQ results and metrics."
+        verification: test
+      - id: AC-02
+        text: "Control-plane UI triggers Silver/Gold jobs with rationale/history."
+        verification: manual
+      - id: AC-03
+        text: "Host tests, compose, docs and D4 gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "transformation tests, live job runs/table checks, Zava Test 09"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/doc/test gates"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"

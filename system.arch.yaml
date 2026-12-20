@@ -573,11 +573,11 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
           name: "Job Scheduler"
-          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance, ontology_rebuild, zava_bronze_ingestion and daily_platform jobs. The daily_platform_schedule and zava_bronze_ingestion_schedule crons are 02:00 UTC; runs and retries are recorded in data/orch/."
+          description: "Dagster webserver + daemon with smoke, export, reconcile, maintenance, ontology_rebuild, zava_bronze_ingestion, zava_silver_transformation, zava_gold_transformation and daily_platform jobs. Schedules run at 02:00/02:15/02:30 UTC; runs and retries are recorded in data/orch/."
           type: "service"
           tech_stack: ["Dagster"]
           status: active
-          plan_refs: ["docs/evidence/orchestration.md", "docs/evidence/zava-bronze-ingestion.md"]
+          plan_refs: ["docs/evidence/orchestration.md", "docs/evidence/zava-bronze-ingestion.md", "docs/evidence/zava-silver-gold-transformations.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-INGEST
       name: "Ingestion Gateway"
@@ -601,7 +601,7 @@ system:
           type: "job"
           tech_stack: ["Python", "pyarrow", "PyIceberg", "Kafka Client"]
           status: active
-          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md", "docs/evidence/zava-bronze-ingestion.md"]
+          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md", "docs/evidence/zava-bronze-ingestion.md", "docs/evidence/zava-silver-gold-transformations.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
