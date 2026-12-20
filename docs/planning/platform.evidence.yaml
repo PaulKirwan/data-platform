@@ -570,7 +570,7 @@ records:
     sha256: 41cdd6fa03b75fc6aa0e88f3c924240d803af2cc0ade32994141281603163384
     description: Published control-plane architecture and docs index
   - path: ../domains/delivery/control-plane/manifest.json
-    sha256: 1a1a0c1de0c137cadbb21534e01cf90f5b0a883e0fbd9a2dec12780789299374
+    sha256: f3760f24575c045093235efa4e2214426119a5d61f67d419a29fb45e4730fd99
     description: Control-plane snapshot provenance manifest
   - path: ../../scripts/docs/sync-control-plane-docs.py
     sha256: c069e857a856536f5cc2352a2c96c05ae7b020291bb2fbf48f75cb61058d45b9
