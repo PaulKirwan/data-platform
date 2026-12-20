@@ -196,7 +196,7 @@ records:
     sha256: 2102693f384d9556523c5c93abe48c8a47b905132c2237b5e772cbfb759515d2
     description: Compose README updated for Portainer console
   - path: ../../docs/reference/versions.md
-    sha256: 09cfc4fd6eeffa28cfcf8f64e234986b658977e097ef3fc856c46ebdbc215d47
+    sha256: 384d8a18286458b6137fda5e8ad62fc0ed26ab1b191004b346a64e550e85158e
     description: Version matrix updated with Portainer CE 2.45.6
   - path: ../../system.arch.yaml
     sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
@@ -269,7 +269,7 @@ records:
   - path: ../../zensical.toml
     sha256: f2bd789e3dde9f88e6d22ba2d78eeca0d17023f1654dfe5631141996c8730ac4
   - path: ../reference/versions.md
-    sha256: 09cfc4fd6eeffa28cfcf8f64e234986b658977e097ef3fc856c46ebdbc215d47
+    sha256: 384d8a18286458b6137fda5e8ad62fc0ed26ab1b191004b346a64e550e85158e
   - path: ../../scripts/docs/prepare-docs-site.py
     sha256: 859847caace090208f406c2287b99e24b92f7eadd33d8ef6001d3abcd4ca6af7
   - path: ../../compose/verify/docs/verify-docs.sh
@@ -517,7 +517,7 @@ records:
     sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
     description: DEC-DP-032 platform shared engine decision
   - path: ../../docs/reference/versions.md
-    sha256: 09cfc4fd6eeffa28cfcf8f64e234986b658977e097ef3fc856c46ebdbc215d47
+    sha256: 384d8a18286458b6137fda5e8ad62fc0ed26ab1b191004b346a64e550e85158e
     description: Pinned Forgejo/Woodpecker/Deployment API versions
   - path: ../../docs/evidence/project-git-deployment.md
     sha256: a567e17fb18df5f952bb4a12fca73d4f961fbd1ae94cfc8696fc19ebfd9c77ea
@@ -848,7 +848,7 @@ records:
     sha256: 4a070d2ff3045464fa4a5883d4eff670f699b82766963148446a5dfc06d65526
     description: Agent instructions D4 v2.14.0
   - path: ../reference/versions.md
-    sha256: 09cfc4fd6eeffa28cfcf8f64e234986b658977e097ef3fc856c46ebdbc215d47
+    sha256: 384d8a18286458b6137fda5e8ad62fc0ed26ab1b191004b346a64e550e85158e
     description: Version matrix records D4 2.14.0 features
   - path: ../../docs/architecture/L1.md
     sha256: 0a88c89e1c0d5fbba461d3c7db1e4a1ac3553fefb4a8ee300a621ab81715884f
