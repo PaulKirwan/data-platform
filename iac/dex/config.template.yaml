@@ -96,6 +96,30 @@ staticClients:
       - http://127.0.0.1:8101/callback
       - http://localhost:8101/callback
       - http://127.0.0.1:5173/callback
+  - id: svc-control-plane
+    name: Control Plane service principal
+    secret: ${DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - control-plane-deployers
+  - id: woodpecker-demo
+    name: Demo project pipeline service principal
+    secret: ${DEX_WOODPECKER_DEMO_CLIENT_SECRET}
+    clientCredentialsClaims:
+      groups:
+        - deployment-ci
+  - id: forgejo
+    name: Forgejo Git forge OIDC
+    secret: ${DEX_FORGEJO_CLIENT_SECRET}
+    redirectURIs:
+      - http://127.0.0.1:13030/user/oauth2/dex/callback
+      - http://localhost:13030/user/oauth2/dex/callback
+  - id: woodpecker
+    name: Woodpecker CI OIDC
+    secret: ${DEX_WOODPECKER_CLIENT_SECRET}
+    redirectURIs:
+      - http://127.0.0.1:13032/authorize
+      - http://localhost:13032/authorize
   # Product-aligned service principals (product orders/catalog/analytics);
   # local reference clients with group claims mapped to control-plane profiles.
   - id: product-orders-deploy

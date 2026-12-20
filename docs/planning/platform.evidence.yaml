@@ -24,7 +24,7 @@ records:
     tool: pytest + compose + scripts/build-docs.sh
     tool_version: pytest-9.2.0
     generated_at: '2026-12-19T16:35:56Z'
-    sidecar_sha256: c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7
+    sidecar_sha256: 7c03ea97c77147fc32567d440f3d461e214322b2f5917d7716d4322032910b6f
   artifacts:
   - path: ../spikes/keyvault-broker.md
     sha256: d774ada0b10a2bb7ea1b560e0c7900b2c18ab77c6ff3ff98287d8a7486058dd3
@@ -33,13 +33,13 @@ records:
     sha256: e95316f2085de0012898c73acfaeed6f37a921c72f693cac330682571f04a50c
     description: Start/restart and COMPOSE_PROFILES documentation
   - path: ../decisions.md
-    sha256: 95420244f39442c5f99aa38a10f5e7a80f0f5678a6752d789fdd24f435fb7f72
+    sha256: 59e9b0939a0121032b15d64658c35bfeb9f9e9a763f81d89987fac08ba10b92f
     description: DEC-DP-030 provider-neutral keyvault broker decision
   - path: platform.ewp.yaml
-    sha256: 2c8fd97e3f854a29a717a3913f61f1688c04064b382a3c971244434bdf97a5c2
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
     description: Completed EWP package for KeyVault and compose reliability
   - path: platform.execution.yaml
-    sha256: 0a458a759ad6513cc3661d462eb2bfd0f552581bdbac835b980aec6f49b82fbb
+    sha256: c39f8bb182c7807956abadeba601d5f0fc9963f3b6226643781c1120f2b4c755
     description: Completed execution request for the bounded agent run
   - path: ../../apps/keyvault_broker/app.py
     sha256: f3b4a5a8b068332789a3115f2fa8a6f2116ef6223f2d26454f4cdd5e35d4f3ca
@@ -51,14 +51,14 @@ records:
     sha256: 4ef0f554a50b1fd238ff00577045cf744b8737f74d57b2248bc5032675603a09
     description: Broker/provider tests
   - path: ../../compose/docker-compose.yml
-    sha256: c4a392c088531187aea91b3340f50410ce43cd77dc9790e36ad39a472684221e
+    sha256: 004b378bf7638c274a7397dbd27e04c924ceacf93154fc6dd7ef88dc28ddf25c
     description: Compose restart policies, OpenBao/broker services and healthcheck
       fix
   - path: ../../compose/.env.example
-    sha256: 1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48
+    sha256: ac4264defe9c78b803e43543a171342156594846e11942186930df5380e302d1
     description: COMPOSE_PROFILES and OpenBao placeholder configuration
   - path: ../../system.arch.yaml
-    sha256: 0feebd0cef3fb6778ee80cbd8d53e565785a1e7c956c0272a0eb4f6ad629f733
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
     description: D4 sidecar with CNT-KEYVAULT and relationships
   notes: Host tests skip optional live integration; keyvault live authenticated resolve
     requires seeded OpenBao secret and Dex token (follow-up). Production OpenBao hardening
@@ -95,28 +95,28 @@ records:
       e2e drill
     tool_version: pytest-9.2.0
     generated_at: '2026-12-19T17:18:29Z'
-    sidecar_sha256: c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7
+    sidecar_sha256: 7c03ea97c77147fc32567d440f3d461e214322b2f5917d7716d4322032910b6f
   artifacts:
   - path: ../spikes/control-plane-integration.md
     sha256: 701b0685238a69e6dda9de318ed7252f29b7f6f5895472ec75ca236d8616a826
     description: "Cross-project integration requirements and local reference drill\
       \ evidence (\xA78)"
   - path: ../decisions.md
-    sha256: 95420244f39442c5f99aa38a10f5e7a80f0f5678a6752d789fdd24f435fb7f72
+    sha256: 59e9b0939a0121032b15d64658c35bfeb9f9e9a763f81d89987fac08ba10b92f
     description: DEC-DP-029 updated for delivered local reference integration and
       remaining follow-ups
   - path: ../../tests/test_control_plane_integration_config.py
     sha256: 33fa6fcd0070ed3778403787549f1618a9314b6b0cbe88b092ff7dca5950bef9
     description: Dex/control-plane config and product-principal provisioning tests
   - path: ../../iac/dex/config.template.yaml
-    sha256: 40cbc256ab64f836051b1b5419056098739985caf75d56abf3ae35cdabd73f4b
+    sha256: 4b50b9300775a344b8e29be373eec8eea29a241191cbdd6a607df4478b0cb9b9
     description: Dex local users/groups, public control-plane PKCE client and product
       service-principal clients
   - path: ../../iac/dex/entrypoint.sh
-    sha256: 18e81119171eeda997e3072d72e727dd1fcd23ac0ea868fd4099c5dd1ee929a0
+    sha256: ec9334df86dfb365b50bfdd371a1d7bb5cf8e342c8a6c6053b2399c2cd305d21
     description: Dex secret rendering for product service-principal clients
   - path: ../../compose/docker-compose.yml
-    sha256: c4a392c088531187aea91b3340f50410ce43cd77dc9790e36ad39a472684221e
+    sha256: 004b378bf7638c274a7397dbd27e04c924ceacf93154fc6dd7ef88dc28ddf25c
     description: Compose Dex product-principal env wiring and platform services
   - path: ../../compose/provision-uc-authz.sh
     sha256: dc956d5aca63f505c755024b2c932ce1d5c7cc918d348662dcabd2e640e3e938
@@ -126,30 +126,30 @@ records:
     description: Dex human/product group claim, token exchange and UC verification
       checks
   - path: ../../compose/.env.example
-    sha256: 1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48
+    sha256: ac4264defe9c78b803e43543a171342156594846e11942186930df5380e302d1
     description: Local placeholder env values including product service-principal
       secrets
   - path: ../../system.arch.yaml
-    sha256: 0feebd0cef3fb6778ee80cbd8d53e565785a1e7c956c0272a0eb4f6ad629f733
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
     description: D4 sidecar with active control-plane OIDC and UC relationships
   - path: ../../d4.agents.yaml
     sha256: bd592bb3a37121ee0ee1e883a9ecb9fe12fd459a6d81b1404114518e566b3178
     description: Builder agent profile allowlist including iac paths for governance
       check
   - path: platform.ewp.yaml
-    sha256: 2c8fd97e3f854a29a717a3913f61f1688c04064b382a3c971244434bdf97a5c2
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
     description: Completed EWP package for local control-plane identity/UC integration
   - path: platform.execution.yaml
-    sha256: 0a458a759ad6513cc3661d462eb2bfd0f552581bdbac835b980aec6f49b82fbb
+    sha256: c39f8bb182c7807956abadeba601d5f0fc9963f3b6226643781c1120f2b4c755
     description: Completed bounded execution request
   - path: plan.md
-    sha256: 94d1d849ae4c20b874799841c4133bef57437e92fa785f4af8cf9192ae432ba9
+    sha256: 448b14f6af555b2626500a40185364c59ac4bd634b10fc31ad7be25898d1d245
     description: Updated data-platform plan for delivered local reference integration
   - path: tasks.md
-    sha256: d1c1b521de3e1e5595a4255c6c216653fd526f574518c203a108a79082e01ff4
+    sha256: 1c44cff8e5d0f09a00451261ed3909bda420f32ae5091934cf4ea90cfa73a0f0
     description: Updated task statuses and acceptance evidence
   - path: status.md
-    sha256: beb31e473348379f447b9c21da255be30093ab739e19130e2dbed23c39d23856
+    sha256: cec088daf2b8060a9699be7809c88a1c0e16799b565ae7ecea43febac0f2f308
     description: Updated reconciled status for control-plane integration
   notes: 'Local Dex static users/product-principal secrets and the local reference
     password are loopback placeholders only. Remaining follow-ups: OTLP dashboards/OpenBao
@@ -180,32 +180,32 @@ records:
     tool: docker compose + curl
     tool_version: compose-v2 / curl
     generated_at: '2026-12-19T17:30:54Z'
-    sidecar_sha256: c2f63504051b88817a5152be7809fb88745204ae4aef81d86582b650a4a66eb7
+    sidecar_sha256: 7c03ea97c77147fc32567d440f3d461e214322b2f5917d7716d4322032910b6f
   artifacts:
   - path: ../spikes/portainer.md
     sha256: 99a1a6b677aa673485dd605e7310f1186c651f4fc54c42bfcca2e4a14d6be4b7
     description: Portainer local reference capability page and verification commands
   - path: ../../compose/docker-compose.yml
-    sha256: c4a392c088531187aea91b3340f50410ce43cd77dc9790e36ad39a472684221e
+    sha256: 004b378bf7638c274a7397dbd27e04c924ceacf93154fc6dd7ef88dc28ddf25c
     description: Portainer service in apps profile with loopback ports, Docker socket
       and data/portainer state
   - path: ../../compose/.env.example
-    sha256: 1eeea0b72272127eb0de13f000fb8e9aba448dd65cb448fca5e53f2a0f18ae48
+    sha256: ac4264defe9c78b803e43543a171342156594846e11942186930df5380e302d1
     description: Portainer admin password bcrypt hash placeholder
   - path: ../../compose/README.md
     sha256: 55771424843b4493f55858b6a466a8d79d3d0ad1bf77c3b0c3aca851ae0b43d8
     description: Compose README updated for Portainer console
   - path: ../../docs/versions.md
-    sha256: 90f538fb896d77e9665c031c79d5ea9d250e3d898675e2f42b609306004026d5
+    sha256: 82a09cb63690654805ba1885f219b9877dada5995b8608239129b71f73c16a9b
     description: Version matrix updated with Portainer CE 2.45.6
   - path: ../../system.arch.yaml
-    sha256: 0feebd0cef3fb6778ee80cbd8d53e565785a1e7c956c0272a0eb4f6ad629f733
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
     description: D4 sidecar CNT-PORTAINER/CMP-CONSOLE and REL-ENG-PORTAINER-01 model
   - path: platform.ewp.yaml
-    sha256: 2c8fd97e3f854a29a717a3913f61f1688c04064b382a3c971244434bdf97a5c2
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
     description: EWP package for Portainer increment
   - path: tasks.md
-    sha256: d1c1b521de3e1e5595a4255c6c216653fd526f574518c203a108a79082e01ff4
+    sha256: 1c44cff8e5d0f09a00451261ed3909bda420f32ae5091934cf4ea90cfa73a0f0
     description: Task DP-T-010 acceptance and summary
   notes: Local reference admin/admin and Docker socket mount are loopback-only placeholders/operator
     conveniences, not production controls.
@@ -235,7 +235,7 @@ records:
       build + pytest
     tool_version: d4-compiler 2.11.0 / zensical 0.1.6 / pytest 9.2.0
     generated_at: '2026-12-19T18:51:40Z'
-    sidecar_sha256: 5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df
+    sidecar_sha256: 7c03ea97c77147fc32567d440f3d461e214322b2f5917d7716d4322032910b6f
   command: python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
     && python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
     --views d4.views.yaml --check && python3 scripts/check-determinism.py --arch system.arch.yaml
@@ -259,7 +259,7 @@ records:
   - path: ../../d4.config.yaml
     sha256: d1c37d9b3ddcc5b17d535cad1a4e1e2219a06cd3f3090d5e83708672ca639bf7
   - path: ../../system.arch.yaml
-    sha256: 0feebd0cef3fb6778ee80cbd8d53e565785a1e7c956c0272a0eb4f6ad629f733
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
   - path: ../../tools/d4_compile.py
     sha256: 02d7a2d76cf0b39fb2ccb6ead25030cf57c7e4b1b98ee4ef820b7937b076df46
   - path: ../../d4_linter.py
@@ -267,24 +267,266 @@ records:
   - path: ../stylesheets/d4-docs.css
     sha256: 57c3a74affd3a39deefdcfab28d7521b03f8bb744eaba9f12ed2be87aa77bb48
   - path: ../../zensical.toml
-    sha256: 11e34afc52b9ed462e7778bc0eef07755b111c2c31c7b853a628113ed9552a16
+    sha256: 46168ccb4a749fd09d3e389602bc5c60cc9e4e5c33c42a41c06f3efee130b1d8
   - path: ../versions.md
-    sha256: 90f538fb896d77e9665c031c79d5ea9d250e3d898675e2f42b609306004026d5
+    sha256: 82a09cb63690654805ba1885f219b9877dada5995b8608239129b71f73c16a9b
   - path: ../../scripts/prepare-docs-site.py
     sha256: 12d261e92406131ef393c18438894ea69a5f60e621697d226cb97bfbc32982df
   - path: ../../compose/verify-docs.sh
     sha256: c962f550ca54bd4419f25128ff166c90cdd575e80c5ef2ab5638034479467b25
   - path: plan.md
-    sha256: 94d1d849ae4c20b874799841c4133bef57437e92fa785f4af8cf9192ae432ba9
+    sha256: 448b14f6af555b2626500a40185364c59ac4bd634b10fc31ad7be25898d1d245
   - path: tasks.md
-    sha256: d1c1b521de3e1e5595a4255c6c216653fd526f574518c203a108a79082e01ff4
+    sha256: 1c44cff8e5d0f09a00451261ed3909bda420f32ae5091934cf4ea90cfa73a0f0
   - path: progress.md
-    sha256: 8ce09448a61c2e361be983bfbcd46ad1e77797c5b37d0856820834ea978239e7
+    sha256: 0e6955bf58fcd25c9f7bef2794f7f5e25f6f9ca4728cd509d5ad0a965f62b639
   - path: status.md
-    sha256: beb31e473348379f447b9c21da255be30093ab739e19130e2dbed23c39d23856
+    sha256: cec088daf2b8060a9699be7809c88a1c0e16799b565ae7ecea43febac0f2f308
   - path: platform.ewp.yaml
-    sha256: 2c8fd97e3f854a29a717a3913f61f1688c04064b382a3c971244434bdf97a5c2
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
   - path: platform.execution.yaml
-    sha256: 0a458a759ad6513cc3661d462eb2bfd0f552581bdbac835b980aec6f49b82fbb
+    sha256: c39f8bb182c7807956abadeba601d5f0fc9963f3b6226643781c1120f2b4c755
   notes: D4 v2.11.0 upgrade, Alembic display-name rename, anatomy theme and page-template
     adoption (EWP-DP-D4V211-01).
+- id: EVD-DP-PROJECTGIT-01
+  type: ci
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+    - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+    - SYS-DATA-PLATFORM.CNT-CICD
+    ewp:
+    - EWP-DP-PROJECTGIT-01
+  result: 'Documentation-only design update: external project repositories, Forgejo
+    + Woodpecker local Git/CI testbed and environment-aware CNT-DEPLOYMENT API; D4
+    views/tickets fresh, linter green and strict docs build clean. No code implemented.'
+  provenance:
+    tool: d4 + zensical
+    tool_version: d4-compiler/2.11.0; zensical 0.1.6
+    generated_at: '2026-12-20T09:56:06.895261Z'
+    sidecar_sha256: 4868cb7971550d9c8c44139858eac911ea39ed89a8a320d4583cb0998c816229
+  command: python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
+    --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml
+    --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh
+  artifacts:
+  - path: ../spikes/project-git-deployment.md
+    sha256: 09f7384c21d35a216b31a36151ab947af6a37372fbae4038ed4f3f703096291d
+  - path: plan.md
+    sha256: 448b14f6af555b2626500a40185364c59ac4bd634b10fc31ad7be25898d1d245
+  - path: tasks.md
+    sha256: 1c44cff8e5d0f09a00451261ed3909bda420f32ae5091934cf4ea90cfa73a0f0
+  - path: ../decisions.md
+    sha256: 59e9b0939a0121032b15d64658c35bfeb9f9e9a763f81d89987fac08ba10b92f
+  - path: ../../system.arch.yaml
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
+  - path: platform.ewp.yaml
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
+  - path: platform.execution.yaml
+    sha256: c39f8bb182c7807956abadeba601d5f0fc9963f3b6226643781c1120f2b4c755
+  - path: ../../zensical.toml
+    sha256: 46168ccb4a749fd09d3e389602bc5c60cc9e4e5c33c42a41c06f3efee130b1d8
+  - path: ../architecture/L3-deployment.md
+    sha256: aee013795fee91e334d789b2d32e58a607e5011e68e78a08675bdb9be1e97fd8
+  notes: Design/handoff only; implementation tracked as DP-T-011..014 across the platform
+    and control-plane repos.
+- id: EVD-DP-PHASEE-01
+  type: test
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
+    ewp:
+    - EWP-DP-PHASEE-01
+    contracts:
+    - CONTRACT-DP-DEPLOYMENT-API
+    - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+  command: python3 -m pytest -q --ignore=tests/test_docs_mcp.py && docker compose -f compose/docker-compose.yml config -q
+  result: 58 data-platform tests passed and 133 skipped including Deployment API scope/RBAC,
+    environment routing/secret refs, immutable versions, idempotency/plan-hash stale-plan
+    rejection, reversible rollback selection, shared planner/policy/adapters, CLI config and
+    Forgejo/Woodpecker/Dex/OpenBao compose topology checks; compose configuration validated.
+  provenance:
+    tool: pytest + docker compose config
+    tool_version: pytest-9.2.0 / docker compose 5.8.1
+    generated_at: '2026-12-20T11:25:00Z'
+    sidecar_sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
+  artifacts:
+  - path: ../../apps/deployment/app.py
+    sha256: 4f1a66a59d64d0c6ca4b6a5231115b315f63e94de34e0364308614e085953093
+    description: Platform Deployment API endpoints/auth/validation
+  - path: ../../apps/deployment/engine/runtime.py
+    sha256: c55f9a439416c53e714492d55f3c00800002b98a1ac48b58f1f8f87b8715a73c
+    description: Shared deployment engine orchestrating planner/policy/adapters
+  - path: ../../apps/deployment/engine/planner.py
+    sha256: 4f7d5ab5e75369e9965655ba2d4a4f2426a0481283b4fc64cba2b2b398fa429c
+    description: Shared deterministic planner
+  - path: ../../apps/deployment/engine/policy.py
+    sha256: 74cd5c80dfbfe77451cab25249cc64b5c660643d6dcfc183fecade58525138b2
+    description: Shared deployment policy
+  - path: ../../apps/deployment/engine/trust.py
+    sha256: d3d691e3dcde5962d5b24f9f06d15d97bd64b5b1636ab7c39cad19e0709e9edb
+    description: Shared trust gate
+  - path: ../../apps/deployment/store.py
+    sha256: 866530ff10467982a9f548dab99f2a15b9c97fd9733a0ee28507e6a86a43f6af
+    description: Memory/PostgreSQL deployment state store
+  - path: ../../apps/deployment/environments.py
+    sha256: 7693607003c2436dd651ba0265b5e5717eaa830ebbdaf6cf849d645764ba99c7
+    description: Environment router and desired-state transformer
+  - path: ../../apps/deployment/scopes.py
+    sha256: 7821c5af18381d02fb6b47161b3648f0fa28c7d08654597cf46c0800107fdd63
+    description: Project/environment/action scope authorizer
+  - path: ../../apps/deployment/secrets.py
+    sha256: e007f6b759cc0770bbf27255be2e57c3f4e1140fb9d9cdeaba304b8f2b56551a
+    description: KeyVault broker credential resolver
+  - path: ../../apps/deployment/tokens.py
+    sha256: 33c36b8d7e8b3bb20a3fd7b314e61960c7b9b2d1f504d17ee9a19d67e783d1f4
+    description: Dex client-credentials token provider
+  - path: ../../apps/deployment/cli.py
+    sha256: 151b9b3a401ecfce02330246668173498263448ca79a75a9e16614610136ff5d
+    description: Reusable deployment CLI
+  - path: ../../config/deployment.yaml
+    sha256: 0475b0ef369825d6afc36bf031b4b6d055854a16961bc58e71bd5eb1a20cad7a
+    description: Environment/scope configuration
+  - path: ../../contracts/deployment-api.openapi.yaml
+    sha256: b9c75ce50f1685393637456f363cd77faaa4f033b3646755769f08a0458ec6e4
+    description: Deployment API OpenAPI contract
+  - path: ../../contracts/deployment-environment.schema.json
+    sha256: 5702ac8cd7db7d9a9bcd8398f6215bc5153394c0f8e8c415a7841ab3003778e0
+    description: Deployment environment config contract
+  - path: ../../tests/test_deployment_api.py
+    sha256: 4b5d6748894f8ccc408b10127deab469d6cda70f727ae589e190097afbd47166
+    description: Deployment API/shared engine tests
+  - path: ../../tests/test_gitci_config.py
+    sha256: b74df390827101f4df23666ba46ac63440d367c19fadf0a28fdfd326f1a3d3b7
+    description: Git/CI compose/Dex/broker/template config test
+  - path: ../../compose/docker-compose.yml
+    sha256: 004b378bf7638c274a7397dbd27e04c924ceacf93154fc6dd7ef88dc28ddf25c
+    description: Deployment API + gitci compose topology
+  - path: ../../iac/dex/config.template.yaml
+    sha256: 4b50b9300775a344b8e29be373eec8eea29a241191cbdd6a607df4478b0cb9b9
+    description: Dex clients for control plane/pipelines/Forgejo/Woodpecker
+  - path: ../../scripts/seed_deployment_secrets.py
+    sha256: a7924322076bc9842caa404701f26af4c6e304075ff4abf4547cabd51947542b
+    description: OpenBao environment credential seeding
+  notes: Unit tests use an injected memory store/fake adapters and token provider; live
+    PostgreSQL/OpenBao/Dex/UC/Forgejo/Woodpecker execution is recorded in EVD-DP-PHASEE-02.
+- id: EVD-DP-PHASEE-02
+  type: manual
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+    - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+    - SYS-DATA-PLATFORM.CNT-CICD
+    ewp:
+    - EWP-DP-PHASEE-01
+    contracts:
+    - CONTRACT-DP-DEPLOYMENT-API
+  command: python3 scripts/gitci_e2e.py && python3 ../data-platform-control-plane/scripts/control-plane-git-e2e.py
+  result: Live gitci drill provisioned Forgejo admin/OAuth/repo, Woodpecker login/activation/secrets,
+    ran a merge-triggered pipeline that deployed platform.dev_demo_orders.orders through
+    the platform Deployment API and verified the Unity Catalog table. The control-plane
+    dual-workflow drill additionally exercised UI/IDE PR merge pipelines into develop
+    (dev_git_e2e_ui.orders and orders_v2) and UI-managed develop/uat/production promotion
+    plus production rollback (dev_ui_e2e_promo.orders, uat_ui_e2e_promo.orders,
+    prod_ui_e2e_promo.orders). Cleanup removed all temporary tables/projects.
+  provenance:
+    tool: Docker Compose + Forgejo 12.0.0 + Woodpecker 3.21.0 + Python live drills
+    tool_version: docker compose 5.8.1 / Forgejo 12.0.0 / Woodpecker 3.21.0
+    generated_at: '2026-12-20T11:25:00Z'
+    sidecar_sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
+  artifacts:
+  - path: ../../scripts/gitci_e2e.py
+    sha256: f33d3d8d6b68b435ad021734d7ccae8d7d174aa1c1773becff626261ee65b918
+    description: Live Forgejo/Woodpecker pipeline setup and deployment drill
+  - path: ../../apps/deployment/Dockerfile
+    sha256: 23d7dc9a69bba1f17a5877e52fa0fd6a607c86d0cb2fd2ab6a08680455430684
+    description: Deployment API/CLI runtime image
+  - path: ../../compose/docker-compose.yml
+    sha256: 004b378bf7638c274a7397dbd27e04c924ceacf93154fc6dd7ef88dc28ddf25c
+    description: Reference compose stack with gitci/deployment services
+  - path: ../../templates/project/woodpecker.yaml
+    sha256: 1b16c609ea5934546ed0bca6692954151e030a2c9325c2a0f37eb0b811db89ac
+    description: Reusable project pipeline template
+  - path: ../../config/deployment.yaml
+    sha256: 0475b0ef369825d6afc36bf031b4b6d055854a16961bc58e71bd5eb1a20cad7a
+    description: Develop/uat/production routing and scoped deployment config
+  notes: All services are loopback-only; the Woodpecker Docker runner is root-equivalent
+    and confined to the local gitci profile; no credentials/tokens were printed or committed.
+- id: EVD-DP-PHASEE-03
+  type: ci
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM
+    - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+    - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+    - SYS-DATA-PLATFORM.CNT-CICD
+    ewp:
+    - EWP-DP-PHASEE-01
+    contracts:
+    - CONTRACT-DP-DEPLOYMENT-API
+    - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+  command: python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
+    && python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml
+    --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config
+    d4.config.yaml --views d4.views.yaml --strict-tickets && python3 tools/d4.py contracts
+    validate --contracts d4.contracts.yaml --arch system.arch.yaml --check-content &&
+    python3 tools/d4.py ewp validate --ewp docs/planning/platform.ewp.yaml --arch system.arch.yaml
+    --contracts d4.contracts.yaml --evidence docs/planning/platform.evidence.yaml --strict
+    && python3 tools/d4.py evidence validate --evidence docs/planning/platform.evidence.yaml
+    --arch system.arch.yaml --ewp docs/planning/platform.ewp.yaml --contracts d4.contracts.yaml
+    --strict && python3 tools/d4.py execute validate --execution docs/planning/platform.execution.yaml
+    --agents d4.agents.yaml --ewp docs/planning/platform.ewp.yaml --evidence docs/planning/platform.evidence.yaml
+    --strict && bash scripts/build-docs.sh
+  result: D4 doctor, compile drift/determinism, contracts, EWP/evidence/execution, strict
+    linter and strict docs site build passed; generated views/tickets fresh; evidence hashes
+    refreshed across all records.
+  provenance:
+    tool: D4 CLI / d4_doctor / d4_linter / zensical
+    tool_version: D4 v2.11.0 / zensical 0.1.6
+    generated_at: '2026-12-20T11:25:00Z'
+    sidecar_sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
+  artifacts:
+  - path: ../../docs/planning/plan.md
+    sha256: 448b14f6af555b2626500a40185364c59ac4bd634b10fc31ad7be25898d1d245
+    description: Phase E delivered plan
+  - path: ../../docs/planning/tasks.md
+    sha256: 1c44cff8e5d0f09a00451261ed3909bda420f32ae5091934cf4ea90cfa73a0f0
+    description: DP-T-011..014 done
+  - path: ../../docs/planning/status.md
+    sha256: cec088daf2b8060a9699be7809c88a1c0e16799b565ae7ecea43febac0f2f308
+    description: Phase E delivered status
+  - path: ../../docs/planning/progress.md
+    sha256: 0e6955bf58fcd25c9f7bef2794f7f5e25f6f9ca4728cd509d5ad0a965f62b639
+    description: Phase E progress evidence log
+  - path: ../../docs/planning/platform.ewp.yaml
+    sha256: 919ad0a2df48ff2513c6d600783b9337f88b81b092d755ad9a0652c59a44096f
+    description: Completed EWP-DP-PHASEE-01
+  - path: ../../docs/planning/platform.execution.yaml
+    sha256: c39f8bb182c7807956abadeba601d5f0fc9963f3b6226643781c1120f2b4c755
+    description: Completed RUN-DP-PHASEE-01
+  - path: ../../docs/decisions.md
+    sha256: 59e9b0939a0121032b15d64658c35bfeb9f9e9a763f81d89987fac08ba10b92f
+    description: DEC-DP-032 platform shared engine decision
+  - path: ../../docs/versions.md
+    sha256: 82a09cb63690654805ba1885f219b9877dada5995b8608239129b71f73c16a9b
+    description: Pinned Forgejo/Woodpecker/Deployment API versions
+  - path: ../../docs/spikes/project-git-deployment.md
+    sha256: 09f7384c21d35a216b31a36151ab947af6a37372fbae4038ed4f3f703096291d
+    description: Implemented Phase E boundary and testbed summary
+  - path: ../../system.arch.yaml
+    sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
+    description: Active SourceControl/CICD/Deployment D4 model
+  - path: ../../d4.contracts.yaml
+    sha256: ecaa4480445ce28a05f809fbb7b324d7686177c34aebc2d1f3a5c5b1bf62633a
+    description: Deployment API/environment contracts registered
+  notes: D4-first contracts/sidecar/EWP artifacts were updated before implementation
+    and recompiled after delivery.

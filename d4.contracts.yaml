@@ -47,3 +47,24 @@ contracts:
     applies_to:
       - SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
       - REL-DEV-SEMANTIC-01
+
+  - id: CONTRACT-DP-DEPLOYMENT-API
+    kind: openapi
+    path: contracts/deployment-api.openapi.yaml
+    version: "1.0.0"
+    owner: data-platform-team
+    description: "Environment-scoped platform Deployment API contract: immutable project versions, idempotent plan/apply/rollback, plan-hash binding and source provenance for Git pipelines and control-plane UI promotion."
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+      - REL-CICD-DEPLOYMENT-01
+      - REL-CONTROL-PLANE-DEPLOYMENT-01
+
+  - id: CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+    kind: json-schema
+    path: contracts/deployment-environment.schema.json
+    version: "1.0.0"
+    owner: data-platform-team
+    description: "Logical deployment environment registry (develop/uat/production), secret:// credential references and project/environment/action OIDC scope grants."
+    applies_to:
+      - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER

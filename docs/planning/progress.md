@@ -8,6 +8,81 @@ entries; corrections are new entries referencing the old one.
 
 ---
 
+## 2026-12-20 — Phase E Git integration and platform Deployment API (delivered)
+
+**Status after session:** delivered — `CNT-DEPLOYMENT`, Forgejo/Woodpecker testbed and control-plane Git/promotion flows verified live
+
+### Completed
+
+- [x] D4-first: contracts (`deployment-api.openapi.yaml`, `deployment-environment.schema.json`), `config/deployment.yaml`, active sidecar entities/relationships, `DEC-DP-032`, `EWP-DP-PHASEE-01` / `RUN-DP-PHASEE-01` updated and compiled before implementation.
+- [x] `DP-T-012` Platform Deployment API/shared engine: extracted planner, policy and adapters into `apps/deployment/engine`; added environment router with catalog/schema/topic prefixes and `secret://platform/deployment/<env>/credentials` resolution via KeyVault broker; scoped OIDC authorization (`config/deployment.yaml` + `deployment_scopes` claims); immutable project versions; idempotent plan/apply/rollback with plan-hash binding and reversible rollback selection; source provenance, audit and metrics. Deployment API service (`127.0.0.1:8206`), PostgreSQL store and broker-seeded credentials added to compose; KeyVault broker now allows `platform/` prefix.
+- [x] `DP-T-011` Local Git/CI testbed: Forgejo 12.0.0 + PostgreSQL, Woodpecker server/agent v3.21.0 loopback-only `gitci` profile, Dex OIDC clients and OpenBao credential references, OAuth/Woodpecker automated setup, and separate `gitci-admin/demo-project` repository with `.woodpecker.yaml`; reusable `python -m apps.deployment.cli` and `templates/project/woodpecker.yaml`.
+- [x] `DP-T-013` Control-plane handoff in `data-platform-control-plane`: delivery modes/repository binding, Forgejo/Gitea branch/commit/PR proposals with base-commit concurrency, PR/commit/pipeline/drift API and Git view, immutable versions and SoD promotion/rollback through the platform Deployment API only. See control-plane `EWP-CONTROL-PLANE-22` / `EVD-CONTROL-PLANE-37..39`.
+- [x] `DP-T-014` Live dual-workflow verification: `scripts/gitci_e2e.py` deploys `demo-project` on merge into develop; control-plane `scripts/control-plane-git-e2e.py` verified workflow 1 (UI proposal -> Forgejo PR/merge -> Woodpecker pipeline -> Deployment API -> `dev_git_e2e_ui.orders`), workflow 2 (IDE PR/merge -> pipeline -> `orders_v2`), and workflow 3 (UI-managed v1 promoted develop->uat->production with approval and production rollback), with cleanup and no leaked secrets.
+- [x] Verification: data-platform host tests `58 passed, 133 skipped` (compose config valid); control-plane `207 passed`/`135 UI tests`; D4 doctor/compile/determinism/tickets/contracts/EWP/evidence/execution/linter and strict docs build green.
+
+### In Progress
+
+- None.
+
+### Blocked / Decisions Needed
+
+- None. Rootless/isolated Woodpecker runner, dynamic Git provider webhooks for Forgejo/Gitea, and production credential/secret-manager hardening remain infrastructure follow-ups.
+
+### Next Session
+
+1. Operate Phase E via `docs/spikes/project-git-deployment.md`, versions matrix and runbooks; no open Phase E tasks.
+
+### Evidence Added
+
+- `EVD-DP-PHASEE-01`: Deployment API/shared engine/environment router/scope/store/CLI/config tests.
+- `EVD-DP-PHASEE-02`: live Forgejo/Woodpecker pipeline -> Deployment API drill and control-plane dual-workflow verification.
+- `EVD-DP-PHASEE-03`: D4/contracts/EWP/evidence/execution, strict docs build and compose checks.
+
+## 2026-12-20 — Project repositories, Git/CI testbed and platform Deployment API (design)
+
+**Status after session:** on-track (documentation only; no code implemented)
+
+### Completed
+
+- [x] Recorded the revised boundary in `DEC-DP-031`: data-platform projects
+  keep their own repositories and deployment systems; the control plane is a
+  Git client and governance/promotion UI; the platform owns an
+  environment-aware Deployment API.
+- [x] Added the D4 design model (`CNT-SOURCECONTROL`, `CNT-CICD`,
+  `CNT-DEPLOYMENT` with components and planned relationships) and the
+  `L3-deployment` view in all five formats; recompiled every declared view.
+- [x] Wrote `docs/spikes/project-git-deployment.md` with the tooling
+  evaluation (Forgejo + Woodpecker recommended; alternatives compared), the
+  two project modes (`git-managed` / `ui-managed`), the Deployment API shape
+  and the environment model.
+- [x] Updated the plan and task breakdown with `DP-T-011` (local Git/CI
+  testbed), `DP-T-012` (Deployment API), `DP-T-013` (control-plane Git
+  client/promotion, handoff) and `DP-T-014` (dual-workflow verification), plus
+  the EWP/execution tracking package.
+- [x] Docs/MCP nav updated for the new architecture and evidence pages; strict
+  docs build and D4 linter green (0 errors).
+
+### In Progress
+
+- None (implementation explicitly handed off).
+
+### Blocked / Decisions Needed
+
+- None; open design questions are listed in the spike page (PR-only commits,
+  merged-commit deployment, version retention, service placement).
+
+### Next Session
+
+1. Start `DP-T-012` (Deployment API contract) and `DP-T-011` (Forgejo +
+   Woodpecker testbed), then hand `DP-T-013` to the control-plane repo.
+2. Verify the three workflows in `DP-T-014`.
+
+### Evidence Added
+
+- `EVD-DP-PROJECTGIT-01`: documentation-only design update; D4 compile/lint and
+  strict docs build.
+
 ## 2026-12-19 (latest) — D4 v2.11.0 adoption, Alembic naming and anatomy theme
 
 **Status after session:** on-track

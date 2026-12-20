@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=347fce8813b6626b7ea35da5fd6c7e3ef5170b615f90dfbb001eeb5e4f421c3c sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=f6b8a466fbed8df00f4a83865dd8e6b4772a35649f5d42370878a3ca100634fa sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=markdown generator=d4-compiler/2.11.0 -->
 # Unity Catalog — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-UC` · **Traceability:** `SYS-DATA-PLATFORM.CNT-UC`
@@ -13,8 +13,8 @@ This component view focuses on **Unity Catalog**. It shows the container's compo
 
 - **System:** Alembic
 - **View:** L3 — Component View
-- **Nodes:** 20 — 15 containers, 3 components, 2 externals
-- **Relationships:** 18; **boundary crossings:** 2
+- **Nodes:** 21 — 16 containers, 3 components, 2 externals
+- **Relationships:** 19; **boundary crossings:** 2
 
 ## Diagram
 
@@ -39,6 +39,7 @@ flowchart TD
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT["<code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT]</code><br/><b>Platform Deployment API</b><br/><i>[Container: gateway; FastAPI, PostgreSQL, Unity Catalog / Iceberg REST, Kafka, Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider</b><br/><i>[Container: service; Dex]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_INGEST["<code>[SYS-DATA-PLATFORM.CNT-INGEST]</code><br/><b>Ingestion Gateway</b><br/><i>[Container: gateway; Python, FastAPI]</i>"]:::container
@@ -59,6 +60,7 @@ flowchart TD
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
   SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-UC-01]<br/>Read findings and telemetry for<br/>evaluation (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01]<br/>Crash, back up and restore catalog<br/>state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT -->|"[REL-DEPLOYMENT-UC-01]<br/>Converge catalog assets (HTTPS /<br/>deployment adapter)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01]<br/>Commit tables via Iceberg REST<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01,REL-INGEST-UC-02]<br/>Commit Bronze batch loads<br/>(superseded); Commit quarantine…"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
   SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01]<br/>Harvest catalog metadata (Iceberg<br/>REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI
@@ -119,6 +121,13 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Chaos Harness</td>
       <td>Container · service</td>
       <td>Docker Compose, Python, FastAPI</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT]</code></td>
+      <td>Platform Deployment API</td>
+      <td>Container · gateway</td>
+      <td>FastAPI, PostgreSQL, Unity Catalog / Iceberg REST, Kafka, Grafana</td>
       <td class="d4-std"></td>
     </tr>
     <tr>
@@ -239,10 +248,11 @@ Dashed connectors are asynchronous (open arrowhead).
 
 ### Node notes
 
-- **Alembic Control Plane** `[EXT-CONTROL-PLANE]` · owner: data-platform-team — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md.
+- **Alembic Control Plane** `[EXT-CONTROL-PLANE]` · owner: data-platform-team — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, design proposals committed to external project repositories and UI-managed promotion. Project repositories and their deployment pipelines are external to the platform core repos. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md and docs/spikes/project-git-deployment.md.
 - **DBCode Database Client** `[EXT-DBCODE]` · owner: external — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners.
 - **Agent Runtime** `[SYS-DATA-PLATFORM.CNT-AGENTS]` · owner: data-platform-team — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models.
 - **Chaos Harness** `[SYS-DATA-PLATFORM.CNT-CHAOS]` · owner: data-platform-team — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009.
+- **Platform Deployment API** `[SYS-DATA-PLATFORM.CNT-DEPLOYMENT]` · owner: data-platform-team — Environment-aware deployment target API owned by the data platform and host of the shared deployment engine (planner, policy and adapters). External project pipelines send project contract/config and the control-plane UI promotion flow sends immutable platform-held configuration versions; both authenticate with scoped service-principal/OIDC tokens, submit plan/apply/rollback for develop/uat/production, and the service routes to environment-scoped adapters (Unity Catalog/Iceberg, Kafka/Apicurio, Grafana and storage/component adapters) with idempotency, plan hashes, authorization, audit and provenance (repository, commit, pipeline run).
 - **Stream Processing (Flink)** `[SYS-DATA-PLATFORM.CNT-FLINK]` · owner: data-platform-team — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture.
 - **Identity Provider** `[SYS-DATA-PLATFORM.CNT-IDP]` · owner: data-platform-team — Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
 - **Ingestion Gateway** `[SYS-DATA-PLATFORM.CNT-INGEST]` · owner: data-platform-team — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008).
@@ -301,6 +311,15 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
       <td>Crash, back up and restore catalog state</td>
       <td>Docker Compose API</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEPLOYMENT-UC-01]</code></td>
+      <td>Platform Deployment API<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT]</code></span></td>
+      <td>Iceberg REST Catalog API<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI]</code></span></td>
+      <td>Converge catalog assets</td>
+      <td>HTTPS / deployment adapter</td>
       <td>sync</td>
       <td class="d4-status">active</td>
     </tr>

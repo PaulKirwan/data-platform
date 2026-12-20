@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=20e69103a23f05d3c1f763fcae8bee828fa15fcd6a93fc198086ad19c1021f24 sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/2.11.0
+' d4-generated: model-sha256=1e086354e704eb1ec5fb95af4f7213d23d1674c23f4c6a82e225ed48404c3f61 sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-UC target=plantuml generator=d4-compiler/2.11.0
 @startuml
 !include <C4/C4_Component>
 
@@ -30,6 +30,7 @@ System_Ext(EXT_CONTROL_PLANE, "[EXT-CONTROL-PLANE]\n**Alembic Control Plane**\n/
 System_Ext(EXT_DBCODE, "[EXT-DBCODE]\n**DBCode Database Client**\n//External System//", "", $tags="d4_ext")
 Container(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS]\n**Agent Runtime**\n//Container: service; Python, HTTP APIs, Model Gateway Client//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS]\n**Chaos Harness**\n//Container: service; Docker Compose, Python, FastAPI//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_DEPLOYMENT, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT]\n**Platform Deployment API**\n//Container: gateway; FastAPI, PostgreSQL, Unity Catalog / Iceberg REST, Kafka, Grafana//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_FLINK, "[SYS-DATA-PLATFORM.CNT-FLINK]\n**Stream Processing (Flink)**\n//Container: service; Apache Flink//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP]\n**Identity Provider**\n//Container: service; Dex//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_INGEST, "[SYS-DATA-PLATFORM.CNT-INGEST]\n**Ingestion Gateway**\n//Container: gateway; Python, FastAPI//", "", $tags="d4_container")
@@ -47,6 +48,7 @@ Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-CONTROL-PLANE
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM_CNT_UC_CMP_DB, "[REL-DBCODE-UC-01]\n🔒 Inspect catalog metadata\n(read-only) (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL", $tags="cross_boundary")
 Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-AGENTS-UC-01]\nRead findings and telemetry for\nevaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_UC, "[REL-CHAOS-UC-01]\nCrash, back up and restore catalog\nstate (Docker Compose API)", "Docker Compose API")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-DEPLOYMENT-UC-01]\nConverge catalog assets (HTTPS /\ndeployment adapter)", "HTTPS / deployment adapter")
 Rel(SYS_DATA_PLATFORM_CNT_FLINK, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-FLINK-UC-01]\nCommit tables via Iceberg REST\n(Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_INGEST, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-INGEST-UC-01,REL-INGEST-UC-02]\nCommit Bronze batch loads\n(superseded); Commit quarantine…", "Iceberg REST / HTTPS")
 Rel(SYS_DATA_PLATFORM_CNT_ONTOLOGY, SYS_DATA_PLATFORM_CNT_UC_CMP_RESTAPI, "[REL-ONTOLOGY-UC-01]\nHarvest catalog metadata (Iceberg\nREST / UC APIs)", "Iceberg REST / UC APIs")

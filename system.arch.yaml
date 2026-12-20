@@ -390,6 +390,26 @@ system:
       output: "docs/architecture/L3-trino.md"
       zoom_level: 3
       focus: "SYS-DATA-PLATFORM.CNT-TRINO"
+    - format: "mermaid"
+      output: "docs/architecture/L3-deployment.mmd"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+    - format: "drawio"
+      output: "docs/architecture/L3-deployment.drawio"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+    - format: "plantuml"
+      output: "docs/architecture/L3-deployment.puml"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+    - format: "structurizr"
+      output: "docs/architecture/L3-deployment.dsl"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+    - format: "markdown"
+      output: "docs/architecture/L3-deployment.md"
+      zoom_level: 3
+      focus: "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
 
   containers:
     - id: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -1258,6 +1278,85 @@ system:
           status: active
           plan_refs: ["docs/spikes/governance.md"]
 
+    - id: SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+      name: "Project Git Forge"
+      description: "Local Git hosting for project repositories in the testbed using Forgejo with persistent state and PostgreSQL. Each data-platform project is its own repository here, mirroring external GitHub/GitLab project repositories; the control plane commits design proposals to them but project code and manifests never live in the core system repos. Provides pull requests, webhooks, a REST API and optional Dex OIDC login in the dedicated gitci compose profile (loopback-only)."
+      type: "service"
+      tech_stack: ["Forgejo", "Git"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+          name: "Forgejo Git Hosting"
+          description: "Git repositories, pull requests, webhooks and REST API with persistent bind-mounted state and PostgreSQL backing. Serves project repositories for the local testbed; the control plane uses its API to propose changes."
+          type: "service"
+          tech_stack: ["Forgejo", "Git", "PostgreSQL"]
+          status: active
+          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-CICD
+      name: "Project CI Pipelines"
+      description: "Local pipeline execution for project repositories using Woodpecker CI server plus a loopback-only Docker runner in the dedicated gitci profile. Pipelines run on push/merge, call the platform Deployment API with a short-lived scoped token and never deploy through the control plane."
+      type: "service"
+      tech_stack: ["Woodpecker CI", "Docker"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+          name: "Woodpecker Server"
+          description: "Receives repository webhooks, queues pipelines and exposes run status and logs. Backed by PostgreSQL; deployment client credentials are provisioned via Dex/OpenBao references for pipeline steps."
+          type: "service"
+          tech_stack: ["Woodpecker CI", "PostgreSQL"]
+          status: active
+          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+        - id: SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+          name: "Woodpecker Docker Runner"
+          description: "Executes pipeline steps in containers for the local testbed. A Docker runner is root-equivalent on the host, so it stays loopback-local in the dedicated gitci profile and is never exposed beyond the laptop."
+          type: "service"
+          tech_stack: ["Woodpecker CI", "Docker"]
+          status: active
+          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+
+    - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      name: "Platform Deployment API"
+      description: "Environment-aware deployment target API owned by the data platform and host of the shared deployment engine (planner, policy and adapters). External project pipelines send project contract/config and the control-plane UI promotion flow sends immutable platform-held configuration versions; both authenticate with scoped service-principal/OIDC tokens, submit plan/apply/rollback for develop/uat/production, and the service routes to environment-scoped adapters (Unity Catalog/Iceberg, Kafka/Apicurio, Grafana and storage/component adapters) with idempotency, plan hashes, authorization, audit and provenance (repository, commit, pipeline run)."
+      type: "gateway"
+      tech_stack: ["FastAPI", "PostgreSQL", "Unity Catalog / Iceberg REST", "Kafka", "Grafana"]
+      owner: "data-platform-team"
+      status: active
+      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+      components:
+        - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+          name: "Deployment API"
+          description: "Authenticated plan/apply/rollback and immutable project-version endpoints keyed by environment, with idempotency keys, plan-hash binding, provenance and audit events. Fails closed on cross-project or cross-environment access."
+          type: "gateway"
+          tech_stack: ["FastAPI", "OpenAPI 3.1", "PostgreSQL"]
+          status: active
+          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+          name: "Environment and Target Router"
+          description: "Resolves develop/uat/production to target catalog/schema/topic prefixes, adapter endpoints and credentials through the secret broker; project manifests reference environment names only and never contain endpoints or secrets."
+          type: "module"
+          tech_stack: ["Python", "Secret broker", "PostgreSQL"]
+          status: active
+          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
+          name: "Deployment State Store"
+          description: "PostgreSQL persistence for immutable project configuration versions, deployment records and plans, action history, idempotency keys, source provenance and audit events."
+          type: "module"
+          tech_stack: ["PostgreSQL", "psycopg"]
+          status: active
+          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+        - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+          name: "Platform Adapters"
+          description: "Platform-hosted shared deployment engine (deterministic planner, policy and Unity Catalog/Iceberg, Kafka/Apicurio, Grafana, Supabase/Dagster/Portainer adapters) extracted from the former control-plane deployer. Converges managed resources idempotently and supports rollback to the observed prior state."
+          type: "module"
+          tech_stack: ["Unity Catalog / Iceberg REST", "Kafka Admin API", "Apicurio Registry", "Grafana HTTP API"]
+          status: active
+          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+
   externals:
     - id: EXT-TLC
       name: "NYC TLC Open Data"
@@ -1292,7 +1391,7 @@ system:
 
     - id: EXT-CONTROL-PLANE
       name: "Alembic Control Plane"
-      description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md."
+      description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, design proposals committed to external project repositories and UI-managed promotion. Project repositories and their deployment pipelines are external to the platform core repos. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md and docs/spikes/project-git-deployment.md."
       type: "external_system"
       owner: "data-platform-team"
       standards:
@@ -3362,6 +3461,127 @@ system:
       resilience: "Idempotent apply; retry with backoff; fail closed on authorization error"
       status: planned
       plan_refs: ["docs/spikes/control-plane-integration.md"]
+
+    # --- external project repositories, Git/CI testbed and Deployment API ---
+    - id: REL-DEPLOYMENT-IDP-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
+      label: "Verify scoped OIDC tokens and obtain environment deployment principal credentials"
+      protocol: "HTTPS / OIDC"
+      sync: true
+      data_classification: "confidential: deployment tokens and principal credentials"
+      resilience: "Fail closed on invalid token, missing scope or IdP outage; never log tokens or secrets"
+      status: active
+      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+    - id: REL-DEPLOYMENT-KEYVAULT-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+      target: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+      label: "Resolve environment credential references through the secret broker"
+      protocol: "HTTP / secret broker API"
+      sync: true
+      data_classification: "confidential: environment deployment credentials"
+      resilience: "Fail closed on broker/prefix/auth error; manifests contain environment names only and no secret values"
+      status: active
+      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+    - id: REL-DEPLOYMENT-API-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      target: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
+      label: "Persist immutable versions, deployments, plans, actions, idempotency keys and audit events"
+      protocol: "In-process / PostgreSQL"
+      sync: true
+      data_classification: "confidential: deployment state and provenance"
+      status: active
+      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+    - id: REL-CONTROL-PLANE-SOURCECONTROL-01
+      source: EXT-CONTROL-PLANE
+      target: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+      label: "Propose design changes as branch commits and pull requests"
+      description: "The control plane binds a project to its own repository, exports the governed manifest and opens a reviewable pull request. It never writes project code into the core system repos and does not deploy the project."
+      protocol: "Git / HTTPS (proposal)"
+      sync: true
+      data_classification: "internal: project manifests and design metadata"
+      resilience: "Optimistic concurrency on the base commit; conflicts fail closed without force-push"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-SOURCECONTROL-CICD-01
+      source: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+      target: SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+      label: "Deliver push and pull-request events"
+      description: "Repository webhooks queue the project's pipeline on push or merge. Pull-request events may run validation or plan previews; only merged protected-branch commits may deploy to uat/production."
+      protocol: "HTTPS / webhook (Git)"
+      sync: true
+      data_classification: "internal: repository events"
+      resilience: "Retry delivery; idempotent by delivery id"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-CICD-DEPLOYMENT-01
+      source: SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+      target: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      label: "Request environment deployment"
+      description: "The project pipeline calls the Deployment API with a short-lived project/environment-scoped token, the environment name, the desired-state reference and the source repository/commit/pipeline run. Deployment logic stays in the portable platform client, not in pipeline YAML."
+      protocol: "HTTPS / OIDC (deployment)"
+      sync: true
+      data_classification: "confidential: deployment requests and service tokens"
+      resilience: "Idempotency key; retry with backoff; fail closed on auth or plan mismatch"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-CONTROL-PLANE-DEPLOYMENT-01
+      source: EXT-CONTROL-PLANE
+      target: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      label: "Promote UI-managed versions between environments"
+      description: "For projects without Git, the control plane submits an immutable version (diff, approval and plan hash) to the Deployment API for develop, uat or production. The platform executes the plan; the control plane records governance state only."
+      protocol: "HTTPS / deployment API"
+      sync: true
+      data_classification: "confidential: deployment requests and approval metadata"
+      resilience: "Plan-bound approval; retry with backoff; fail closed on stale plan or authorization error"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-ENG-DEPLOYMENT-01
+      source: PER-ENG
+      target: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+      label: "Promote versions from the UI"
+      protocol: "HTTPS / deployment API"
+      sync: true
+      data_classification: "internal: operator actions"
+      status: planned
+      plan_refs: ["docs/spikes/project-git-deployment.md"]
+
+    - id: REL-DEPLOYMENT-UC-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+      target: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
+      label: "Converge catalog assets"
+      protocol: "HTTPS / deployment adapter"
+      sync: true
+      data_classification: "confidential: catalog and deployment metadata"
+      resilience: "Idempotent converge; rollback to observed prior state; fail closed"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-DEPLOYMENT-KAFKA-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+      target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
+      label: "Converge stream topics"
+      protocol: "HTTPS / deployment adapter"
+      sync: true
+      data_classification: "internal: stream configuration"
+      resilience: "Idempotent converge; reject partition shrink; rollback prior config"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+
+    - id: REL-DEPLOYMENT-GRAFANA-01
+      source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+      target: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      label: "Converge governed dashboards"
+      protocol: "HTTPS / deployment adapter"
+      sync: true
+      data_classification: "internal: dashboard configuration"
+      resilience: "Idempotent converge; rollback restores prior dashboard state"
+      status: active
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
 
     # --- keyvault broker capability (provider-neutral, OpenBao backend) ---
     - id: REL-KEYVAULT-KEYVAULT-01

@@ -14,6 +14,10 @@ set -eu
 : "${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET:=change-me-product-catalog-runtime}"
 : "${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET:=change-me-product-analytics-deploy}"
 : "${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET:=change-me-product-analytics-runtime}"
+: "${DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET:=change-me-svc-control-plane}"
+: "${DEX_WOODPECKER_DEMO_CLIENT_SECRET:=change-me-woodpecker-demo}"
+: "${DEX_FORGEJO_CLIENT_SECRET:=change-me-dex-forgejo}"
+: "${DEX_WOODPECKER_CLIENT_SECRET:=change-me-dex-woodpecker}"
 
 mkdir -p /data
 sed \
@@ -28,6 +32,10 @@ sed \
   -e "s|\${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET}|${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET}|g" \
   -e "s|\${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET}|${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET}|g" \
   -e "s|\${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET}|${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET}|g" \
+  -e "s|\${DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET}|${DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET}|g" \
+  -e "s|\${DEX_WOODPECKER_DEMO_CLIENT_SECRET}|${DEX_WOODPECKER_DEMO_CLIENT_SECRET}|g" \
+  -e "s|\${DEX_FORGEJO_CLIENT_SECRET}|${DEX_FORGEJO_CLIENT_SECRET}|g" \
+  -e "s|\${DEX_WOODPECKER_CLIENT_SECRET}|${DEX_WOODPECKER_CLIENT_SECRET}|g" \
   /opt/dex-template/config.yaml > /data/config.yaml
 
 exec /usr/local/bin/dex serve /data/config.yaml

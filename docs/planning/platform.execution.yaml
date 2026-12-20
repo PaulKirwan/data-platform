@@ -134,3 +134,56 @@ requests:
     started_at: "2026-12-19T17:31:18Z"
     completed_at: "2026-12-19T18:51:18Z"
     notes: "D4 v2.11.0 upgrade, Alembic display-name rename, anatomy theme and page-template adoption under AGENT-DP-BUILDER."
+  - id: RUN-DP-PROJECTGIT-01
+    ewp: EWP-DP-PROJECTGIT-01
+    agent: AGENT-DP-BUILDER
+    status: requested
+    actions:
+      - type: write
+        paths:
+          - "system.arch.yaml"
+          - "docs/**"
+          - "zensical.toml"
+        status: pending
+        result: "Document the external project-repository/deployment boundary, the Forgejo + Woodpecker local testbed recommendation and the platform Deployment API design; no code."
+      - type: run-lint
+        command: "python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
+        status: pending
+        result: "D4 views fresh, linter green and strict docs build clean after the documentation update."
+    approvals: []
+    evidence: []
+    notes: "Documentation-only design/handoff run under AGENT-DP-BUILDER; implementation is deferred to DP-T-011..014."
+  - id: RUN-DP-PHASEE-01
+    ewp: EWP-DP-PHASEE-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "apps/**"
+          - "contracts/**"
+          - "config/**"
+          - "compose/**"
+          - "docs/**"
+          - "scripts/**"
+          - "tests/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+        status: done
+        result: "Platform Deployment API/shared engine, environment router/secret refs/scoped OIDC auth/store/CLI; Forgejo/Woodpecker gitci profile, Dex clients, OpenBao-seeded refs and demo pipeline; control-plane Git proposal/promotion handoff and dual-workflow live verification."
+      - type: run-tests
+        command: "python3 -m pytest -q && docker compose -f compose/docker-compose.yml config -q"
+        status: done
+        result: "Data-platform 58 passed/133 skipped; control-plane 207 passed + 135 UI tests/build; compose config valid."
+      - type: run-lint
+        command: "python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
+        status: done
+        result: "D4 doctor/compile/determinism/tickets/contracts/EWP/evidence/execution/linter and strict docs build green."
+    approvals: []
+    evidence:
+      - EVD-DP-PHASEE-01
+      - EVD-DP-PHASEE-02
+      - EVD-DP-PHASEE-03
+    started_at: "2026-12-20T10:40:00Z"
+    completed_at: "2026-12-20T11:25:00Z"
+    notes: "Phase E implementation under DEC-DP-032 / AGENT-DP-BUILDER."

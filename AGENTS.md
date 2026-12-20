@@ -9,6 +9,18 @@ This project uses **D4 — Decomposable Diagram-Driven Documentation**.
 - [Agent engineering and coding standards](docs/standards/agent-coding-standards.md)
 - [`system.arch.yaml`](system.arch.yaml)
 
+## Order of work (mandatory)
+
+1. **Complete the D4 work before any coding.** For every change, first update
+   `system.arch.yaml`, the hand-written architecture/decision/ops docs,
+   contracts and EWP/planning artifacts, then recompile views and tickets and
+   run the D4 gates (`d4_doctor`, compiler, linter). Start implementation only
+   after the D4 artifacts are consistent and green.
+2. **Maintain the planning docs.** Keep `docs/planning/plan.md`, `tasks.md`,
+   `progress.md`, `status.md`, the relevant EWP/evidence/execution files and
+   generated `tickets.md` current before declaring work complete. Never rely
+   on chat, status/spike pages or commit messages as the tracking record.
+
 ## Mandatory TDD and engineering standards
 
 - **Strict TDD red → green → refactor is mandatory** for every behavioral
@@ -40,24 +52,11 @@ Use `platform_overview` first, then `search_docs`/`fetch_doc`,
 `get_data_product_guide`. The server reports `active` versus `planned`
 capabilities; do not assume a planned capability exists.
 
-
-- **D4-first is mandatory:** before building, deploying or running verification
-  for any behavioral or architecture change, update the D4 sidecar
-  (`system.arch.yaml`), hand-written architecture/decision/ops docs, contracts
-  and EWP/plan artifacts and recompile generated views/tickets. Never build
-  first and retrofit documentation afterward.
-
-
-- **Maintain planning and tracking artifacts for every increment:** update
-  `docs/planning/plan.md`, `tasks.md`, `progress.md`, `status.md`, the relevant
-  EWP/evidence/execution files and generated `tickets.md` before declaring work
-  complete; do not rely on status/spike pages or commit messages alone.
-
 ## Rules
 
 - The `.arch.yaml` sidecar is the source of truth. Never hand-edit generated
   `.mmd`, `.drawio`, `.puml`, `.dsl`, or `.svg` artifacts.
-- D4 v2.3.1 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
+- D4 v2.11.0 supports Mermaid, Draw.io, PlantUML, Structurizr, Markdown pages,
   architecture indexes, layered Draw.io layout (with fixed-size Draw.io actor
   glyphs and companion labels), named/filtered views, themes (including
   print-friendly cross-boundary width and the optional `themes/classic.yaml`),

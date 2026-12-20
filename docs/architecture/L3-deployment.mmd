@@ -1,0 +1,38 @@
+%% d4-generated: model-sha256=7de56315b907dbc97697c861ab3f526c83853da94e3f8eb46c73a03b0196a2f3 sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DEPLOYMENT target=mermaid generator=d4-compiler/2.11.0
+flowchart TD
+  classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#FFFFFF,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFFFFF,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#FFFFFF,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#FFFFFF,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#E2E8F0,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#FFFFFF,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FFFBEB,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  subgraph SYS_DATA_PLATFORM_CNT_DEPLOYMENT["[SYS-DATA-PLATFORM.CNT-DEPLOYMENT] Platform Deployment API"]
+    SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS["<code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS]</code><br/><b>Platform Adapters</b><br/><i>[Component: module; Unity Catalog / Iceberg REST, Kafka Admin API, Apicurio Registry, Grafana HTTP API]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API["<code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API]</code><br/><b>Deployment API</b><br/><i>[Component: gateway; FastAPI, OpenAPI 3.1, PostgreSQL]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ENVROUTER["<code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER]</code><br/><b>Environment and Target Router</b><br/><i>[Component: module; Python, Secret broker, PostgreSQL]</i>"]:::component
+    SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_STORE["<code>[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE]</code><br/><b>Deployment State Store</b><br/><i>[Component: module; PostgreSQL, psycopg]</i>"]:::component
+  end
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Alembic Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
+  PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_CICD["<code>[SYS-DATA-PLATFORM.CNT-CICD]</code><br/><b>Project CI Pipelines</b><br/><i>[Container: service; Woodpecker CI, Docker]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_IDP["<code>[SYS-DATA-PLATFORM.CNT-IDP]</code><br/><b>Identity Provider</b><br/><i>[Container: service; Dex]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_KAFKA["<code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code><br/><b>Event Streaming</b><br/><i>[Container: queue; Apache Kafka]</i>"]:::queue
+  SYS_DATA_PLATFORM_CNT_KEYVAULT["<code>[SYS-DATA-PLATFORM.CNT-KEYVAULT]</code><br/><b>KeyVault and Secret Broker</b><br/><i>[Container: service; FastAPI, OpenBao 2.7.4, OIDC / Dex, Python]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
+  class SYS_DATA_PLATFORM_CNT_DEPLOYMENT sysBoundary
+  style SYS_DATA_PLATFORM_CNT_DEPLOYMENT fill:#F8FAFC,stroke:#64748B,stroke-dasharray:4 4
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-DEPLOYMENT-01]<br/>🔒 Promote UI-managed versions<br/>between environments (HTTPS /…"| SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API
+  linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
+  PER_ENG -->|"[REL-ENG-DEPLOYMENT-01]<br/>Promote versions from the UI (HTTPS<br/>/ deployment API)"| SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API
+  SYS_DATA_PLATFORM_CNT_CICD -->|"[REL-CICD-DEPLOYMENT-01]<br/>Request environment deployment<br/>(HTTPS / OIDC (deployment))"| SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS -->|"[REL-DEPLOYMENT-GRAFANA-01]<br/>Converge governed dashboards (HTTPS<br/>/ deployment adapter)"| SYS_DATA_PLATFORM_CNT_GRAFANA
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS -->|"[REL-DEPLOYMENT-KAFKA-01]<br/>Converge stream topics (HTTPS /<br/>deployment adapter)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS -->|"[REL-DEPLOYMENT-UC-01]<br/>Converge catalog assets (HTTPS /<br/>deployment adapter)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API -->|"[REL-DEPLOYMENT-API-01]<br/>Persist immutable versions,<br/>deployments, plans, actions,…"| SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_STORE
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API -->|"[REL-DEPLOYMENT-IDP-01]<br/>Verify scoped OIDC tokens and obtain<br/>environment deployment principal c…"| SYS_DATA_PLATFORM_CNT_IDP
+  SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ENVROUTER -->|"[REL-DEPLOYMENT-KEYVAULT-01]<br/>Resolve environment credential<br/>references through the secret broke…"| SYS_DATA_PLATFORM_CNT_KEYVAULT

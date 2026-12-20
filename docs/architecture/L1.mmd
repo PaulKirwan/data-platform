@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=f80461212f6f3ff8733ce37523010e15f42ccd5bf236989baf3228ee80b7aabf sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/2.11.0
+%% d4-generated: model-sha256=9c66f754064198bcacefc280b76caaff8ac9e16bde33ced04f5f72d4deae6498 sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=mermaid generator=d4-compiler/2.11.0
 flowchart TD
   classDef sysBoundary fill:#F8FAFC,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef container fill:#FFFFFF,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
@@ -24,7 +24,7 @@ flowchart TD
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-KYUUBI-01]<br/>[REL-BI-SEMANTIC-01,REL-BI-SPARK-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01]<br/>[REL-CONTROL-PLANE-KEYVAULT-01]<br/>[REL-CONTROL-PLANE-UC-01]<br/>🔒 Authenticate users and product…"| SYS_DATA_PLATFORM
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-DEPLOYMENT-01]<br/>[REL-CONTROL-PLANE-IDP-01]<br/>[REL-CONTROL-PLANE-KEYVAULT-01]<br/>[REL-CONTROL-PLANE-SOURCECONTROL-01]<br/>[REL-CONTROL-PLANE-UC-01]<br/>🔒 Promote UI-managed versions…"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01]<br/>[REL-DBCODE-UC-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
@@ -34,6 +34,6 @@ flowchart TD
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01]<br/>[REL-ANALYST-DOCS-01]<br/>[REL-ANALYST-GRAFANA-01]<br/>[REL-ANALYST-METABASE-01]<br/>[REL-ANALYST-PORTAL-01]<br/>[REL-ANALYST-SERVING-01]<br/>[REL-ANALYST-SPARK-01]<br/>Explore cubes and metrics; Read…"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-CUBE-01,REL-DEV-DOCS-01]<br/>[REL-DEV-EVENTAPPS-01]<br/>[REL-DEV-PORTAL-01]<br/>[REL-DEV-SEMANTIC-01]<br/>[REL-DEV-SUPABASE-01]<br/>Author Cube data models; Read API…"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01,REL-ENG-DOCS-01]<br/>[REL-ENG-LINEAGE-01]<br/>[REL-ENG-NOTEBOOKS-01]<br/>[REL-ENG-ONTOLOGY-01]<br/>[REL-ENG-PORTAINER-01]<br/>[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]<br/>[REL-ENG-SPARK-02]<br/>Trigger recovery drills; Read the…"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01]<br/>[REL-ENG-DEPLOYMENT-01]<br/>[REL-ENG-DOCS-01,REL-ENG-LINEAGE-01]<br/>[REL-ENG-NOTEBOOKS-01]<br/>[REL-ENG-ONTOLOGY-01]<br/>[REL-ENG-PORTAINER-01]<br/>[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]<br/>[REL-ENG-SPARK-02]<br/>Trigger recovery drills; Promote…"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01]<br/>[REL-METABASE-MODELGW-01]<br/>🔒 Generate completions via…"| EXT_MODELGW
   linkStyle 9 stroke:#DC2626,stroke-width:2px,color:#DC2626

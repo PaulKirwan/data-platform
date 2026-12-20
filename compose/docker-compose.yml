@@ -207,6 +207,10 @@ services:
       DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET: ${DEX_PRODUCT_CATALOG_RUNTIME_CLIENT_SECRET:-change-me-product-catalog-runtime}
       DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET: ${DEX_PRODUCT_ANALYTICS_DEPLOY_CLIENT_SECRET:-change-me-product-analytics-deploy}
       DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET: ${DEX_PRODUCT_ANALYTICS_RUNTIME_CLIENT_SECRET:-change-me-product-analytics-runtime}
+      DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET: ${DEX_CONTROL_PLANE_SERVICE_CLIENT_SECRET:-change-me-svc-control-plane}
+      DEX_WOODPECKER_DEMO_CLIENT_SECRET: ${DEX_WOODPECKER_DEMO_CLIENT_SECRET:-change-me-woodpecker-demo}
+      DEX_FORGEJO_CLIENT_SECRET: ${DEX_FORGEJO_CLIENT_SECRET:-change-me-dex-forgejo}
+      DEX_WOODPECKER_CLIENT_SECRET: ${DEX_WOODPECKER_CLIENT_SECRET:-change-me-dex-woodpecker}
       DEX_CLIENT_CREDENTIAL_GRANT_ENABLED_BY_DEFAULT: "true"
     volumes:
       - ../iac/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
@@ -1480,6 +1484,98 @@ services:
       timeout: 5s
       retries: 12
 
+  deployment-db:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE"
+    profiles: ["apps"]
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${DEPLOYMENT_DB_USER:-deployment}
+      POSTGRES_PASSWORD: ${DEPLOYMENT_DB_PASSWORD:-change-me-deployment-db}
+      POSTGRES_DB: ${DEPLOYMENT_DB_NAME:-deployment}
+    volumes:
+      - ../data/deployment-db:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DEPLOYMENT_DB_USER:-deployment} -d ${DEPLOYMENT_DB_NAME:-deployment}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  deployment-secret-init:
+    restart: on-failure
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER"
+    profiles: ["apps"]
+    image: python:3.12-slim
+    command: ["python", "/scripts/seed_deployment_secrets.py"]
+    volumes:
+      - ../scripts/seed_deployment_secrets.py:/scripts/seed_deployment_secrets.py:ro
+    environment:
+      OPENBAO_URL: http://openbao:8200
+      OPENBAO_DEV_ROOT_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN:-change-me-openbao-dev-root-token}
+      DEPLOYMENT_DEVELOP_CLIENT_ID: product-orders-deploy
+      DEPLOYMENT_DEVELOP_CLIENT_SECRET: ${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}
+      DEPLOYMENT_UAT_CLIENT_ID: product-orders-deploy
+      DEPLOYMENT_UAT_CLIENT_SECRET: ${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}
+      DEPLOYMENT_PRODUCTION_CLIENT_ID: product-orders-deploy
+      DEPLOYMENT_PRODUCTION_CLIENT_SECRET: ${DEX_PRODUCT_ORDERS_DEPLOY_CLIENT_SECRET:-change-me-product-orders-deploy}
+    depends_on:
+      openbao:
+        condition: service_healthy
+
+  deployment-api:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS"
+    profiles: ["apps"]
+    image: data-platform/deployment-api:latest
+    build:
+      context: ../apps
+      dockerfile: deployment/Dockerfile
+    command: ["uvicorn", "apps.deployment.app:app", "--host", "0.0.0.0", "--port", "8206"]
+    working_dir: /app
+    volumes:
+      - ../apps:/app/apps:ro
+      - ../config/deployment.yaml:/config/deployment.yaml:ro
+    environment:
+      PYTHONPATH: /app
+      DEPLOYMENT_CONFIG: /config/deployment.yaml
+      DEPLOYMENT_DATABASE_URL: postgresql://${DEPLOYMENT_DB_USER:-deployment}:${DEPLOYMENT_DB_PASSWORD:-change-me-deployment-db}@deployment-db:5432/${DEPLOYMENT_DB_NAME:-deployment}
+      DEX_USERINFO_URL: http://dex:5556/userinfo
+      DEX_ISSUER: http://dex:5556
+      DEX_TOKEN_URL: http://dex:5556/token
+      DEX_CLIENT_ID: svc-platform
+      DEX_CLIENT_SECRET: ${DEX_PLATFORM_CLIENT_SECRET:-change-me-dex-platform}
+      SECRET_BROKER_URL: http://keyvault-broker:8205
+      PLATFORM_UC_URL: http://unitycatalog:8080/api/2.1/unity-catalog
+      PLATFORM_UC_ICEBERG_URL: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      PLATFORM_UC_TOKEN_EXCHANGE_URL: http://unitycatalog:8080/api/1.0/unity-control/auth/tokens
+      PLATFORM_KAFKA_BOOTSTRAP_SERVERS: kafka:9092
+      PLATFORM_APICURIO_REGISTRY_URL: http://registry:8080
+      PLATFORM_GRAFANA_URL: http://grafana:3000
+      GRAFANA_USERNAME: ${GRAFANA_ADMIN_USER:-admin}
+      GRAFANA_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-grafana}
+      PLATFORM_METABASE_URL: http://metabase:3000
+      METABASE_USERNAME: ${METABASE_ADMIN_EMAIL:-admin@data-platform.local}
+      METABASE_PASSWORD: ${METABASE_ADMIN_PASSWORD:-DataPlatform!2026}
+      OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
+    depends_on:
+      deployment-db:
+        condition: service_healthy
+      deployment-secret-init:
+        condition: service_completed_successfully
+      keyvault-broker:
+        condition: service_started
+    ports:
+      - "127.0.0.1:8206:8206"
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8206/health', timeout=2).read()\" || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 15s
+
   openbao:
     restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT"
@@ -1520,7 +1616,7 @@ services:
       DEX_ISSUER: http://dex:5556
       KEYVAULT_ALLOWED_CLIENTS: svc-control-plane,svc-platform
       KEYVAULT_ALLOWED_GROUPS: control-plane-deployers,platform-admins
-      KEYVAULT_ALLOWED_PREFIXES: control-plane/
+      KEYVAULT_ALLOWED_PREFIXES: control-plane/,platform/
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       openbao:
@@ -1532,6 +1628,127 @@ services:
       interval: 10s
       timeout: 5s
       retries: 12
+
+  # --- Local Git/CI testbed (gitci profile; loopback-only, DEC-DP-031/DP-T-011) ---
+  forgejo-db:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE"
+    profiles: ["gitci"]
+    image: docker.io/library/postgres:16.9
+    environment:
+      POSTGRES_USER: ${FORGEJO_DB_USER:-forgejo}
+      POSTGRES_PASSWORD: ${FORGEJO_DB_PASSWORD:-change-me-forgejo-db}
+      POSTGRES_DB: ${FORGEJO_DB_NAME:-forgejo}
+      WOODPECKER_DB_USER: ${WOODPECKER_DB_USER:-woodpecker}
+      WOODPECKER_DB_PASSWORD: ${WOODPECKER_DB_PASSWORD:-change-me-woodpecker-db}
+      WOODPECKER_DB_NAME: ${WOODPECKER_DB_NAME:-woodpecker}
+    volumes:
+      - ../data/forgejo-db:/var/lib/postgresql/data
+      - ../scripts/forgejo-db-init.sh:/docker-entrypoint-initdb.d/10-woodpecker.sh:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${FORGEJO_DB_USER:-forgejo} -d ${FORGEJO_DB_NAME:-forgejo}"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  forgejo:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SOURCECONTROL"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE"
+    profiles: ["gitci"]
+    image: codeberg.org/forgejo/forgejo:12.0.0
+    depends_on:
+      forgejo-db:
+        condition: service_healthy
+    environment:
+      USER_UID: "1000"
+      USER_GID: "1000"
+      FORGEJO__database__DB_TYPE: postgres
+      FORGEJO__database__HOST: forgejo-db:5432
+      FORGEJO__database__NAME: ${FORGEJO_DB_NAME:-forgejo}
+      FORGEJO__database__USER: ${FORGEJO_DB_USER:-forgejo}
+      FORGEJO__database__PASSWD: ${FORGEJO_DB_PASSWORD:-change-me-forgejo-db}
+      FORGEJO__server__ROOT_URL: http://forgejo:3000/
+      FORGEJO__server__HTTP_PORT: "3000"
+      FORGEJO__server__DOMAIN: 127.0.0.1
+      FORGEJO__server__SSH_DOMAIN: 127.0.0.1
+      FORGEJO__server__START_SSH_SERVER: "true"
+      FORGEJO__server__SSH_LISTEN_PORT: "2222"
+      FORGEJO__server__SSH_PORT: "13031"
+      FORGEJO__security__INSTALL_LOCK: "true"
+      FORGEJO__service__DISABLE_REGISTRATION: "true"
+      FORGEJO__repository__DEFAULT_BRANCH: main
+      FORGEJO__actions__ENABLED: "false"
+      FORGEJO__openid__ENABLE_OPENID_SIGNIN: "false"
+      FORGEJO__webhook__ALLOWED_HOST_LIST: woodpecker-server,127.0.0.1,localhost
+    volumes:
+      - ../data/forgejo:/data
+    ports:
+      - "127.0.0.1:13030:3000"
+      - "127.0.0.1:13031:2222"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 20s
+
+  woodpecker-server:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CICD"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER"
+    profiles: ["gitci"]
+    image: woodpeckerci/woodpecker-server:v3.21.0
+    depends_on:
+      forgejo-db:
+        condition: service_healthy
+    env_file:
+      - path: ../.cache/gitci/woodpecker.env
+        required: false
+    environment:
+      WOODPECKER_HOST: http://woodpecker-server:8000
+      WOODPECKER_SERVER_ADDR: ":8000"
+      WOODPECKER_GRPC_ADDR: ":9000"
+      WOODPECKER_DATABASE_DRIVER: postgres
+      WOODPECKER_DATABASE_DATASOURCE: postgres://${WOODPECKER_DB_USER:-woodpecker}:${WOODPECKER_DB_PASSWORD:-change-me-woodpecker-db}@forgejo-db:5432/${WOODPECKER_DB_NAME:-woodpecker}?sslmode=disable
+      WOODPECKER_AGENT_SECRET: ${WOODPECKER_AGENT_SECRET:-change-me-woodpecker-agent-secret}
+      WOODPECKER_GRPC_SECRET: ${WOODPECKER_AGENT_SECRET:-change-me-woodpecker-agent-secret}
+      WOODPECKER_FORGEJO: "true"
+      WOODPECKER_FORGEJO_URL: http://forgejo:3000
+      WOODPECKER_EXPERT_FORGE_OAUTH_HOST: http://forgejo:3000
+      WOODPECKER_OPEN: "true"
+      WOODPECKER_ADMIN: ${FORGEJO_ADMIN_USER:-gitci-admin}
+      WOODPECKER_DISABLE_VERSION_CHECK: "true"
+    volumes:
+      - ../data/woodpecker-server:/var/lib/woodpecker
+    ports:
+      - "127.0.0.1:13032:8000"
+    healthcheck:
+      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8000/healthz || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 18
+      start_period: 15s
+
+  woodpecker-agent:
+    restart: unless-stopped
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CICD"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER"
+    profiles: ["gitci"]
+    image: woodpeckerci/woodpecker-agent:v3.21.0
+    depends_on:
+      woodpecker-server:
+        condition: service_started
+    environment:
+      WOODPECKER_SERVER: woodpecker-server:9000
+      WOODPECKER_AGENT_SECRET: ${WOODPECKER_AGENT_SECRET:-change-me-woodpecker-agent-secret}
+      WOODPECKER_MAX_WORKFLOWS: "1"
+      WOODPECKER_BACKEND: docker
+      WOODPECKER_BACKEND_DOCKER_NETWORK: data-platform_default
+      WOODPECKER_DISABLE_VERSION_CHECK: "true"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ../data/woodpecker-agent:/data
 
 volumes:
   flink-dist:

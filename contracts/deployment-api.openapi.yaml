@@ -1,0 +1,358 @@
+openapi: 3.1.0
+info:
+  title: Alembic Platform Deployment API
+  version: 1.0.0
+  description: |
+    Environment-aware deployment target API owned by the data platform.
+    Project pipelines and the control-plane UI promotion flow authenticate with
+    scoped OIDC service-principal tokens and request plan, apply or rollback for
+    a named logical environment (develop, uat, production). The service hosts
+    the shared deployment engine (planner, policy and adapters) and records
+    idempotency keys, plan hashes, provenance and audit events.
+servers:
+  - url: http://127.0.0.1:8206
+security:
+  - bearerAuth: []
+paths:
+  /health:
+    get:
+      security: []
+      operationId: deploymentHealth
+      summary: Public liveness response
+      responses:
+        '200':
+          description: Service is alive
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [status, service, version]
+                properties:
+                  status:
+                    type: string
+                    const: ok
+                  service:
+                    type: string
+                  version:
+                    type: string
+  /api/v1/projects/{projectId}/versions/{version}:
+    parameters:
+      - name: projectId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+      - name: version
+        in: path
+        required: true
+        schema:
+          type: string
+          pattern: '^[A-Za-z0-9][A-Za-z0-9._-]{0,63}$'
+    put:
+      operationId: storeProjectVersion
+      summary: Store an immutable platform-held desired-state version
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [desiredState]
+              properties:
+                desiredState:
+                  type: object
+                metadata:
+                  type: object
+      responses:
+        '201':
+          description: Version created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectVersion'
+        '200':
+          description: Identical version already stored
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectVersion'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+    get:
+      operationId: getProjectVersion
+      summary: Read a stored immutable project version
+      responses:
+        '200':
+          description: Stored version
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ProjectVersion'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+  /api/v1/environments/{environment}/deployments:
+    parameters:
+      - name: environment
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [develop, uat, production]
+    post:
+      operationId: requestEnvironmentDeployment
+      summary: Plan, apply or roll back desired project state in an environment
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DeploymentRequest'
+      responses:
+        '201':
+          description: Deployment created
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeploymentRecord'
+        '200':
+          description: Idempotent replay of an existing deployment
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeploymentRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          description: Plan stale or idempotency-key conflict
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+        '422':
+          $ref: '#/components/responses/ValidationError'
+  /api/v1/environments/{environment}/deployments/{deploymentId}:
+    parameters:
+      - name: environment
+        in: path
+        required: true
+        schema:
+          type: string
+          enum: [develop, uat, production]
+      - name: deploymentId
+        in: path
+        required: true
+        schema:
+          type: string
+          minLength: 1
+    get:
+      operationId: getEnvironmentDeployment
+      summary: Read deployment status, plan, actions and provenance
+      responses:
+        '200':
+          description: Deployment record
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeploymentRecord'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+  responses:
+    Unauthorized:
+      description: Missing or invalid bearer token
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Forbidden:
+      description: Token is not scoped for this project, environment or action
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    NotFound:
+      description: Resource not found
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    Conflict:
+      description: Conflict
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+    ValidationError:
+      description: Request validation failed
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/Error'
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          required: [code, message]
+          properties:
+            code:
+              type: string
+            message:
+              type: string
+            details: {}
+    SourceProvenance:
+      type: object
+      additionalProperties: false
+      properties:
+        provider:
+          type: string
+        repository:
+          type: string
+        commitSha:
+          type: string
+          pattern: '^[0-9a-f]{40}$'
+        pipelineRunId:
+          type: string
+        version:
+          type: string
+    ProjectVersion:
+      type: object
+      additionalProperties: false
+      required: [projectId, version, desiredState, sha256, createdBy, createdAt]
+      properties:
+        projectId:
+          type: string
+        version:
+          type: string
+        desiredState:
+          type: object
+        sha256:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        metadata:
+          type: object
+        createdBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+    DeploymentRequest:
+      type: object
+      additionalProperties: false
+      required: [projectId, action]
+      properties:
+        projectId:
+          type: string
+        workspaceId:
+          type: string
+        action:
+          type: string
+          enum: [plan, apply, rollback]
+        desiredState:
+          type: object
+        versionRef:
+          type: string
+          description: Immutable platform-held version reference in projectId@version form
+        source:
+          $ref: '#/components/schemas/SourceProvenance'
+        idempotencyKey:
+          type: string
+          maxLength: 255
+        planHash:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+    DeploymentRecord:
+      type: object
+      additionalProperties: false
+      required:
+        - id
+        - projectId
+        - workspaceId
+        - environment
+        - action
+        - status
+        - planHash
+        - summary
+        - steps
+        - source
+        - createdBy
+        - createdAt
+        - updatedAt
+      properties:
+        id:
+          type: string
+        projectId:
+          type: string
+        workspaceId:
+          type: string
+        environment:
+          type: string
+        action:
+          type: string
+          enum: [plan, apply, rollback]
+        status:
+          type: string
+          enum: [planned, applying, applied, failed, rolled_back]
+        planHash:
+          type: string
+          pattern: '^[0-9a-f]{64}$'
+        summary:
+          type: string
+        steps:
+          type: array
+          items:
+            type: object
+        plan:
+          type: object
+        result:
+          type: object
+        error:
+          type:
+            - string
+            - 'null'
+        source:
+          $ref: '#/components/schemas/SourceProvenance'
+        versionRef:
+          type:
+            - string
+            - 'null'
+        idempotencyKey:
+          type:
+            - string
+            - 'null'
+        replayed:
+          type: boolean
+        createdBy:
+          type: string
+        createdAt:
+          type: string
+          format: date-time
+        updatedAt:
+          type: string
+          format: date-time

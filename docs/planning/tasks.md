@@ -114,14 +114,59 @@
   - [x] Reference admin credential with a 12-character password (bcrypt hash in git-ignored `.env`; placeholder hash in `.env.example`), documented in the spike page and version matrix
   - [x] Verified compose config, Portainer API/UI reachability and admin API login with the 12-character reference password
 
+### [DP-T-011] Local Git forge and CI testbed (Forgejo + Woodpecker)
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL`, `CNT-CICD`, `REL-SOURCECONTROL-CICD-01` / `DEC-DP-031`, `docs/spikes/project-git-deployment.md`
+- **Depends on:** DP-T-012 (deployment contract) for the demo pipeline
+- **Acceptance:**
+  - [x] Forgejo and Woodpecker server + Docker runner added loopback-only in a dedicated compose profile with durable state, PostgreSQL, Dex OIDC clients and OpenBao secret references; versions pinned in `docs/versions.md`
+  - [x] A separate demo project repository (never a core system repo) runs a pipeline on merge that calls the platform deployment client
+  - [x] Runner security documented (root-equivalent Docker access, loopback only) and verification scripted
+
+### [DP-T-012] Platform Deployment API (`CNT-DEPLOYMENT`)
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`, `CNT-DEPLOYMENT.CMP-API`, `CMP-ENVROUTER`, `CMP-ADAPTERS`, `REL-CICD-DEPLOYMENT-01`, `REL-CONTROL-PLANE-DEPLOYMENT-01`, `REL-DEPLOYMENT-UC-01`, `REL-DEPLOYMENT-KAFKA-01`, `REL-DEPLOYMENT-GRAFANA-01` / `DEC-DP-031`
+- **Depends on:** DP-T-004
+- **Acceptance:**
+  - [x] OpenAPI contract for environment-scoped plan/apply/rollback with idempotency keys, plan-hash binding and source provenance (provider, repo, commit, pipeline run)
+  - [x] Scoped OIDC/service-principal authentication and authorization per project + environment; cross-project/cross-environment access fails closed
+  - [x] Environment router resolves `develop`/`uat`/`production` targets, adapter endpoints and credentials through the secret broker; manifests contain environment names only
+  - [x] Planner, policy and Unity Catalog/Kafka/Grafana adapters shared/extracted from the existing deployer code (no second deployment engine)
+  - [x] Tests: wrong environment denied, stale plan rejected, replay/idempotency, secret redaction, rollback restores prior state
+
+### [DP-T-013] Control-plane Git client and UI promotion (handoff)
+
+- **Status:** done
+- **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-SOURCECONTROL-01`, `REL-CONTROL-PLANE-DEPLOYMENT-01` / `DEC-DP-031`
+- **Depends on:** DP-T-012
+- **Acceptance:**
+  - [x] Project repository binding plus Forgejo/Gitea provider support; real branch, commit and pull-request creation with base-commit concurrency checks
+  - [x] Proposal API/UI ("Save and propose change") with PR link, commit SHA, pipeline status and drift display
+  - [x] `git-managed` and `ui-managed` project modes; UI promotion (diff, approval, promote develop → uat → production) for non-Git projects
+  - [x] Control plane never executes project deployment; it records governance/approval state and calls the Deployment API only for UI-managed promotion
+- **Notes:** Work lives in the `data-platform-control-plane` repo; this platform task tracks the boundary and contract.
+
+### [DP-T-014] Dual-workflow end-to-end verification
+
+- **Status:** done
+- **Traceability:** `CNT-SOURCECONTROL`, `CNT-CICD`, `CNT-DEPLOYMENT` / `DEC-DP-031`
+- **Depends on:** DP-T-011, DP-T-012, DP-T-013
+- **Acceptance:**
+  - [x] Workflow 1: UI design → commit/PR in project repo → pipeline → Deployment API → `develop`/`uat`/`production`
+  - [x] Workflow 2: IDE edit → PR/merge → pipeline → Deployment API → environment
+  - [x] Workflow 3: UI-managed project without Git promotes an immutable version between environments with approvals and rollback
+  - [x] Reusable deployment CLI/pipeline template published for real project repos (GitHub Actions/GitLab CI/Woodpecker)
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 9 |
+| Total tasks | 13 |
 | Done | 7 |
 | In progress | 1 |
-| Todo | 1 |
+| Todo | 5 |
 | Blocked | 0 |
 
 ## Done definition

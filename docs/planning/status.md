@@ -146,6 +146,18 @@ label/port collision findings upstream; the docs CI import issue is fixed
 annotations and evidence; the generated ticket backlog remains **0 open
 tickets**.
 
+
+## Phase E — External project repositories and Deployment API (delivered)
+
+Delivered under `EWP-DP-PHASEE-01` / `DEC-DP-032`:
+`SYS-DATA-PLATFORM.CNT-SOURCECONTROL` (Forgejo 12.0.0),
+`CNT-CICD` (Woodpecker 3.21.0 server + Docker agent, loopback-only `gitci`
+profile) and `CNT-DEPLOYMENT` (platform Deployment API hosting the shared
+planner/policy/adapter engine) are active. Contracts:
+`contracts/deployment-api.openapi.yaml`,
+`contracts/deployment-environment.schema.json`; configuration:
+`config/deployment.yaml`. Live evidence: `EVD-DP-PHASEE-01` to `-03`.
+
 ## Recommended order
 
 All tracked tickets are closed. Future work starts by adding new sidecar
@@ -201,3 +213,22 @@ and 74 warnings (51 `D4-L057` density, 15 `D4-L031` boundary audit, 7 `D4-L058`
 vertical fit on the Supabase container, 1 `D4-L046`). The running `docs` and
 `docs-mcp` containers still serve the previous build until they are rebuilt.
 
+
+## Project repositories, Git/CI testbed and Deployment API (planned)
+
+The boundary is recorded in `DEC-DP-031` and
+`docs/spikes/project-git-deployment.md`: data-platform projects live in their
+own repositories with their own deployment systems and are never added to the
+core `data-platform` / `data-platform-control-plane` repos. The control plane
+designs, governs and commits proposals to project repos (and promotes versions
+in the UI for projects without Git); it does not execute project deployment.
+The platform owns the environment-aware Deployment API (`CNT-DEPLOYMENT`) that
+project pipelines and UI promotion call for `develop`/`uat`/`production`.
+
+The local testbed will use existing OSS rather than a bespoke product:
+**Forgejo** for Git hosting (`CNT-SOURCECONTROL`) and **Woodpecker CI**
+server + Docker runner for pipelines (`CNT-CICD`). D4 now models them as
+`planned` with an `L3-deployment` view; nothing is implemented yet. Work is
+tracked as `DP-T-011` (Git/CI testbed), `DP-T-012` (Deployment API),
+`DP-T-013` (control-plane Git client/promotion, handoff) and `DP-T-014`
+(dual-workflow verification).

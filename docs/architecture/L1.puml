@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=7fabd6570844c4ab189b99fb4a4791ea5a98c6a7a5eafd9beda017a7adc7a48e sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/2.11.0
+' d4-generated: model-sha256=f606bc3cfed0c1864e5b1155619252249614351a132ccade98e8550ce7e69630 sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/2.11.0
 @startuml
 !include <C4/C4_Container>
 
@@ -34,12 +34,12 @@ Person(PER_ENG, "[PER-ENG]\n**Data Engineer**\n//Person: internal_person//", $ta
 
 Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-DOCS-01]\n[REL-AGENT-SEMANTIC-01]\n🔒 Retrieve documentation context;…", "MCP / Streamable HTTP", $tags="cross_boundary")
 Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01]\n[REL-BI-SEMANTIC-01,REL-BI-SPARK-01]\n🔒 Query governed tables over…", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
-Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM, "[REL-CONTROL-PLANE-IDP-01]\n[REL-CONTROL-PLANE-KEYVAULT-01]\n[REL-CONTROL-PLANE-UC-01]\n🔒 Authenticate users and product…", "OIDC / HTTPS", $tags="cross_boundary")
+Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM, "[REL-CONTROL-PLANE-DEPLOYMENT-01]\n[REL-CONTROL-PLANE-IDP-01]\n[REL-CONTROL-PLANE-KEYVAULT-01]\n[REL-CONTROL-PLANE-SOURCECONTROL-01]\n[REL-CONTROL-PLANE-UC-01]\n🔒 Promote UI-managed versions…", "HTTPS / deployment API", $tags="cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KYUUBI-01]\n[REL-DBCODE-UC-01]\n🔒 Query governed tables over…", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
 Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KAFKA-01]\n[REL-DBCODE-LAKEHOUSE-01]\n🔒 Browse topics and inspect…", "Kafka wire protocol", $tags="async, cross_boundary")
 Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01]\n🔒 Provide public trip datasets\n(HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
 Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-CUBE-01]\n[REL-ANALYST-DOCS-01]\n[REL-ANALYST-GRAFANA-01]\n[REL-ANALYST-METABASE-01]\n[REL-ANALYST-PORTAL-01]\n[REL-ANALYST-SERVING-01]\n[REL-ANALYST-SPARK-01]\nExplore cubes and metrics; Read…", "HTTPS / JSON")
 Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-CUBE-01,REL-DEV-DOCS-01]\n[REL-DEV-EVENTAPPS-01]\n[REL-DEV-PORTAL-01]\n[REL-DEV-SEMANTIC-01]\n[REL-DEV-SUPABASE-01]\nAuthor Cube data models; Read API…", "Git")
-Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01,REL-ENG-DOCS-01]\n[REL-ENG-LINEAGE-01]\n[REL-ENG-NOTEBOOKS-01]\n[REL-ENG-ONTOLOGY-01]\n[REL-ENG-PORTAINER-01]\n[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]\n[REL-ENG-SPARK-02]\nTrigger recovery drills; Read the…", "HTTPS")
+Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01]\n[REL-ENG-DEPLOYMENT-01]\n[REL-ENG-DOCS-01,REL-ENG-LINEAGE-01]\n[REL-ENG-NOTEBOOKS-01]\n[REL-ENG-ONTOLOGY-01]\n[REL-ENG-PORTAINER-01]\n[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]\n[REL-ENG-SPARK-02]\nTrigger recovery drills; Promote…", "HTTPS")
 Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01]\n[REL-METABASE-MODELGW-01]\n🔒 Generate completions via…", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 @enduml

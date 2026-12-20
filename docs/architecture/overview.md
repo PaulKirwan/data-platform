@@ -28,6 +28,7 @@ here for review:
 | Telemetry Collection | L3 | `CNT-TELEMETRY` | [`L3-telemetry.md`](L3-telemetry.md) |
 | Agent Runtime | L3 | `CNT-AGENTS` | [`L3-agents.md`](L3-agents.md) |
 | Documentation Site | L3 | `CNT-DOCS` | [`L3-docs.md`](L3-docs.md) |
+| Platform Deployment and Project Git/CI | L3 | `CNT-DEPLOYMENT` | [`L3-deployment.md`](L3-deployment.md) |
 | Cube Core | L3 | `CNT-CUBE` | [`L3-cube.md`](L3-cube.md) |
 | Metabase | L3 | `CNT-METABASE` | [`L3-metabase.md`](L3-metabase.md) |
 | Platform Portal | L3 | `CNT-PORTAL` | [`L3-portal.md`](L3-portal.md) |

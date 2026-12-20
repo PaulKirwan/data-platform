@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=8f9410e18a0ca244d79b6782fa726124514bf55c6277179364fb6556aff11591 sidecar-sha256=5f91bfd58d260277735387efaaad720967aa2e19c576c5193d23d2429cb3d3df theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.11.0 -->
+<!-- d4-generated: model-sha256=e293fa71159b7b2836d9ea3e516b177c74c41a65a31c03b3061199b0cd1b47a3 sidecar-sha256=48348e1d2f35b79b24878d6c7ddb9922c4fde83128f527da35306d12d020ce89 theme-name=anatomy theme-sha256=097cc3033ba172a4483dd04c88e30f7dec252075d0a1995b2d6be08c84613e59 schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.11.0 -->
 # [SYS-DATA-PLATFORM] Alembic — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
@@ -33,7 +33,7 @@ flowchart TD
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_BI -->|"[REL-BI-KYUUBI-01]<br/>[REL-BI-SEMANTIC-01,REL-BI-SPARK-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01]<br/>[REL-CONTROL-PLANE-KEYVAULT-01]<br/>[REL-CONTROL-PLANE-UC-01]<br/>🔒 Authenticate users and product…"| SYS_DATA_PLATFORM
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-DEPLOYMENT-01]<br/>[REL-CONTROL-PLANE-IDP-01]<br/>[REL-CONTROL-PLANE-KEYVAULT-01]<br/>[REL-CONTROL-PLANE-SOURCECONTROL-01]<br/>[REL-CONTROL-PLANE-UC-01]<br/>🔒 Promote UI-managed versions…"| SYS_DATA_PLATFORM
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
   EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01]<br/>[REL-DBCODE-UC-01]<br/>🔒 Query governed tables over…"| SYS_DATA_PLATFORM
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
@@ -43,7 +43,7 @@ flowchart TD
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
   PER_ANALYST -->|"[REL-ANALYST-CUBE-01]<br/>[REL-ANALYST-DOCS-01]<br/>[REL-ANALYST-GRAFANA-01]<br/>[REL-ANALYST-METABASE-01]<br/>[REL-ANALYST-PORTAL-01]<br/>[REL-ANALYST-SERVING-01]<br/>[REL-ANALYST-SPARK-01]<br/>Explore cubes and metrics; Read…"| SYS_DATA_PLATFORM
   PER_DEV -->|"[REL-DEV-CUBE-01,REL-DEV-DOCS-01]<br/>[REL-DEV-EVENTAPPS-01]<br/>[REL-DEV-PORTAL-01]<br/>[REL-DEV-SEMANTIC-01]<br/>[REL-DEV-SUPABASE-01]<br/>Author Cube data models; Read API…"| SYS_DATA_PLATFORM
-  PER_ENG -->|"[REL-ENG-CHAOS-01,REL-ENG-DOCS-01]<br/>[REL-ENG-LINEAGE-01]<br/>[REL-ENG-NOTEBOOKS-01]<br/>[REL-ENG-ONTOLOGY-01]<br/>[REL-ENG-PORTAINER-01]<br/>[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]<br/>[REL-ENG-SPARK-02]<br/>Trigger recovery drills; Read the…"| SYS_DATA_PLATFORM
+  PER_ENG -->|"[REL-ENG-CHAOS-01]<br/>[REL-ENG-DEPLOYMENT-01]<br/>[REL-ENG-DOCS-01,REL-ENG-LINEAGE-01]<br/>[REL-ENG-NOTEBOOKS-01]<br/>[REL-ENG-ONTOLOGY-01]<br/>[REL-ENG-PORTAINER-01]<br/>[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]<br/>[REL-ENG-SPARK-02]<br/>Trigger recovery drills; Promote…"| SYS_DATA_PLATFORM
   SYS_DATA_PLATFORM -->|"[REL-AGENTS-MODELGW-01]<br/>[REL-METABASE-MODELGW-01]<br/>🔒 Generate completions via…"| EXT_MODELGW
   linkStyle 9 stroke:#DC2626,stroke-width:2px,color:#DC2626
 ```
@@ -60,6 +60,7 @@ flowchart TD
 ### L3 — Component View
 - [Component View — drawio](L3-agents.drawio)
 - [Component View — drawio](L3-cube.drawio)
+- [Component View — drawio](L3-deployment.drawio)
 - [Component View — drawio](L3-docs.drawio)
 - [Component View — drawio](L3-flink.drawio)
 - [Component View — drawio](L3-kyuubi.drawio)
@@ -76,6 +77,7 @@ flowchart TD
 - [Component View — drawio](L3-webapp.drawio)
 - [Component View — markdown](L3-agents.md)
 - [Component View — markdown](L3-cube.md)
+- [Component View — markdown](L3-deployment.md)
 - [Component View — markdown](L3-docs.md)
 - [Component View — markdown](L3-flink.md)
 - [Component View — markdown](L3-kyuubi.md)
@@ -92,6 +94,7 @@ flowchart TD
 - [Component View — markdown](L3-webapp.md)
 - [Component View — mermaid](L3-agents.mmd)
 - [Component View — mermaid](L3-cube.mmd)
+- [Component View — mermaid](L3-deployment.mmd)
 - [Component View — mermaid](L3-docs.mmd)
 - [Component View — mermaid](L3-flink.mmd)
 - [Component View — mermaid](L3-kyuubi.mmd)
@@ -108,6 +111,7 @@ flowchart TD
 - [Component View — mermaid](L3-webapp.mmd)
 - [Component View — plantuml](L3-agents.puml)
 - [Component View — plantuml](L3-cube.puml)
+- [Component View — plantuml](L3-deployment.puml)
 - [Component View — plantuml](L3-docs.puml)
 - [Component View — plantuml](L3-flink.puml)
 - [Component View — plantuml](L3-kyuubi.puml)
@@ -124,6 +128,7 @@ flowchart TD
 - [Component View — plantuml](L3-webapp.puml)
 - [Component View — structurizr](L3-agents.dsl)
 - [Component View — structurizr](L3-cube.dsl)
+- [Component View — structurizr](L3-deployment.dsl)
 - [Component View — structurizr](L3-docs.dsl)
 - [Component View — structurizr](L3-flink.dsl)
 - [Component View — structurizr](L3-kyuubi.dsl)

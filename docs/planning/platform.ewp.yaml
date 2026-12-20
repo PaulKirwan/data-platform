@@ -410,3 +410,244 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-19T18:51:18Z"
+  - id: EWP-DP-PROJECTGIT-01
+    title: "External project repositories, Git/CI testbed and platform Deployment API"
+    status: approved
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Record and stage the revised project-repository and deployment boundary:
+      project repos stay external to the core system repos, the control plane
+      becomes a Git proposal client and governance/promotion UI, and the data
+      platform provides an environment-aware Deployment API. The local testbed
+      uses existing OSS (Forgejo + Woodpecker CI) instead of a bespoke Git/CI
+      product. This package covers design documentation; implementation is
+      handed off.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+        - SYS-DATA-PLATFORM.CNT-CICD
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      components:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+      relationships:
+        - REL-CONTROL-PLANE-SOURCECONTROL-01
+        - REL-SOURCECONTROL-CICD-01
+        - REL-CICD-DEPLOYMENT-01
+        - REL-CONTROL-PLANE-DEPLOYMENT-01
+        - REL-DEPLOYMENT-UC-01
+        - REL-DEPLOYMENT-KAFKA-01
+        - REL-DEPLOYMENT-GRAFANA-01
+    constraints:
+      - "Project code and manifests never live in the data-platform or data-platform-control-plane repositories."
+      - "The control plane proposes/commits changes but never executes project deployment."
+      - "Deployment tokens are scoped to one project and one environment and fail closed; secrets stay in the broker."
+      - "The local Woodpecker Docker runner is root-equivalent and stays loopback-only; rootless/isolated runners are a hardening follow-up."
+      - "Use existing OSS for Git hosting and CI; do not build a bespoke Git/CI product."
+    tasks:
+      - id: T-01
+        title: "Add Forgejo and Woodpecker CI to the local testbed"
+        status: todo
+        acceptance: "Loopback-only compose profile with durable state, PostgreSQL, Dex OIDC and OpenBao secrets; a separate demo project repo runs a pipeline on merge."
+      - id: T-02
+        title: "Implement the environment-aware platform Deployment API"
+        status: todo
+        acceptance: "OpenAPI contract; scoped auth per project+environment; develop/uat/production routing; idempotent plan/apply/rollback with plan hashes, provenance and audit; shared adapters."
+      - id: T-03
+        title: "Hand off control-plane Git client and promotion UI"
+        status: todo
+        acceptance: "Control-plane repo binds projects to repos, creates branch/commit/PRs, tracks pipeline status, and promotes immutable versions for ui-managed projects."
+      - id: T-04
+        title: "Verify both Git workflows and UI promotion end to end"
+        status: todo
+        acceptance: "UI-authored PR and IDE-authored PR both deploy through a project pipeline into environments; UI-managed promotion develop->uat->production works with approval and rollback."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Project repositories and deployment systems remain external; no project code enters the core repos."
+        verification: manual
+      - id: AC-02
+        text: "The platform Deployment API authorizes, plans, applies and rolls back by environment with audit and provenance."
+        verification: test
+      - id: AC-03
+        text: "The control plane can commit design proposals to Git and promote UI-managed versions without owning project deployment."
+        verification: manual
+      - id: AC-04
+        text: "D4, planning, EWP/evidence/execution and docs gates remain green."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Deployment API authorization, idempotency, environment routing and rollback tests"
+        required: true
+      - id: EVR-02
+        type: manual
+        description: "Live Forgejo/Woodpecker pipeline drill into a local environment"
+        required: true
+      - id: EVR-03
+        type: ci
+        description: "D4 compile/lint, EWP/evidence/execution validation and strict docs build"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "compose/**"
+          - "docs/**"
+          - "tests/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/spikes/project-git-deployment.md"
+      - "docs/decisions.md"
+  - id: EWP-DP-PHASEE-01
+    title: "Implement platform Deployment API/shared engine, Forgejo/Woodpecker testbed and control-plane Git promotion"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Implement Phase E under DEC-DP-032: the platform hosts the shared
+      deployment engine and environment-aware Deployment API; Git pipelines
+      submit project contract/config; UI-managed projects promote immutable
+      platform-held versions through the same API; Forgejo/Woodpecker provide
+      the local Git/CI testbed; the control plane becomes a Git proposal client
+      and promotion UI and never executes project deployment for new flows.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+        - SYS-DATA-PLATFORM.CNT-CICD
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      components:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
+      relationships:
+        - REL-CONTROL-PLANE-SOURCECONTROL-01
+        - REL-SOURCECONTROL-CICD-01
+        - REL-CICD-DEPLOYMENT-01
+        - REL-CONTROL-PLANE-DEPLOYMENT-01
+        - REL-DEPLOYMENT-IDP-01
+        - REL-DEPLOYMENT-KEYVAULT-01
+        - REL-DEPLOYMENT-API-01
+        - REL-DEPLOYMENT-UC-01
+        - REL-DEPLOYMENT-KAFKA-01
+        - REL-DEPLOYMENT-GRAFANA-01
+    constraints:
+      - "Project code and manifests never live in the core system repos; only testbed scripts/config live in data-platform."
+      - "Platform owns the shared deployment engine; control plane only proposes Git changes and promotes UI-managed immutable versions through the Deployment API."
+      - "Deployment tokens are scoped to project + environment + action and fail closed; manifests contain environment names only; credentials resolve via secret:// platform/deployment references through the KeyVault broker."
+      - "Local Woodpecker Docker runner is root-equivalent and loopback-only; no secrets in git/docs/audit/telemetry; no inline secrets in deployment requests."
+      - "Strict D4-first, red->green TDD, live dual-workflow drill and evidence closure."
+    contracts:
+      - CONTRACT-DP-DEPLOYMENT-API
+      - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+      - CONTRACT-DP-TRIP-EVENT-JSON
+    tasks:
+      - id: T-01
+        title: "Implement platform Deployment API and shared engine"
+        status: done
+        acceptance: "OpenAPI/env contracts; environment router with secret broker refs; scoped OIDC auth; idempotent plan/apply/rollback with plan-hash binding, provenance, audit; platform-hosted planner/policy/adapters; tests and live service."
+      - id: T-02
+        title: "Add Forgejo and Woodpecker gitci testbed with demo project pipeline"
+        status: done
+        acceptance: "gitci compose profile (Forgejo 12.0.0, Woodpecker v3.21.0 server+agent, PostgreSQL, loopback-only, durable state, Dex clients, OpenBao-seeded refs); demo project repo outside core repos; scripted pipeline on merge calls Deployment API."
+      - id: T-03
+        title: "Implement control-plane Git client, proposal flow and UI promotion"
+        status: done
+        acceptance: "Control-plane repo binding/modes (git-managed/ui-managed), Forgejo/Gitea branch/commit/PR with base-commit conflict checks, proposals API/UI with PR/pipeline/drift status, immutable versions and UI promotion calling platform Deployment API only."
+      - id: T-04
+        title: "Verify dual workflows end to end"
+        status: done
+        acceptance: "UI design -> PR -> pipeline -> Deployment API; IDE edit -> PR/merge -> pipeline -> Deployment API; UI-managed promotion develop->uat->production with approval and rollback; reusable deployment CLI and pipeline template."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Platform Deployment API hosts the shared engine and enforces scoped auth, environment routing, idempotency, plan-hash binding and rollback with audit/provenance."
+        verification: test
+      - id: AC-02
+        text: "Forgejo/Woodpecker gitci profile runs a separate demo project repository pipeline on merge."
+        verification: manual
+      - id: AC-03
+        text: "Control plane binds repositories, opens real branch/commit/PR proposals, displays status/drift and promotes UI-managed versions through the Deployment API only."
+        verification: test
+      - id: AC-04
+        text: "Dual-workflow live evidence and D4/contracts/EWP/docs gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Deployment API/shared engine, router/scope, control-plane Git proposal/promotion and contract tests pass"
+        required: true
+      - id: EVR-02
+        type: manual
+        description: "Live Forgejo/Woodpecker pipeline and UI-managed promotion dual-workflow drill"
+        required: true
+      - id: EVR-03
+        type: ci
+        description: "D4 compile/lint, contracts, EWP/evidence/execution and docs build green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "apps/**"
+          - "contracts/**"
+          - "config/**"
+          - "compose/**"
+          - "docs/**"
+          - "scripts/**"
+          - "tests/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/spikes/project-git-deployment.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T10:30:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T11:25:00Z"

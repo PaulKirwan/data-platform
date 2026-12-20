@@ -100,6 +100,41 @@ tickets for every increment — not only build-time spike notes.
 - **Verification:** hardened compose/test profile, chaos/backup evidence,
   updated runbooks and DEC-DP-030 follow-ups closed.
 
+### Phase E — External project repositories, Git/CI testbed and platform Deployment API (delivered)
+
+Boundary (`DEC-DP-031`, [`docs/spikes/project-git-deployment.md`](../spikes/project-git-deployment.md)):
+data-platform projects live in their own repositories with their own deployment
+systems; they are never added to the core `data-platform` or
+`data-platform-control-plane` repos. The control plane designs/governs, commits
+proposals to project repos and drives UI promotion for non-Git projects; the
+platform provides the environment-aware deployment target.
+
+- **`DP-T-011` Local Git forge and CI testbed:** add Forgejo (Git hosting) and
+  Woodpecker CI (server + Docker runner) loopback-only in a dedicated compose
+  profile, with PostgreSQL, Dex OIDC and OpenBao secret references; create a
+  separate demo project repository with a pipeline that calls the Deployment
+  API. No bespoke Git/CI product.
+- **`DP-T-012` Platform Deployment API (shared engine in the platform per
+  `DEC-DP-032`):** promote `CNT-DEPLOYMENT` from the design to a service:
+  environment router (`develop`/`uat`/`production`), scoped OIDC/service-principal
+  auth, idempotent plan/apply/rollback, plan-hash binding, provenance
+  (repo/commit/pipeline run), audit/telemetry, and platform-hosted planner,
+  policy and Unity Catalog/Iceberg, Kafka/Apicurio, Grafana and remaining
+  adapters. Git pipelines submit project contract/config; UI-managed projects
+  promote immutable platform-held versions through the same API.
+- **`DP-T-013` Control-plane Git client and promotion UI (handoff to the
+  control-plane repo):** project-to-repository binding, Forgejo/Gitea provider
+  support, real branch/commit/PR proposal flow, `git-managed` vs `ui-managed`
+  modes, UI promotion between environments, PR/pipeline status. The control
+  plane does not execute project deployment.
+- **`DP-T-014` Dual-workflow verification:** UI design → commit/PR → project
+  pipeline → Deployment API; IDE edit → PR/merge → pipeline → Deployment API;
+  UI-managed promotion develop → uat → production; plus a reusable deployment
+  CLI and pipeline template for real project repos.
+- **Verification:** compose and pipeline drill evidence, Deployment API
+  authorization/idempotency/rollback tests, environment-routing tests, and
+  docs/D4 updates for each increment.
+
 ## 4. Rollout and verification gates
 
 - [x] Planning/tasks/progress/EWP/evidence/execution and tickets/docs links
@@ -109,8 +144,9 @@ tickets for every increment — not only build-time spike notes.
 - [x] Host tests, docs build, D4 doctor/linter/drift/assure/conformance green.
 - [x] Phase A local reference OIDC groups/PKCE/product principals, UC product-principal grants and base control-plane lifecycle verified end to end (`DP-T-005`, `DP-T-009`).
 - [ ] Phase A remaining OTLP collector dashboards/OpenBao hardening (`DP-T-006`) and automated trust/lineage observation feed (`DP-T-007`).
-- [ ] Phase C D4 v2.9.0 adoption complete.
+- [x] Phase C D4 v2.11.0 adoption complete.
 - [ ] Phase D hardening and release checklist complete.
+- [x] Phase E delivered (`EWP-DP-PHASEE-01`, `DEC-DP-032`, `DP-T-011` to `DP-T-014`): platform Deployment API/shared engine, Forgejo/Woodpecker Git/CI testbed, control-plane Git proposal/promotion flows and dual-workflow live drill.
 
 ## 5. Risks
 
@@ -120,3 +156,5 @@ tickets for every increment — not only build-time spike notes.
 | Compose profiles or failed services leave the stack partially offline | `COMPOSE_PROFILES` default, restart policies, healthchecks and start/restart verification. |
 | KeyVault provider coupling or secret leakage | Broker provider interface, OIDC/prefix scoping, redaction, no value logging, swap adapter tests. |
 | OIDC/OTLP/UC integration gaps block control-plane deployments | Tracked in `DEC-DP-029` and `docs/spikes/control-plane-integration.md`; implement additively behind contracts. |
+| Project repositories or deployment pipelines get coupled into the core system repos/control plane | `DEC-DP-031` boundary: external project repos, platform-owned Deployment API, control plane as Git client/promotion UI only. |
+| Local CI runner is root-equivalent on the host | Loopback-only dedicated profile, documented warning; rootless/isolated runner is a hardening follow-up. |

@@ -1822,3 +1822,135 @@ broker, providers and clients.
   secret rotation and break-glass runbook, broker rate limiting/caching,
   seed/bootstrap automation through governed admin flow, and provider adapter
   conformance tests for an alternative backend.
+
+---
+
+## DEC-DP-031 — External project repositories, platform-owned Deployment API and a local Git/CI testbed
+
+- **Date:** 2026-12-20
+- **Status:** accepted (design; implementation handed off)
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL`,
+  `SYS-DATA-PLATFORM.CNT-CICD`, `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`,
+  `EXT-CONTROL-PLANE`, `EXT-GIT`, `docs/spikes/project-git-deployment.md`
+
+### Context
+
+Data-platform projects are products with their own lifecycles. They must not
+be added to the core `data-platform` or `data-platform-control-plane`
+repositories, and the platform must not become the operator of every project's
+deployment pipeline. At the same time, the platform has to accept deployments
+from Git-based pipelines, and projects without Git need a way to promote
+changes between environments from the UI.
+
+The control plane already has manifest sync, signed webhook intake and a
+canvas pull-request export method, but no usable commit/PR path and no UI. The
+data platform has deployment planning/adapters embedded in the control-plane
+deployer rather than an environment-aware target API. The testbed has no local
+Git forge or pipeline runner.
+
+### Options Considered
+
+| # | Option | Key Pros | Key Cons |
+| :--- | :--- | :--- | :--- |
+| 1 | Project repos external; platform exposes a Deployment API; control plane is a Git client + promotion UI; local testbed uses Forgejo + Woodpecker | Clear ownership; one deployment contract for Git and UI modes; reuses OSS tooling; real pipelines tested locally | Requires an environment-aware platform API and control-plane proposal/promotion work |
+| 2 | Keep project deployment inside the control plane deployer | Already implemented planners/adapters | Makes the control plane an operator for every project; conflicts with project-owned deployment systems; duplicates environment routing |
+| 3 | Put every project in the core repos | Simplest local build | Couples unrelated lifecycles; pollutes core system repos; breaks independent project deployment |
+| 4 | Build a bespoke local Git server/runner | Exact fit | Reinvents mature OSS; high maintenance and security surface |
+
+### Decision
+
+Adopt option 1.
+
+- **Project repositories are external.** Each project has its own repository
+  and deployment system; project code and manifests never live in the core
+  system repos.
+- **The control plane is a Git client and governance UI.** It may bind to a
+  project repository, create a branch/commit and open a pull request, and it
+  tracks commit/pipeline status. It does not execute project deployment.
+- **The platform owns a Deployment API (`CNT-DEPLOYMENT`).** Project pipelines
+  and the control-plane UI promotion flow authenticate with scoped
+  service-principal/OIDC tokens and request plan/apply/rollback for a named
+  environment (`develop`, `uat`, `production`). The API routes to
+  environment-scoped adapters (Unity Catalog/Iceberg, Kafka/Apicurio,
+  Grafana), enforces idempotency and authorization, and records plan hash,
+  source commit, pipeline run, actor and audit/telemetry events.
+- **Projects run in one of two modes:** `git-managed` (deployment and
+  promotion by the project's Git pipeline) or `ui-managed` (no Git; the
+  control plane promotes immutable versions between environments through the
+  Deployment API).
+- **The local testbed uses existing OSS:** Forgejo for Git hosting and
+  Woodpecker CI (server + Docker runner) for pipelines, loopback-only in a
+  dedicated compose profile with PostgreSQL, Dex OIDC and OpenBao secret
+  references. Pipelines call a portable platform deployment CLI rather than
+  embedding deployment logic in pipeline YAML.
+
+### Consequences
+
+- **Positive:** project teams keep ownership of their repositories and
+  pipelines; the platform has one auditable deployment target contract; the
+  control plane stays a design/governance surface; the local testbed exercises
+  real Git and CI instead of a bespoke product.
+- **Negative / Accepted costs:** a new platform Deployment API and environment
+  routing must be built and maintained; the control plane needs real Git write
+  support and a promotion UI; running Forgejo/Woodpecker adds containers,
+  storage, credentials and a root-equivalent local runner.
+- **Follow-ups:** define the Deployment API OpenAPI contract and environment
+  registry; add Forgejo/Woodpecker to the stack; extract/share the existing
+  planner and adapters; complete control-plane commit/PR and promotion flows;
+  verify both workflows end to end (`DP-T-011` to `DP-T-014`).
+
+## DEC-DP-032 — Platform-hosted shared deployment engine and Git/UI deployment flows
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`, `SYS-DATA-PLATFORM.CNT-SOURCECONTROL`, `SYS-DATA-PLATFORM.CNT-CICD`, `EXT-CONTROL-PLANE`, `DP-T-011`–`DP-T-014`, `DEC-DP-031`
+
+### Context
+
+The Phase E boundary requires project repositories and CI pipelines to remain
+external to the core repos while the platform provides one environment-aware
+deployment target. The control plane previously hosted the planner/policy/
+adapters inside its own deployer. A second deployment engine would duplicate
+planning, policy and adapter semantics and drift from audit/provenance.
+
+### Decision
+
+- **The shared deployment engine lives in `data-platform`** under
+  `apps/deployment/engine` (planner, policy, trust gate and adapters extracted
+  from the control-plane deployer) and is executed by
+  `SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API`.
+- **Git-managed projects:** project pipelines send the project contract/config
+  (desired state) plus `source` provenance (provider, repository, commit SHA,
+  pipeline run) to `POST /api/v1/environments/{environment}/deployments`. The
+  platform resolves environment targets/credentials through the secret broker,
+  computes deterministic plans, enforces idempotency keys and plan-hash binding,
+  applies/rolls back with the shared adapters and records audit events. The
+  control plane never executes project deployment for these projects; it binds
+  the repository, opens proposal branches/commits/PRs and displays pipeline/PR
+  status.
+- **UI-managed projects:** the control plane stores immutable project versions
+  and, on explicit promotion/approval, stores/sends the desired-state version
+  to the platform Deployment API (`versionRef` or `desiredState`) for
+  `develop`/`uat`/`production`. The platform executes the plan/apply/rollback;
+  the control plane records governance/approval state only.
+- **Scoped authorization:** Deployment API tokens are verified via Dex OIDC
+  and authorized by explicit project/environment/action scope grants
+  (`config/deployment.yaml` plus `deployment_scopes` claim support). Cross-
+  project and cross-environment requests fail closed. Environment credentials
+  are `secret://platform/deployment/<env>/credentials` references resolved via
+  the platform KeyVault broker.
+- **Local testbed:** Forgejo (`codeberg.org/forgejo/forgejo:12.0.0`) and
+  Woodpecker CI server/agent (`woodpeckerci/woodpecker-*:v3.21.0`) run
+  loopback-only in the dedicated `gitci` compose profile with PostgreSQL,
+  Dex clients and OpenBao-seeded deployment credentials. A separate demo
+  project repository is the only place project manifests/code live.
+
+### Consequences
+
+- One deployment engine and one audit/provenance contract serve both Git and
+  UI-managed projects. The control plane keeps legacy workspace UI/demo flows
+  for compatibility but new project delivery uses the platform Deployment API.
+- The Docker runner is root-equivalent locally and must stay loopback-only;
+  rootless/isolated CI runners remain a hardening follow-up.
