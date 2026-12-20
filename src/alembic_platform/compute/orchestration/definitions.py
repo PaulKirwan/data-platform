@@ -23,6 +23,7 @@ import json
 import os
 import sys
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -38,6 +39,19 @@ SERVING_CONTAINER = os.environ.get("SERVING_CONTAINER", "data-platform-serving-1
 ONTOLOGY_URL = os.environ.get("ONTOLOGY_URL", "http://ontology-api:8004").rstrip("/")
 DEX_URL = os.environ.get("DEX_URL", "http://dex:5556").rstrip("/")
 CONTROL_CLIENT = os.environ.get("DEX_CONTROL_CLIENT", "svc-platform")
+KEYVAULT_BROKER_URL = os.environ.get(
+    "KEYVAULT_BROKER_URL", "http://keyvault-broker:8205"
+).rstrip("/")
+UC_TOKEN_FILE = os.environ.get("UC_TOKEN_FILE", "/tokens/platform.token")
+UC_AUTH_URL = os.environ.get(
+    "UC_AUTH_URL",
+    "http://unitycatalog:8080/api/1.0/unity-control/auth/tokens",
+)
+INGEST_IMAGE = os.environ.get("INGEST_IMAGE", "data-platform/ingest:latest")
+INGEST_NETWORK = os.environ.get("INGEST_NETWORK", "data-platform_default")
+ZAVA_SOURCE_SECRET_REF = os.environ.get(
+    "ZAVA_SOURCE_SECRET_REF", "secret://control-plane/zava/postgres"
+)
 ARCH_ID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
 SPARK_JARS = (
     "/opt/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar,"
@@ -87,6 +101,130 @@ def _spark_submit(script: str) -> str:
             f"/opt/pipelines/{script}",
         ],
     )
+
+
+def _resolve_secret(reference: str) -> str:
+    token = _dex_token()
+    request = urllib.request.Request(
+        f"{KEYVAULT_BROKER_URL}/v1/secrets/resolve",
+        data=json.dumps({"reference": reference}).encode("utf-8"),
+        headers={
+            "Authorization": f"Bearer {token}",
+            "Content-Type": "application/json",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(
+            f"keyvault broker rejected '{reference}' with HTTP {exc.code}"
+        ) from None
+    except urllib.error.URLError:
+        raise RuntimeError("keyvault broker unavailable") from None
+    value = payload.get("value") if isinstance(payload, dict) else None
+    if not isinstance(value, str) or not value:
+        raise RuntimeError(f"keyvault broker returned no value for '{reference}'")
+    return value
+
+
+def _uc_token() -> str:
+    """Exchange a fresh svc-platform Dex token for a UC access token."""
+    dex_token = _dex_token()
+    request = urllib.request.Request(
+        UC_AUTH_URL,
+        data=urllib.parse.urlencode(
+            {
+                "grant_type": "urn:ietf:params:oauth:grant-type:token-exchange",
+                "subject_token": dex_token,
+                "subject_token_type": "urn:ietf:params:oauth:token-type:jwt",
+                "requested_token_type": "urn:ietf:params:oauth:token-type:access_token",
+            }
+        ).encode(),
+        headers={
+            "Content-Type": "application/x-www-form-urlencoded",
+            "Accept": "application/json",
+        },
+        method="POST",
+    )
+    try:
+        with urllib.request.urlopen(request, timeout=15) as response:
+            payload = json.load(response)
+    except urllib.error.HTTPError as exc:
+        raise RuntimeError(
+            f"UC token exchange rejected with HTTP {exc.code}"
+        ) from None
+    except urllib.error.URLError:
+        raise RuntimeError("UC token exchange unavailable") from None
+    token = payload.get("access_token") if isinstance(payload, dict) else None
+    if not isinstance(token, str) or not token:
+        raise RuntimeError("UC token exchange returned no access token")
+    return token
+
+
+def _run_zava_ingest_container() -> str:
+    password = _resolve_secret(ZAVA_SOURCE_SECRET_REF)
+    environment = {
+        "POSTGRES_HOST": os.environ.get("ZAVA_POSTGRES_HOST", "zava-postgres"),
+        "POSTGRES_PORT": os.environ.get("ZAVA_POSTGRES_PORT", "5432"),
+        "POSTGRES_DB": os.environ.get("ZAVA_POSTGRES_DB", "zava"),
+        "POSTGRES_SCHEMA": os.environ.get("ZAVA_POSTGRES_SCHEMA", "retail"),
+        "POSTGRES_USER": os.environ.get("ZAVA_POSTGRES_USER", "postgres"),
+        "POSTGRES_PASSWORD": password,
+        "ZAVA_SOURCE_SYSTEM": os.environ.get(
+            "ZAVA_SOURCE_SYSTEM", "postgresql://zava-postgres:5432/zava.retail"
+        ),
+        "ZAVA_BRONZE_CATALOG": os.environ.get("ZAVA_BRONZE_CATALOG", "platform"),
+        "ZAVA_BRONZE_SCHEMA": os.environ.get("ZAVA_BRONZE_SCHEMA", "zava_bronze"),
+        "ZAVA_INGEST_RUN_ID": os.environ.get("ZAVA_INGEST_RUN_ID", "dagster-zava-bronze"),
+        "UC_TOKEN": _uc_token(),
+        "ICEBERG_URI": os.environ.get(
+            "ICEBERG_URI",
+            "http://unitycatalog:8080/api/2.1/unity-catalog/iceberg",
+        ),
+        "S3_ENDPOINT": os.environ.get("S3_ENDPOINT", "http://lakehouse:9000"),
+        "LAKEHOUSE_ROOT_USER": os.environ.get("LAKEHOUSE_ROOT_USER", ""),
+        "LAKEHOUSE_ROOT_PASSWORD": os.environ.get("LAKEHOUSE_ROOT_PASSWORD", ""),
+        "AWS_REGION": os.environ.get("AWS_REGION", "us-east-1"),
+    }
+    import docker
+
+    client = docker.from_env()
+    container = client.containers.create(
+        INGEST_IMAGE,
+        entrypoint=["python", "/app/zava_bronze.py"],
+        environment=environment,
+        network=INGEST_NETWORK,
+    )
+    try:
+        container.start()
+        result = container.wait(timeout=600)
+        logs = container.logs(stdout=True, stderr=True).decode(
+            errors="replace"
+        )
+    finally:
+        try:
+            container.remove(force=True)
+        except Exception:  # noqa: BLE001 - best-effort cleanup
+            pass
+    status_code = result.get("StatusCode", 1) if isinstance(result, dict) else 1
+    if status_code != 0:
+        safe_logs = logs.replace(password, "[REDACTED]")[-2000:]
+        raise RuntimeError(
+            f"zava_bronze_ingestion container exited {status_code}: {safe_logs}"
+        )
+    return logs
+
+
+@op
+def zava_bronze_ingestion_op() -> str:
+    started = time.time_ns()
+    logs = _run_zava_ingest_container()
+    get_dagster_logger().info(logs[-2000:])
+    _emit_job("zava_bronze_ingestion", started)
+    return logs
 
 
 @op
@@ -204,6 +342,11 @@ def ontology_rebuild_job() -> None:
 
 
 @job
+def zava_bronze_ingestion() -> None:
+    zava_bronze_ingestion_op()
+
+
+@job
 def daily_platform() -> None:
     publish_exports()
     reconcile()
@@ -218,6 +361,7 @@ definitions = Definitions(
         reconcile_job,
         maintenance_job,
         ontology_rebuild_job,
+        zava_bronze_ingestion,
         daily_platform,
     ],
     schedules=[
@@ -226,6 +370,12 @@ definitions = Definitions(
             job=daily_platform,
             cron_schedule="0 2 * * *",
             execution_timezone="UTC",
-        )
+        ),
+        ScheduleDefinition(
+            name="zava_bronze_ingestion_schedule",
+            job=zava_bronze_ingestion,
+            cron_schedule="0 2 * * *",
+            execution_timezone="UTC",
+        ),
     ],
 )

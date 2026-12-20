@@ -76,3 +76,21 @@ bash compose/verify/streaming/verify-registry.sh
 
 See [`../../spikes/tlc-ingestion.md`](../../../evidence/tlc-ingestion.md) for the
 pinned dataset table, normalization rules and limits.
+
+## Zava PostgreSQL to Bronze ingestion
+
+The platform-owned Dagster job `zava_bronze_ingestion` ingests a governed
+PostgreSQL source schema into Iceberg Bronze tables. It is triggered by the
+control-plane `POST /api/v1/workspaces/{workspaceId}/assets/{assetId}/ingestion-runs`
+endpoint (pipeline asset job name `zava_bronze_ingestion`) or scheduled at
+02:00 UTC.
+
+- Source credentials come from `secret://control-plane/zava/postgres` resolved
+  through the KeyVault broker using the `svc-platform` OIDC service token; no
+  secret values are logged.
+- The refactored `src/alembic_platform/streaming/ingest/zava_bronze.py` script
+  discovers non-vector/embedding base tables in the `retail` schema and
+  overwrites `platform.zava_bronze.<table>` Iceberg tables with raw source
+  columns plus `_source_table`, `_source_system`, `_ingested_at` and
+  `_ingestion_run_id`.
+- Evidence: [`../../evidence/zava-bronze-ingestion.md`](../../../evidence/zava-bronze-ingestion.md).

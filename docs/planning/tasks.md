@@ -195,14 +195,27 @@
   - [x] Update workflow/README/AGENTS/version references for the domain layout and v2.14.0; rerun D4 gates, docs build/verification, assurance/conformance and tests
 - **Notes:** Latest upstream release is v2.14.0 (monospace/padding-aware anatomy width estimate); sidecar schema remains 1.0.
 
+### [DP-T-018] Zava PostgreSQL-to-Bronze Dagster ingestion job
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER`, `SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER` / `DEC-DP-035` / `EWP-DP-ZAVAINGEST-01`
+- **Depends on:** DP-T-017
+- **Acceptance:**
+  - [x] Register `zava_bronze_ingestion` Dagster job and 02:00 UTC schedule in platform definitions
+  - [x] Package psycopg + `zava_bronze.py` in ingest image; resolve `secret://` source password through KeyVault broker OIDC token exchange; write source tables to `platform.zava_bronze.<table>` with ingestion metadata
+  - [x] Wire Dagster compose env/mounts (KeyVault broker, UC token exchange, lakehouse credentials, Zava source defaults) and UC grants for `zava_bronze`
+  - [x] Tests, compose config, live job run and Zava Test 07 ingestion verification
+  - [x] Update docs/evidence/planning/D4 gates
+- **Notes:** Job code remains platform-owned/versioned; the control-plane UI authors pipeline assets referencing registered jobs. Vector/embedding tables are excluded from Bronze ingestion.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 16 |
-| Done | 10 |
+| Total tasks | 17 |
+| Done | 15 |
 | In progress | 1 |
-| Todo | 5 |
+| Todo | 1 |
 | Blocked | 0 |
 
 ## Done definition

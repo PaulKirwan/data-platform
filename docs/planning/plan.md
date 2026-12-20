@@ -188,3 +188,10 @@ platform provides the environment-aware deployment target.
 | OIDC/OTLP/UC integration gaps block control-plane deployments | Tracked in `DEC-DP-029` and `docs/evidence/control-plane-integration.md`; implement additively behind contracts. |
 | Project repositories or deployment pipelines get coupled into the core system repos/control plane | `DEC-DP-031` boundary: external project repos, platform-owned Deployment API, control plane as Git client/promotion UI only. |
 | Local CI runner is root-equivalent on the host | Loopback-only dedicated profile, documented warning; rootless/isolated runner is a hardening follow-up. |
+
+### Phase I — Zava PostgreSQL-to-Bronze ingestion job (delivered)
+
+- Implement `DP-T-018` / `DEC-DP-035` / `EWP-DP-ZAVAINGEST-01`: register the
+  platform-owned `zava_bronze_ingestion` Dagster job, package the Postgres ->
+  Bronze Iceberg script, wire KeyVault/UC/lakehouse platform settings, add UC
+  privileges for `zava_bronze`, and verify control-plane-triggered ingestion.

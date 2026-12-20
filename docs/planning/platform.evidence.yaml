@@ -33,13 +33,13 @@ records:
     sha256: 940b644ceacb209226016adbc3f006a6c32b3dfc03f94d16f973b0f0986c8c39
     description: Start/restart and COMPOSE_PROFILES documentation
   - path: ../decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
     description: DEC-DP-030 provider-neutral keyvault broker decision
   - path: platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP package for KeyVault and compose reliability
   - path: platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed execution request for the bounded agent run
   - path: ../../src/alembic_platform/governance/keyvault_broker/app.py
     sha256: 75909d5ad21c78b45757ce93605ca6a598bff501799e37e7422cfb685696bc2b
@@ -51,14 +51,14 @@ records:
     sha256: ab3ba70153b46c13776f45d4dd83d0dcdd5e8a539df3f09ea84e110cc6f589c4
     description: Broker/provider tests
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Compose restart policies, OpenBao/broker services and healthcheck
       fix
   - path: ../../compose/.env.example
     sha256: ac4264defe9c78b803e43543a171342156594846e11942186930df5380e302d1
     description: COMPOSE_PROFILES and OpenBao placeholder configuration
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: D4 sidecar with CNT-KEYVAULT and relationships
   notes: Host tests skip optional live integration; keyvault live authenticated resolve
     requires seeded OpenBao secret and Dex token (follow-up). Production OpenBao hardening
@@ -102,7 +102,7 @@ records:
     description: "Cross-project integration requirements and local reference drill\
       \ evidence (\xA78)"
   - path: ../decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
     description: DEC-DP-029 updated for delivered local reference integration and
       remaining follow-ups
   - path: ../../tests/governance/test_control_plane_integration_config.py
@@ -116,10 +116,10 @@ records:
     sha256: ec9334df86dfb365b50bfdd371a1d7bb5cf8e342c8a6c6053b2399c2cd305d21
     description: Dex secret rendering for product service-principal clients
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Compose Dex product-principal env wiring and platform services
   - path: ../../compose/init/governance/provision-uc-authz.sh
-    sha256: a94b4b7613504f96ea07f197d159a2b56aef8e4a5aa40ffdcc9dc08bf5b18f1b
+    sha256: 9b8ed7c3fa04efeb1256140f45ed93432a408a8326f8f1980c3d09baaf4c6745
     description: Product deploy/runtime Unity Catalog identity and grant provisioning
   - path: ../../compose/verify/governance/verify-idp.sh
     sha256: 615bf460546a47882a54b7db4ac3e95b5274df289a0a932329ea3bdb6b7c8776
@@ -130,26 +130,26 @@ records:
     description: Local placeholder env values including product service-principal
       secrets
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: D4 sidecar with active control-plane OIDC and UC relationships
   - path: ../../d4.agents.yaml
     sha256: 1c1b15112ef6adc8731bc49e5cce5c0ea053fa58d85d9b2e9990432e07343fa1
     description: Builder agent profile allowlist including iac paths for governance
       check
   - path: platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP package for local control-plane identity/UC integration
   - path: platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed bounded execution request
   - path: plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
     description: Updated data-platform plan for delivered local reference integration
   - path: tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: Updated task statuses and acceptance evidence
   - path: status.md
-    sha256: b0768730e0ae082227260d54b43d9a6c305292134503a8ba92f5a80c49a54400
+    sha256: e7d897d58033599dc050ecead58f9bbcd26d3c3ecb8d89ee6ac4e5dbf5e2e536
     description: Updated reconciled status for control-plane integration
   notes: 'Local Dex static users/product-principal secrets and the local reference
     password are loopback placeholders only. Remaining follow-ups: OTLP dashboards/OpenBao
@@ -186,7 +186,7 @@ records:
     sha256: 13c48a5fe13f59964b1df4ab7b428a9f8f7173acc9f7e83dcd8d54cd85029d11
     description: Portainer local reference capability page and verification commands
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Portainer service in apps profile with loopback ports, Docker socket
       and data/portainer state
   - path: ../../compose/.env.example
@@ -196,16 +196,16 @@ records:
     sha256: 2102693f384d9556523c5c93abe48c8a47b905132c2237b5e772cbfb759515d2
     description: Compose README updated for Portainer console
   - path: ../../docs/reference/versions.md
-    sha256: b08456e97062049c7555f2fdb24de9b5c2a75b1fe5e3ae237314800d070eb818
+    sha256: 21bd3e32b17990a368501d49df91461ad881f66c5d6cbb8b0d88ad1fd153e755
     description: Version matrix updated with Portainer CE 2.45.6
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: D4 sidecar CNT-PORTAINER/CMP-CONSOLE and REL-ENG-PORTAINER-01 model
   - path: platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: EWP package for Portainer increment
   - path: tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: Task DP-T-010 acceptance and summary
   notes: Local reference admin/admin and Docker socket mount are loopback-only placeholders/operator
     conveniences, not production controls.
@@ -259,7 +259,7 @@ records:
   - path: ../../d4.config.yaml
     sha256: 484f2628d9f45ea30eb97bd979c44f88d35ea2ecce0492c760866cbe05005390
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
   - path: ../../tools/d4_compile.py
     sha256: 7428227efab73a6f69932828e710cb48f274476e4d4d5e58d03451deed8b0e66
   - path: ../../d4_linter.py
@@ -269,23 +269,23 @@ records:
   - path: ../../zensical.toml
     sha256: f2bd789e3dde9f88e6d22ba2d78eeca0d17023f1654dfe5631141996c8730ac4
   - path: ../reference/versions.md
-    sha256: b08456e97062049c7555f2fdb24de9b5c2a75b1fe5e3ae237314800d070eb818
+    sha256: 21bd3e32b17990a368501d49df91461ad881f66c5d6cbb8b0d88ad1fd153e755
   - path: ../../scripts/docs/prepare-docs-site.py
     sha256: 859847caace090208f406c2287b99e24b92f7eadd33d8ef6001d3abcd4ca6af7
   - path: ../../compose/verify/docs/verify-docs.sh
     sha256: 377961617eaaf330f7e9d7cdc7faaded5da1613ef3d0cbf51f9f1f21664f613e
   - path: plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
   - path: tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
   - path: progress.md
-    sha256: 7aa4fcc2968e157c5b97b922fecb0536100c9f04d9d5f2a3364d86abad2066e1
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
   - path: status.md
-    sha256: b0768730e0ae082227260d54b43d9a6c305292134503a8ba92f5a80c49a54400
+    sha256: e7d897d58033599dc050ecead58f9bbcd26d3c3ecb8d89ee6ac4e5dbf5e2e536
   - path: platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
   - path: platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
   notes: D4 v2.11.0 upgrade, Alembic display-name rename, anatomy theme and page-template
     adoption (EWP-DP-D4V211-01).
 - id: EVD-DP-PROJECTGIT-01
@@ -313,21 +313,21 @@ records:
   - path: ../evidence/project-git-deployment.md
     sha256: a567e17fb18df5f952bb4a12fca73d4f961fbd1ae94cfc8696fc19ebfd9c77ea
   - path: plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
   - path: tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
   - path: ../decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
   - path: platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
   - path: platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
   - path: ../../zensical.toml
     sha256: f2bd789e3dde9f88e6d22ba2d78eeca0d17023f1654dfe5631141996c8730ac4
   - path: ../architecture/L3-deployment.md
-    sha256: f77f3ad9beaae8aefda03f80a85b803d42c1c7deaefdce5cddb1d9259462b6e6
+    sha256: 2b723d12240d033e200446f1a12e69c754469dc1e88cc7dc5251f28bdfdde062
   notes: Design/handoff only; implementation tracked as DP-T-011..014 across the platform
     and control-plane repos.
 - id: EVD-DP-PHASEE-01
@@ -406,7 +406,7 @@ records:
     sha256: 386f9957fa4b94776c3fad3c36f560c2ca8c122da02ead67763127c6dcbbfbf0
     description: Git/CI compose/Dex/broker/template config test
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Deployment API + gitci compose topology
   - path: ../../iac/catalog/dex/config.template.yaml
     sha256: 4b50b9300775a344b8e29be373eec8eea29a241191cbdd6a607df4478b0cb9b9
@@ -450,7 +450,7 @@ records:
     sha256: f6ca1d8cccf988e7fb01f0bca944190d45e87af54b2dd9cd9c78753c4674cb76
     description: Deployment API/CLI runtime image
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Reference compose stack with gitci/deployment services
   - path: ../../templates/project/woodpecker.yaml
     sha256: 56c6fafc5c3ded417d34b6dc41f838d7b2e5c779e61aec6a31f284b3702c5659
@@ -496,34 +496,34 @@ records:
     sidecar_sha256: f8c1f9cbe69ece5b682b94e7fe975ef6d8590379e822c5a611eed73a3dbbf788
   artifacts:
   - path: ../../docs/planning/plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
     description: Phase E delivered plan
   - path: ../../docs/planning/tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: DP-T-011..014 done
   - path: ../../docs/planning/status.md
-    sha256: b0768730e0ae082227260d54b43d9a6c305292134503a8ba92f5a80c49a54400
+    sha256: e7d897d58033599dc050ecead58f9bbcd26d3c3ecb8d89ee6ac4e5dbf5e2e536
     description: Phase E delivered status
   - path: ../../docs/planning/progress.md
-    sha256: 7aa4fcc2968e157c5b97b922fecb0536100c9f04d9d5f2a3364d86abad2066e1
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
     description: Phase E progress evidence log
   - path: ../../docs/planning/platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP-DP-PHASEE-01
   - path: ../../docs/planning/platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed RUN-DP-PHASEE-01
   - path: ../../docs/decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
     description: DEC-DP-032 platform shared engine decision
   - path: ../../docs/reference/versions.md
-    sha256: b08456e97062049c7555f2fdb24de9b5c2a75b1fe5e3ae237314800d070eb818
+    sha256: 21bd3e32b17990a368501d49df91461ad881f66c5d6cbb8b0d88ad1fd153e755
     description: Pinned Forgejo/Woodpecker/Deployment API versions
   - path: ../../docs/evidence/project-git-deployment.md
     sha256: a567e17fb18df5f952bb4a12fca73d4f961fbd1ae94cfc8696fc19ebfd9c77ea
     description: Implemented Phase E boundary and testbed summary
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: Active SourceControl/CICD/Deployment D4 model
   - path: ../../d4.contracts.yaml
     sha256: 0cfb5e5399782e30c69ca0fd3b0e3834e66d269d6330fe6af7b5daf169b7b809
@@ -570,7 +570,7 @@ records:
     sha256: 6f97dcc8fb0659398e94851705173de1655c9fe313583f2202fd9dbf3393bf9e
     description: Published control-plane architecture and docs index
   - path: ../domains/delivery/control-plane/manifest.json
-    sha256: e97d0fa302242f5d833bb1840afa5e070831c0ece3a5f6d852d972d88b5e44d9
+    sha256: 708d1a050c9d440af6c1f637770977b71b28ed8b4d6f36d7c1f32ce37bdba215
     description: Control-plane snapshot provenance manifest
   - path: ../../scripts/docs/sync-control-plane-docs.py
     sha256: c069e857a856536f5cc2352a2c96c05ae7b020291bb2fbf48f75cb61058d45b9
@@ -620,7 +620,7 @@ records:
     sidecar_sha256: a42b6aff29f308f655a57d6da42e922606b91d3da28a9da560c5b0b728b5d4b3
   artifacts:
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: D4 sidecar with updated docs node description
   - path: ../../d4.config.yaml
     sha256: 484f2628d9f45ea30eb97bd979c44f88d35ea2ecce0492c760866cbe05005390
@@ -632,28 +632,28 @@ records:
     sha256: 0cfb5e5399782e30c69ca0fd3b0e3834e66d269d6330fe6af7b5daf169b7b809
     description: Contract paths updated to domain folders
   - path: ../../docs/planning/plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
     description: Phase F delivered plan
   - path: ../../docs/planning/tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: DP-T-015 done
   - path: ../../docs/planning/progress.md
-    sha256: 7aa4fcc2968e157c5b97b922fecb0536100c9f04d9d5f2a3364d86abad2066e1
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
     description: Reorg delivered progress log
   - path: ../../docs/planning/status.md
-    sha256: b0768730e0ae082227260d54b43d9a6c305292134503a8ba92f5a80c49a54400
+    sha256: e7d897d58033599dc050ecead58f9bbcd26d3c3ecb8d89ee6ac4e5dbf5e2e536
     description: Reorg/delivery status reconciliation
   - path: ../../docs/decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
     description: DEC-DP-033 domain layout and control-plane publication decision
   - path: ../../docs/planning/platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP-DP-REORG-01
   - path: ../../docs/planning/platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed RUN-DP-REORG-01
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Compose paths/PYTHONPATH/contexts updated for src domains
   - path: ../../src/Dockerfile.apps
     sha256: 34055549c8ccf96ef9e8a1b7c0add7cfed66b4547fd9c29162de0f0b8bdbe905
@@ -728,7 +728,7 @@ records:
     sha256: e394d6bf3fc2f3cd2e9f7c55b5564a143f049f728127b958ef4a1c870a726cec
     description: Docs/portal shared logo TDD tests
   - path: ../../compose/docker-compose.yml
-    sha256: 84b8fc9d813835cda06b56026784ae2b2830f5c4a6fa43e75d2a8da0e375ab82
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
     description: Portal/alert-bridge PYTHONPATH=/app/src for src mount
   - path: ../../compose/verify/serving/verify-apps.sh
     sha256: df4e9bdd76fc300a3934aab394e4ec5fa2af57184912b3ea9c13249cdead55c1
@@ -759,25 +759,25 @@ records:
     sidecar_sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
   artifacts:
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: Portal/docs sidecar descriptions updated for logo and technology icons
   - path: ../../docs/decisions.md
-    sha256: 2be0fb272bfff235918c0971c97b622ebced6ec3b77ff2d7b69e17d7787a4d8f
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
     description: DEC-DP-034 platform logo and portal technology icons
   - path: ../../docs/planning/plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
     description: Phase G delivered plan
   - path: ../../docs/planning/tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: DP-T-016 done
   - path: ../../docs/planning/progress.md
-    sha256: 7aa4fcc2968e157c5b97b922fecb0536100c9f04d9d5f2a3364d86abad2066e1
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
     description: Branding delivered progress log
   - path: ../../docs/planning/platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP-DP-BRAND-01
   - path: ../../docs/planning/platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed RUN-DP-BRAND-01
   - path: ../domains/docs/index.md
     sha256: 18804d7cbfba164753511e1e9959ec14c629558e9397ba5e6f11be3fffc45fc9
@@ -848,10 +848,10 @@ records:
     sha256: 4a070d2ff3045464fa4a5883d4eff670f699b82766963148446a5dfc06d65526
     description: Agent instructions D4 v2.14.0
   - path: ../reference/versions.md
-    sha256: b08456e97062049c7555f2fdb24de9b5c2a75b1fe5e3ae237314800d070eb818
+    sha256: 21bd3e32b17990a368501d49df91461ad881f66c5d6cbb8b0d88ad1fd153e755
     description: Version matrix records D4 2.14.0 features
   - path: ../../docs/architecture/L1.md
-    sha256: 0a88c89e1c0d5fbba461d3c7db1e4a1ac3553fefb4a8ee300a621ab81715884f
+    sha256: cd86c5281ebcde989b3379209573d09666cd57ce296232d69ae940db498c0c00
     description: Regenerated L1 page with v2.14.0 generator
   notes: Domain-mapped scripts preserve repository-root calculations; sidecar schema remains 1.0.
 - id: EVD-DP-D4V214-02
@@ -872,7 +872,7 @@ records:
     sidecar_sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
   artifacts:
   - path: ../../system.arch.yaml
-    sha256: bfb0f60d3d2e3b69807affa2063b72248429bdce4aac94226352fec974886475
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
     description: D4 sidecar regenerated under v2.14.0
   - path: ../../d4.config.yaml
     sha256: 484f2628d9f45ea30eb97bd979c44f88d35ea2ecce0492c760866cbe05005390
@@ -884,24 +884,130 @@ records:
     sha256: 31cd70ab0aa52b87d0a34bdc639f569bd451b97e7b24854270b86e35c4c2cbca
     description: Assurance policy bounded warnings
   - path: ../../docs/planning/plan.md
-    sha256: 59ab9a36ab1addb6025b32601ccf5e532adec91afd43d8705cebee867e629d70
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
     description: Phase H delivered plan
   - path: ../../docs/planning/tasks.md
-    sha256: 6f3bc734f66a25cdd084ecfe0dc4f3e6600bbd10856c761340b673e0c8f6aff9
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
     description: DP-T-017 done
   - path: ../../docs/planning/progress.md
-    sha256: 7aa4fcc2968e157c5b97b922fecb0536100c9f04d9d5f2a3364d86abad2066e1
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
     description: D4 v2.14.0 delivered progress log
   - path: ../../docs/planning/platform.ewp.yaml
-    sha256: ca4655ed2466b056ba142ad4a656e0219caefe49a2aedb9b8394188074aba03c
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
     description: Completed EWP-DP-D4V214-01
   - path: ../../docs/planning/platform.execution.yaml
-    sha256: ac78fdbbffbd637948d9f9c87c37eb1521fda833177b40c081f86e3a9f5d5eda
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
     description: Completed RUN-DP-D4V214-01
   - path: ../../docs/planning/tickets.md
     sha256: 1c72c7de9547bff25ad7fbf3da4590064866b70747af7b3bfb5b3c418f14a07c
     description: Regenerated tickets
   - path: ../../docs/architecture/index.md
-    sha256: c18118d20692ec86424657943c09475c3facb10458bd99eba3def8ae082b3042
+    sha256: 1056ca1a6c209dea5be9b04da536755082ec2d65fb66e6cb175dca36ddfaff4e
     description: Regenerated architecture index
   notes: Latest upstream release verified as v2.14.0; sidecar schema still 1.0.
+- id: EVD-DP-ZAVAINGEST-01
+  type: test
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM
+    - SYS-DATA-PLATFORM.CNT-ORCH
+    - SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
+    - SYS-DATA-PLATFORM.CNT-INGEST
+    - SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
+    ewp:
+    - EWP-DP-ZAVAINGEST-01
+  command: python3 -m pytest -q tests/streaming/test_zava_bronze.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && (cd ../zava-data && npm run test:e2e:07)
+  result: >-
+    Registered zava_bronze_ingestion and schedule in Dagster; live job run
+    completed RUN_SUCCESS and overwrote 8 tables / 665,828 rows into
+    platform.zava_bronze with ingestion metadata columns. Control-plane
+    pipeline UI trigger returned HTTP 201 and recorded Dagster run id; Zava
+    Playwright Test 07 passed live on control-plane v1.2.5.
+  provenance:
+    tool: pytest + Docker Compose + Dagster + Unity Catalog REST + Playwright
+    tool_version: pytest-9.2.0 / dagster-1.13.33 / playwright-1.66.1
+    generated_at: '2026-12-20T16:45:00Z'
+    sidecar_sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
+  artifacts:
+  - path: ../../src/alembic_platform/streaming/ingest/zava_bronze.py
+    sha256: 4f8eef146c3866bea4f3f7976eb62439f9f565cb272959d33f4d4ba95a5becbd
+    description: Zava PostgreSQL to Bronze Iceberg script
+  - path: ../../tests/streaming/test_zava_bronze.py
+    sha256: ef81086614e55c91c78b84026b54981dc57ced09dd4635ef2c73c870004e9261
+    description: Zava Bronze ingestion unit tests
+  - path: ../../src/alembic_platform/compute/orchestration/definitions.py
+    sha256: d4cbe899b5a026035f1d9abb712ca25d30b4960c45dfc7915dd1f6a37809a88d
+    description: Dagster zava_bronze_ingestion job, schedule and secret resolution
+  - path: ../../src/alembic_platform/streaming/ingest/Dockerfile
+    sha256: c208f80d6f9ef7b286c114ba5f016243b5aabbdcf57912d4a430255c0448e244
+    description: Ingest image psycopg/zava_bronze packaging
+  - path: ../../compose/docker-compose.yml
+    sha256: 1a6782d7c85461ca7316991f6e4202313643eedefbf3bc6f053232f054ca0232
+    description: Dagster env/mounts and ingest image pin
+  - path: ../../compose/init/governance/provision-uc-authz.sh
+    sha256: 9b8ed7c3fa04efeb1256140f45ed93432a408a8326f8f1980c3d09baaf4c6745
+    description: UC zava_bronze grants for svc-platform
+  - path: ../decisions.md
+    sha256: ef5366771f01eb787a041f3e74418c803beee12489924b40529863903b04299a
+    description: DEC-DP-035
+  - path: ../planning/plan.md
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
+    description: Phase I Zava ingestion
+  - path: ../planning/tasks.md
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
+    description: DP-T-018 done
+  - path: ../planning/progress.md
+    sha256: 13c4308e73375a528be1c64d94292a41cf91bd42c656f6b123e4dae68f163af4
+    description: Zava Bronze ingestion progress
+  - path: ../planning/platform.ewp.yaml
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
+    description: Completed EWP-DP-ZAVAINGEST-01
+  - path: ../planning/platform.execution.yaml
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
+    description: Completed RUN-DP-ZAVAINGEST-01
+  - path: ../evidence/zava-bronze-ingestion.md
+    sha256: f63eb28c6cf52f6835f8505f68d1f76711c7a57737cba377cf46b46a368f3898
+    description: Live Zava Bronze ingestion evidence
+  - path: ../domains/compute/operations/orchestration.md
+    sha256: e79061541a9cf145d1e0ede631ab0beda5ba080172e06261e7e755a934b7fc8c
+    description: Dagster Zava job docs
+  - path: ../domains/streaming/operations/ingestion.md
+    sha256: 8aa5c97392e53300448821049f43d5cdb6c5ffe31674f3e685b597b1d4277660
+    description: Zava PostgreSQL to Bronze docs
+  - path: ../../system.arch.yaml
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
+    description: Sidecar updated with Zava ingestion job references
+  notes: Source password is resolved through KeyVault broker and redacted; vector/embedding tables are excluded from Bronze.
+- id: EVD-DP-ZAVAINGEST-02
+  type: ci
+  status: pass
+  subject:
+    architecture:
+    - SYS-DATA-PLATFORM
+    ewp:
+    - EWP-DP-ZAVAINGEST-01
+  command: python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && python3 tools/d4.py ewp validate --ewp docs/planning/platform.ewp.yaml --arch system.arch.yaml --contracts d4.contracts.yaml --evidence docs/planning/platform.evidence.yaml --strict && python3 tools/d4.py evidence validate --evidence docs/planning/platform.evidence.yaml --arch system.arch.yaml --ewp docs/planning/platform.ewp.yaml --contracts d4.contracts.yaml --strict
+  result: D4 doctor/compile/determinism/tickets/EWP/evidence/execution and strict linter passed; docs nav/build updated.
+  provenance:
+    tool: D4 CLI / d4_doctor / d4_linter
+    tool_version: D4 v2.14.0
+    generated_at: '2026-12-20T16:45:00Z'
+    sidecar_sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
+  artifacts:
+  - path: ../../system.arch.yaml
+    sha256: 63633f4e75fa34e22a65763ae4a6779a2d1252d17c0f56ff81399d70497b115b
+    description: Updated data-platform sidecar with Zava ingestion job
+  - path: ../../docs/planning/plan.md
+    sha256: 9ce450e2ddd7fd6ed325d56aca079056a292ac5fc7860ec2e173a00cb9314235
+    description: Phase I added
+  - path: ../../docs/planning/tasks.md
+    sha256: 8c0bb57a7d2707f06530058c2c5928fb687c98d62a12fdb8d549ca7513856d35
+    description: DP-T-018 done
+  - path: ../../docs/planning/platform.ewp.yaml
+    sha256: 41450e804536ba552d773ae3c315a83672de34b4bc10e4251fb3ee3507799c3f
+    description: Completed EWP-DP-ZAVAINGEST-01
+  - path: ../../docs/planning/platform.execution.yaml
+    sha256: 4aeb7d443ae6fefbc0f203721f56b8aa3d93e7ee6ed59ed80ca84fc2eab6759d
+    description: Completed RUN-DP-ZAVAINGEST-01
+  notes: Sidecar plan refs reviewed with D4 artifacts.
