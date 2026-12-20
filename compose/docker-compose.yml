@@ -921,6 +921,8 @@ services:
       GF_AUTH_ANONYMOUS_ENABLED: "true"
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-grafana}
+      CUBE_SQL_USER: ${CUBE_SQL_USER:-cube}
+      CUBE_SQL_PASSWORD: ${CUBE_SQL_PASSWORD:-change-me-cube-sql}
     volumes:
       - ../src/alembic_platform/observability/grafana/provisioning:/etc/grafana/provisioning:ro
       - ../src/alembic_platform/observability/grafana/dashboards:/etc/grafana/dashboards:ro

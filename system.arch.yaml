@@ -764,7 +764,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-CUBE
       name: "Cube Core Semantic Layer"
-      description: "Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025)."
+      description: "Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level, vendor-revenue and Zava Gold report cubes (zava_sales, zava_inventory) over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025)."
       type: "service"
       tech_stack: ["Cube Core 1.8.39", "Trino driver", "Postgres SQL API"]
       owner: "data-platform-team"
@@ -787,11 +787,11 @@ system:
           plan_refs: ["docs/evidence/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
           name: "Cube Data Model"
-          description: "Versioned YAML cubes in src/alembic_platform/analytics/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
+          description: "Versioned YAML cubes in src/alembic_platform/analytics/cube/model: trip-level and vendor-revenue cubes, plus Zava Gold report cubes zava_sales (fact_sales joined to store/product/category/date dimensions with net/gross sales, gross profit/margin, units/orders/AOV) and zava_inventory (fact_inventory + dimensions with inventory quantity/value). The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and control-plane report questions/dashboards are built from these cubes."
           type: "module"
           tech_stack: ["Cube YAML", "Git"]
           status: active
-          plan_refs: ["docs/evidence/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md", "docs/evidence/zava-reporting.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-METABASE
       name: "Metabase BI"
@@ -1036,7 +1036,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
-      description: "Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge."
+      description: "Visualization and alerting surface. Provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API) for the live curated trips view and the bi-temporal view, plus a file-provisioned Cube SQL PostgreSQL datasource (uid cube-sql) for control-plane report data panels over Zava Gold cubes. Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Alerting fires webhooks at the alert bridge."
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
@@ -1045,11 +1045,11 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
-          description: "Provisioned dashboards use the core Prometheus datasource (plugin-free): the live curated trips view and the bi-temporal view (snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by the provisioned dashboards because of the Grafana 11.3 frontend issue; the serving API still exposes JSON endpoints for future datasources. Provisioned alerting defines the platform-alert-bridge webhook contact point/policy and the always-firing platform-alert-bridge-probe rule; Grafana delivers the probe webhook to the alert bridge. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
+          description: "Provisioned dashboards use the core Prometheus datasource (plugin-free) for trips/bitemporal views and the file-provisioned Cube SQL PostgreSQL datasource (uid cube-sql) for control-plane report panels/filters over Zava Gold cubes; Grafana credentials stay in compose env. Provisioned alerting defines the platform-alert-bridge webhook contact point/policy and probe rule. State (dashboards, users, alert state) is a bind-mounted SQLite store included in backup drills."
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
-          plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/smaller-gaps.md"]
+          plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/smaller-gaps.md", "docs/evidence/zava-reporting.md"]
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
           description: "Receives Grafana alert webhooks, including the provisioned platform-alert-bridge-probe rule, and publishes them onto the Kafka alerts topic."
@@ -2281,6 +2281,18 @@ system:
       data_classification: "internal: alerts"
       status: active
       plan_refs: ["docs/evidence/apps-verification.md"]
+
+    - id: REL-GRAFANA-CUBE-01
+      source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+      target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
+      label: "Render Zava Gold report panels and filters"
+      description: "File-provisioned Grafana PostgreSQL datasource cube-sql (cube:15432/database cube) executes control-plane-managed report panel/filter Cube SQL over zava_sales and zava_inventory, joining Zava Gold facts/dimensions through Trino."
+      protocol: "PostgreSQL wire / Cube SQL"
+      sync: true
+      data_classification: "internal: derived data"
+      resilience: "Grafana datasource proxy retries; Cube memory cache absorbs repeated panel queries"
+      status: active
+      plan_refs: ["docs/evidence/zava-reporting.md"]
 
     # --- SQL gateway and stream-engine alternative ---
     - id: REL-BI-KYUUBI-01

@@ -379,3 +379,19 @@ section of `docs/evidence/portainer.md`).
 
 - `EVD-DP-KEYVAULT-01`: 73 host tests passed (109 skipped), keyvault broker provider/API tests, compose start/restart verification, strict docs build clean, D4 drift/assurance/conformance/linter green.
 - Control-plane v0.3.0 tagged and pushed (`a7fc7e8`); data-platform KeyVault/compose commits pushed (`a913bfb`, `725d5cc`).
+
+
+## 2026-12-20 — Zava Gold reporting semantic model and Grafana datasource (delivered, DP-T-020 / EWP-DP-ZAVAREPORT-01)
+
+**Status after session:** delivered — Gold reports queryable through Cube and Grafana
+
+### Completed
+
+- [x] Added Cube models `zava_sales` (fact_sales + store/product/category/date dimensions) and `zava_inventory` (fact_inventory + dimensions) with report metrics/dimensions.
+- [x] Provisioned Grafana PostgreSQL datasource `cube-sql` to Cube SQL and wired `CUBE_SQL_USER`/`CUBE_SQL_PASSWORD` in compose.
+- [x] Refreshed expired UC service tokens affecting Trino, verified live Gold query, report validation and Zava Test 12.
+- [x] Updated tests/evidence/D4/docs; host tests, compose config, docs build and D4 gates green.
+
+### Evidence Added
+
+- `EVD-DP-ZAVAREPORT-01`: model/datasource tests, live Trino/Cube/Grafana and report validation checks, Zava Test 12.

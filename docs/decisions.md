@@ -2115,3 +2115,47 @@ Silver and Gold tables are produced and observable in Unity Catalog; every
 run leaves audited transformation history and DQ results. New layers or
 sources require platform-owned transformation code/config; arbitrary user SQL
 execution remains outside the reference control plane.
+
+
+## DEC-DP-037 — Zava Gold reporting semantic model and Grafana Cube SQL datasource
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL`, `SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DATASOURCES`, `DP-T-020`
+
+### Context
+
+Zava feedback `from-zava/017` (ZAVA-DEF-013) found report assets could not bind
+Gold datasets or render real metrics/visuals because no Zava semantic model
+existed for Metabase question reports and Grafana dashboards only rendered a
+static metadata text panel. Gold facts/dimensions/metrics are materialized in
+`platform.zava_gold.*` and queryable through Trino.
+
+### Decision
+
+- Register platform-owned Cube semantic models for the Zava Gold layer:
+  `zava_sales` over `iceberg.zava_gold.fact_sales` joined to store/product/
+  category/date dimensions, and `zava_inventory` over
+  `iceberg.zava_gold.fact_inventory` joined to store/product/category
+  dimensions. Expose the report-required measures (`net_sales`, `gross_sales`,
+  `gross_profit`, `gross_margin`, `units_sold`, `order_count`,
+  `average_order_value`, `inventory_quantity`, `inventory_value`) and
+  dimensions (`store`, `store_name`, `is_online`, `store_type`, `product`,
+  `product_name`, `category`, `category_name`, `type_name`, `month`, `year`,
+  `order_date`, `snapshot_date`).
+- Provision a Grafana PostgreSQL datasource (`cube-sql`, uid `cube-sql`)
+  pointing at Cube's SQL API (`cube:15432`, database `cube`) through Grafana
+  file provisioning and compose env wiring (`CUBE_SQL_USER`,
+  `CUBE_SQL_PASSWORD`), so control-plane-managed dashboards can render data
+  panels and filters against the same governed semantic model.
+- Keep Cube models and datasource provisioning platform-owned/versioned; the
+  control-plane report adapter only binds report definitions to the registered
+  semantic model/dataset.
+
+### Consequences
+
+Grafana report dashboards and Metabase question reports can execute against
+Zava Gold data through Cube/Trino. Cube credentials stay in environment
+references and file provisioning; the control plane never receives Cube
+credentials. Additional Gold models require platform-owned model changes.

@@ -182,6 +182,7 @@ nav = [
     "evidence/supabase-frontend.md",
     "evidence/tlc-ingestion.md",
     "evidence/workload-verification.md",
+    "evidence/zava-reporting.md",
   ] },
 ]
 

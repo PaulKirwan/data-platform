@@ -201,3 +201,11 @@ platform provides the environment-aware deployment target.
 - Implement `DP-T-019` / `DEC-DP-036` / `EWP-DP-ZAVATRANSFORM-01`: platform
   Silver and Gold transformation jobs/schedules, DQ results, metric models,
   control-plane transformation trigger/history UI, UC grants and live tests.
+
+
+### Phase K — Zava Gold reporting semantic model and Grafana datasource (delivered)
+
+- Implement `DP-T-020` / `DEC-DP-037` / `EWP-DP-ZAVAREPORT-01`: register Zava
+  Gold Cube models (`zava_sales`, `zava_inventory`) over Trino Gold tables and
+  provision the Grafana `cube-sql` PostgreSQL datasource with compose credential
+  wiring so control-plane report dashboards/questions execute real Gold queries.

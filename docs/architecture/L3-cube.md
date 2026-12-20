@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=7cd62d363549ca8c1064d7722f3ea8822045693a93b45e55f46109d598cf7294 sidecar-sha256=1f2bf8875e3fa97c8651fa7520f98248137eb11bae23933a03ca704a665e5ef9 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
+<!-- d4-generated: model-sha256=effe1913a6b9d9cb0811914b302b3cacdc03aed4627c1ff2cdaffa4080f20fae sidecar-sha256=cdc42025d93c3d83636b5cf2fb9e2692cdc6849ef24427bea77b359adb101744 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # Cube Core Semantic Layer — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-CUBE` · **Traceability:** `SYS-DATA-PLATFORM.CNT-CUBE`
@@ -13,8 +13,8 @@ This component view focuses on **Cube Core Semantic Layer**. It shows the contai
 
 - **System:** Alembic
 - **View:** L3 — Component View
-- **Nodes:** 12 — 7 containers, 3 components, 2 persons
-- **Relationships:** 10; **boundary crossings:** 0
+- **Nodes:** 13 — 8 containers, 3 components, 2 persons
+- **Relationships:** 11; **boundary crossings:** 0
 
 ## Diagram
 
@@ -37,6 +37,7 @@ flowchart TD
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
@@ -53,6 +54,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-TRINO-01]<br/>Query Iceberg tables through Trino<br/>(Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL -->|"[REL-CUBE-SEMANTIC-01]<br/>Mirror governed metric definitions<br/>(Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL -->|"[REL-CUBE-CUBE-02]<br/>Expose cubes as SQL tables<br/>(In-process / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-CUBE-01]<br/>Render Zava Gold report panels and<br/>filters (PostgreSQL wire / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01]<br/>Query semantic cubes over the<br/>Postgres protocol (PostgreSQL wire…"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01]<br/>Link to the Cube semantic API (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API
 ```
@@ -110,6 +112,12 @@ flowchart TD
       <td>Cube Core, PostgreSQL wire protocol</td>
     </tr>
     <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></td>
+      <td>Grafana Dashboards</td>
+      <td>Container · ui</td>
+      <td>Grafana</td>
+    </tr>
+    <tr>
       <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></td>
       <td>SQL Gateway</td>
       <td>Container · gateway</td>
@@ -153,10 +161,11 @@ flowchart TD
 
 - **Data Analyst** `[PER-ANALYST]` — Explores curated data in notebooks and consumes data products.
 - **Application Developer** `[PER-DEV]` — Builds traditional applications on the platform: event-driven services and query serving.
-- **Cube Core Semantic Layer** `[SYS-DATA-PLATFORM.CNT-CUBE]` · owner: data-platform-team — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025).
+- **Cube Core Semantic Layer** `[SYS-DATA-PLATFORM.CNT-CUBE]` · owner: data-platform-team — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level, vendor-revenue and Zava Gold report cubes (zava_sales, zava_inventory) over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025).
 - **Cube API** `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-API]` — REST/GraphQL API for cube queries. Serves the semantic model over loopback HTTP; application and BI queries use the SQL API or this API.
-- **Cube Data Model** `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]` — Versioned YAML cubes in src/alembic_platform/analytics/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes.
+- **Cube Data Model** `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]` — Versioned YAML cubes in src/alembic_platform/analytics/cube/model: trip-level and vendor-revenue cubes, plus Zava Gold report cubes zava_sales (fact_sales joined to store/product/category/date dimensions with net/gross sales, gross profit/margin, units/orders/AOV) and zava_inventory (fact_inventory + dimensions with inventory quantity/value). The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and control-plane report questions/dashboards are built from these cubes.
 - **Cube SQL API** `[SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL]` — Postgres-protocol SQL API on 127.0.0.1:15432. Exposes cubes and views as tables so Metabase and other Postgres-compatible BI tools can query the semantic layer.
+- **Grafana Dashboards** `[SYS-DATA-PLATFORM.CNT-GRAFANA]` · owner: data-platform-team — Visualization and alerting surface. Provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API) for the live curated trips view and the bi-temporal view, plus a file-provisioned Cube SQL PostgreSQL datasource (uid cube-sql) for control-plane report data panels over Zava Gold cubes. Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Alerting fires webhooks at the alert bridge.
 - **SQL Gateway** `[SYS-DATA-PLATFORM.CNT-KYUUBI]` · owner: data-platform-team — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
 - **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
 - **Metabase BI** `[SYS-DATA-PLATFORM.CNT-METABASE]` · owner: data-platform-team — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/init/analytics/setup-metabase.sh; the reference is loopback-only with no SSO.
@@ -234,6 +243,14 @@ flowchart TD
       <td>Cube Data Model<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL]</code></span></td>
       <td>Expose cubes as SQL tables</td>
       <td>In-process / Cube SQL</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-GRAFANA-CUBE-01]</code></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Cube SQL API<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL]</code></span></td>
+      <td>Render Zava Gold report panels and filters</td>
+      <td>PostgreSQL wire / Cube SQL</td>
       <td class="d4-status">active</td>
     </tr>
     <tr>

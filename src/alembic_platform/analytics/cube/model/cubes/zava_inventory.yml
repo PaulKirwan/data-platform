@@ -1,0 +1,64 @@
+# @arch-rel: REL-CUBE-TRINO-01
+# @arch-rel: REL-CUBE-CUBE-01
+# @arch-rel: REL-CUBE-CUBE-02
+# @arch-rel: REL-CUBE-SEMANTIC-01
+# @arch-rel: REL-METABASE-CUBE-01
+# @arch-rel: REL-GRAFANA-CUBE-01
+cubes:
+  - name: zava_inventory
+    sql: >
+      SELECT
+        fi.store_id, fi.product_id, fi.category_id, fi.snapshot_date,
+        fi.inventory_quantity, fi.unit_cost, fi.inventory_value,
+        ds.store_name, ds.is_online, ds.store_type,
+        dp.product_name, dp.sku,
+        dc.category_name, dc.type_name
+      FROM iceberg.zava_gold.fact_inventory fi
+      LEFT JOIN iceberg.zava_gold.dim_store ds ON ds.store_id = fi.store_id
+      LEFT JOIN iceberg.zava_gold.dim_product dp ON dp.product_id = fi.product_id
+      LEFT JOIN iceberg.zava_gold.dim_category dc ON dc.category_id = fi.category_id AND dc.type_id = fi.type_id
+    description: Zava Gold inventory facts joined to store, product and category dimensions.
+    measures:
+      - name: inventory_quantity
+        sql: inventory_quantity
+        type: sum
+      - name: inventory_value
+        sql: inventory_value
+        type: sum
+      - name: product_count
+        sql: product_id
+        type: count_distinct
+    dimensions:
+      - name: snapshot_date
+        sql: snapshot_date
+        type: time
+      - name: store
+        sql: store_name
+        type: string
+      - name: store_name
+        sql: store_name
+        type: string
+      - name: is_online
+        sql: is_online
+        type: boolean
+      - name: product
+        sql: product_name
+        type: string
+      - name: product_name
+        sql: product_name
+        type: string
+      - name: category
+        sql: category_name
+        type: string
+      - name: category_name
+        sql: category_name
+        type: string
+      - name: type_name
+        sql: type_name
+        type: string
+      - name: store_id
+        sql: store_id
+        type: number
+      - name: product_id
+        sql: product_id
+        type: number
