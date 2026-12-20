@@ -196,7 +196,7 @@ records:
     sha256: 2102693f384d9556523c5c93abe48c8a47b905132c2237b5e772cbfb759515d2
     description: Compose README updated for Portainer console
   - path: ../../docs/reference/versions.md
-    sha256: 6696baceeb97c8af349febf4e1098b69b934f8ce55f7d94081dfbbc49dd36d8e
+    sha256: a1e312784b0d7fe00df7fb94506d9aed602438e0909eb3bf724bb72586ab166d
     description: Version matrix updated with Portainer CE 2.45.6
   - path: ../../system.arch.yaml
     sha256: 99614ac757633d65a78fac682e39411234fab92946a4f3ed442fc6c36205b8e7
@@ -269,7 +269,7 @@ records:
   - path: ../../zensical.toml
     sha256: fbcd66d1cc02d7c61b2f330bdd957a4681130ca1bd86ca4cd109014a63621c69
   - path: ../reference/versions.md
-    sha256: 6696baceeb97c8af349febf4e1098b69b934f8ce55f7d94081dfbbc49dd36d8e
+    sha256: a1e312784b0d7fe00df7fb94506d9aed602438e0909eb3bf724bb72586ab166d
   - path: ../../scripts/docs/prepare-docs-site.py
     sha256: 859847caace090208f406c2287b99e24b92f7eadd33d8ef6001d3abcd4ca6af7
   - path: ../../compose/verify/docs/verify-docs.sh
@@ -517,7 +517,7 @@ records:
     sha256: 0e32ca55b1297546e5251ff0f41a82830993d470946966a13f59e148f9ddd37b
     description: DEC-DP-032 platform shared engine decision
   - path: ../../docs/reference/versions.md
-    sha256: 6696baceeb97c8af349febf4e1098b69b934f8ce55f7d94081dfbbc49dd36d8e
+    sha256: a1e312784b0d7fe00df7fb94506d9aed602438e0909eb3bf724bb72586ab166d
     description: Pinned Forgejo/Woodpecker/Deployment API versions
   - path: ../../docs/evidence/project-git-deployment.md
     sha256: a567e17fb18df5f952bb4a12fca73d4f961fbd1ae94cfc8696fc19ebfd9c77ea
@@ -570,7 +570,7 @@ records:
     sha256: a9fb781ce6aa46ae321acb72a2b8aacfbcdf92b75185b8e7ae690a1810b309bc
     description: Published control-plane architecture and docs index
   - path: ../domains/delivery/control-plane/manifest.json
-    sha256: adc03dd6ae6cb87e92d4d4d50f744a44e0edc2d6086b0950853448a354394c3c
+    sha256: 7b9bf64070e58a81bfae1861f5ca7213260f6c1d3984476e8e6ad434c59a06ea
     description: Control-plane snapshot provenance manifest
   - path: ../../scripts/docs/sync-control-plane-docs.py
     sha256: c069e857a856536f5cc2352a2c96c05ae7b020291bb2fbf48f75cb61058d45b9
@@ -848,7 +848,7 @@ records:
     sha256: 4a070d2ff3045464fa4a5883d4eff670f699b82766963148446a5dfc06d65526
     description: Agent instructions D4 v2.14.0
   - path: ../reference/versions.md
-    sha256: 6696baceeb97c8af349febf4e1098b69b934f8ce55f7d94081dfbbc49dd36d8e
+    sha256: a1e312784b0d7fe00df7fb94506d9aed602438e0909eb3bf724bb72586ab166d
     description: Version matrix records D4 2.14.0 features
   - path: ../../docs/architecture/L1.md
     sha256: 4c882b837906293b98688a7bcd821edd5f994169dff6a8d076e2a05c1f321497
