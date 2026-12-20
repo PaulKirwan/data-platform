@@ -8,6 +8,8 @@ through the REST API and the Postgres-protocol SQL API.
 | :--- | :--- | :--- |
 | `trips` | `iceberg.lambda.trips` | Trip-level TLC analytics: volume, revenue, fare, distance, vendor/zones/time |
 | `vendor_revenue` | `iceberg.exports.trips_by_vendor` | Governed vendor-revenue export with a data-product contract |
+| `zava_sales` | `iceberg.zava_gold.fact_sales` + store/product/category/date dims | Zava Gold sales measure/dimension model for governed reports |
+| `zava_inventory` | `iceberg.zava_gold.fact_inventory` + store/product/category dims | Zava Gold inventory quantity/value model for governed reports |
 
 Trino uses the Unity Catalog Iceberg REST endpoint with vended credentials and
 is restricted to `READ_ONLY`. Cube no longer reads DuckDB/Parquet snapshots;
@@ -49,7 +51,9 @@ ORDER BY revenue DESC;
 ```
 
 The REST API is at `http://127.0.0.1:14000/cubejs-api/v1`; the SQL API is at
-`127.0.0.1:15432` (database `cube`, user `CUBE_SQL_USER`).
+`127.0.0.1:15432` (database `cube`, user `CUBE_SQL_USER`). Grafana provisions
+the `cube-sql` PostgreSQL datasource against this same SQL API for control-plane
+governed report dashboards (`docs/evidence/zava-reporting.md`).
 
 ## Metabase reports
 

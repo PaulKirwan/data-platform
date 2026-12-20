@@ -1,0 +1,100 @@
+# @arch-rel: REL-CUBE-TRINO-01
+# @arch-rel: REL-CUBE-CUBE-01
+# @arch-rel: REL-CUBE-CUBE-02
+# @arch-rel: REL-CUBE-SEMANTIC-01
+# @arch-rel: REL-METABASE-CUBE-01
+# @arch-rel: REL-GRAFANA-CUBE-01
+cubes:
+  - name: zava_sales
+    sql: >
+      SELECT
+        fs.order_item_id, fs.order_id, fs.order_date, fs.year, fs.month,
+        fs.customer_id, fs.store_id, fs.product_id, fs.category_id,
+        fs.type_id, fs.quantity, fs.unit_price, fs.discount_percent,
+        fs.discount_amount, fs.gross_sales, fs.net_sales, fs.gross_profit,
+        fs.gross_margin,
+        ds.store_name, ds.is_online, ds.store_type,
+        dp.product_name, dp.sku, dp.cost, dp.base_price,
+        dc.category_name, dc.type_name,
+        dd.month_name, dd.quarter, dd.day_of_week
+      FROM iceberg.zava_gold.fact_sales fs
+      LEFT JOIN iceberg.zava_gold.dim_store ds ON ds.store_id = fs.store_id
+      LEFT JOIN iceberg.zava_gold.dim_product dp ON dp.product_id = fs.product_id
+      LEFT JOIN iceberg.zava_gold.dim_category dc ON dc.category_id = fs.category_id AND dc.type_id = fs.type_id
+      LEFT JOIN iceberg.zava_gold.dim_date dd ON dd.date = fs.order_date
+    description: Zava Gold sales facts joined to store, product, category and date dimensions.
+    measures:
+      - name: net_sales
+        sql: net_sales
+        type: sum
+      - name: gross_sales
+        sql: gross_sales
+        type: sum
+      - name: gross_profit
+        sql: gross_profit
+        type: sum
+      - name: gross_margin
+        sql: "SUM(gross_profit) / NULLIF(SUM(net_sales), 0)"
+        type: number
+      - name: units_sold
+        sql: quantity
+        type: sum
+      - name: order_count
+        sql: order_id
+        type: count_distinct
+      - name: average_order_value
+        sql: "SUM(net_sales) / NULLIF(COUNT(DISTINCT order_id), 0)"
+        type: number
+    dimensions:
+      - name: order_item_id
+        sql: order_item_id
+        type: number
+        primary_key: true
+      - name: order_id
+        sql: order_id
+        type: number
+      - name: order_date
+        sql: order_date
+        type: time
+      - name: year
+        sql: year
+        type: number
+      - name: month
+        sql: month
+        type: number
+      - name: month_name
+        sql: month_name
+        type: string
+      - name: quarter
+        sql: quarter
+        type: number
+      - name: store
+        sql: store_name
+        type: string
+      - name: store_name
+        sql: store_name
+        type: string
+      - name: is_online
+        sql: is_online
+        type: boolean
+      - name: store_type
+        sql: store_type
+        type: string
+      - name: product
+        sql: product_name
+        type: string
+      - name: product_name
+        sql: product_name
+        type: string
+      - name: sku
+        sql: sku
+        type: string
+      - name: category
+        sql: category_name
+        type: string
+      - name: category_name
+        sql: category_name
+        type: string
+      - name: type_name
+        sql: type_name
+        type: string

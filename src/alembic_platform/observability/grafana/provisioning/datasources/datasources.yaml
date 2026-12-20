@@ -8,3 +8,16 @@ datasources:
     isDefault: true
     jsonData:
       httpMethod: GET
+  - name: Cube SQL
+    uid: cube-sql
+    type: postgres
+    access: proxy
+    url: cube:15432
+    database: cube
+    user: ${CUBE_SQL_USER}
+    isDefault: false
+    jsonData:
+      sslmode: disable
+      postgresVersion: 1500
+    secureJsonData:
+      password: ${CUBE_SQL_PASSWORD}

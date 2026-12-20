@@ -1,4 +1,4 @@
-%% d4-generated: model-sha256=f82f0e6e42b8747dd9d0a926fdfd2bae252cfe3369cfafb5cc07dc8c9c5991c5 sidecar-sha256=1f2bf8875e3fa97c8651fa7520f98248137eb11bae23933a03ca704a665e5ef9 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=mermaid generator=d4-compiler/2.14.0 display-width=688
+%% d4-generated: model-sha256=d9dffb6497dba83edbd9d242399dd9e3e4dbe0ce7741b4ecd8e95bdb5401b03e sidecar-sha256=cdc42025d93c3d83636b5cf2fb9e2692cdc6849ef24427bea77b359adb101744 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-CUBE target=mermaid generator=d4-compiler/2.14.0 display-width=688
 flowchart TD
   classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
@@ -17,6 +17,7 @@ flowchart TD
   end
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
+  SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_KYUUBI["<code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code><br/><b>SQL Gateway</b><br/><i>[Container: gateway; Apache Kyuubi]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_LAKEHOUSE["<code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code><br/><b>Iceberg Lakehouse</b><br/><i>[Container: database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg]</i>"]:::datastore
   SYS_DATA_PLATFORM_CNT_METABASE["<code>[SYS-DATA-PLATFORM.CNT-METABASE]</code><br/><b>Metabase BI</b><br/><i>[Container: ui; Metabase 0.65.9.4, PostgreSQL 16.9]</i>"]:::container
@@ -33,5 +34,6 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_API -->|"[REL-CUBE-TRINO-01]<br/>Query Iceberg tables through Trino<br/>(Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL -->|"[REL-CUBE-SEMANTIC-01]<br/>Mirror governed metric definitions<br/>(Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL -->|"[REL-CUBE-CUBE-02]<br/>Expose cubes as SQL tables<br/>(In-process / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_MODEL
+  SYS_DATA_PLATFORM_CNT_GRAFANA -->|"[REL-GRAFANA-CUBE-01]<br/>Render Zava Gold report panels and<br/>filters (PostgreSQL wire / Cube SQL)"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
   SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01]<br/>Query semantic cubes over the<br/>Postgres protocol (PostgreSQL wire…"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_SQL
   SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01]<br/>Link to the Cube semantic API (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_CUBE_CMP_API

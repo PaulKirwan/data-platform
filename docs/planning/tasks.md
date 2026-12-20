@@ -220,12 +220,23 @@
   - [x] Wire UC grants, live run/table verification and Zava Test 09/11 verification; docs/evidence/D4 gates
 - **Notes:** Transformation job code is platform-owned; control-plane UI exposes a Transformations dialog for Silver/Gold trigger/rationale/history.
 
+### [DP-T-020] Zava Gold report semantic model and Grafana Cube SQL datasource
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL`, `SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DATASOURCES` / `DEC-DP-037` / `EWP-DP-ZAVAREPORT-01`
+- **Depends on:** DP-T-019
+- **Acceptance:**
+  - [x] Add Zava Gold Cube models `zava_sales` and `zava_inventory` with report-required measures/dimensions over Trino Gold tables
+  - [x] Provision Grafana PostgreSQL datasource `cube-sql` to Cube SQL API and wire compose env credentials
+  - [x] Add model/datasource tests, live Cube/Grafana and report validation verification, docs/evidence/D4 gates
+- **Notes:** Control-plane `CP-T-152`/`DEC-CP-033` defines report dataset/metrics/dimensions/panels/filters and generates Cube SQL against this semantic model.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 18 |
-| Done | 16 |
+| Total tasks | 19 |
+| Done | 17 |
 | In progress | 1 |
 | Todo | 1 |
 | Blocked | 0 |

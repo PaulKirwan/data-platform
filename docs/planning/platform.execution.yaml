@@ -346,3 +346,33 @@ requests:
     started_at: "2026-12-20T18:40:00Z"
     completed_at: "2026-12-20T19:15:00Z"
     notes: "Zava Silver/Gold transformations under AGENT-DP-BUILDER."
+  - id: RUN-DP-ZAVAREPORT-01
+    ewp: EWP-DP-ZAVAREPORT-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        status: done
+        result: "Added Zava Gold Cube models, Grafana cube-sql datasource/compose env, tests and docs/evidence."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && bash scripts/docs/build-docs.sh && (cd ../zava-data && npm run test:e2e:12)"
+        status: done
+        result: "Host tests 97 passed/109 skipped; compose/docs green; Cube/Grafana live and Zava Test 12 passed."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/EWP/evidence/execution/linter/docs nav green."
+    approvals: []
+    evidence:
+      - EVD-DP-ZAVAREPORT-01
+      - EVD-DP-ZAVAREPORT-02
+    started_at: "2026-12-20T19:35:00Z"
+    completed_at: "2026-12-20T20:25:00Z"
+    notes: "Zava Gold reporting semantic model under AGENT-DP-BUILDER."

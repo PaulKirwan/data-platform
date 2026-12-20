@@ -1091,3 +1091,77 @@ packages:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
       - "docs/decisions.md"
+  - id: EWP-DP-ZAVAREPORT-01
+    title: "Zava Gold reporting semantic model and Grafana Cube SQL datasource"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Register Zava Gold Cube models and Grafana Cube SQL datasource so
+      control-plane governed report dashboards/questions execute real Gold
+      metrics, dimensions and filters.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-CUBE
+        - SYS-DATA-PLATFORM.CNT-GRAFANA
+      components:
+        - SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
+        - SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
+    tasks:
+      - id: T-01
+        title: "Zava Gold Cube models zava_sales/zava_inventory"
+        status: done
+        acceptance: "Gold measures/dimensions exposed with correct totals and no join fan-out."
+      - id: T-02
+        title: "Grafana cube-sql datasource and compose wiring"
+        status: done
+        acceptance: "Grafana provisions Cube SQL postgres datasource with env credentials."
+      - id: T-03
+        title: "Live validation, tests, docs and D4 gates"
+        status: done
+        acceptance: "Cube/Grafana live checks, control-plane report validation and Zava Test 12 pass."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Cube models return Gold metrics matching materialized Gold totals."
+        verification: test
+      - id: AC-02
+        text: "Grafana datasource cube-sql is provisioned and wired through compose env."
+        verification: test
+      - id: AC-03
+        text: "Control-plane report validation executes against the Zava model and Test 12 passes."
+        verification: manual
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "analytics model tests, live Cube/Grafana checks, Zava Test 12"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/docs/host test gates"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
