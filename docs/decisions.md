@@ -205,12 +205,12 @@ relations, with importing Marquez lineage edges as the next step.
 
 ### Amended 2026-12-18 (manual curation surface)
 
-`apps/ontology/curation.yaml` is the Git-reviewed manual curation manifest;
+`src/alembic_platform/semantics/ontology/curation.yaml` is the Git-reviewed manual curation manifest;
 the builder validates required fields and unique entity IDs, validates that
 every curated relation endpoint exists in the combined catalog/semantic/
 curation graph, merges the manifest on rebuild and the ontology API exposes it
 read-only at `GET /curation`. `REL-ENG-ONTOLOGY-01` is active. Evidence:
-`docs/spikes/smaller-gaps.md`.
+`docs/evidence/smaller-gaps.md`.
 
 ---
 
@@ -249,7 +249,7 @@ lambda and kappa pipelines.
 ### Amended 2026-12-18 (real TLC download and normalization)
 
 The dataset is now real TLC monthly parquet, pinned by URL, byte count and
-SHA-256 in `apps/ingest/tlc_datasets.json`. The reference dataset is green taxi
+SHA-256 in `src/alembic_platform/streaming/ingest/tlc_datasets.json`. The reference dataset is green taxi
 May 2024 (1.45 MB, 61,003 source rows), with yellow May 2024 also pinned. The
 loader retries HTTPS downloads with exponential backoff, verifies checksums,
 normalizes TLC columns (`VendorID`, `tpep_*`/`lpep_*`, zones, passenger count,
@@ -257,7 +257,7 @@ distance, fare) to the checked-in trip-event contract, drops out-of-month or
 contract-invalid rows (9 rows in May 2024), and derives the deterministic
 composite `trip_key`. Batch and stream default to real TLC data; the synthetic
 stand-in remains opt-in via `--source synthetic`. Evidence:
-`docs/spikes/tlc-ingestion.md`.
+`docs/evidence/tlc-ingestion.md`.
 
 ---
 
@@ -355,7 +355,7 @@ Unity Catalog REST + S3 using the read-only `svc-serving` token, filters the
 `pickup_datetime` window `[from-time, to-time)`, validates each event and
 re-streams it to Kafka (`trips.raw` or `--topic`) at a configurable rate.
 `REL-INGEST-LAKEHOUSE-03` is active. Evidence:
-`docs/spikes/tlc-ingestion.md`.
+`docs/evidence/tlc-ingestion.md`.
 
 ---
 
@@ -402,7 +402,7 @@ It is separate from the Unity Catalog metastore. Cube Core uses the in-memory
 cache/queue and has no durable Cube Store in the reference, so there is no
 additional Cube data directory to back up.
 
-Backup/restore coverage: `chaos/drill.sh` drill 7 runs `pg_dump` on the
+Backup/restore coverage: `scripts/operations/drill.sh` drill 7 runs `pg_dump` on the
 Metabase app database, restores the custom-format dump into a scratch
 database and verifies that the **TLC Trip Analytics** dashboard is present.
 The live database is not modified. A portable dump can also be produced with
@@ -416,7 +416,7 @@ OpenLineage and the self-hosted Supabase stack add bind-mounted durable stores:
 - `data/supabase/db/` — Supabase PostgreSQL data;
 - `data/supabase/db-config/` — Supabase PostgreSQL custom configuration,
   including the generated pgsodium root key (seeded from
-  `iac/supabase/postgres-config/` on first start);
+  `iac/serving/supabase/postgres-config/` on first start);
 - `data/supabase/storage/` — Supabase Storage file objects;
 - `data/supabase/snippets/` — Studio SQL snippets (application state);
 - `data/supabase/deno-cache/` — Edge Runtime module cache (disposable).
@@ -478,7 +478,7 @@ dashboard shows the three-way ratios.
 like-for-like correctness score. Spark's JSON reader silently nulls malformed
 fields; Flink fails hard unless `json.ignore-parse-errors` is enabled, which
 drops the record. Neither kappa read quarantines malformed events — the DLQ
-covers the ingest producer path. `docs/spikes/flink.md` records the detail;
+covers the ingest producer path. `docs/evidence/flink.md` records the detail;
 dashboards should read the ratios with this caveat.
 
 ---
@@ -565,7 +565,7 @@ unredacted, and agent tooling was unguarded and unevaluated.
 - **Date:** 2026-12-05
 - **Status:** accepted
 - **Deciders:** data-platform-team (architect review)
-- **Traceability:** `docs/versions.md`
+- **Traceability:** `docs/reference/versions.md`
 
 ### Context
 
@@ -575,7 +575,7 @@ against local MinIO has an open upstream issue (unitycatalog#844).
 
 ### Decision
 
-Maintain `docs/versions.md` as the pinned version matrix. Before any
+Maintain `docs/reference/versions.md` as the pinned version matrix. Before any
 component is treated as buildable, run the integration spike: UC + PostgreSQL
 + MinIO + Spark round-trip with vended credentials, plus the UC + Postgres
 metastore path. Compose profiles keep the stack runnable on modest hardware.
@@ -584,7 +584,7 @@ metastore path. Compose profiles keep the stack runnable on modest hardware.
 
 - **Positive:** build starts against a verified, pinned stack.
 - **Negative / Accepted costs:** some desired versions may be revised by the spike.
-- **Follow-ups:** run the spike; record results in docs/versions.md.
+- **Follow-ups:** run the spike; record results in docs/reference/versions.md.
 
 ---
 
@@ -715,7 +715,7 @@ If Silo becomes unmaintained, RustFS is the fallback candidate.
 - **Date:** 2026-12-05
 - **Status:** accepted
 - **Deciders:** data-platform-team (spike stage 2 evidence)
-- **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK`, `docs/spikes/dec-dp-013-stage2.md`
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SPARK`, `docs/evidence/dec-dp-013-stage2.md`
 
 ### Context
 
@@ -766,7 +766,7 @@ runtimes; the compose profiles keep them separable.
 ### Context
 
 The ticket sweep implemented every workload, UI and access path verified in
-`docs/spikes/apps-verification.md`. Three items cannot be turned on without a
+`docs/evidence/apps-verification.md`. Three items cannot be turned on without a
 dedicated migration phase and would break the working stack if half-applied:
 
 1. UC authorization requires every client to present IdP-issued tokens
@@ -796,11 +796,11 @@ OIDC enablement with token provisioning, then Dagster adoption.
 The first increment is enabled. Apicurio Registry **2.6.13.Final** runs with
 PostgreSQL storage (`data/registry-db/`) and registers the trip-event JSON
 Schema in group `default` as artifact `trip-event` with a `BACKWARD`
-compatibility rule. The compose ingest producer and `verify-apps.sh` set
+compatibility rule. The compose ingest producer and `compose/verify/serving/verify-apps.sh` set
 `SCHEMA_REGISTRY_URL`; `seed_loader.py` fetches the schema, fails closed on
 drift or registry unavailability, validates every payload and routes invalid
-records to `trips.dlq`. Evidence: `docs/spikes/registry.md`
-(`compose/verify-registry.sh`, 5/5).
+records to `trips.dlq`. Evidence: `docs/evidence/registry.md`
+(`compose/verify/streaming/verify-registry.sh`, 5/5).
 
 The IdP/UC-authorization and Dagster increments remain sequenced behind this
 one. UC authorization stays disabled until every client has a provisioned
@@ -810,7 +810,7 @@ identity and token path; do not enable it half-way.
 
 Dex **2.46.1** now runs in the optional `governance` profile and issues
 client-credentials service tokens with per-client audiences for
-`unitycatalog` and `platform-services` (`compose/verify-idp.sh`, 5/5). The UC
+`unitycatalog` and `platform-services` (`compose/verify/governance/verify-idp.sh`, 5/5). The UC
 entrypoint renders `authorization-url`, `token-url`, `client-id`,
 `allowed-issuers` and `audiences` from environment variables, but
 `UC_AUTHORIZATION` remains `disable` by default.
@@ -819,7 +819,7 @@ This is deliberate: flipping the switch requires migrating Spark, PyIceberg,
 Trino, Flink, Kyuubi and agent clients to UC token exchange, provisioning a
 UC user per service (client ID as `externalId`), and granting the governed
 objects. Doing it in one change would turn the verified catalog paths into
-`401`s. The exact checklist is in `docs/spikes/governance.md`; the next
+`401`s. The exact checklist is in `docs/evidence/governance.md`; the next
 increment is Dagster orchestration, not an authz toggle.
 
 ### Amended 2026-12-12 (Dagster increment)
@@ -828,7 +828,7 @@ Dagster **1.13.33** is active (`CNT-ORCH`) with a webserver on
 `127.0.0.1:13002`, a daemon, SQLite state in `data/orch/`, and jobs for the
 export publisher, reconciliation, Iceberg maintenance, a Docker-socket smoke
 test and the composed `daily_platform` job. `daily_platform_schedule` runs at
-02:00 UTC. `compose/verify-orchestration.sh` passes 4/4; export, reconcile and
+02:00 UTC. `compose/verify/compute/verify-orchestration.sh` passes 4/4; export, reconcile and
 maintenance runs are recorded as successful. The block remains loopback-only
 and the webserver has no authentication, so it belongs behind the IdP phase
 before any shared deployment.
@@ -843,7 +843,7 @@ catalog access returns 401 and every catalog request is privilege-checked.
 Dex client credentials are exchanged for UC tokens at
 `/api/1.0/unity-control/auth/tokens`; `compose/uc-token-init` writes service
 token files for `svc-platform`, `svc-serving` and `svc-agents`, and the
-clients consume them through `apps/pipelines/uc_auth.py`.
+clients consume them through `src/alembic_platform/compute/pipelines/uc_auth.py`.
 
 Implementation details that matter:
 
@@ -851,14 +851,14 @@ Implementation details that matter:
   opaque Dex `sub` as the user email. Service users therefore use
   `email=<dex-sub>` with `externalId=<client-id>`.
 - Table metadata requires table-level grants in this UC build;
-  `compose/provision-uc-authz.sh` grants `SELECT`/`MODIFY` on every existing
+  `compose/init/governance/provision-uc-authz.sh` grants `SELECT`/`MODIFY` on every existing
   table in addition to catalog/schema privileges.
 - The UC signing key is persisted at `data/uc/conf/`, so tokens survive UC
   restarts (the foundation drill restarts UC).
 - Tokens expire after 24 hours. `uc-token-init` and clients that cached a
   token need a restart after expiry until a refresh sidecar is added.
 
-Evidence: `docs/spikes/governance.md`, `compose/verify-idp.sh` 7/7,
+Evidence: `docs/evidence/governance.md`, `compose/verify/governance/verify-idp.sh` 7/7,
 foundation 7/7, workloads 10/10, apps 45/45, Cube/Metabase 7/7, DBCode 5/5,
 orchestration 4/4. The remaining governance gap is per-person context
 propagation (DEC-DP-014), not service authentication.
@@ -940,7 +940,7 @@ Catalog's Iceberg REST surface with the read-only serving token. The semantic
 API executes metric SQL through it via `?engine=spark-thrift`
 (`REL-SEMANTIC-SPARK-01`), while Kyuubi remains the primary execution path.
 The Grafana file-provisioned alert probe rule fires the webhook bridge to Kafka
-(`REL-GRAFANA-GRAFANA-01`). Evidence: `docs/spikes/smaller-gaps.md`.
+(`REL-GRAFANA-GRAFANA-01`). Evidence: `docs/evidence/smaller-gaps.md`.
 
 ---
 
@@ -1024,7 +1024,7 @@ does not depend on a CDN.
 The portal mounts the repository read-only at `/repo` so atomic sidecar
 replacements are visible without recreating the container; `compose/.env` is
 masked with `/dev/null`. Runtime reads are limited to `ARCH_FILE`,
-`COMPOSE_FILE` and `VERSIONS_FILE`, plus `apps/portal/static` for icons;
+`COMPOSE_FILE` and `VERSIONS_FILE`, plus `src/alembic_platform/serving/portal/static` for icons;
 there is no arbitrary file-read endpoint. Residual surface: any future
 secret-bearing file in the repository would be readable by the portal process
 (loopback-only, single operator). Secrets must stay in `compose/.env`; if a
@@ -1077,7 +1077,7 @@ at that moment?".
 
 Grafana 11.3 has only the core Prometheus datasource wired into provisioned
 dashboards. The Infinity 3.4.1 datasource queried fine server-side but its
-panels stayed empty client-side (docs/spikes/apps-verification.md), so a
+panels stayed empty client-side (docs/evidence/apps-verification.md), so a
 JSON-panel-only design is not reliable.
 
 ### Options Considered
@@ -1152,7 +1152,7 @@ same way.
 1. Add `CNT-DOCS` as a loopback-only container in the `apps` compose profile.
    Zensical **0.1.6** renders the site in a multi-stage image build; nginx
    serves the static output on **127.0.0.1:8086**.
-2. Keep `docs/` as the site source. Add `docs/user/` for the hand-written user
+2. Keep `docs/` as the site source. Add `docs/domains/` for the hand-written user
    guide and publish the compiled architecture views, decision log, telemetry
    schema and version matrix as site sections. The `.arch.yaml` sidecar and
    the D4 compiler remain the only source of architecture pages.
@@ -1223,8 +1223,8 @@ no Unity catalog registration, so it is not a data-bearing SQL path yet.
 3. No TLS or SASL in the reference phase; every listener is loopback-only.
    Credentials come from git-ignored `compose/.env`; the user guide never
    prints real values.
-4. Write the initial connection recipes in `docs/user/` and record verification
-   evidence in `docs/spikes/dbcode-connectivity.md`. DBCode remains a client,
+4. Write the initial connection recipes in `docs/domains/` and record verification
+   evidence in `docs/evidence/dbcode-connectivity.md`. DBCode remains a client,
    not a runtime dependency; the only platform change is the Kafka listener.
 
 ### Consequences
@@ -1259,7 +1259,7 @@ verification URLs use the default SASL transport.
 ### Amended 2026-12-12 (DBCode paths verified; Parquet download)
 
 All four host paths were exercised from the host with native clients
-(`compose/verify-dbcode.sh`, 5/5): Kyuubi SASL/PLAIN, the UC PostgreSQL
+(`compose/verify/access/verify-dbcode.sh`, 5/5): Kyuubi SASL/PLAIN, the UC PostgreSQL
 metastore in a read-only session, the Kafka `EXTERNAL` listener on 9094 and a
 downloaded Parquet export.
 
@@ -1267,7 +1267,7 @@ The original decision assumed the bind-mounted lakehouse tree contained plain
 Parquet files. It does not: Silo stores each S3 object as an `xl.meta` plus
 part files, so `*.parquet` paths under `data/lakehouse/` are directories and
 cannot be opened by a Parquet client. The revised path downloads an object
-through the S3 API with `compose/download-parquet.sh` into
+through the S3 API with `compose/init/storage/download-parquet.sh` into
 `data/lakehouse/dbcode/`, outside the bucket tree, and opens that local copy.
 `REL-DBCODE-*` relationships are active with this evidence; the DBCode GUI
 remains a manual check.
@@ -1332,7 +1332,7 @@ The current specification revision is 2026-07-28, and the official Python SDK
    filesystem. The reference phase has no MCP authentication because the
    listener is loopback-only; OAuth and an IdP are the upgrade path
    (DEC-DP-018).
-6. Document client wiring in `docs/user/agents/mcp.md` and point repository
+6. Document client wiring in `docs/domains/docs/guides/mcp.md` and point repository
    agents at the endpoint from `AGENTS.md`. Any MCP-capable agent can connect;
    the platform's own agent runtime adopts the client as a planned edge
    (`REL-AGENTS-DOCS-01`) rather than claiming it already exists.
@@ -1391,7 +1391,7 @@ Postgres-compatible SQL API that Metabase supports directly.
    with SASL/PLAIN and the anonymous user. The driver is community-supported
    and deprecated; this is an explicit, documented risk, and Trino or
    DuckDB/Parquet is the upgrade path.
-3. The Cube model lives in `apps/cube/model/` and is versioned with the
+3. The Cube model lives in `src/alembic_platform/analytics/cube/model/` and is versioned with the
    repository. Initial cubes cover trips (count, revenue, distance; vendor,
    time and location dimensions), the vendor-revenue export and the
    three-way reconciliation metrics. Measures that overlap Ossie definitions
@@ -1408,7 +1408,7 @@ Postgres-compatible SQL API that Metabase supports directly.
    manual steps. The platform verification checks Cube's REST/SQL APIs and
    Metabase health; a full dashboard is created through the UI.
 7. Add a documentation page, a portal link for each UI, the corresponding
-   architecture views and evidence in `docs/spikes/cube-metabase.md`.
+   architecture views and evidence in `docs/evidence/cube-metabase.md`.
 
 ### Consequences
 
@@ -1444,7 +1444,7 @@ end to end.
 ### Amended 2026-12-12 (TLC reports and Metabase AI)
 
 The trip-level BI snapshot is now published by
-`apps/pipelines/exports.py` to
+`src/alembic_platform/compute/pipelines/exports.py` to
 `s3://lakehouse/platform/bi/trips/latest.parquet` (overwritten on each run).
 The Cube model adds a `trips` cube alongside `vendor_revenue`, and Metabase
 gains six saved TLC reports plus the **TLC Trip Analytics** dashboard.
@@ -1468,25 +1468,25 @@ Iceberg catalog through **Trino 484**:
   active. `REL-CUBE-KYUUBI-01` and `REL-CUBE-LAKEHOUSE-01` are deprecated.
 - Trino is loopback-only at `127.0.0.1:8085`; no authentication is enabled in
   the reference phase.
-- `apps/pipelines/exports.py` stops writing the trip BI snapshot; the vendor
+- `src/alembic_platform/compute/pipelines/exports.py` stops writing the trip BI snapshot; the vendor
   export remains for the data-product contract and other consumers.
 
-Evidence: `docs/spikes/cube-metabase.md`. The Hive/SparkSQL driver remains
+Evidence: `docs/evidence/cube-metabase.md`. The Hive/SparkSQL driver remains
 incompatible with Kyuubi and is not used by Cube.
 
 ### Amended 2026-12-12 (Metabot chat and Metabase backup)
 
-`compose/verify-metabase-ai.sh` now runs a real Metabot turn through
+`compose/verify/semantics/verify-metabase-ai.sh` now runs a real Metabot turn through
 `POST /api/metabot/agent-streaming`. The streamed response completes through
 the Workbench Model Gateway and reports the configured model in
 `usageByModel`. The script passes 5/5.
 
-`data/metabase/` is covered by a logical backup/restore drill: `chaos/drill.sh`
+`data/metabase/` is covered by a logical backup/restore drill: `scripts/operations/drill.sh`
 drill 7 dumps the app database with `pg_dump -Fc`, restores it into a scratch
 database, verifies the **TLC Trip Analytics** dashboard, and drops the scratch
 database without touching the live application. The full chaos run passes
 11/11. Gateway supervision and token rotation are documented in
-`docs/user/analytics/cube-metabase.md`.
+`docs/domains/semantics/guides/cube-metabase.md`.
 
 ### Amended 2026-12-15 (control plane and chaos API active)
 
@@ -1501,7 +1501,7 @@ the socket and enforces the same Dex/RBAC check.
 
 `REL-ORCH-ONTOLOGY-01`, `REL-CHAOS-ORCH-01`, `REL-PORTAL-ORCH-01` and
 `REL-PORTAL-CHAOS-01` are active. Evidence and limits are in
-`docs/spikes/control-plane.md`.
+`docs/evidence/control-plane.md`.
 
 
 ---
@@ -1538,7 +1538,7 @@ PostgreSQL **16.9** store (`data/marquez-db/`, search disabled). Configure the
 Spark 4.1 runtime (`spark-connect` and `spark-sts` entrypoints) with the
 OpenLineage Spark listener jar **1.56.0**, transport type `http`, Marquez URL
 and namespace `data-platform`; batch `spark-submit` jobs opt in with the same
-jar/config. Verification runs `apps/pipelines/lineage_probe.py` and asserts a
+jar/config. Verification runs `src/alembic_platform/compute/pipelines/lineage_probe.py` and asserts a
 completed Marquez run with a dataset output. Spark 3.5/Kyuubi/Flink lineage
 and importing Marquez edges into the ontology graph remain follow-ups.
 
@@ -1595,7 +1595,7 @@ service keys) live in git-ignored `compose/.env` with placeholders in
 `.env.example`.
 
 Durable state is bind-mounted under `data/supabase/`. A catalog mirror job
-(`apps/supabase/sync_catalog.py`, `CMP-SYNC`) reads Unity Catalog metadata as
+(`src/alembic_platform/serving/supabase/sync_catalog.py`, `CMP-SYNC`) reads Unity Catalog metadata as
 `svc-serving` and upserts the inventory into `public.platform_tables` through
 PostgREST using the service-role key. The `public` schema is closed to anon
 writes by default and the mirror table grants read-only access to anon and
@@ -1682,7 +1682,7 @@ against the live stack.
 - **Status:** accepted (local reference Dex groups/PKCE/product principals and UC provisioning delivered; control-plane base working lifecycle verified; OTLP dashboards, automated trust feeds and production hardening remain follow-ups)
 - **Deciders:** data-platform-team
 - **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-IDP-01`,
-  `REL-CONTROL-PLANE-UC-01`, `docs/spikes/control-plane-integration.md`
+  `REL-CONTROL-PLANE-UC-01`, `docs/evidence/control-plane-integration.md`
 
 ### Context
 
@@ -1697,7 +1697,7 @@ identity claims, service-principal scope or observability contracts.
 ### Decision
 
 Record the cross-project integration contract in
-`docs/spikes/control-plane-integration.md` and model the future control plane
+`docs/evidence/control-plane-integration.md` and model the future control plane
 as planned external system `EXT-CONTROL-PLANE` with three planned flows into
 the platform OIDC provider, telemetry collector and Unity Catalog REST API. The
 platform will implement requirements additively in follow-up increments:
@@ -1715,7 +1715,7 @@ The local reference implementation is additive: Dex static reference users
 with `groups` claims, a public `control-plane` PKCE client and per-product
 service-principal clients (`product-orders-*`, `product-catalog-*`,
 `product-analytics-*`) with client-credentials group claims; UC product
-principal identity/privilege provisioning via `provision-uc-authz.sh`; and
+principal identity/privilege provisioning via `compose/init/governance/provision-uc-authz.sh`; and
 `REL-CONTROL-PLANE-IDP-01` / `REL-CONTROL-PLANE-UC-01` are active with
 `plan_refs` to the integration page. Existing `svc-platform`, `svc-serving`,
 `svc-agents` and Portal/chaos RBAC remain intact. Production workstation IdP
@@ -1740,7 +1740,7 @@ follow-ups (`DP-T-006`, `DP-T-007`).
   card, signed Git sync/webhook, deployment/plan/rollback and Flowable
   workflow-task interfaces; the local reference create → plan → approve →
   apply → verify → rollback drill passed against this platform stack (see
-  `docs/spikes/control-plane-integration.md` §8).
+  `docs/evidence/control-plane-integration.md` §8).
 
 ---
 
@@ -1753,7 +1753,7 @@ follow-ups (`DP-T-006`, `DP-T-007`).
   `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER`,
   `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO`,
   `REL-KEYVAULT-KEYVAULT-01`, `REL-KEYVAULT-IDP-01`,
-  `REL-CONTROL-PLANE-KEYVAULT-01`, `docs/spikes/keyvault-broker.md`
+  `REL-CONTROL-PLANE-KEYVAULT-01`, `docs/evidence/keyvault-broker.md`
 
 ### Context
 
@@ -1779,7 +1779,7 @@ must be able to swap to another keyvault/provider later.
 
 Adopt option 1. Implement `CNT-KEYVAULT` with:
 
-- a **provider-neutral broker API/sidecar** (`apps/keyvault_broker`) exposing
+- a **provider-neutral broker API/sidecar** (`src/alembic_platform/governance/keyvault_broker`) exposing
   `POST /v1/secrets/resolve` (`{"reference": "secret://<path>"}` →
   `{"value": "..."}`) and a public `/health`; callers authenticate with
   Dex/OIDC bearer tokens, are checked against configurable client/group
@@ -1832,7 +1832,7 @@ broker, providers and clients.
 - **Deciders:** data-platform-team
 - **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL`,
   `SYS-DATA-PLATFORM.CNT-CICD`, `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`,
-  `EXT-CONTROL-PLANE`, `EXT-GIT`, `docs/spikes/project-git-deployment.md`
+  `EXT-CONTROL-PLANE`, `EXT-GIT`, `docs/evidence/project-git-deployment.md`
 
 ### Context
 
@@ -1918,7 +1918,7 @@ planning, policy and adapter semantics and drift from audit/provenance.
 ### Decision
 
 - **The shared deployment engine lives in `data-platform`** under
-  `apps/deployment/engine` (planner, policy, trust gate and adapters extracted
+  `src/alembic_platform/deployment/engine` (planner, policy, trust gate and adapters extracted
   from the control-plane deployer) and is executed by
   `SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API`.
 - **Git-managed projects:** project pipelines send the project contract/config
@@ -1937,7 +1937,7 @@ planning, policy and adapter semantics and drift from audit/provenance.
   the control plane records governance/approval state only.
 - **Scoped authorization:** Deployment API tokens are verified via Dex OIDC
   and authorized by explicit project/environment/action scope grants
-  (`config/deployment.yaml` plus `deployment_scopes` claim support). Cross-
+  (`config/deployment/deployment.yaml` plus `deployment_scopes` claim support). Cross-
   project and cross-environment requests fail closed. Environment credentials
   are `secret://platform/deployment/<env>/credentials` references resolved via
   the platform KeyVault broker.
@@ -1954,3 +1954,43 @@ planning, policy and adapter semantics and drift from audit/provenance.
   for compatibility but new project delivery uses the platform Deployment API.
 - The Docker runner is root-equivalent locally and must stay loopback-only;
   rootless/isolated CI runners remain a hardening follow-up.
+
+## DEC-DP-033 — Domain-aligned platform repositories, documentation IA and control-plane architecture publication
+
+- **Date:** 2026-12-20
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS`, `SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE`, `EXT-CONTROL-PLANE`, `DP-T-015`
+
+### Context
+
+The platform code lived in a flat `apps/` tree while `src/` held only a placeholder
+README. Documentation mixed user-facing guides, operations, spikes and generated
+architecture views under separate technical folders, and the control-plane D4
+architecture was only visible in the sibling repository. New platform domains
+(storage, streaming, compute, catalog, semantics, serving, observability, agents,
+delivery and documentation) need a consistent code and documentation structure.
+
+### Decision
+
+- Organize `data-platform` application code under `src/alembic_platform/<domain>/`,
+  tests under `tests/<domain>/`, domain configs/contracts/IaC under domain folders,
+  and scripts under `scripts/{d4,docs,delivery}`. Keep D4 governance files, generated
+  `docs/architecture/` paths and tooling at the repository root for stability.
+- Organize the documentation site by the same ten domains, keeping cross-domain
+  start pages, shared connection guidance, reference, planning and evidence clearly
+  separated. Update user/operator documentation for the Platform Deployment API,
+  Forgejo/Woodpecker Git/CI testbed, Git-managed projects and UI-managed promotion.
+- Publish the control-plane D4 architecture in the central site through a checked-in
+  generated snapshot under `docs/domains/delivery/control-plane/` with provenance
+  manifest and `--check` drift detection, including architecture views, overview,
+  decisions, threat model, operations/runbooks and standards.
+- Perform a clean cutover: update all templates, scripts, compose/Docker paths,
+  tests and documentation; do not maintain a long-lived `apps.*` compatibility layer.
+
+### Consequences
+
+- Python packages, service entrypoints, Compose commands/volumes, D4 annotation
+  roots/artifact globs and documentation links change together with full test and
+  D4 evidence. The repository becomes navigable by domain while D4 generated paths
+  remain deterministic and the documentation build stays self-contained.

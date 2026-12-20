@@ -419,7 +419,7 @@ system:
       tech_stack: ["pgsty/silo (MinIO fork, S3 API)", "Apache Iceberg"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/foundation-verification.md"]
+      plan_refs: ["docs/evidence/foundation-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-KAFKA
       name: "Event Streaming"
@@ -428,7 +428,7 @@ system:
       tech_stack: ["Apache Kafka"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/foundation-verification.md"]
+      plan_refs: ["docs/evidence/foundation-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-BROKER
           name: "Kafka Brokers"
@@ -436,14 +436,14 @@ system:
           type: "service"
           tech_stack: ["Apache Kafka"]
           status: active
-          plan_refs: ["docs/spikes/foundation-verification.md"]
+          plan_refs: ["docs/evidence/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
           name: "Apicurio Registry"
           description: "Apicurio Registry 2.6.13 with PostgreSQL storage, enforcing the trip-event JSON Schema for producers with a BACKWARD compatibility rule. The compose ingest service fails closed when the registry is unavailable or the checked-in contract drifts. Consumer-side enforcement and telemetry-envelope registration remain upgrade paths."
           type: "module"
           tech_stack: ["Apicurio Registry", "JSON Schema", "PostgreSQL"]
           status: active
-          plan_refs: ["docs/spikes/registry.md"]
+          plan_refs: ["docs/evidence/registry.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-UC
       name: "Unity Catalog"
@@ -452,7 +452,7 @@ system:
       tech_stack: ["Unity Catalog OSS"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/foundation-verification.md"]
+      plan_refs: ["docs/evidence/foundation-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
           name: "Iceberg REST Catalog API"
@@ -460,21 +460,21 @@ system:
           type: "gateway"
           tech_stack: ["Iceberg REST Catalog OpenAPI"]
           status: active
-          plan_refs: ["docs/spikes/foundation-verification.md"]
+          plan_refs: ["docs/evidence/foundation-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-AUTHZ
           name: "Governance and ACLs"
           description: "UC privilege model enforced on every catalog request (server.authorization=enable). Dex client-credentials tokens are exchanged at /auth/tokens; Spark, PyIceberg, Trino, Flink, Kyuubi and agent clients use per-service token files. Anonymous access is rejected. UC OSS provides no audit-log facility; access auditing is limited to captured server logs, with a full audit facility as the upgrade path."
           type: "module"
           tech_stack: ["Unity Catalog OSS", "Dex OIDC"]
           status: active
-          plan_refs: ["docs/spikes/governance.md"]
+          plan_refs: ["docs/evidence/governance.md"]
         - id: SYS-DATA-PLATFORM.CNT-UC.CMP-DB
           name: "Catalog Metastore"
           description: "PostgreSQL database holding catalog metadata (databases, tables, credentials bindings, grants). Data directory bind-mounted; backup/restore drilled by the chaos harness."
           type: "module"
           tech_stack: ["PostgreSQL"]
           status: active
-          plan_refs: ["docs/spikes/foundation-verification.md"]
+          plan_refs: ["docs/evidence/foundation-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SPARK
       name: "Spark Compute"
@@ -483,7 +483,7 @@ system:
       tech_stack: ["Apache Spark 4.1", "Apache Spark 3.5 (Livy path)"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
           name: "Spark Runtime"
@@ -491,28 +491,28 @@ system:
           type: "module"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
           name: "Livy Server"
-          description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
+          description: "Livy REST server for submitting and monitoring Spark jobs over HTTPS. Version pinned per docs/reference/versions.md (Livy 0.9.0 line pairs with Spark 3.x)."
           type: "service"
           tech_stack: ["Apache Livy"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
           name: "Spark Connect Server"
           description: "Spark Connect gRPC endpoint for decoupled interactive sessions from notebooks, APIs and IDEs."
           type: "service"
           tech_stack: ["Spark Connect (gRPC)"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
           name: "Spark Thrift Server"
           description: "Catalog-configured Spark 4.1 Thrift Server (JDBC/ODBC) using the read-only serving UC token against Unity Catalog's Iceberg REST surface. Serves governed tables on port 10000 and is the alternative semantic metric execution path (engine=spark-thrift); Kyuubi remains the primary multi-tenant SQL gateway."
           type: "service"
           tech_stack: ["Apache Spark Thrift Server", "Hive JDBC"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
+          plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-KYUUBI
       name: "SQL Gateway"
@@ -521,7 +521,7 @@ system:
       tech_stack: ["Apache Kyuubi"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
           name: "Kyuubi Server"
@@ -529,14 +529,14 @@ system:
           type: "service"
           tech_stack: ["Apache Kyuubi"]
           status: active
-          plan_refs: ["docs/spikes/kyuubi-exports.md"]
+          plan_refs: ["docs/evidence/kyuubi-exports.md"]
         - id: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-ENGINE-POOL
           name: "Shared Engine Pool"
           description: "Long-lived Spark SQL engines shared across sessions for fast, isolated multi-tenant query serving."
           type: "module"
           tech_stack: ["Apache Spark SQL"]
           status: active
-          plan_refs: ["docs/spikes/kyuubi-exports.md"]
+          plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-FLINK
       name: "Stream Processing (Flink)"
@@ -545,7 +545,7 @@ system:
       tech_stack: ["Apache Flink"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/flink.md"]
+      plan_refs: ["docs/evidence/flink.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-RUNTIME
           name: "Flink Cluster"
@@ -553,14 +553,14 @@ system:
           type: "service"
           tech_stack: ["Apache Flink"]
           status: active
-          plan_refs: ["docs/spikes/flink.md"]
+          plan_refs: ["docs/evidence/flink.md"]
         - id: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
           name: "Flink Kappa Job"
           description: "Consumes trips.raw and writes kappa_flink.trips so Spark and Flink streaming results are compared by the three-way reconciliation job (DEC-DP-019). The reference deployment runs bounded batch mode for a deterministic comparison; continuous streaming with checkpoints is the production posture. Malformed JSON is dropped via json.ignore-parse-errors; engine DQ semantics differ from Spark (see DEC-DP-010)."
           type: "job"
           tech_stack: ["Apache Flink SQL"]
           status: active
-          plan_refs: ["docs/spikes/flink.md"]
+          plan_refs: ["docs/evidence/flink.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ORCH
       name: "Orchestration"
@@ -569,7 +569,7 @@ system:
       tech_stack: ["Dagster"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/orchestration.md"]
+      plan_refs: ["docs/evidence/orchestration.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
           name: "Job Scheduler"
@@ -577,7 +577,7 @@ system:
           type: "service"
           tech_stack: ["Dagster"]
           status: active
-          plan_refs: ["docs/spikes/orchestration.md"]
+          plan_refs: ["docs/evidence/orchestration.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-INGEST
       name: "Ingestion Gateway"
@@ -586,7 +586,7 @@ system:
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
+      plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
           name: "Event Producer"
@@ -594,21 +594,21 @@ system:
           type: "service"
           tech_stack: ["Python", "Kafka Client", "JSON Schema"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
           name: "TLC Seed Loader"
           description: "Downloads pinned NYC TLC monthly parquet datasets over HTTPS with retry/backoff and SHA-256 verification, normalizes them into the trip-event contract (vendor, pickup/dropoff event time, zones, passenger count, distance, fare, deterministic composite trip_key), writes the real TLC batch parquet for the Spark Bronze load, and streams real or synthetic feeds to trips.raw with Apicurio validation and DLQ routing. Its replay mode reads platform.bronze.trips via PyIceberg/UC REST and re-streams a selected pickup-time window onto Kafka (DEC-DP-010)."
           type: "job"
           tech_stack: ["Python", "pyarrow", "PyIceberg", "Kafka Client"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
+          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md"]
         - id: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
           name: "Dead-letter Consumer"
           description: "Consumes the dead-letter topic, records failure reasons, and writes malformed events to quarantine tables with DQ rule metadata for triage."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-PIPELINES
       name: "Data Pipelines"
@@ -617,7 +617,7 @@ system:
       tech_stack: ["Apache Spark", "Python"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
           name: "Lambda Batch Layer"
@@ -625,63 +625,63 @@ system:
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
           name: "Lambda Speed Layer"
           description: "Spark Structured Streaming jobs consuming Kafka with event-time watermarks and late-data handling, continuously merging into Iceberg tables under the lambda schema (speed view)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
           name: "Kappa Pipeline"
           description: "Streaming-only pipeline serving all views from the event log under a separate kappa schema, for the controlled comparison defined in DEC-DP-010 (identical semantics, separate target tables, reconciled outputs)."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
           name: "Telemetry Pipeline"
-          description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
+          description: "Structured Streaming job consuming the live telemetry topic family (telemetry.live.*) defined in docs/reference/telemetry-schema.md and committing logs, metrics, traces and audit envelopes into Iceberg observability tables. Consumes only telemetry.live.*; replay topics are name-isolated and every replayed record carries a replay_id marker."
           type: "job"
           tech_stack: ["Apache Spark Structured Streaming"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
           name: "Telemetry Replay Engine"
           description: "Reads observability tables for a chosen time window and re-emits telemetry to isolated replay topics, stamping every record with replay_id/is_replay so downstream consumers can exclude or attribute replays deterministically."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
           name: "Telemetry Rollups"
           description: "Scheduled pre-aggregation of telemetry into rollup tables so Grafana dashboards read small aggregates instead of scanning raw Iceberg at refresh cadence."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
           name: "Reconciliation Job"
           description: "Compares lambda, kappa and kappa_flink outputs table by table (row counts, checksums, freshness, latency) and writes the three-way comparison metrics to a reconciliation table that the Grafana comparison dashboard reads (success criteria in DEC-DP-010/019)."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
           name: "Gold Export Publisher"
           description: "Publishes BI-facing external Iceberg exports (exports.trips_by_vendor and siblings) of the Gold views and registers them in the catalog as external tables with static credentials. Each export carries a DEC-DP-015 data-product contract. This set is the external/static-credential BI surface; Kyuubi also serves managed tables directly (DEC-DP-019)."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/kyuubi-exports.md"]
+          plan_refs: ["docs/evidence/kyuubi-exports.md"]
         - id: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
           name: "Iceberg Maintenance"
           description: "Scheduled compaction, snapshot expiry, orphan-file cleanup and manifest rewrite to keep tables healthy on a laptop disk; owned by the orchestrator with per-table retention policies."
           type: "job"
           tech_stack: ["Apache Spark"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SERVING
       name: "Query Serving App"
@@ -690,7 +690,7 @@ system:
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
           name: "Curated Data API"
@@ -698,14 +698,14 @@ system:
           type: "service"
           tech_stack: ["Python", "Iceberg REST Client"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL
           name: "Bi-temporal Query Surface"
           description: "Separates valid time (pickup_datetime, when a trip occurred) from transaction time (Iceberg snapshot timestamps, when the platform recorded it). /bitemporal/snapshots lists the commit history; /bitemporal/summary scans a chosen snapshot as of a transaction timestamp and filters pickup_datetime to a valid-time window. Prometheus metrics expose the snapshot history and current valid-time distribution for the plugin-free Grafana dashboard."
           type: "service"
           tech_stack: ["Python", "FastAPI", "PyIceberg"]
           status: active
-          plan_refs: ["docs/spikes/bitemporal.md"]
+          plan_refs: ["docs/evidence/bitemporal.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SEMANTIC
       name: "Semantic Layer"
@@ -714,7 +714,7 @@ system:
       tech_stack: ["Apache Ossie (YAML spec)", "Python"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS
           name: "Ossie Semantic Models"
@@ -722,21 +722,21 @@ system:
           type: "module"
           tech_stack: ["Apache Ossie (YAML spec)"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
           name: "Semantic API"
           description: "Reads the Ossie models, resolves bound tables through the catalog, serves semantic definitions over HTTPS/JSON, and executes metric expressions by submitting the Ossie SQL over JDBC to the Kyuubi gateway (governed, multi-tenant); the 4.1 Thrift Server remains the reference single-tenant execution path."
           type: "service"
           tech_stack: ["Python", "FastAPI", "Ossie Converters"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
           name: "Ossie Spec Validator"
           description: "CI job validating Ossie YAML against the Ossie spec, checking bound tables exist in the catalog, and validating per-table data-product contracts (DEC-DP-015)."
           type: "job"
           tech_stack: ["Apache Ossie (YAML spec)"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-TRINO
       name: "Trino Query Engine"
@@ -745,7 +745,7 @@ system:
       tech_stack: ["Trino 484", "Iceberg REST Catalog", "S3 file system"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR
           name: "Trino Coordinator"
@@ -753,14 +753,14 @@ system:
           type: "service"
           tech_stack: ["Trino 484"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG
           name: "Iceberg REST Catalog Connector"
           description: "Iceberg connector configured with the Unity Catalog REST endpoint, warehouse platform, vended credentials and READ_ONLY security. Resolves namespaces and tables from the governed catalog."
           type: "module"
           tech_stack: ["Trino Iceberg connector", "Iceberg REST Catalog OpenAPI"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-CUBE
       name: "Cube Core Semantic Layer"
@@ -769,7 +769,7 @@ system:
       tech_stack: ["Cube Core 1.8.39", "Trino driver", "Postgres SQL API"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
           name: "Cube API"
@@ -777,30 +777,30 @@ system:
           type: "service"
           tech_stack: ["Cube Core", "Node.js"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
           name: "Cube SQL API"
           description: "Postgres-protocol SQL API on 127.0.0.1:15432. Exposes cubes and views as tables so Metabase and other Postgres-compatible BI tools can query the semantic layer."
           type: "gateway"
           tech_stack: ["Cube Core", "PostgreSQL wire protocol"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
           name: "Cube Data Model"
-          description: "Versioned YAML cubes in apps/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
+          description: "Versioned YAML cubes in src/alembic_platform/analytics/cube/model: a trip-level cube over iceberg.lambda.trips (count, revenue, average fare, average distance, vendor/time/location dimensions) and a vendor-revenue cube over iceberg.exports.trips_by_vendor. The measures mirror the overlapping Ossie metric definitions. Metabase's TLC dashboard and saved questions are built from these cubes."
           type: "module"
           tech_stack: ["Cube YAML", "Git"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-METABASE
       name: "Metabase BI"
-      description: "Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO."
+      description: "Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/init/analytics/setup-metabase.sh; the reference is loopback-only with no SSO."
       type: "ui"
       tech_stack: ["Metabase 0.65.9.4", "PostgreSQL 16.9"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
           name: "Metabase Application"
@@ -808,14 +808,14 @@ system:
           type: "service"
           tech_stack: ["Metabase", "Java"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB
           name: "Metabase Application Database"
           description: "Dedicated PostgreSQL database for Metabase users, sessions, questions, dashboards and settings. Data lives on the bind-mounted data/metabase/ tree; it is not the Unity Catalog metastore. Logical backup/restore is drilled by the chaos harness (pg_dump into a scratch database)."
           type: "module"
           tech_stack: ["PostgreSQL"]
           status: active
-          plan_refs: ["docs/spikes/cube-metabase.md"]
+          plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SUPABASE
       name: "Supabase Application Backend"
@@ -824,7 +824,7 @@ system:
       tech_stack: ["Supabase self-hosted", "PostgreSQL 17.6.1.136", "PostgREST 14.18", "GoTrue 2.199.0", "Realtime 2.177.1", "Storage API 1.98.7", "Edge Runtime 1.79.2", "Studio 2026.11.30", "Envoy 1.39.6", "Supavisor 2.10.2"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-DB
           name: "Supabase PostgreSQL"
@@ -832,70 +832,70 @@ system:
           type: "module"
           tech_stack: ["supabase/postgres 17.6.1.136", "PostgreSQL 17"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
           name: "Supabase API Gateway"
           description: "Envoy gateway on 127.0.0.1:54321 routing /rest/v1, /auth/v1, /storage/v1, /realtime/v1 and /functions/v1 to the backend services and serving Studio at /. Applies apikey enforcement and dashboard basic auth using keys from compose/.env."
           type: "gateway"
           tech_stack: ["Envoy 1.39.6"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH
           name: "Supabase Auth"
           description: "GoTrue identity service: email signup, password grant and JWT issuance (HS256 legacy symmetric keys in the reference phase). Sessions and users persist in the auth schema of CMP-DB; email autoconfirm is enabled for local verification."
           type: "service"
           tech_stack: ["GoTrue 2.199.0"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
           name: "Supabase REST API"
           description: "PostgREST API over the public schema using the anon/authenticated/service_role JWT roles. Exposes public.platform_tables (the Unity Catalog inventory mirror) read-only to anon and writable by service_role."
           type: "service"
           tech_stack: ["PostgREST 14.18"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
           name: "Supabase Studio and postgres-meta"
           description: "Supabase Studio dashboard backed by postgres-meta for table inspection, SQL editor and function management. Served through the gateway root (basic auth) and directly on loopback port 13004."
           type: "service"
           tech_stack: ["Supabase Studio 2026.11.30", "postgres-meta 0.100.1"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE
           name: "Supabase Storage"
           description: "Storage API with file backend (data/supabase/storage/) and imgproxy image transformations, exposed under /storage/v1."
           type: "service"
           tech_stack: ["supabase/storage-api 1.98.7", "imgproxy 4.0.25"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME
           name: "Supabase Realtime"
           description: "Elixir Realtime server streaming PostgreSQL changes over websockets under /realtime/v1 with tenant seeding and the _realtime schema."
           type: "service"
           tech_stack: ["supabase/realtime 2.177.1", "Elixir"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS
           name: "Supabase Edge Functions"
           description: "Deno-based Edge Runtime hosting the vendored hello function and main service under /functions/v1; JWT verification is disabled for the local reference harness."
           type: "service"
           tech_stack: ["supabase/edge-runtime 1.79.2", "Deno"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER
           name: "Supavisor Connection Pooler"
           description: "Supavisor pooler fronting Supabase PostgreSQL in session (54322) and transaction (54324) modes with tenant data-platform seeded from the pooler config."
           type: "gateway"
           tech_stack: ["Supavisor 2.10.2", "Elixir"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
           name: "Catalog Mirror Sync"
-          description: "Python job (apps/supabase/sync_catalog.py) reading catalogs, schemas and tables from the Unity Catalog REST API as the serving principal and upserting them into public.platform_tables through Supabase PostgREST with the service-role key."
+          description: "Python job (src/alembic_platform/serving/supabase/sync_catalog.py) reading catalogs, schemas and tables from the Unity Catalog REST API as the serving principal and upserting them into public.platform_tables through Supabase PostgREST with the service-role key."
           type: "job"
           tech_stack: ["Python", "Unity Catalog REST", "PostgREST"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-LINEAGE
       name: "OpenLineage Lineage Service"
@@ -904,7 +904,7 @@ system:
       tech_stack: ["OpenLineage spec", "Marquez 0.51.1", "Marquez Web 0.51.1", "PostgreSQL 16.9"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
           name: "Marquez API"
@@ -912,21 +912,21 @@ system:
           type: "service"
           tech_stack: ["Marquez 0.51.1", "OpenLineage HTTP API"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
           name: "Marquez UI"
           description: "Marquez web application serving job/dataset/lineage views and proxying /api/v1 to the Marquez API on loopback port 13003."
           type: "service"
           tech_stack: ["Marquez Web 0.51.1", "Node.js"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
         - id: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-DB
           name: "Marquez Metadata Store"
           description: "PostgreSQL database holding Marquez namespaces, jobs, datasets, runs and facets; data persists on the bind-mounted data/marquez-db/ directory."
           type: "module"
           tech_stack: ["PostgreSQL 16.9"]
           status: active
-          plan_refs: ["docs/spikes/lineage-supabase.md"]
+          plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-WEBAPP
       name: "BaaS Web Application"
@@ -935,7 +935,7 @@ system:
       tech_stack: ["HTML5", "CSS", "JavaScript (Fetch API)", "nginx 1.29.8-alpine", "Supabase GoTrue", "Supabase PostgREST", "Supabase Edge Functions"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/supabase-frontend.md"]
+      plan_refs: ["docs/evidence/supabase-frontend.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
           name: "BaaS Single-Page Client"
@@ -943,7 +943,7 @@ system:
           type: "service"
           tech_stack: ["JavaScript ES modules", "Fetch API", "nginx"]
           status: active
-          plan_refs: ["docs/spikes/supabase-frontend.md"]
+          plan_refs: ["docs/evidence/supabase-frontend.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       name: "Semantic Ontology Layer"
@@ -952,7 +952,7 @@ system:
       tech_stack: ["Python", "SQLite"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH
           name: "Ontology Graph Store"
@@ -960,14 +960,14 @@ system:
           type: "module"
           tech_stack: ["Python", "SQLite"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
           name: "Ontology Builder"
-          description: "Harvests catalog metadata and Ossie semantic models, merges the Git-reviewed manual curation manifest (apps/ontology/curation.yaml: curated entities and cross-layer relations with endpoint validation), and publishes the ontology graph on a schedule owned by the orchestrator; the ontology API exposes POST /rebuild and read-only GET /curation."
+          description: "Harvests catalog metadata and Ossie semantic models, merges the Git-reviewed manual curation manifest (src/alembic_platform/semantics/ontology/curation.yaml: curated entities and cross-layer relations with endpoint validation), and publishes the ontology graph on a schedule owned by the orchestrator; the ontology API exposes POST /rebuild and read-only GET /curation."
           type: "job"
           tech_stack: ["Python", "SQLite"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/smaller-gaps.md"]
+          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS
       name: "Event-Driven Applications"
@@ -976,7 +976,7 @@ system:
       tech_stack: ["Python", "Kafka Client"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
           name: "Event Consumer Services"
@@ -984,14 +984,14 @@ system:
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-NOTIFY
           name: "Notification Sink"
           description: "Routes platform alerts and agent findings to the notification sink: a bind-mounted file (data/alerts/) in the reference phase; webhook channels are the upgrade path."
           type: "service"
           tech_stack: ["Python"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
       name: "Notebook Analytics"
@@ -1000,7 +1000,7 @@ system:
       tech_stack: ["JupyterLab", "Spark Connect Client"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/notebooks.md"]
+      plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/notebooks.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
           name: "Jupyter Workspace"
@@ -1008,14 +1008,14 @@ system:
           type: "service"
           tech_stack: ["JupyterLab"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-EXAMPLES
           name: "Example Notebooks"
           description: "Curated executable notebooks: 01_lakehouse_tour (Spark Connect + Iceberg SQL across bronze/lambda/kappa/kappa_flink and the exports) and 02_platform_apis (serving, semantic, ontology and portal APIs). Mounted read-only and executed by the verification harness."
           type: "module"
           tech_stack: ["Jupyter", "Spark Connect", "HTTP APIs"]
           status: active
-          plan_refs: ["docs/spikes/notebooks.md"]
+          plan_refs: ["docs/evidence/notebooks.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-TELEMETRY
       name: "Telemetry Collection"
@@ -1024,7 +1024,7 @@ system:
       tech_stack: ["OpenTelemetry Collector"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
           name: "OpenTelemetry Collector"
@@ -1032,16 +1032,16 @@ system:
           type: "gateway"
           tech_stack: ["OpenTelemetry Collector", "OTLP/gRPC"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-GRAFANA
       name: "Grafana Dashboards"
-      description: "Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge."
+      description: "Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge."
       type: "ui"
       tech_stack: ["Grafana"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
           name: "Grafana Server"
@@ -1049,14 +1049,14 @@ system:
           type: "service"
           tech_stack: ["Grafana", "Infinity Plugin"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
+          plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/smaller-gaps.md"]
         - id: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
           name: "Alert Webhook Bridge"
           description: "Receives Grafana alert webhooks, including the provisioned platform-alert-bridge-probe rule, and publishes them onto the Kafka alerts topic."
           type: "service"
           tech_stack: ["Python"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md", "docs/spikes/smaller-gaps.md"]
+          plan_refs: ["docs/evidence/apps-verification.md", "docs/evidence/smaller-gaps.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-METRICS
       name: "Metrics Store"
@@ -1065,7 +1065,7 @@ system:
       tech_stack: ["Prometheus"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB
           name: "Time-series Database"
@@ -1073,7 +1073,7 @@ system:
           type: "service"
           tech_stack: ["Prometheus"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
@@ -1082,7 +1082,7 @@ system:
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
           name: "Landing Page"
@@ -1090,37 +1090,37 @@ system:
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
-          plan_refs: ["docs/spikes/portal.md"]
+          plan_refs: ["docs/evidence/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
           name: "Component Gallery"
           description: "Landing-page gallery of flip tiles, one per platform container: the front shows the component name and its technology icon; clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture."
           type: "service"
           tech_stack: ["Python", "FastAPI", "CSS 3D transforms"]
           status: active
-          plan_refs: ["docs/spikes/portal.md"]
+          plan_refs: ["docs/evidence/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
           name: "Configuration Registry"
           description: "Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
-          plan_refs: ["docs/spikes/portal.md"]
+          plan_refs: ["docs/evidence/portal.md"]
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
           name: "Control Plane"
           description: "Dex-authenticated control plane: viewer/operator role mapping, allow-listed Dagster job launches through the orchestrator GraphQL API, and chaos recovery drill/service actions through the chaos API. Emits audit telemetry for every action; unauthenticated or viewer mutation attempts are rejected with 401/403."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
-          plan_refs: ["docs/spikes/control-plane.md"]
+          plan_refs: ["docs/evidence/control-plane.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-DOCS
       name: "Documentation Site"
-      description: "Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
+      description: "Zensical-generated static documentation site published as a loopback-only container. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
       type: "ui"
       tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0", "MCP Python SDK 2.3.0", "SQLite FTS5", "nginx", "Docker Compose"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/docs-site.md", "docs/spikes/docs-mcp.md"]
+      plan_refs: ["docs/evidence/docs-site.md", "docs/evidence/docs-mcp.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
           name: "Zensical Site Build"
@@ -1128,42 +1128,42 @@ system:
           type: "job"
           tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0"]
           status: active
-          plan_refs: ["docs/spikes/docs-site.md"]
+          plan_refs: ["docs/evidence/docs-site.md"]
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
           name: "Documentation Index Builder"
           description: "Build-time indexer over docs/ and system.arch.yaml. It emits a read-only SQLite database with FTS5 page chunks, the D4 entity/relationship graph, decision records and the structured data-source catalog. The MCP server serves only this index, so there is no runtime filesystem or arbitrary path access."
           type: "job"
           tech_stack: ["Python", "SQLite FTS5", "PyYAML"]
           status: active
-          plan_refs: ["docs/spikes/docs-mcp.md"]
+          plan_refs: ["docs/evidence/docs-mcp.md"]
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
           name: "Documentation MCP Server"
           description: "Read-only Model Context Protocol server over the documentation index. Exposes search/fetch, platform overview, architecture entity resolution, decisions, data-source connection recipes and a data-product guide, plus onboarding prompts. Streamable HTTP at 127.0.0.1:8087/mcp; loopback-only, no secrets, no writes, no arbitrary file access. Agents use it to understand the platform, use it correctly and build products on it."
           type: "service"
           tech_stack: ["MCP Python SDK 2.3.0", "Python", "SQLite"]
           status: active
-          plan_refs: ["docs/spikes/docs-mcp.md"]
+          plan_refs: ["docs/evidence/docs-mcp.md"]
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
           name: "User Guide"
-          description: "Hand-written docs/user/ pages: getting started, DBCode installation and connection recipes for Kyuubi, the Unity Catalog metastore, Kafka and local Parquet, query cookbooks, agent onboarding and troubleshooting. Connection recipes name environment variables and .env.example placeholders only; real credentials never enter the repository or the site."
+          description: "Hand-written docs/domains/ pages: getting started, DBCode installation and connection recipes for Kyuubi, the Unity Catalog metastore, Kafka and local Parquet, query cookbooks, agent onboarding and troubleshooting. Connection recipes name environment variables and .env.example placeholders only; real credentials never enter the repository or the site."
           type: "module"
           tech_stack: ["Markdown", "DBCode"]
           status: active
-          plan_refs: ["docs/spikes/docs-site.md"]
+          plan_refs: ["docs/evidence/docs-site.md"]
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
           name: "Architecture Documentation"
           description: "Compiled D4 views (L1-L3), the architecture landing page, decision log, telemetry schema and version matrix published as site sections and indexed for agent retrieval. The .arch.yaml sidecar remains the source of truth; the site is a deterministic view of the repository."
           type: "module"
           tech_stack: ["D4 compiled views", "Markdown"]
           status: active
-          plan_refs: ["docs/spikes/docs-site.md"]
+          plan_refs: ["docs/evidence/docs-site.md"]
         - id: SYS-DATA-PLATFORM.CNT-DOCS.CMP-WEB
           name: "Static Docs Server"
           description: "nginx serving the built site on 127.0.0.1:8086 with directory URLs and a 404 page. Read-only, loopback-only and health-checked; no application runtime, database or file-write surface."
           type: "service"
           tech_stack: ["nginx"]
           status: active
-          plan_refs: ["docs/spikes/docs-site.md"]
+          plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-AGENTS
       name: "Agent Runtime"
@@ -1172,7 +1172,7 @@ system:
       tech_stack: ["Python", "HTTP APIs", "Model Gateway Client"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
           name: "Model Gateway Client"
@@ -1180,54 +1180,54 @@ system:
           type: "library"
           tech_stack: ["Model Gateway OpenAPI contract"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
           name: "Data Interrogation Tools"
           description: "Read-only metadata and metric tool surface: catalog table listing (Unity Catalog REST), metric definitions (semantic API), ontology entity/relation lookup, serving summaries and strictly read-only Spark SQL (Spark Connect) executed as the read-only svc-agents UC principal with row/time limits and audit (REL-AGENTS-SPARK-01). Tool descriptions and docs are grounded through the documentation MCP server before acting (REL-AGENTS-DOCS-01)."
           type: "module"
           tech_stack: ["Python", "HTTP APIs"]
           status: active
-          plan_refs: ["docs/spikes/apps-verification.md"]
+          plan_refs: ["docs/evidence/apps-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
           name: "Monitoring Agents"
           description: "Rule-based monitoring checks over the live platform: catalog reachability, semantic binding health and trips.raw presence; findings are published to the alert topics. Anomaly correlation across traces and logs is the upgrade path; the rule engine stays deterministic so the monitoring claims are verifiable without an LLM."
           type: "service"
           tech_stack: ["Python", "Kafka Client"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
         - id: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
           name: "Agent Evaluation Harness"
           description: "Consumes findings from the Kafka alerts stream, reads telemetry audit evidence from UC Iceberg (obs.audit) as svc-agents, and scores findings against recorded incidents to measure false positives/negatives, making the prototype monitoring system verifiable."
           type: "job"
           tech_stack: ["Python"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md"]
+          plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-CHAOS
       name: "Chaos Harness"
-      description: "Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009."
+      description: "Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted scripts/operations/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009."
       type: "service"
       tech_stack: ["Docker Compose", "Python", "FastAPI"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
+      plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/control-plane.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
           name: "Component Roller"
-          description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry. The chaos-api exposes Dex-authenticated drill and service start/stop/restart actions; chaos/drill.sh covers the full durable-store suite including Dagster scheduler recovery."
+          description: "Kills and restarts containers, simulates disk loss on bind mounts, restores from the latest backups (data/backups/, written by the backup jobs with an explicit retention policy), and records recovery evidence through the platform's own telemetry. The chaos-api exposes Dex-authenticated drill and service start/stop/restart actions; scripts/operations/drill.sh covers the full durable-store suite including Dagster scheduler recovery."
           type: "service"
           tech_stack: ["Docker Compose CLI", "Docker Engine API", "Python", "FastAPI"]
           status: active
-          plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/control-plane.md"]
+          plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/control-plane.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAINER
       name: "Container Management UI"
-      description: "Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference admin credential is documented in docs/spikes/portainer.md; change it before any non-local use."
+      description: "Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference admin credential is documented in docs/evidence/portainer.md; change it before any non-local use."
       type: "ui"
       tech_stack: ["Portainer CE 2.45.6"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/portainer.md"]
+      plan_refs: ["docs/evidence/portainer.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAINER.CMP-CONSOLE
           name: "Portainer Console"
@@ -1235,7 +1235,7 @@ system:
           type: "service"
           tech_stack: ["Portainer CE", "Docker Engine API"]
           status: active
-          plan_refs: ["docs/spikes/portainer.md"]
+          plan_refs: ["docs/evidence/portainer.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-KEYVAULT
       name: "KeyVault and Secret Broker"
@@ -1244,7 +1244,7 @@ system:
       tech_stack: ["FastAPI", "OpenBao 2.7.4", "OIDC / Dex", "Python"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
           name: "KeyVault Broker API"
@@ -1252,14 +1252,14 @@ system:
           type: "gateway"
           tech_stack: ["FastAPI", "Python", "OIDC / Dex"]
           status: active
-          plan_refs: ["docs/spikes/keyvault-broker.md"]
+          plan_refs: ["docs/evidence/keyvault-broker.md"]
         - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO
           name: "OpenBao Secret Provider"
           description: "OpenBao 2.7.4 KV v2 backend behind the provider adapter; bound only to the internal compose network and accessed exclusively by the broker using its own broker credential. The local reference runs dev mode; production hardens with raft/file storage, auto-unseal/AppRole and rotation (DEC-DP-030)."
           type: "service"
           tech_stack: ["OpenBao 2.7.4", "KV v2", "HTTP API"]
           status: active
-          plan_refs: ["docs/spikes/keyvault-broker.md"]
+          plan_refs: ["docs/evidence/keyvault-broker.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
@@ -1268,7 +1268,7 @@ system:
       tech_stack: ["Dex"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
           name: "OIDC Provider"
@@ -1276,7 +1276,7 @@ system:
           type: "service"
           tech_stack: ["Dex", "OpenID Connect"]
           status: active
-          plan_refs: ["docs/spikes/governance.md"]
+          plan_refs: ["docs/evidence/governance.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-SOURCECONTROL
       name: "Project Git Forge"
@@ -1285,7 +1285,7 @@ system:
       tech_stack: ["Forgejo", "Git"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "docs/evidence/project-git-deployment.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
           name: "Forgejo Git Hosting"
@@ -1293,7 +1293,7 @@ system:
           type: "service"
           tech_stack: ["Forgejo", "Git", "PostgreSQL"]
           status: active
-          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-011", "docs/evidence/project-git-deployment.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-CICD
       name: "Project CI Pipelines"
@@ -1302,7 +1302,7 @@ system:
       tech_stack: ["Woodpecker CI", "Docker"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "docs/evidence/project-git-deployment.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
           name: "Woodpecker Server"
@@ -1310,14 +1310,14 @@ system:
           type: "service"
           tech_stack: ["Woodpecker CI", "PostgreSQL"]
           status: active
-          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-011", "docs/evidence/project-git-deployment.md"]
         - id: SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
           name: "Woodpecker Docker Runner"
           description: "Executes pipeline steps in containers for the local testbed. A Docker runner is root-equivalent on the host, so it stays loopback-local in the dedicated gitci profile and is never exposed beyond the laptop."
           type: "service"
           tech_stack: ["Woodpecker CI", "Docker"]
           status: active
-          plan_refs: ["DP-T-011", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-011", "docs/evidence/project-git-deployment.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT
       name: "Platform Deployment API"
@@ -1326,7 +1326,7 @@ system:
       tech_stack: ["FastAPI", "PostgreSQL", "Unity Catalog / Iceberg REST", "Kafka", "Grafana"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
           name: "Deployment API"
@@ -1334,28 +1334,28 @@ system:
           type: "gateway"
           tech_stack: ["FastAPI", "OpenAPI 3.1", "PostgreSQL"]
           status: active
-          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
         - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
           name: "Environment and Target Router"
           description: "Resolves develop/uat/production to target catalog/schema/topic prefixes, adapter endpoints and credentials through the secret broker; project manifests reference environment names only and never contain endpoints or secrets."
           type: "module"
           tech_stack: ["Python", "Secret broker", "PostgreSQL"]
           status: active
-          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
         - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
           name: "Deployment State Store"
           description: "PostgreSQL persistence for immutable project configuration versions, deployment records and plans, action history, idempotency keys, source provenance and audit events."
           type: "module"
           tech_stack: ["PostgreSQL", "psycopg"]
           status: active
-          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
         - id: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
           name: "Platform Adapters"
           description: "Platform-hosted shared deployment engine (deterministic planner, policy and Unity Catalog/Iceberg, Kafka/Apicurio, Grafana, Supabase/Dagster/Portainer adapters) extracted from the former control-plane deployer. Converges managed resources idempotently and supports rollback to the observed prior state."
           type: "module"
           tech_stack: ["Unity Catalog / Iceberg REST", "Kafka Admin API", "Apicurio Registry", "Grafana HTTP API"]
           status: active
-          plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+          plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
 
   externals:
     - id: EXT-TLC
@@ -1391,7 +1391,7 @@ system:
 
     - id: EXT-CONTROL-PLANE
       name: "Alembic Control Plane"
-      description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, design proposals committed to external project repositories and UI-managed promotion. Project repositories and their deployment pipelines are external to the platform core repos. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md and docs/spikes/project-git-deployment.md."
+      description: "Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, design proposals committed to external project repositories and UI-managed promotion. Project repositories and their deployment pipelines are external to the platform core repos. Platform-side integration requirements are tracked in docs/evidence/control-plane-integration.md and docs/evidence/project-git-deployment.md."
       type: "external_system"
       owner: "data-platform-team"
       standards:
@@ -1427,7 +1427,7 @@ system:
       data_classification: "public: open data"
       resilience: "Retry with exponential backoff; checksum-verify datasets"
       status: active
-      plan_refs: ["docs/spikes/tlc-ingestion.md"]
+      plan_refs: ["docs/evidence/tlc-ingestion.md"]
 
     - id: REL-INGEST-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
@@ -1438,17 +1438,17 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-INGEST-REGISTRY-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-PRODUCER
       target: SYS-DATA-PLATFORM.CNT-KAFKA.CMP-REGISTRY
       label: "Validate against registered schemas"
-      description: "The producer loads the registered trip-event JSON Schema, requires it to match apps/ingest/trip_event.schema.json, validates every payload and sends invalid records to trips.dlq."
+      description: "The producer loads the registered trip-event JSON Schema, requires it to match src/alembic_platform/streaming/ingest/trip_event.schema.json, validates every payload and sends invalid records to trips.dlq."
       protocol: "Apicurio REST / HTTP"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/registry.md"]
+      plan_refs: ["docs/evidence/registry.md"]
 
     - id: REL-INGEST-REGISTRY-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1458,7 +1458,7 @@ system:
       protocol: "Apicurio REST / HTTP"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/registry.md"]
+      plan_refs: ["docs/evidence/registry.md"]
 
     - id: REL-INGEST-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1469,7 +1469,7 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md", "docs/spikes/tlc-ingestion.md"]
+      plan_refs: ["docs/evidence/workload-verification.md", "docs/evidence/tlc-ingestion.md"]
 
     - id: REL-INGEST-UC-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1480,7 +1480,7 @@ system:
       sync: true
       data_classification: "public: open data"
       status: deprecated
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1491,7 +1491,7 @@ system:
       sync: false
       data_classification: "public: open data"
       status: deprecated
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-INGEST-KAFKA-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -1502,7 +1502,7 @@ system:
       sync: false
       data_classification: "internal: quarantine"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -1513,7 +1513,7 @@ system:
       sync: false
       data_classification: "internal: quarantine"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-INGEST-UC-02
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-DLQ
@@ -1523,7 +1523,7 @@ system:
       sync: true
       data_classification: "internal: quarantine"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-INGEST-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER
@@ -1534,7 +1534,7 @@ system:
       sync: false
       data_classification: "public: open data"
       status: active
-      plan_refs: ["docs/spikes/tlc-ingestion.md"]
+      plan_refs: ["docs/evidence/tlc-ingestion.md"]
 
     # --- pipelines execute on the Spark runtime ---
     - id: REL-PIPELINES-SPARK-01
@@ -1545,7 +1545,7 @@ system:
       protocol: "Spark execution"
       sync: false
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -1555,7 +1555,7 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -1565,7 +1565,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-STREAM
@@ -1575,7 +1575,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
@@ -1585,7 +1585,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH
@@ -1595,7 +1595,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -1605,7 +1605,7 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-UC-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -1616,7 +1616,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-KAPPA
@@ -1626,7 +1626,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-03
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -1637,7 +1637,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -1647,7 +1647,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-TELEMETRY
@@ -1657,7 +1657,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-05
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -1667,7 +1667,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-KAFKA-04
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -1678,7 +1678,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-05
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
@@ -1689,7 +1689,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-07
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-ROLLUP
@@ -1699,7 +1699,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-06
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
@@ -1709,7 +1709,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-09
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-RECONCILE
@@ -1720,7 +1720,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-10
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
@@ -1731,7 +1731,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-08
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS
@@ -1741,7 +1741,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-PIPELINES-UC-07
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
@@ -1752,7 +1752,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-UC-08
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-REPLAY
@@ -1763,7 +1763,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-PIPELINES-LAKEHOUSE-06
       source: SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-MAINT
@@ -1774,7 +1774,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- Spark runtime reaches the data plane ---
     - id: REL-SPARK-UC-01
@@ -1785,7 +1785,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SPARK-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
@@ -1796,7 +1796,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SPARK-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-RUNTIME
@@ -1806,7 +1806,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SPARK-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-LIVY
@@ -1815,7 +1815,7 @@ system:
       protocol: "Spark internal RPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-SPARK-SPARK-02
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-CONNECT
@@ -1824,7 +1824,7 @@ system:
       protocol: "Spark internal RPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-SPARK-SPARK-03
       source: SYS-DATA-PLATFORM.CNT-SPARK.CMP-STH
@@ -1833,7 +1833,7 @@ system:
       protocol: "Spark internal RPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- orchestration ---
     - id: REL-ORCH-SPARK-01
@@ -1844,17 +1844,17 @@ system:
       protocol: "Docker exec / Spark submit"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/orchestration.md"]
+      plan_refs: ["docs/evidence/orchestration.md"]
 
     - id: REL-ORCH-SERVING-01
       source: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
       target: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
       label: "Run the Gold Export Publisher"
-      description: "Dagster executes apps/pipelines/exports.py in the serving container, publishing exports.trips_by_vendor and recording the run."
+      description: "Dagster executes src/alembic_platform/compute/pipelines/exports.py in the serving container, publishing exports.trips_by_vendor and recording the run."
       protocol: "Docker exec / Python"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/orchestration.md"]
+      plan_refs: ["docs/evidence/orchestration.md"]
 
     - id: REL-ORCH-ONTOLOGY-01
       source: SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER
@@ -1864,7 +1864,7 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/control-plane.md"]
+      plan_refs: ["docs/evidence/control-plane.md"]
 
     # --- interactive and serving access paths ---
     - id: REL-ENG-SPARK-01
@@ -1874,7 +1874,7 @@ system:
       protocol: "Livy REST / HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-ENG-NOTEBOOKS-01
       source: PER-ENG
@@ -1883,7 +1883,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-ANALYST-GRAFANA-01
       source: PER-ANALYST
@@ -1892,7 +1892,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-ENG-CHAOS-01
       source: PER-ENG
@@ -1901,18 +1901,18 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-ENG-PORTAINER-01
       source: PER-ENG
       target: SYS-DATA-PLATFORM.CNT-PORTAINER
       label: "Manage the local container stack"
-      description: "Operators open the loopback-only Portainer console to inspect logs and start/stop/restart platform containers and stacks through the mounted Docker socket. The reference admin credential is documented in docs/spikes/portainer.md and is not a production credential."
+      description: "Operators open the loopback-only Portainer console to inspect logs and start/stop/restart platform containers and stacks through the mounted Docker socket. The reference admin credential is documented in docs/evidence/portainer.md and is not a production credential."
       protocol: "Docker Engine API"
       sync: true
       data_classification: "internal: container and stack metadata"
       status: active
-      plan_refs: ["docs/spikes/portainer.md"]
+      plan_refs: ["docs/evidence/portainer.md"]
 
     - id: REL-DEV-SEMANTIC-01
       source: PER-DEV
@@ -1921,17 +1921,17 @@ system:
       protocol: "Git"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-ENG-ONTOLOGY-01
       source: PER-ENG
       target: SYS-DATA-PLATFORM.CNT-ONTOLOGY
       label: "Curate ontology relations"
-      description: "Engineers edit the Git-reviewed apps/ontology/curation.yaml manifest (curated domain entities and cross-layer relations); the ontology builder validates every endpoint against the derived graph, merges the manifest on rebuild and the API exposes it read-only at GET /curation."
+      description: "Engineers edit the Git-reviewed src/alembic_platform/semantics/ontology/curation.yaml manifest (curated domain entities and cross-layer relations); the ontology builder validates every endpoint against the derived graph, merges the manifest on rebuild and the API exposes it read-only at GET /curation."
       protocol: "Git"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/smaller-gaps.md"]
+      plan_refs: ["docs/evidence/smaller-gaps.md"]
 
     - id: REL-ENG-SPARK-02
       source: PER-ENG
@@ -1940,7 +1940,7 @@ system:
       protocol: "Spark Connect / gRPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-ANALYST-SPARK-01
       source: PER-ANALYST
@@ -1949,7 +1949,7 @@ system:
       protocol: "Spark Connect / gRPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-NOTEBOOKS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
@@ -1958,7 +1958,7 @@ system:
       protocol: "Spark Connect / gRPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-ANALYST-SERVING-01
       source: PER-ANALYST
@@ -1967,7 +1967,7 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-SERVING-UC-01
       source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
@@ -1977,7 +1977,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SERVING-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI
@@ -1987,7 +1987,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-BITEMPORAL-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-SERVING.CMP-BITEMPORAL
@@ -1998,7 +1998,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/bitemporal.md"]
+      plan_refs: ["docs/evidence/bitemporal.md"]
 
     - id: REL-BI-SPARK-01
       source: EXT-BI
@@ -2010,7 +2010,7 @@ system:
       data_classification: "internal: derived data"
       resilience: "Retry with exponential backoff; query-level timeouts"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-BI-SEMANTIC-01
       source: EXT-BI
@@ -2021,7 +2021,7 @@ system:
       data_classification: "public: semantic definitions"
       resilience: "Retry with exponential backoff; cached model fallback"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-AGENT-SEMANTIC-01
       source: EXT-AGENT
@@ -2032,7 +2032,7 @@ system:
       data_classification: "public: semantic definitions"
       resilience: "Retry with exponential backoff; cached model fallback"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- Unity Catalog internals ---
     - id: REL-UC-UC-01
@@ -2042,7 +2042,7 @@ system:
       protocol: "In-process"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-UC-UC-02
       source: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
@@ -2052,7 +2052,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/foundation-verification.md"]
+      plan_refs: ["docs/evidence/foundation-verification.md"]
 
     - id: REL-UC-IDP-01
       source: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
@@ -2062,7 +2062,7 @@ system:
       protocol: "OIDC / HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-UC-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-UC.CMP-RESTAPI
@@ -2072,7 +2072,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/foundation-verification.md"]
+      plan_refs: ["docs/evidence/foundation-verification.md"]
 
     # --- observability capture (platform dogfoods its own streaming) ---
     - id: REL-INGEST-TELEMETRY-01
@@ -2083,7 +2083,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-PIPELINES-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-PIPELINES
@@ -2093,7 +2093,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-SERVING-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SERVING
@@ -2103,7 +2103,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-EVENTAPPS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS
@@ -2113,7 +2113,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENTS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS
@@ -2123,7 +2123,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-SPARK-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SPARK
@@ -2133,7 +2133,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-KAFKA-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-KAFKA
@@ -2143,7 +2143,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-UC-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-UC
@@ -2154,7 +2154,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-ORCH-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-ORCH
@@ -2164,7 +2164,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-SEMANTIC-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC
@@ -2174,7 +2174,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-ONTOLOGY-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY
@@ -2184,7 +2184,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-NOTEBOOKS-EXAMPLES-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER
@@ -2195,7 +2195,7 @@ system:
       sync: true
       data_classification: "public: example queries and API responses"
       status: active
-      plan_refs: ["docs/spikes/notebooks.md"]
+      plan_refs: ["docs/evidence/notebooks.md"]
 
     - id: REL-NOTEBOOKS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-NOTEBOOKS
@@ -2205,7 +2205,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-GRAFANA-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA
@@ -2215,7 +2215,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-CHAOS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS
@@ -2225,7 +2225,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-LAKEHOUSE-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
@@ -2235,7 +2235,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-TELEMETRY-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR
@@ -2246,7 +2246,7 @@ system:
       data_classification: "internal: telemetry"
       resilience: "Persistent file-backed buffer with retry until durable; no drop-oldest by design"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     # --- visualization ---
     - id: REL-GRAFANA-SERVING-01
@@ -2258,7 +2258,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-GRAFANA-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
@@ -2269,7 +2269,7 @@ system:
       sync: true
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/smaller-gaps.md"]
+      plan_refs: ["docs/evidence/smaller-gaps.md"]
 
     - id: REL-GRAFANA-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE
@@ -2280,7 +2280,7 @@ system:
       sync: false
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- SQL gateway and stream-engine alternative ---
     - id: REL-BI-KYUUBI-01
@@ -2293,7 +2293,7 @@ system:
       data_classification: "internal: derived data"
       resilience: "Retry with exponential backoff; session re-established on engine failure"
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     # --- BI semantic layer and dashboards ---
     - id: REL-CUBE-TRINO-01
@@ -2306,7 +2306,7 @@ system:
       data_classification: "internal: derived data"
       resilience: "Retry on Trino/query errors; Cube's memory cache absorbs repeated queries"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-TRINO-UC-01
       source: SYS-DATA-PLATFORM.CNT-TRINO.CMP-ICEBERG
@@ -2317,7 +2317,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-TRINO-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-TRINO.CMP-COORDINATOR
@@ -2328,7 +2328,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-CUBE-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
@@ -2339,7 +2339,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: deprecated
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-CUBE-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
@@ -2350,17 +2350,17 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: deprecated
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-CUBE-CUBE-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-API
       target: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
       label: "Load cube definitions"
-      description: "Cube reads the versioned YAML model from apps/cube/model at startup and serves the cube over the API and SQL API."
+      description: "Cube reads the versioned YAML model from src/alembic_platform/analytics/cube/model at startup and serves the cube over the API and SQL API."
       protocol: "File / Cube model loader"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-CUBE-CUBE-02
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-SQL
@@ -2370,7 +2370,7 @@ system:
       protocol: "In-process / Cube SQL"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-CUBE-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-CUBE.CMP-MODEL
@@ -2380,7 +2380,7 @@ system:
       protocol: "Git / review"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-METABASE-CUBE-01
       source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
@@ -2392,7 +2392,7 @@ system:
       data_classification: "internal: derived data"
       resilience: "Reconnect on Cube restart; Metabase caches the schema"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-METABASE-METABASE-01
       source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
@@ -2402,7 +2402,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-METABASE-MODELGW-01
       source: SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP
@@ -2414,7 +2414,7 @@ system:
       data_classification: "internal: prompts and telemetry"
       resilience: "Gateway retry/fallback; private host-gateway network only"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-ANALYST-CUBE-01
       source: PER-ANALYST
@@ -2423,7 +2423,7 @@ system:
       protocol: "HTTPS / JSON"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-ANALYST-METABASE-01
       source: PER-ANALYST
@@ -2432,7 +2432,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-DEV-CUBE-01
       source: PER-DEV
@@ -2441,7 +2441,7 @@ system:
       protocol: "Git"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-PORTAL-CUBE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2450,7 +2450,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-PORTAL-METABASE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2459,7 +2459,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-KYUUBI-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -2469,7 +2469,7 @@ system:
       protocol: "In-process / YARN-style pool"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-KYUUBI-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -2479,7 +2479,7 @@ system:
       protocol: "spark-submit / internal RPC"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-KYUUBI-FLINK-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI.CMP-SERVER
@@ -2489,7 +2489,7 @@ system:
       protocol: "JDBC / Kyuubi Thrift (Flink SQL engine)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/smaller-gaps.md"]
+      plan_refs: ["docs/evidence/smaller-gaps.md"]
 
     - id: REL-FLINK-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -2499,7 +2499,7 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/flink.md"]
+      plan_refs: ["docs/evidence/flink.md"]
 
     - id: REL-FLINK-UC-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -2510,7 +2510,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/flink.md"]
+      plan_refs: ["docs/evidence/flink.md"]
 
     - id: REL-FLINK-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-FLINK.CMP-KAPPA-JOB
@@ -2520,7 +2520,7 @@ system:
       sync: false
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/flink.md"]
+      plan_refs: ["docs/evidence/flink.md"]
 
     - id: REL-KYUUBI-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-KYUUBI
@@ -2530,7 +2530,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-FLINK-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-FLINK
@@ -2540,7 +2540,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     # --- metrics store (observability) ---
     - id: REL-METRICS-SERVING-01
@@ -2552,7 +2552,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-METRICS-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-METRICS
@@ -2562,7 +2562,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-GRAFANA-METRICS-01
       source: SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-DASHBOARDS
@@ -2572,7 +2572,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- platform portal ---
     - id: REL-ENG-PORTAL-01
@@ -2582,7 +2582,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-ANALYST-PORTAL-01
       source: PER-ANALYST
@@ -2591,7 +2591,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-DEV-PORTAL-01
       source: PER-DEV
@@ -2600,7 +2600,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-PORTAL-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2609,7 +2609,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-GALLERY-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2620,7 +2620,7 @@ system:
       sync: true
       data_classification: "public: architecture metadata"
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2629,7 +2629,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-NOTEBOOKS-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2638,7 +2638,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2647,7 +2647,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-SERVING-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2656,7 +2656,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2665,7 +2665,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-ONTOLOGY-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2674,7 +2674,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/portal.md"]
+      plan_refs: ["docs/evidence/portal.md"]
 
     - id: REL-PORTAL-ORCH-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
@@ -2684,7 +2684,7 @@ system:
       protocol: "HTTPS / orchestrator API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/control-plane.md"]
+      plan_refs: ["docs/evidence/control-plane.md"]
 
     - id: REL-PORTAL-CHAOS-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL
@@ -2694,7 +2694,7 @@ system:
       protocol: "HTTPS / chaos API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/control-plane.md"]
+      plan_refs: ["docs/evidence/control-plane.md"]
 
     - id: REL-PORTAL-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL
@@ -2704,18 +2704,18 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/portal.md", "docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/portal.md", "docs/evidence/governance.md"]
 
     # --- documentation site ---
     - id: REL-DOCS-DOCS-01
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
       target: SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
       label: "Render user guide pages"
-      description: "Zensical consumes the hand-written docs/user/ tree and emits the getting-started, connection and troubleshooting pages."
+      description: "Zensical consumes the hand-written docs/domains/ tree and emits the getting-started, connection and troubleshooting pages."
       protocol: "Markdown / build"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-DOCS-DOCS-02
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
@@ -2725,7 +2725,7 @@ system:
       protocol: "Markdown / build"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-DOCS-DOCS-03
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
@@ -2734,7 +2734,7 @@ system:
       protocol: "File system"
       sync: false
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-DOCS-DOCS-04
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
@@ -2744,7 +2744,7 @@ system:
       protocol: "Markdown / build"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-mcp.md"]
+      plan_refs: ["docs/evidence/docs-mcp.md"]
 
     - id: REL-DOCS-DOCS-05
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
@@ -2754,7 +2754,7 @@ system:
       protocol: "Markdown + sidecar / build"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-mcp.md"]
+      plan_refs: ["docs/evidence/docs-mcp.md"]
 
     - id: REL-DOCS-DOCS-06
       source: SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
@@ -2764,7 +2764,7 @@ system:
       protocol: "SQLite (read-only)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-mcp.md"]
+      plan_refs: ["docs/evidence/docs-mcp.md"]
 
     - id: REL-ENG-DOCS-01
       source: PER-ENG
@@ -2774,7 +2774,7 @@ system:
       sync: true
       data_classification: "public: documentation"
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-ANALYST-DOCS-01
       source: PER-ANALYST
@@ -2784,7 +2784,7 @@ system:
       sync: true
       data_classification: "public: documentation"
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-DEV-DOCS-01
       source: PER-DEV
@@ -2794,7 +2794,7 @@ system:
       sync: true
       data_classification: "public: documentation"
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     - id: REL-PORTAL-DOCS-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -2803,7 +2803,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/docs-site.md"]
+      plan_refs: ["docs/evidence/docs-site.md"]
 
     # --- direct data-source access (DBCode, DEC-DP-023) ---
     - id: REL-DBCODE-KYUUBI-01
@@ -2816,7 +2816,7 @@ system:
       data_classification: "internal: derived data"
       resilience: "Reconnect after an engine restart; query timeouts and a read-only principal are the production posture"
       status: active
-      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
+      plan_refs: ["docs/evidence/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-UC-01
       source: EXT-DBCODE
@@ -2827,7 +2827,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
+      plan_refs: ["docs/evidence/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-KAFKA-01
       source: EXT-DBCODE
@@ -2839,18 +2839,18 @@ system:
       data_classification: "public: open data replayed"
       resilience: "No TLS or SASL in the reference phase; loopback-only"
       status: active
-      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
+      plan_refs: ["docs/evidence/dbcode-connectivity.md"]
 
     - id: REL-DBCODE-LAKEHOUSE-01
       source: EXT-DBCODE
       target: SYS-DATA-PLATFORM.CNT-LAKEHOUSE
       label: "Inspect downloaded Parquet exports (read-only)"
-      description: "DBCode opens a Parquet object downloaded through the S3 API. Silo's bind-mounted objects are not directly readable Parquet (xl.meta plus part files), so compose/download-parquet.sh streams an export to data/lakehouse/dbcode/. The copy bypasses the catalog and manifests; snapshot consistency, partition pruning and governance do not apply. Use Kyuubi for governed queries."
+      description: "DBCode opens a Parquet object downloaded through the S3 API. Silo's bind-mounted objects are not directly readable Parquet (xl.meta plus part files), so compose/init/storage/download-parquet.sh streams an export to data/lakehouse/dbcode/. The copy bypasses the catalog and manifests; snapshot consistency, partition pruning and governance do not apply. Use Kyuubi for governed queries."
       protocol: "S3 API download / local Parquet"
       sync: false
       data_classification: "public: open data"
       status: active
-      plan_refs: ["docs/spikes/dbcode-connectivity.md"]
+      plan_refs: ["docs/evidence/dbcode-connectivity.md"]
 
     # --- agentic layer ---
     - id: REL-AGENTS-SPARK-01
@@ -2862,7 +2862,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENTS-DOCS-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
@@ -2873,7 +2873,7 @@ system:
       sync: true
       data_classification: "public: documentation"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENT-DOCS-01
       source: EXT-AGENT
@@ -2885,7 +2885,7 @@ system:
       data_classification: "public: documentation"
       resilience: "Retry with exponential backoff; search results include page paths and section anchors for deterministic follow-up"
       status: active
-      plan_refs: ["docs/spikes/docs-mcp.md"]
+      plan_refs: ["docs/evidence/docs-mcp.md"]
 
     - id: REL-AGENTS-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
@@ -2895,7 +2895,7 @@ system:
       sync: true
       data_classification: "public: semantic definitions"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-AGENTS-ONTOLOGY-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS
@@ -2905,7 +2905,7 @@ system:
       sync: true
       data_classification: "internal: ontology metadata"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-AGENTS-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR
@@ -2915,7 +2915,7 @@ system:
       sync: false
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-AGENTS-UC-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
@@ -2926,7 +2926,7 @@ system:
       sync: true
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENTS-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL
@@ -2937,7 +2937,7 @@ system:
       sync: false
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENTS-IDP-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS
@@ -2947,7 +2947,7 @@ system:
       protocol: "OIDC / HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-IDP-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-IDP
@@ -2957,7 +2957,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/governance.md"]
+      plan_refs: ["docs/evidence/governance.md"]
 
     - id: REL-AGENTS-MODELGW-01
       source: SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT
@@ -2968,7 +2968,7 @@ system:
       data_classification: "internal: prompts and telemetry"
       resilience: "Lease-aware busy handling and per-model fallback; contract-version check at startup"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- ontology harvesting ---
     - id: REL-ONTOLOGY-UC-01
@@ -2979,7 +2979,7 @@ system:
       sync: true
       data_classification: "internal: ontology metadata"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-ONTOLOGY-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
@@ -2989,7 +2989,7 @@ system:
       sync: true
       data_classification: "public: semantic definitions"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-ONTOLOGY-GRAPH-01
       source: SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-BUILDER
@@ -2999,7 +2999,7 @@ system:
       sync: true
       data_classification: "internal: ontology metadata"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SEMANTIC-UC-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -3009,7 +3009,7 @@ system:
       sync: true
       data_classification: "public: semantic definitions"
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SEMANTIC-KYUUBI-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -3020,7 +3020,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-SEMANTIC-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -3031,7 +3031,7 @@ system:
       sync: true
       data_classification: "internal: derived data"
       status: active
-      plan_refs: ["docs/spikes/smaller-gaps.md"]
+      plan_refs: ["docs/evidence/smaller-gaps.md"]
 
     - id: REL-SEMANTIC-UC-02
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
@@ -3040,7 +3040,7 @@ system:
       protocol: "Iceberg REST / HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SEMANTIC-SEMANTIC-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE
@@ -3049,7 +3049,7 @@ system:
       protocol: "File"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-SEMANTIC-VALIDATOR-01
       source: SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-VALIDATOR
@@ -3058,7 +3058,7 @@ system:
       protocol: "File"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     # --- event apps close the alert loop ---
     - id: REL-EVENTAPPS-KAFKA-01
@@ -3069,7 +3069,7 @@ system:
       sync: false
       data_classification: "public: open data replayed"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-EVENTAPPS-KAFKA-02
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
@@ -3080,7 +3080,7 @@ system:
       sync: false
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     - id: REL-EVENTAPPS-EVENTAPPS-01
       source: SYS-DATA-PLATFORM.CNT-EVENTAPPS.CMP-CONSUMER
@@ -3090,7 +3090,7 @@ system:
       sync: true
       data_classification: "internal: alerts"
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- chaos drills ---
     - id: REL-CHAOS-KAFKA-01
@@ -3100,7 +3100,7 @@ system:
       protocol: "Docker Compose API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-CHAOS-UC-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -3110,7 +3110,7 @@ system:
       protocol: "Docker Compose API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/workload-verification.md"]
+      plan_refs: ["docs/evidence/workload-verification.md"]
 
     - id: REL-CHAOS-SPARK-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -3120,7 +3120,7 @@ system:
       protocol: "Docker Compose API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-CHAOS-LAKEHOUSE-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -3129,17 +3129,17 @@ system:
       protocol: "Docker Compose API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/kyuubi-exports.md"]
+      plan_refs: ["docs/evidence/kyuubi-exports.md"]
 
     - id: REL-CHAOS-ORCH-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
       target: SYS-DATA-PLATFORM.CNT-ORCH
       label: "Crash and restart for recovery drills"
-      description: "chaos/drill.sh drill 8 and the chaos-api dagster drill kill the Dagster webserver and daemon, restart them, verify the webserver health endpoint, job/schedule registration and daemon state."
+      description: "scripts/operations/drill.sh drill 8 and the chaos-api dagster drill kill the Dagster webserver and daemon, restart them, verify the webserver health endpoint, job/schedule registration and daemon state."
       protocol: "Docker Compose API"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/control-plane.md"]
+      plan_refs: ["docs/evidence/control-plane.md"]
 
     - id: REL-CHAOS-METABASE-01
       source: SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER
@@ -3150,7 +3150,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/cube-metabase.md"]
+      plan_refs: ["docs/evidence/cube-metabase.md"]
 
     - id: REL-DEV-EVENTAPPS-01
       source: PER-DEV
@@ -3159,7 +3159,7 @@ system:
       protocol: "CI/CD"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/apps-verification.md"]
+      plan_refs: ["docs/evidence/apps-verification.md"]
 
     # --- OpenLineage / Marquez lineage ---
     - id: REL-SPARK-LINEAGE-01
@@ -3172,7 +3172,7 @@ system:
       data_classification: "internal: lineage metadata"
       resilience: "Asynchronous event emission through the OpenLineage HTTP transport; lineage loss does not fail a Spark workload"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-LINEAGE-DB-01
       source: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-API
@@ -3182,7 +3182,7 @@ system:
       sync: true
       data_classification: "internal: lineage metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-LINEAGE-WEB-01
       source: SYS-DATA-PLATFORM.CNT-LINEAGE.CMP-WEB
@@ -3192,7 +3192,7 @@ system:
       sync: true
       data_classification: "internal: lineage metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-ENG-LINEAGE-01
       source: PER-ENG
@@ -3201,7 +3201,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-PORTAL-LINEAGE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -3210,7 +3210,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-LINEAGE-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-LINEAGE
@@ -3220,7 +3220,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     # --- Supabase application backend ---
     - id: REL-SUPABASE-GATEWAY-REST-01
@@ -3232,7 +3232,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-GATEWAY-AUTH-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
@@ -3243,7 +3243,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-GATEWAY-STORAGE-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
@@ -3253,7 +3253,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-GATEWAY-REALTIME-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
@@ -3263,7 +3263,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-GATEWAY-FUNCTIONS-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
@@ -3273,7 +3273,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-GATEWAY-STUDIO-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-GATEWAY
@@ -3284,7 +3284,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-REST-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REST
@@ -3294,7 +3294,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-AUTH-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-AUTH
@@ -3304,7 +3304,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-STUDIO-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STUDIO
@@ -3314,7 +3314,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-STORAGE-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-STORAGE
@@ -3324,7 +3324,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-REALTIME-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-REALTIME
@@ -3334,7 +3334,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-FUNCTIONS-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-FUNCTIONS
@@ -3344,7 +3344,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-DB-POOLER-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-POOLER
@@ -3354,7 +3354,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-UC-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
@@ -3365,7 +3365,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-REST-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE.CMP-SYNC
@@ -3376,7 +3376,7 @@ system:
       sync: true
       data_classification: "internal: table metadata"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-DEV-SUPABASE-01
       source: PER-DEV
@@ -3385,7 +3385,7 @@ system:
       protocol: "HTTPS"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-PORTAL-SUPABASE-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -3394,7 +3394,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
     - id: REL-SUPABASE-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-SUPABASE
@@ -3404,7 +3404,7 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/lineage-supabase.md"]
+      plan_refs: ["docs/evidence/lineage-supabase.md"]
 
 
     # --- BaaS web application ---
@@ -3417,7 +3417,7 @@ system:
       sync: true
       data_classification: "internal: application metadata"
       status: active
-      plan_refs: ["docs/spikes/supabase-frontend.md"]
+      plan_refs: ["docs/evidence/supabase-frontend.md"]
 
     - id: REL-PORTAL-WEBAPP-01
       source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
@@ -3426,7 +3426,7 @@ system:
       protocol: "HTTPS (navigation)"
       sync: true
       status: active
-      plan_refs: ["docs/spikes/supabase-frontend.md"]
+      plan_refs: ["docs/evidence/supabase-frontend.md"]
 
     - id: REL-WEBAPP-TELEMETRY-01
       source: SYS-DATA-PLATFORM.CNT-WEBAPP
@@ -3436,20 +3436,20 @@ system:
       sync: false
       data_classification: "internal: telemetry"
       status: active
-      plan_refs: ["docs/spikes/supabase-frontend.md"]
+      plan_refs: ["docs/evidence/supabase-frontend.md"]
 
     # --- multi-product control plane integration (separate repo) ---
     - id: REL-CONTROL-PLANE-IDP-01
       source: EXT-CONTROL-PLANE
       target: SYS-DATA-PLATFORM.CNT-IDP.CMP-OIDC
       label: "Authenticate users and product service principals and resolve OIDC security-group claims"
-      description: "Control-plane OIDC verification expects issuer/audience/JWKS, user identity and per-product service-principal client credentials carrying security-group claims mapped to project profiles (docs/spikes/control-plane-integration.md)."
+      description: "Control-plane OIDC verification expects issuer/audience/JWKS, user identity and per-product service-principal client credentials carrying security-group claims mapped to project profiles (docs/evidence/control-plane-integration.md)."
       protocol: "OIDC / HTTPS"
       sync: true
       data_classification: "confidential: identity tokens and security-group claims"
       resilience: "Fail closed; cache JWKS and rotate signing keys"
       status: planned
-      plan_refs: ["docs/spikes/control-plane-integration.md"]
+      plan_refs: ["docs/evidence/control-plane-integration.md"]
 
     - id: REL-CONTROL-PLANE-UC-01
       source: EXT-CONTROL-PLANE
@@ -3460,7 +3460,7 @@ system:
       data_classification: "confidential: catalog and deployment metadata"
       resilience: "Idempotent apply; retry with backoff; fail closed on authorization error"
       status: planned
-      plan_refs: ["docs/spikes/control-plane-integration.md"]
+      plan_refs: ["docs/evidence/control-plane-integration.md"]
 
     # --- external project repositories, Git/CI testbed and Deployment API ---
     - id: REL-DEPLOYMENT-IDP-01
@@ -3472,7 +3472,7 @@ system:
       data_classification: "confidential: deployment tokens and principal credentials"
       resilience: "Fail closed on invalid token, missing scope or IdP outage; never log tokens or secrets"
       status: active
-      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
     - id: REL-DEPLOYMENT-KEYVAULT-01
       source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
       target: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
@@ -3482,7 +3482,7 @@ system:
       data_classification: "confidential: environment deployment credentials"
       resilience: "Fail closed on broker/prefix/auth error; manifests contain environment names only and no secret values"
       status: active
-      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
     - id: REL-DEPLOYMENT-API-01
       source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
       target: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
@@ -3491,7 +3491,7 @@ system:
       sync: true
       data_classification: "confidential: deployment state and provenance"
       status: active
-      plan_refs: ["DP-T-012", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-012", "docs/evidence/project-git-deployment.md"]
     - id: REL-CONTROL-PLANE-SOURCECONTROL-01
       source: EXT-CONTROL-PLANE
       target: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
@@ -3502,7 +3502,7 @@ system:
       data_classification: "internal: project manifests and design metadata"
       resilience: "Optimistic concurrency on the base commit; conflicts fail closed without force-push"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-SOURCECONTROL-CICD-01
       source: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
@@ -3514,7 +3514,7 @@ system:
       data_classification: "internal: repository events"
       resilience: "Retry delivery; idempotent by delivery id"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-CICD-DEPLOYMENT-01
       source: SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
@@ -3526,7 +3526,7 @@ system:
       data_classification: "confidential: deployment requests and service tokens"
       resilience: "Idempotency key; retry with backoff; fail closed on auth or plan mismatch"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-CONTROL-PLANE-DEPLOYMENT-01
       source: EXT-CONTROL-PLANE
@@ -3538,7 +3538,7 @@ system:
       data_classification: "confidential: deployment requests and approval metadata"
       resilience: "Plan-bound approval; retry with backoff; fail closed on stale plan or authorization error"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-ENG-DEPLOYMENT-01
       source: PER-ENG
@@ -3548,7 +3548,7 @@ system:
       sync: true
       data_classification: "internal: operator actions"
       status: planned
-      plan_refs: ["docs/spikes/project-git-deployment.md"]
+      plan_refs: ["docs/evidence/project-git-deployment.md"]
 
     - id: REL-DEPLOYMENT-UC-01
       source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
@@ -3559,7 +3559,7 @@ system:
       data_classification: "confidential: catalog and deployment metadata"
       resilience: "Idempotent converge; rollback to observed prior state; fail closed"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-DEPLOYMENT-KAFKA-01
       source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
@@ -3570,7 +3570,7 @@ system:
       data_classification: "internal: stream configuration"
       resilience: "Idempotent converge; reject partition shrink; rollback prior config"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     - id: REL-DEPLOYMENT-GRAFANA-01
       source: SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
@@ -3581,7 +3581,7 @@ system:
       data_classification: "internal: dashboard configuration"
       resilience: "Idempotent converge; rollback restores prior dashboard state"
       status: active
-      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/spikes/project-git-deployment.md"]
+      plan_refs: ["DP-T-011", "DP-T-012", "DP-T-014", "docs/evidence/project-git-deployment.md"]
 
     # --- keyvault broker capability (provider-neutral, OpenBao backend) ---
     - id: REL-KEYVAULT-KEYVAULT-01
@@ -3594,7 +3594,7 @@ system:
       data_classification: "confidential: secret values"
       resilience: "Fail closed on provider/auth errors; values never logged or exported as telemetry/audit attributes"
       status: active
-      plan_refs: ["docs/spikes/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md"]
 
     - id: REL-KEYVAULT-IDP-01
       source: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
@@ -3606,7 +3606,7 @@ system:
       data_classification: "confidential: identity claims"
       resilience: "Fail closed on missing/invalid token or disallowed caller/prefix"
       status: active
-      plan_refs: ["docs/spikes/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md"]
 
     - id: REL-CONTROL-PLANE-KEYVAULT-01
       source: EXT-CONTROL-PLANE
@@ -3618,4 +3618,4 @@ system:
       data_classification: "confidential: secret references and values"
       resilience: "Fail closed; OIDC-authenticated, prefix-scoped; no direct OpenBao access from control plane"
       status: active
-      plan_refs: ["docs/spikes/keyvault-broker.md", "docs/spikes/control-plane-integration.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/control-plane-integration.md"]

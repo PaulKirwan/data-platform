@@ -12,18 +12,18 @@ records:
     - EWP-DP-REGISTRY-01
     contracts:
     - CONTRACT-DP-TRIP-EVENT-JSON
-  command: bash compose/verify-registry.sh
+  command: bash compose/verify/streaming/verify-registry.sh
   result: 5 passed, 0 failed
   provenance:
-    tool: compose/verify-registry.sh
+    tool: compose/verify/streaming/verify-registry.sh
     tool_version: 1.4.0
     generated_at: '2026-12-13T16:36:34Z'
     sidecar_sha256: f3b2dd18dc3b4a64a3532546e090a6b027ac42996b436f3d075df7a0f123cd83
   artifacts:
-  - path: ../spikes/registry.md
-    sha256: 92a0264e6b3beb832ef81454ce9bc314289e9c5edff7101c5de82430f112abc3
+  - path: ../evidence/registry.md
+    sha256: 83b209464dace1ca08b1bb171a8076b3f4f4a35d24c6fac0c0375d85c20e638f
     description: Registry implementation evidence and limits.
-  - path: ../../apps/ingest/trip_event.schema.json
+  - path: ../../src/alembic_platform/streaming/ingest/trip_event.schema.json
     sha256: b946d323c749142fbe2d8ca0ece12994890f64eca441f6f25c8452d10521c1e7
     description: Checked-in producer contract registered in Apicurio.
   notes: Registry and producer checks passed against the running compose stack.
@@ -42,8 +42,8 @@ records:
   command: python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch
     system.arch.yaml
   artifacts:
-  - path: ../spikes/registry.md
-    sha256: 92a0264e6b3beb832ef81454ce9bc314289e9c5edff7101c5de82430f112abc3
-  - path: ../../apps/ingest/trip_event.schema.json
+  - path: ../evidence/registry.md
+    sha256: 83b209464dace1ca08b1bb171a8076b3f4f4a35d24c6fac0c0375d85c20e638f
+  - path: ../../src/alembic_platform/streaming/ingest/trip_event.schema.json
     sha256: b946d323c749142fbe2d8ca0ece12994890f64eca441f6f25c8452d10521c1e7
   notes: Contract index validation.

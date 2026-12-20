@@ -7,7 +7,7 @@ edit them by hand.
 Compile every declared target with one deterministic command:
 
 ```bash
-python3 scripts/compile-all.py --arch system.arch.yaml
+python3 scripts/d4/compile-all.py --arch system.arch.yaml
 ```
 
 This also generates the landing page `index.md` and every Mermaid, Draw.io,

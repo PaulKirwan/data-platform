@@ -1,0 +1,1199 @@
+schema_version: "1.0"
+
+system:
+  id: SYS-CONTROL-PLANE
+  name: "Alembic Control Plane"
+  description: "Multi-product control plane for defining, governing and deploying platform data products and assets through a workspace canvas with OIDC user and product service-principal identity. Implementation packages and documentation are organized by bounded context (core, interfaces, identity, governance, delivery, persistence, observability, operations and secrets)."
+  owner: "data-platform-team"
+  standards:
+    - "OIDC Core 1.0"
+    - "OAuth 2.0"
+    - "OpenAPI 3.1"
+    - "OpenTelemetry 1.x"
+    - "JSON Schema 2020-12"
+    - "PostgreSQL 16"
+    - "D4 2.9.0"
+
+  render_targets:
+    - format: "architecture-index"
+      output: "{docs}/domains/delivery/control-plane/architecture/index.md"
+      zoom_level: 1
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L1.mmd"
+      zoom_level: 1
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L1.drawio"
+      zoom_level: 1
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L1.puml"
+      zoom_level: 1
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L1.dsl"
+      zoom_level: 1
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L1.md"
+      zoom_level: 1
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L2.mmd"
+      zoom_level: 2
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L2.drawio"
+      zoom_level: 2
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L2.puml"
+      zoom_level: 2
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L2.dsl"
+      zoom_level: 2
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L2.md"
+      zoom_level: 2
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-api.mmd"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-API"
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-api.drawio"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-API"
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-api.puml"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-API"
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-api.dsl"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-API"
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-api.md"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-API"
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-canvas.mmd"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-CANVAS"
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-canvas.drawio"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-CANVAS"
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-canvas.puml"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-CANVAS"
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-canvas.dsl"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-CANVAS"
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-canvas.md"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-CANVAS"
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-deployer.mmd"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DEPLOYER"
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-deployer.drawio"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DEPLOYER"
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-deployer.puml"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DEPLOYER"
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-deployer.dsl"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DEPLOYER"
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-deployer.md"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DEPLOYER"
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-workflow.mmd"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-WORKFLOW"
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-workflow.drawio"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-WORKFLOW"
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-workflow.puml"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-WORKFLOW"
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-workflow.dsl"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-WORKFLOW"
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-workflow.md"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-WORKFLOW"
+    - format: "mermaid"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-db.mmd"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DB"
+    - format: "drawio"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-db.drawio"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DB"
+    - format: "plantuml"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-db.puml"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DB"
+    - format: "structurizr"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-db.dsl"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DB"
+    - format: "markdown"
+      output: "{docs}/domains/delivery/control-plane/architecture/L3-db.md"
+      zoom_level: 3
+      focus: "SYS-CONTROL-PLANE.CNT-DB"
+
+  containers:
+    - id: SYS-CONTROL-PLANE.CNT-CANVAS
+      name: "Control Plane Canvas UI"
+      description: "React and TypeScript single-page application for editing workspace topologies, reviewing deployment plans, managing project-profile views and inspecting audit history."
+      type: "ui"
+      tech_stack: ["React", "TypeScript", "Vite", "React Flow"]
+      owner: "data-platform-team"
+      standards:
+        - "OIDC Authorization Code + PKCE"
+        - "WCAG 2.2 AA"
+      status: active
+      plan_refs: ["CP-T-050"]
+      code_refs:
+        - "src/ui/package.json"
+        - "src/ui/src/App.tsx"
+      components:
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+          name: "Drag-and-Drop Workspace Canvas"
+          description: "Edits project and workspace topologies: asset nodes, source and destination links, environment bindings and product service-principal assignments. The workspace view binds the selected asset to the context header, the distillation rail, the status pill and the asset detail panel; every stage and status derives from API facts only."
+          type: "module"
+          tech_stack: ["React", "TypeScript", "React Flow"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-050", "CP-T-108"]
+          code_refs:
+            - "src/ui/src/components/WorkspaceCanvas.tsx"
+            - "src/ui/src/views/WorkspaceView.tsx"
+            - "src/ui/src/model/workspaceModel.ts"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-DEPLOYVIEW
+          name: "Deployment Lifecycle and Task Decision Views"
+          description: "Shows the deployment lifecycle rail, the compact deployment history with row selection, the deterministic plan with steps and gate verdict, waiting and decided approvals, and the workflow task inbox with the recent decision trail for a workspace."
+          type: "module"
+          tech_stack: ["React", "TypeScript"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-050", "CP-T-109", "CP-T-120"]
+          code_refs:
+            - "src/ui/src/views/DeploymentsView.tsx"
+            - "src/ui/src/views/TasksView.tsx"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-ACCESSVIEW
+          name: "Project Profile and Group View"
+          description: "Displays the effective project profile, OIDC security-group mapping, product service principals and the audit tail for a project without exposing credentials; registration and teardown are dialogs."
+          type: "module"
+          tech_stack: ["React", "TypeScript"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-050", "CP-T-109"]
+          code_refs:
+            - "src/ui/src/views/AccessView.tsx"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CATALOGVIEW
+          name: "Product Catalog and Trust Card View"
+          description: "User-facing searchable product catalog and product trust card: owner, contract/version, classification, freshness and health, quality and gate status, lineage/provenance, Git/deployment provenance, access scope and compatibility/deprecation policy. Trust, freshness, quality and health render as a status matrix and the product list reports its selection to the action rail."
+          type: "module"
+          tech_stack: ["React", "TypeScript"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-050", "CP-T-108"]
+          code_refs:
+            - "src/ui/src/views/CatalogView.tsx"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-APICLIENT
+          name: "Typed Control-Plane API Client"
+          description: "OpenAPI-typed client with OIDC bearer-token handling that never persists service-principal secrets in the browser."
+          type: "library"
+          tech_stack: ["TypeScript", "OpenAPI Generator"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-050", "CP-T-091"]
+          code_refs:
+            - "src/ui/src/api/client.ts"
+            - "src/ui/src/auth/oidc.ts"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-PROMOTIONVIEW
+          name: "Git Proposals and UI Promotion View"
+          description: "Shows project delivery mode and repository binding, provides Save and propose change with PR link/commit/pipeline status and drift display, and lets ui-managed projects create immutable versions and request/approve/reject develop-to-uat-to-production promotions with diff and rollback state."
+          type: "module"
+          tech_stack: ["React", "TypeScript"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["DP-T-013"]
+          code_refs:
+            - "src/ui/src/views/GitView.tsx"
+            - "src/ui/src/api/client.ts"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-THEME
+          name: "Design System Theme Layer"
+          description: "Alembic design-system tokens for the three end-user themes (optical-prism, mission-control, architectural-atelier), theme persistence in localStorage and the theme switch used by every canvas view."
+          type: "module"
+          tech_stack: ["React", "TypeScript", "CSS custom properties"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-100"]
+          code_refs:
+            - "src/ui/src/theme.ts"
+            - "src/ui/src/components/ThemeSwitcher.tsx"
+            - "src/ui/src/styles/themes.css"
+        - id: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-SHELL
+          name: "Application Shell, Navigation and Command Palette"
+          description: "DIKW application shell: top bar with breadcrumbs and context switchers, left navigation rail, contextual action rail with one primary action, context header with the 4-stage distillation rail, dialogs and the Cmd+K command palette. Under 900 px the rail becomes a bottom sheet, the palette and dialogs trap focus, and reduced motion is honoured."
+          type: "module"
+          tech_stack: ["React", "TypeScript"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-107", "CP-T-110"]
+          code_refs:
+            - "src/ui/src/components/AppShell.tsx"
+            - "src/ui/src/components/CommandPalette.tsx"
+            - "src/ui/src/components/ActionRail.tsx"
+            - "src/ui/src/components/Skeleton.tsx"
+            - "src/ui/src/components/Notice.tsx"
+            - "src/ui/src/hooks/useMediaQuery.ts"
+            - "src/ui/src/model/dikw.ts"
+
+    - id: SYS-CONTROL-PLANE.CNT-API
+      name: "Control Plane API"
+      description: "FastAPI service owning projects, workspaces, asset definitions, source/destination links, project profiles, approvals and deployment requests."
+      type: "service"
+      tech_stack: ["Python 3.12", "FastAPI", "Pydantic", "PostgreSQL client"]
+      owner: "data-platform-team"
+      standards:
+        - "OpenAPI 3.1"
+        - "OIDC Core 1.0"
+        - "OpenTelemetry 1.x"
+      status: active
+      plan_refs: ["CP-T-014", "CP-T-015", "CP-T-020", "CP-T-021", "CP-T-022", "CP-T-030", "CP-T-040", "CP-T-042"]
+      code_refs:
+        - "src/control_plane/interfaces/api/app.py"
+        - "src/control_plane/core/config.py"
+      components:
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+          name: "Project, Workspace and Product Catalog"
+          description: "Maintains the versioned project/workspace/asset graph, source/destination links, environment/deployment-target records and searchable product catalog metadata exposed to the trust card view."
+          type: "module"
+          tech_stack: ["Python 3.12", "Pydantic"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-020", "CP-T-021"]
+          code_refs:
+            - "src/control_plane/interfaces/api/app.py"
+            - "src/control_plane/persistence/repository.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-RBAC
+          name: "Security Group and Project Profile Engine"
+          description: "Maps OIDC group and audience claims to versioned project profiles, evaluates permissions on every request and binds product service principals to scoped profiles."
+          type: "module"
+          tech_stack: ["Python 3.12", "OIDC / JWKS"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-011"]
+          code_refs:
+            - "src/control_plane/identity/oidc.py"
+            - "src/control_plane/identity/profiles.py"
+            - "src/control_plane/identity/rbac.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-POLICY
+          name: "Deployment Policy and Approval Engine"
+          description: "Evaluates deployment policy requirements, separation-of-duties and approval rules before a plan can be applied."
+          type: "module"
+          tech_stack: ["Python 3.12"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/policy.py"
+            - "src/control_plane/governance/trust.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-CONTRACTS
+          name: "Asset and Product Trust Contract Validator"
+          description: "Validates asset definitions and product trust declarations: ownership, classification, freshness SLA, schema version, quality checks/gates, lineage/provenance, compatibility/deprecation policy, observability, support and required identities; detects breaking schema changes."
+          type: "module"
+          tech_stack: ["Python 3.12", "JSON Schema 2020-12"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-021", "CP-T-030"]
+          code_refs:
+            - "src/control_plane/governance/contracts/validator.py"
+            - "contracts/kinds/database.schema.json"
+            - "contracts/kinds/agent_tool.schema.json"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-TRUST
+          name: "Product Trust and Health Service"
+          description: "Builds user-facing product trust cards and catalog search by combining contract/compatibility metadata, declared source/destination links, runtime lineage/provenance, freshness/quality/health observations and project-profile access scope; evaluates publish/deploy trust gates."
+          type: "module"
+          tech_stack: ["Python 3.12", "OpenLineage", "OpenTelemetry"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-021", "CP-T-030"]
+          code_refs:
+            - "src/control_plane/governance/trust.py"
+            - "src/control_plane/interfaces/api/app.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-GITSYNC
+          name: "Git Project Manifest Sync"
+          description: "Connects GitHub or similar Git providers: verifies signed webhooks, polls repositories when configured, imports declarative project manifests at a pinned commit, and opens reviewable pull requests for canvas-authored changes."
+          type: "module"
+          tech_stack: ["Python 3.12", "Git provider REST API", "HMAC webhook verification"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-022"]
+          code_refs:
+            - "src/control_plane/delivery/git/sync.py"
+            - "src/control_plane/delivery/git/provider.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+          name: "Deployment and Approval API"
+          description: "Accepts plan, apply, approval and rollback requests, records durable deployment jobs and returns deterministic plans and status."
+          type: "module"
+          tech_stack: ["Python 3.12", "FastAPI"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-042", "CP-T-120"]
+          code_refs:
+            - "src/control_plane/interfaces/api/app.py"
+            - "src/control_plane/governance/workflow/service.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-TARGETS
+          name: "Deployment Target and Cross-Workspace Link API"
+          description: "Registers logical and physical deployment targets with capabilities, region, credentials references, health, quotas and network policy; runs target smoke validation; pins workspaces to targets; and manages explicit cross-workspace link requests with classification checks and separation-of-duties approval."
+          type: "module"
+          tech_stack: ["Python 3.12", "PostgreSQL", "HTTP health checks", "Portainer Docker API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-070"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/targets.py"
+            - "src/control_plane/interfaces/api/app.py"
+            - "src/control_plane/persistence/repository.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-GITPROPOSALS
+          name: "Project Repository and Proposal Client"
+          description: "Binds projects to their own Git repositories (Forgejo/Gitea/GitHub/GitLab), exports the governed manifest, creates real branches/commits/pull requests with base-commit optimistic concurrency checks, and reports PR/pipeline/drift status without executing project deployment."
+          type: "module"
+          tech_stack: ["Python 3.12", "Git provider REST APIs", "Forgejo/Gitea API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["DP-T-013"]
+          code_refs:
+            - "src/control_plane/delivery/git/provider.py"
+            - "src/control_plane/delivery/git/proposals.py"
+            - "src/control_plane/interfaces/api/app.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-PROMOTION
+          name: "UI-Managed Project Promotion Service"
+          description: "Stores immutable desired-state project versions, computes promotion diffs, enforces separation-of-duties approval, and submits UI-managed promotions/rollbacks to the platform Deployment API using scoped service-principal credentials; records governance state only and never executes project deployment."
+          type: "module"
+          tech_stack: ["Python 3.12", "PostgreSQL", "OIDC client credentials", "Platform Deployment API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["DP-T-013"]
+          code_refs:
+            - "src/control_plane/delivery/platform/deployment.py"
+            - "src/control_plane/interfaces/api/app.py"
+            - "src/control_plane/persistence/repository.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-OPS
+          name: "Operational Readiness, SLO and Recovery Service"
+          description: "Exposes public readiness dependency checks, validates and serves SLO/alert definitions, tracks deployer worker heartbeats and records audited break-glass, secret/key rotation, backup/restore and chaos drill operations."
+          type: "module"
+          tech_stack: ["Python 3.12", "PostgreSQL", "pg_dump/pg_restore", "JSON Schema 2020-12"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-080"]
+          code_refs:
+            - "src/control_plane/operations/readiness.py"
+            - "src/control_plane/operations/slo.py"
+            - "src/control_plane/operations/backup.py"
+            - "src/control_plane/interfaces/api/app.py"
+            - "src/control_plane/persistence/repository.py"
+        - id: SYS-CONTROL-PLANE.CNT-API.CMP-AUDIT
+          name: "Audit and Telemetry Emitter"
+          description: "Writes immutable audit records with initiator and executed-as identities and emits OTLP logs, metrics and traces for every control-plane operation."
+          type: "library"
+          tech_stack: ["Python 3.12", "OpenTelemetry SDK"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-012", "CP-T-013"]
+          code_refs:
+            - "src/control_plane/observability/audit.py"
+            - "src/control_plane/observability/telemetry.py"
+
+    - id: SYS-CONTROL-PLANE.CNT-DEPLOYER
+      name: "Deployment Engine"
+      description: "Deterministic planner, apply/rollback executor, product service-principal broker and asset adapter runtime for control-plane deployments across governed database and stream assets."
+      type: "service"
+      tech_stack: ["Python 3.12", "OIDC client", "Unity Catalog REST client", "Kafka Admin client", "Apicurio Registry REST client", "Grafana HTTP API client", "Metabase HTTP API client", "Supabase Storage API client", "Portainer Docker API client", "Dagster GraphQL client"]
+      owner: "data-platform-team"
+      standards:
+        - "OAuth 2.0 Client Credentials"
+        - "OpenTelemetry 1.x"
+        - "Unity Catalog REST / Iceberg REST"
+        - "Kafka Admin Protocol"
+        - "Apicurio Registry REST"
+        - "Grafana HTTP API"
+        - "Metabase HTTP API"
+        - "Supabase Storage API"
+        - "Portainer / Docker Engine API"
+        - "Dagster GraphQL API"
+      status: active
+      plan_refs: ["CP-T-040", "CP-T-121", "CP-T-122", "CP-T-123", "CP-T-124", "CP-T-125", "CP-T-126", "CP-T-127"]
+      code_refs:
+        - "src/control_plane/delivery/deployer/engine.py"
+        - "src/control_plane/delivery/deployer/worker.py"
+      components:
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-JOBS
+          name: "Durable Deployment Job Worker"
+          description: "Claims scoped deployment jobs from the metadata store, enforces leases and retries and records progress with audit correlation IDs."
+          type: "job"
+          tech_stack: ["Python 3.12", "PostgreSQL"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040", "CP-T-120"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/worker.py"
+            - "src/control_plane/delivery/deployer/engine.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PLANNER
+          name: "Deterministic Plan Engine"
+          description: "Diffs desired workspace and deployment-target state against observed platform state and emits a reviewable, ordered plan with policy checks."
+          type: "module"
+          tech_stack: ["Python 3.12"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/planner.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+          name: "Apply and Rollback Executor"
+          description: "Executes approved plans idempotently in dependency order, records each adapter action and supports rollback to the prior revision."
+          type: "module"
+          tech_stack: ["Python 3.12"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040", "CP-T-120"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/engine.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-SPBROKER
+          name: "Product Service Principal Broker"
+          description: "Obtains product-aligned service-principal tokens through OAuth 2.0 client credentials and scopes runtime tasks to the product's project profile; supports multiple principals per product."
+          type: "module"
+          tech_stack: ["Python 3.12", "OAuth 2.0"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/spbroker.py"
+            - "src/control_plane/secrets/broker.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-DBADAPTER
+          name: "Database Adapter (Unity Catalog / Iceberg)"
+          description: "First asset adapter: plans and provisions governed schemas, tables and grants through Unity Catalog and Iceberg REST as the product service principal."
+          type: "module"
+          tech_stack: ["Python 3.12", "Unity Catalog REST", "Iceberg REST"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-040"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/database.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-STREAMADAPTER
+          name: "Stream Adapter (Kafka / Apicurio)"
+          description: "Plans and provisions governed Kafka topics and Apicurio JSON schemas as the product service principal, enforcing retention, cleanup policy, partitions, schema compatibility, governance metadata and idempotent rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Kafka Admin Protocol", "Apicurio Registry REST"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-121"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/stream.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-LOGGINGADAPTER
+          name: "Logging Sink Adapter (OTel / Grafana)"
+          description: "Plans and provisions governed logging sinks: ensures the telemetry Kafka topic and Grafana dashboard with retention, redaction policy, classification filter, alert route and observability table metadata, with idempotent updates and rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Kafka Admin Protocol", "Grafana HTTP API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-122"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/logging.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-REPORTADAPTER
+          name: "Report Adapter (Grafana / Metabase)"
+          description: "Plans and provisions governed reports: manages Grafana dashboards for dashboard/export reports and Metabase saved questions for question reports using the semantic model, refresh schedule, audience and governance metadata, with idempotent updates and rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Grafana HTTP API", "Metabase HTTP API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-123"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/report.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-WEBADAPTER
+          name: "Web Interface Adapter (Supabase Storage)"
+          description: "Plans and provisions governed static/Supabase-backed web interface assets as private/public storage buckets with governance manifests, route/auth-profile/framework metadata, idempotent updates and rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Supabase Storage REST"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-124"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/web.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PIPELINEADAPTER
+          name: "Pipeline Adapter (Supabase Storage / Dagster)"
+          description: "Plans and provisions governed pipeline definitions as platform storage manifests and validates the target Dagster job exists, recording orchestrator, schedule, engine, inputs/outputs and governance metadata with rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Supabase Storage REST", "Dagster GraphQL"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-125"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/pipeline.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-COMPONENTADAPTER
+          name: "Component Adapter (Portainer / Docker)"
+          description: "Plans and provisions governed component assets as Docker containers through the Portainer Docker API with selected image, command, replicas, governance labels, start/restart/delete convergence and rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Portainer API", "Docker Engine API"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-126"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/component.py"
+        - id: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-AGENTTOOLADAPTER
+          name: "Agent Tool Adapter (Supabase Storage)"
+          description: "Plans and provisions read-only allow-listed agent tool contracts in platform storage with tool name, row/timeout limits, allowed tables and governance metadata, with rollback."
+          type: "module"
+          tech_stack: ["Python 3.12", "Supabase Storage REST"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-127"]
+          code_refs:
+            - "src/control_plane/delivery/deployer/adapters/agent_tool.py"
+
+    - id: SYS-CONTROL-PLANE.CNT-WORKFLOW
+      name: "Workflow Engine"
+      description: "Flowable Open Source BPMN 2.0 process engine for approval, asset lifecycle and policy workflows. Process definitions are versioned in Git; human tasks are exposed through the control-plane API/React inbox and external tasks are executed by the deployment engine. It is not a data pipeline scheduler—Dagster remains the data orchestrator."
+      type: "service"
+      tech_stack: ["Flowable Open Source 8.0.0", "BPMN 2.0", "Spring Boot 4", "JDK 17", "PostgreSQL 16"]
+      owner: "data-platform-team"
+      standards:
+        - "BPMN 2.0"
+        - "OAuth 2.0"
+        - "OpenTelemetry 1.x"
+      status: active
+      plan_refs: ["CP-T-041", "CP-T-042", "CP-T-120"]
+      code_refs:
+        - "src/control_plane/governance/workflow/flowable.py"
+        - "src/control_plane/governance/workflow/definitions/deployment_approval.bpmn20.xml"
+        - "src/control_plane/governance/workflow/definitions/asset_lifecycle.bpmn20.xml"
+      components:
+        - id: SYS-CONTROL-PLANE.CNT-WORKFLOW.CMP-ENGINE
+          name: "Flowable BPMN Process Engine"
+          description: "Executes versioned BPMN approval and lifecycle processes and exposes REST APIs for process start, human task query/complete and external task fetch/lock/complete; stores definitions, runtime state, tasks and history in the control-plane PostgreSQL schema."
+          type: "service"
+          tech_stack: ["Flowable Open Source 8.0.0", "BPMN 2.0", "JDK 17"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-041", "CP-T-042", "CP-T-120"]
+          code_refs:
+            - "src/control_plane/governance/workflow/bpmn.py"
+            - "src/control_plane/governance/workflow/flowable.py"
+            - "src/control_plane/governance/workflow/service.py"
+            - "src/control_plane/governance/workflow/definitions/deployment_approval.bpmn20.xml"
+            - "src/control_plane/governance/workflow/definitions/asset_lifecycle.bpmn20.xml"
+
+    - id: SYS-CONTROL-PLANE.CNT-DB
+      name: "Control-Plane Metadata Store"
+      description: "PostgreSQL system of record for projects, workspaces, assets, links, project profiles, security-group mappings, service-principal bindings, deployment plans, workflow definitions/runtime state and audit index."
+      type: "database"
+      tech_stack: ["PostgreSQL 16", "SQL migrations"]
+      owner: "data-platform-team"
+      standards:
+        - "PostgreSQL 16"
+        - "ACID"
+      status: active
+      plan_refs: ["CP-T-020"]
+      code_refs:
+        - "src/control_plane/persistence/repository.py"
+        - "src/control_plane/persistence/migrations.py"
+      components:
+        - id: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+          name: "Versioned Control-Plane Schema"
+          description: "Versioned relational model with constraints, migrations, optimistic locking and immutable deployment/audit records."
+          type: "module"
+          tech_stack: ["PostgreSQL 16"]
+          owner: "data-platform-team"
+          status: active
+          plan_refs: ["CP-T-020"]
+          code_refs:
+            - "src/control_plane/persistence/repository.py"
+            - "src/control_plane/persistence/migrations.py"
+            - "src/control_plane/persistence/sql/0001_initial.up.sql"
+
+  externals:
+    - id: EXT-IDP
+      name: "Platform OIDC Identity Provider"
+      description: "Platform identity provider for human OIDC login and product service-principal client credentials; supplies group, audience and scope claims for authorization."
+      type: "external_system"
+      owner: "data-platform-team"
+      standards:
+        - "OIDC Core 1.0"
+        - "OAuth 2.0 Client Credentials"
+    - id: EXT-DATA-PLATFORM
+      name: "Alembic"
+      description: "Existing platform runtime and control surfaces: Unity Catalog and Iceberg REST for database assets, Kafka/Apicurio for streams, OTel/Grafana/Metabase for observability and reports, Supabase for web interfaces, Dagster/Spark/Flink for pipelines and component runtime."
+      type: "external_system"
+      owner: "data-platform-team"
+      standards:
+        - "OpenAPI 3.1"
+        - "OpenTelemetry 1.x"
+        - "Unity Catalog REST"
+        - "Apache Kafka"
+    - id: EXT-GIT
+      name: "Git Provider (GitHub or similar)"
+      description: "Organization Git provider (GitHub or GitHub-compatible/enterprise Git service) hosting versioned project manifests, branch protection and pull-request review workflows. Project definitions are deployed from a pinned commit; webhooks or polling trigger sync."
+      type: "external_system"
+      owner: "organization"
+      standards:
+        - "Git"
+        - "GitHub App / signed webhooks"
+        - "OIDC"
+
+  persons:
+    - id: PER-BUILDER
+      name: "Data Product Builder"
+      description: "Product team member who designs projects, workspaces, assets and source/destination links through the canvas using their OIDC user identity."
+      type: "internal_person"
+      owner: "data-platform-team"
+    - id: PER-APPROVER
+      name: "Platform Approver"
+      description: "Reviews deterministic deployment plans, approves privileged or cross-workspace changes and inspects audit evidence."
+      type: "internal_person"
+      owner: "data-platform-team"
+
+
+  relationships:
+    - id: REL-BUILDER-CANVAS-01
+      source: PER-BUILDER
+      target: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+      label: "Design workspace topologies and request deployments"
+      protocol: "HTTPS / OIDC session"
+      sync: true
+      data_classification: "internal"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-APPROVER-CANVAS-01
+      source: PER-APPROVER
+      target: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-DEPLOYVIEW
+      label: "Review plans, approvals and audit history"
+      protocol: "HTTPS / OIDC session"
+      sync: true
+      data_classification: "internal"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-IDP-01
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+      target: EXT-IDP
+      label: "Authenticate users with OIDC Authorization Code + PKCE"
+      protocol: "OIDC / HTTPS"
+      sync: true
+      data_classification: "confidential: identity tokens"
+      resilience: "Fail closed on authentication failure"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-API-01
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+      label: "Edit projects, workspaces, assets and source/destination links"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: asset definitions and project profiles"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-API-02
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-DEPLOYVIEW
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      label: "Request plans, apply/rollback and inspect deployment audit history"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: deployment plans and audit history"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-API-03
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-ACCESSVIEW
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-RBAC
+      label: "Read effective project profiles, group mappings and principal bindings"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: access-control metadata"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-API-04
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-APICLIENT
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      label: "Send typed authenticated requests and map API responses"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: asset and deployment metadata"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-API-05
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CATALOGVIEW
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-TRUST
+      label: "Browse products and trust cards with freshness, lineage, compatibility and access scope"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "internal: catalog and product trust metadata"
+      status: active
+      plan_refs: ["CP-T-050"]
+    - id: REL-CANVAS-THEME-01
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-THEME
+      target: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+      label: "Apply design-system tokens and the selected theme to the canvas views"
+      protocol: "CSS custom properties / DOM"
+      sync: true
+      data_classification: "public: presentation only"
+      status: active
+      plan_refs: ["CP-T-100"]
+    - id: REL-CANVAS-SHELL-01
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-SHELL
+      target: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-CANVAS
+      label: "Host the canvas views with navigation, context header, action rail, dialogs and the command palette"
+      protocol: "React component composition"
+      sync: true
+      data_classification: "public: presentation only"
+      status: active
+      plan_refs: ["CP-T-107"]
+    - id: REL-GIT-API-01
+      source: EXT-GIT
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-GITSYNC
+      label: "Deliver signed push and pull-request webhook events"
+      protocol: "HTTPS / JSON / HMAC SHA-256"
+      sync: true
+      data_classification: "internal: repository events"
+      resilience: "Verify signature and replay window; reject unsigned events; idempotent delivery"
+      status: active
+      plan_refs: ["CP-T-022"]
+    - id: REL-API-GIT-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-GITSYNC
+      target: EXT-GIT
+      label: "Fetch project manifests at a pinned commit and open reviewable canvas pull requests"
+      protocol: "Git provider REST API / HTTPS"
+      sync: true
+      data_classification: "internal: project manifests"
+      resilience: "Pin commit SHA; retry with backoff; fail closed on authorization error"
+      status: active
+      plan_refs: ["CP-T-022"]
+    - id: REL-API-IDP-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-RBAC
+      target: EXT-IDP
+      label: "Validate bearer tokens and resolve group and scope claims"
+      protocol: "OIDC / HTTPS / JWKS"
+      sync: true
+      data_classification: "confidential: identity claims"
+      resilience: "Fail closed; cache JWKS and honor key rotation"
+      status: active
+      plan_refs: ["CP-T-010"]
+    - id: REL-API-DB-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist and query projects, workspaces, assets, links and deployment targets"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: asset metadata and project profiles"
+      status: active
+      plan_refs: ["CP-T-020", "CP-T-021"]
+    - id: REL-API-DB-02
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist deployment jobs, approvals and rollback records"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: deployment plans and approvals"
+      status: active
+      plan_refs: ["CP-T-020", "CP-T-042"]
+    - id: REL-API-DB-03
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-AUDIT
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist immutable audit records and indexes"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: audit records"
+      status: active
+      plan_refs: ["CP-T-020"]
+    - id: REL-API-DB-04
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-GITSYNC
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Store Git connection metadata, webhook delivery receipts and synced commit pins"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: repository bindings and sync state"
+      status: active
+      plan_refs: ["CP-T-020", "CP-T-022"]
+    - id: REL-API-DB-05
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-TRUST
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist trust snapshots, freshness and health status and lineage provenance"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "internal: product trust and health snapshots"
+      status: active
+      plan_refs: ["CP-T-020", "CP-T-021"]
+    - id: REL-API-DB-06
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-TARGETS
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist deployment targets, workspace pins and cross-workspace link approvals"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: deployment target and cross-workspace approval metadata"
+      status: active
+      plan_refs: ["CP-T-070"]
+    - id: REL-API-DB-07
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-OPS
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist operational action records, break-glass/rotation/drill evidence and deployer worker heartbeats"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: operational records and worker heartbeats"
+      status: active
+      plan_refs: ["CP-T-080"]
+    - id: REL-API-API-07
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-OPS
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-AUDIT
+      label: "Audit break-glass, secret/key rotation and recovery/chaos drill actions without secret values"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: operational audit events"
+      status: active
+      plan_refs: ["CP-T-080"]
+    - id: REL-API-DATAPLATFORM-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-AUDIT
+      target: EXT-DATA-PLATFORM
+      label: "Emit OTLP logs, metrics, traces and audit events"
+      protocol: "OTLP/HTTP"
+      sync: false
+      data_classification: "internal: telemetry and audit"
+      resilience: "Buffered exporter; telemetry failure does not block mutations"
+      status: active
+      plan_refs: ["CP-T-013"]
+    - id: REL-API-FORGE-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-GITPROPOSALS
+      target: EXT-GIT
+      label: "Bind project repositories and open branch/commit/pull-request proposals with base-commit concurrency checks and pipeline status"
+      protocol: "Git / HTTPS REST (Forgejo/Gitea/GitHub/GitLab)"
+      sync: true
+      data_classification: "internal: project manifests and proposal metadata"
+      resilience: "Optimistic concurrency on base commit; conflicts fail closed without force-push; credentials via secret references only"
+      status: active
+      plan_refs: ["DP-T-013"]
+    - id: REL-API-DATAPLATFORM-03
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-PROMOTION
+      target: EXT-DATA-PLATFORM
+      label: "Promote UI-managed immutable project versions through the platform Deployment API"
+      protocol: "HTTPS / JSON / OIDC client credentials"
+      sync: true
+      data_classification: "confidential: deployment requests and approval metadata"
+      resilience: "Plan-hash binding; retry with backoff; fail closed on stale plan, outage or authorization error; control plane never executes project deployment"
+      status: active
+      plan_refs: ["DP-T-013"]
+    - id: REL-CANVAS-API-06
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-PROMOTIONVIEW
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-GITPROPOSALS
+      label: "Create manifest proposals and display PR, pipeline and drift status"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "internal: project proposals and repository status"
+      status: active
+      plan_refs: ["DP-T-013"]
+    - id: REL-CANVAS-API-07
+      source: SYS-CONTROL-PLANE.CNT-CANVAS.CMP-PROMOTIONVIEW
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-PROMOTION
+      label: "Create immutable versions and request/approve UI-managed promotions"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: promotion governance and approval metadata"
+      status: active
+      plan_refs: ["DP-T-013"]
+    - id: REL-API-DATAPLATFORM-02
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-TRUST
+      target: EXT-DATA-PLATFORM
+      label: "Observe runtime freshness, quality, health and OpenLineage provenance signals"
+      protocol: "HTTPS / JSON; OpenLineage / OTLP"
+      sync: true
+      data_classification: "internal: product trust and health signals"
+      resilience: "Use last-known status with explicit stale indicator; publish/deploy gates fail closed on unavailable required checks"
+      status: active
+      plan_refs: ["CP-T-021", "CP-T-090"]
+    - id: REL-API-API-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-CONTRACTS
+      label: "Validate asset definitions against kind schemas"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal"
+      status: active
+      plan_refs: ["CP-T-021"]
+    - id: REL-API-API-02
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-POLICY
+      label: "Request deployment policy evaluation and approval decision"
+      protocol: "In-process"
+      sync: true
+      data_classification: "confidential: policy decisions and approvals"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-API-API-03
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-AUDIT
+      label: "Record deployment, approval and rollback events"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: audit events"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-API-API-04
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-RBAC
+      label: "Resolve effective permissions for the user and product service principal"
+      protocol: "In-process"
+      sync: true
+      data_classification: "confidential: access decisions"
+      status: active
+      plan_refs: ["CP-T-011"]
+    - id: REL-API-API-05
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-GITSYNC
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+      label: "Import validated project manifests into the catalog at a pinned commit"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: project manifests"
+      status: active
+      plan_refs: ["CP-T-022"]
+    - id: REL-API-API-06
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-TRUST
+      target: SYS-CONTROL-PLANE.CNT-API.CMP-CATALOG
+      label: "Read asset definitions, links, contracts and deployment provenance for trust cards"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: product metadata"
+      status: active
+      plan_refs: ["CP-T-021"]
+    - id: REL-API-WORKFLOW-01
+      source: SYS-CONTROL-PLANE.CNT-API.CMP-DEPLOYAPI
+      target: SYS-CONTROL-PLANE.CNT-WORKFLOW.CMP-ENGINE
+      label: "Start and advance BPMN approval/lifecycle workflows and complete human and external tasks"
+      protocol: "REST / HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: approvals, task variables and workflow state"
+      resilience: "Idempotent correlation via deployment/request ID; retry with backoff; fail closed when an approval workflow is unavailable"
+      status: active
+      plan_refs: ["CP-T-042", "CP-T-120"]
+    - id: REL-WORKFLOW-DB-01
+      source: SYS-CONTROL-PLANE.CNT-WORKFLOW.CMP-ENGINE
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Persist process definitions, runtime executions, human tasks and history in the Flowable schema"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: workflow state, approvals and history"
+      status: active
+      plan_refs: ["CP-T-042"]
+    - id: REL-DEPLOYER-IDP-01
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-SPBROKER
+      target: EXT-IDP
+      label: "Obtain product service-principal tokens and validate scopes"
+      protocol: "OAuth 2.0 client credentials / HTTPS"
+      sync: true
+      data_classification: "confidential: service-principal credentials"
+      resilience: "Fail closed; rotate tokens; never log credentials"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DB-01
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-JOBS
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Claim deployment jobs and persist progress"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: deployment jobs and audit state"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DB-02
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PLANNER
+      target: SYS-CONTROL-PLANE.CNT-DB.CMP-SCHEMA
+      label: "Read desired and observed state and write deterministic plans"
+      protocol: "PostgreSQL wire protocol / TLS"
+      sync: true
+      data_classification: "confidential: deployment plans and observed state"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DATAPLATFORM-01
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-DBADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply database assets through Unity Catalog and Iceberg REST"
+      protocol: "HTTPS / JSON"
+      sync: true
+      data_classification: "confidential: catalog and deployment metadata"
+      resilience: "Idempotent apply; retry with backoff; fail closed on authorization error"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DATAPLATFORM-02
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: EXT-DATA-PLATFORM
+      label: "Emit OTLP logs, metrics, traces and audit events"
+      protocol: "OTLP/HTTP"
+      sync: false
+      data_classification: "internal: telemetry and audit"
+      resilience: "Buffered exporter; telemetry failure does not block deployments"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DEPLOYER-01
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-JOBS
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PLANNER
+      label: "Dispatch queued deployment job to deterministic planner"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: job inputs"
+      status: active
+      plan_refs: ["CP-T-040", "CP-T-120"]
+    - id: REL-DEPLOYER-DEPLOYER-02
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PLANNER
+      label: "Consume approved deterministic plan and record rollback checkpoint"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: deployment plan"
+      status: active
+      plan_refs: ["CP-T-040", "CP-T-120"]
+    - id: REL-DEPLOYER-DEPLOYER-03
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-DBADAPTER
+      label: "Invoke database adapter for approved database asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-040"]
+    - id: REL-DEPLOYER-DATAPLATFORM-03
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-STREAMADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply stream assets through Kafka and Apicurio Registry"
+      protocol: "Kafka Admin Protocol / Apicurio Registry REST / HTTP"
+      sync: true
+      data_classification: "confidential: topic configuration, schema payloads and registry metadata"
+      resilience: "Idempotent create/update/delete; fail closed on broker or registry error; product service-principal token only"
+      status: active
+      plan_refs: ["CP-T-121"]
+    - id: REL-DEPLOYER-DEPLOYER-04
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-STREAMADAPTER
+      label: "Invoke stream adapter for approved stream asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-121"]
+    - id: REL-DEPLOYER-DATAPLATFORM-04
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-LOGGINGADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply logging sinks through telemetry Kafka topics and Grafana dashboards"
+      protocol: "Kafka Admin Protocol / Grafana HTTP API / HTTPS"
+      sync: true
+      data_classification: "confidential: logging sink configuration, redaction policy and dashboard metadata"
+      resilience: "Idempotent topic and dashboard ensure; fail closed on broker or Grafana error; credentials from environment or secret broker only"
+      status: active
+      plan_refs: ["CP-T-122"]
+    - id: REL-DEPLOYER-DEPLOYER-05
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-LOGGINGADAPTER
+      label: "Invoke logging sink adapter for approved logging asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-122"]
+    - id: REL-DEPLOYER-DATAPLATFORM-05
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-REPORTADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply report assets as governed Grafana dashboards and Metabase questions"
+      protocol: "Grafana HTTP API / Metabase HTTP API / HTTPS"
+      sync: true
+      data_classification: "confidential: report configuration, semantic queries and dashboard/question metadata"
+      resilience: "Idempotent create/update/delete; fail closed on Grafana/Metabase errors or authorization; credentials from environment or secret broker only"
+      status: active
+      plan_refs: ["CP-T-123"]
+    - id: REL-DEPLOYER-DEPLOYER-06
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-REPORTADAPTER
+      label: "Invoke report adapter for approved report asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-123"]
+    - id: REL-DEPLOYER-DATAPLATFORM-06
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-WEBADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply web interface assets as Supabase Storage buckets and manifests"
+      protocol: "Supabase Storage REST / HTTPS"
+      sync: true
+      data_classification: "confidential: web interface configuration and governance metadata"
+      resilience: "Idempotent bucket/object ensure; fail closed on storage error or authorization; service-role key only"
+      status: active
+      plan_refs: ["CP-T-124"]
+    - id: REL-DEPLOYER-DEPLOYER-07
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-WEBADAPTER
+      label: "Invoke web interface adapter for approved web asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-124"]
+    - id: REL-DEPLOYER-DATAPLATFORM-07
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PIPELINEADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply pipeline manifests in platform storage and validate Dagster jobs"
+      protocol: "Supabase Storage REST / Dagster GraphQL / HTTPS"
+      sync: true
+      data_classification: "confidential: pipeline configuration, schedules and governance metadata"
+      resilience: "Idempotent manifest ensure and Dagster job validation; fail closed on storage/GraphQL error"
+      status: active
+      plan_refs: ["CP-T-125"]
+    - id: REL-DEPLOYER-DEPLOYER-08
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-PIPELINEADAPTER
+      label: "Invoke pipeline adapter for approved pipeline asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-125"]
+    - id: REL-DEPLOYER-DATAPLATFORM-08
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-COMPONENTADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply component assets as containers through Portainer Docker API"
+      protocol: "Portainer API / Docker Engine API / HTTPS"
+      sync: true
+      data_classification: "confidential: component image, command, replicas and labels"
+      resilience: "Idempotent container create/start/replace/delete; fail closed on Portainer/Docker error; credentials never logged"
+      status: active
+      plan_refs: ["CP-T-126"]
+    - id: REL-DEPLOYER-DEPLOYER-09
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-COMPONENTADAPTER
+      label: "Invoke component adapter for approved component asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-126"]
+    - id: REL-DEPLOYER-DATAPLATFORM-09
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-AGENTTOOLADAPTER
+      target: EXT-DATA-PLATFORM
+      label: "Plan and apply read-only agent tool contracts in platform storage"
+      protocol: "Supabase Storage REST / HTTPS"
+      sync: true
+      data_classification: "confidential: agent tool contract and allow-listed tables"
+      resilience: "Idempotent bucket/object ensure; fail closed on storage error or authorization; service-role key only"
+      status: active
+      plan_refs: ["CP-T-127"]
+    - id: REL-DEPLOYER-DEPLOYER-10
+      source: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-APPLY
+      target: SYS-CONTROL-PLANE.CNT-DEPLOYER.CMP-AGENTTOOLADAPTER
+      label: "Invoke agent tool adapter for approved agent tool asset operations"
+      protocol: "In-process"
+      sync: true
+      data_classification: "internal: adapter commands"
+      status: active
+      plan_refs: ["CP-T-127"]

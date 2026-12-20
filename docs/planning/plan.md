@@ -3,7 +3,7 @@
 **Related:** [Tasks](tasks.md) · [Progress log](progress.md) · [Status](status.md) · [Generated tickets](tickets.md) · [Decisions](../decisions.md) · [Architecture](../architecture/index.md) · [`system.arch.yaml`](../../system.arch.yaml)
 
 **Plan ID:** PLAN-DP-01
-**Status:** in-progress
+**Status:** in-progress (Phase F delivered)
 **Author:** data-platform-team
 **Date:** 2026-12-19
 **Traceability:** `SYS-DATA-PLATFORM` / `CNT-*` / `REL-*`
@@ -45,7 +45,7 @@ tickets for every increment — not only build-time spike notes.
   ingestion/dashboards/alerts for control-plane OTLP/audit; Unity Catalog/
   Iceberg product-principal grants and read-only trust/lineage observations.
   Interface details are in
-  [`docs/spikes/control-plane-integration.md`](../spikes/control-plane-integration.md).
+  [`docs/evidence/control-plane-integration.md`](../evidence/control-plane-integration.md).
   **Delivered (`DP-T-005`, `DP-T-009`):** local reference Dex static users with
   OIDC `groups` claims, public `control-plane` PKCE client, per-product
   service-principal clients with client-credentials group claims, UC product
@@ -54,9 +54,9 @@ tickets for every increment — not only build-time spike notes.
   against the platform stack. `DP-T-007` product-principal UC grants are
   verified; automated trust/lineage observation feed and finer per-schema
   scoping remain; OTLP collector dashboards/hardening remain `DP-T-006`.
-- **Verification:** `tests/test_keyvault_broker.py`; broker auth/prefix/error
-  tests; `tests/test_control_plane_integration_config.py`; `verify-idp.sh`
-  (9/9), `provision-uc-authz.sh` (18/0) and live control-plane e2e drill
+- **Verification:** `tests/governance/test_keyvault_broker.py`; broker auth/prefix/error
+  tests; `tests/governance/test_control_plane_integration_config.py`; `compose/verify/governance/verify-idp.sh`
+  (9/9), `compose/init/governance/provision-uc-authz.sh` (18/0) and live control-plane e2e drill
   (`EVD-DP-CPINT-01`).
 
 ### Phase B — Compose operability and restart reliability (done)
@@ -73,7 +73,7 @@ tickets for every increment — not only build-time spike notes.
 - **Verification:** compose config validation; `docker compose restart` and
   `stop`/`start` leave 49 long-running services running/healthy and 5 one-shot
   init containers exited 0; Portainer UI/API reachable on loopback with the
-  12-character admin login; `scripts/build-docs.sh` strict build clean.
+  12-character admin login; `scripts/docs/build-docs.sh` strict build clean.
 
 ### Phase C — D4 v2.11.0 adoption, Alembic naming and anatomy theme (delivered 2026-12-19)
 
@@ -102,7 +102,7 @@ tickets for every increment — not only build-time spike notes.
 
 ### Phase E — External project repositories, Git/CI testbed and platform Deployment API (delivered)
 
-Boundary (`DEC-DP-031`, [`docs/spikes/project-git-deployment.md`](../spikes/project-git-deployment.md)):
+Boundary (`DEC-DP-031`, [`docs/evidence/project-git-deployment.md`](../evidence/project-git-deployment.md)):
 data-platform projects live in their own repositories with their own deployment
 systems; they are never added to the core `data-platform` or
 `data-platform-control-plane` repos. The control plane designs/governs, commits
@@ -135,6 +135,16 @@ platform provides the environment-aware deployment target.
   authorization/idempotency/rollback tests, environment-routing tests, and
   docs/D4 updates for each increment.
 
+### Phase F — Domain-aligned repositories and documentation publication (delivered)
+
+- Reorganize `data-platform` code/tests/configs/IaC/scripts into the ten shared
+  platform domains under `src/alembic_platform/` with a clean cutover from `apps/`.
+- Reorganize docs into domain folders, update user/operator guides for Deployment
+  API, Forgejo/Woodpecker, Git-managed and UI-managed workflows, and publish the
+  control-plane D4 architecture snapshot with tabbed diagrams and MCP indexing.
+- Execute `DP-T-015` under `EWP-DP-REORG-01` / `DEC-DP-033`; verify all tests, docs
+  build, D4 gates and cross-repo publication checks.
+
 ## 4. Rollout and verification gates
 
 - [x] Planning/tasks/progress/EWP/evidence/execution and tickets/docs links
@@ -147,6 +157,7 @@ platform provides the environment-aware deployment target.
 - [x] Phase C D4 v2.11.0 adoption complete.
 - [ ] Phase D hardening and release checklist complete.
 - [x] Phase E delivered (`EWP-DP-PHASEE-01`, `DEC-DP-032`, `DP-T-011` to `DP-T-014`): platform Deployment API/shared engine, Forgejo/Woodpecker Git/CI testbed, control-plane Git proposal/promotion flows and dual-workflow live drill.
+- [x] Phase F domain-aligned repository/docs reorganization and control-plane architecture publication delivered (`DP-T-015`, `EWP-DP-REORG-01`, `DEC-DP-033`): code under `src/alembic_platform/<domain>/`, docs by domain, user/operator delivery guides, published control-plane D4 snapshot with six-format tabs and MCP indexing; docs verify 32/32, host tests 59 passed/133 skipped, D4 gates green.
 
 ## 5. Risks
 
@@ -155,6 +166,6 @@ platform provides the environment-aware deployment target.
 | Planning artifacts drift from implementation | Require plan/tasks/progress/EWP/evidence/ticket updates in every increment and CI validation. |
 | Compose profiles or failed services leave the stack partially offline | `COMPOSE_PROFILES` default, restart policies, healthchecks and start/restart verification. |
 | KeyVault provider coupling or secret leakage | Broker provider interface, OIDC/prefix scoping, redaction, no value logging, swap adapter tests. |
-| OIDC/OTLP/UC integration gaps block control-plane deployments | Tracked in `DEC-DP-029` and `docs/spikes/control-plane-integration.md`; implement additively behind contracts. |
+| OIDC/OTLP/UC integration gaps block control-plane deployments | Tracked in `DEC-DP-029` and `docs/evidence/control-plane-integration.md`; implement additively behind contracts. |
 | Project repositories or deployment pipelines get coupled into the core system repos/control plane | `DEC-DP-031` boundary: external project repos, platform-owned Deployment API, control plane as Git client/promotion UI only. |
 | Local CI runner is root-equivalent on the host | Loopback-only dedicated profile, documented warning; rootless/isolated runner is a hardening follow-up. |

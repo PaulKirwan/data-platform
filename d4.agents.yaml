@@ -12,14 +12,14 @@ agents:
       - data-platform
     paths:
       allow:
-        - "apps/**"
+        - "src/**"
         - "tests/**"
         - "compose/**"
         - "scripts/**"
         - "docs/**"
         - ".github/**"
         - "github/**"
-        - "otel/**"
+        - "iac/observability/otel/**"
         - "iac/**"
         - "themes/**"
         - "schema/**"

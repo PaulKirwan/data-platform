@@ -1,7 +1,7 @@
 # Data Platform — core foundation (DEC-DP-003/009/017)
 #
 # Brings up the storage-catalog-streaming spine with every spike finding
-# baked in. Run verification with: bash compose/verify-foundation.sh
+# baked in. Run verification with: bash compose/verify/storage/verify-foundation.sh
 #
 # ArchID comments carry D4 traceability (see system.arch.yaml).
 # Durable state binds to the repo-top-level ./data/ tree (DEC-DP-002/009).
@@ -99,9 +99,9 @@ services:
     working_dir: /home/unitycatalog
     entrypoint: ["/bin/sh", "/opt/uc-entrypoint.sh"]
     volumes:
-      - ./uc/classpath:/home/unitycatalog/target/classpath:ro
-      - ./uc/extensions:/opt/ucext:ro
-      - ./uc/entrypoint.sh:/opt/uc-entrypoint.sh:ro
+      - ./init/catalog/uc/classpath:/home/unitycatalog/target/classpath:ro
+      - ./init/catalog/uc/extensions:/opt/ucext:ro
+      - ./init/catalog/uc/entrypoint.sh:/opt/uc-entrypoint.sh:ro
       - ../data/uc/conf:/home/unitycatalog/etc/conf
     ports:
       - "127.0.0.1:18080:8080"
@@ -213,8 +213,8 @@ services:
       DEX_WOODPECKER_CLIENT_SECRET: ${DEX_WOODPECKER_CLIENT_SECRET:-change-me-dex-woodpecker}
       DEX_CLIENT_CREDENTIAL_GRANT_ENABLED_BY_DEFAULT: "true"
     volumes:
-      - ../iac/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
-      - ../iac/dex/entrypoint.sh:/opt/dex-entrypoint.sh:ro
+      - ../iac/catalog/dex/config.template.yaml:/opt/dex-template/config.yaml:ro
+      - ../iac/catalog/dex/entrypoint.sh:/opt/dex-entrypoint.sh:ro
       - ../data/dex:/data
     entrypoint: ["/bin/sh", "/opt/dex-entrypoint.sh"]
     ports:
@@ -245,7 +245,7 @@ services:
       DEX_SERVING_CLIENT_SECRET: ${DEX_SERVING_CLIENT_SECRET}
       DEX_AGENTS_CLIENT_SECRET: ${DEX_AGENTS_CLIENT_SECRET}
     volumes:
-      - ../apps/pipelines:/opt/pipelines:ro
+      - ../src/alembic_platform/compute/pipelines:/opt/pipelines:ro
       - ../data/uc-tokens:/tokens
     depends_on:
       dex:
@@ -258,7 +258,7 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH"
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
     profiles: ["apps"]
-    build: { context: ../apps/orchestration }
+    build: { context: ../src/alembic_platform/compute/orchestration }
     command: ["dagster-webserver", "-h", "0.0.0.0", "-p", "3000", "-w", "/opt/dagster/app/workspace.yaml"]
     environment:
       DAGSTER_HOME: /data/orch
@@ -270,8 +270,8 @@ services:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
-      - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
-      - ../apps/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
+      - ../iac/compute/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - ../src/alembic_platform/compute/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     ports:
       - "127.0.0.1:13002:3000"
@@ -285,7 +285,7 @@ services:
     restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-ORCH.CMP-SCHEDULER"
     profiles: ["apps"]
-    build: { context: ../apps/orchestration }
+    build: { context: ../src/alembic_platform/compute/orchestration }
     command: ["dagster-daemon", "run", "-w", "/opt/dagster/app/workspace.yaml"]
     environment:
       DAGSTER_HOME: /data/orch
@@ -297,8 +297,8 @@ services:
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     volumes:
       - ../data/orch:/data/orch
-      - ../iac/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
-      - ../apps/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
+      - ../iac/compute/dagster/dagster.yaml:/data/orch/dagster.yaml:ro
+      - ../src/alembic_platform/compute/pipelines/telemetry.py:/opt/dagster/app/telemetry.py:ro
       - /var/run/docker.sock:/var/run/docker.sock
     depends_on:
       dagster:
@@ -308,7 +308,7 @@ services:
     restart: "no"
     # ArchID = "SYS-DATA-PLATFORM.CNT-INGEST.CMP-SEEDLOADER"
     profiles: ["jobs"]
-    build: { context: ../apps, dockerfile: ingest/Dockerfile }
+    build: { context: ../src, dockerfile: alembic_platform/streaming/ingest/Dockerfile }
     depends_on:
       kafka:
         condition: service_healthy
@@ -339,16 +339,16 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.semantic.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    command: ["uvicorn", "alembic_platform.semantics.api:app", "--host", "0.0.0.0", "--port", "8000"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
       - ../data/uc-tokens:/tokens:ro
     environment:
-      MODELS_DIR: /app/apps/semantic/models
+      MODELS_DIR: /app/src/alembic_platform/semantics/models
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       UC_TOKEN_FILE: /tokens/serving.token
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       uc-token-init:
@@ -369,9 +369,9 @@ services:
       AWS_REGION: ${AWS_REGION}
       UC_TOKEN_FILE: /tokens/serving.token
     volumes:
-      - ../iac/trino/etc:/etc/trino
-      - ../iac/trino/entrypoint.sh:/opt/trino-entrypoint.sh:ro
-      - ../iac/trino/iceberg.properties.template:/opt/trino-template/iceberg.properties:ro
+      - ../iac/compute/trino/etc:/etc/trino
+      - ../iac/compute/trino/entrypoint.sh:/opt/trino-entrypoint.sh:ro
+      - ../iac/compute/trino/iceberg.properties.template:/opt/trino-template/iceberg.properties:ro
       - ../data/trino-runtime:/data
       - ../data/uc-tokens:/tokens:ro
     entrypoint: ["/bin/bash", "/opt/trino-entrypoint.sh"]
@@ -413,7 +413,7 @@ services:
       CUBEJS_SQL_PASSWORD: ${CUBE_SQL_PASSWORD:-change-me-cube-sql}
       CUBEJS_CACHE_AND_QUEUE_DRIVER: memory
     volumes:
-      - ../apps/cube:/cube/conf:ro
+      - ../src/alembic_platform/analytics/cube:/cube/conf:ro
     depends_on:
       trino:
         condition: service_healthy
@@ -432,17 +432,17 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-SERVING.CMP-RESTAPI"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.serving.api:app", "--host", "0.0.0.0", "--port", "8002"]
+    command: ["uvicorn", "alembic_platform.serving.api:app", "--host", "0.0.0.0", "--port", "8002"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
       - ../data/uc-tokens:/tokens:ro
     environment:
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       ICEBERG_URI: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
       UC_CATALOG: platform
       UC_TOKEN_FILE: /tokens/serving.token
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       TRIPS_TABLE: kappa.trips
       S3_ENDPOINT: http://lakehouse:9000
@@ -462,9 +462,9 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-TELEMETRY.CMP-COLLECTOR"
     profiles: ["observability", "apps", "jobs", "compute"]
     image: otel/opentelemetry-collector-contrib:0.120.0
-    command: ["--config=/etc/otel/config.yaml"]
+    command: ["--config=/etc/iac/observability/otel/config.yaml"]
     volumes:
-      - ../otel/collector-config.yaml:/etc/otel/config.yaml:ro
+      - ../iac/observability/otel/collector-config.yaml:/etc/iac/observability/otel/config.yaml:ro
     depends_on:
       kafka:
         condition: service_healthy
@@ -476,14 +476,14 @@ services:
     # Infrastructure log/stats/probe exporter; part of CNT-TELEMETRY.
     profiles: ["apps", "compute"]
     image: data-platform/apps:latest
-    command: ["python", "apps/telemetry_agent.py"]
+    command: ["python", "/app/src/alembic_platform/observability/telemetry_agent.py"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
-      - ../otel/infra-targets.yaml:/etc/telemetry/targets.yaml:ro
+      - ../src:/app/src:ro
+      - ../iac/observability/otel/infra-targets.yaml:/etc/telemetry/targets.yaml:ro
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
       TELEMETRY_TARGETS: /etc/telemetry/targets.yaml
       TELEMETRY_PROBE_INTERVAL: "20"
@@ -501,9 +501,9 @@ services:
     entrypoint: ["/bin/bash", "/opt/spark-connect-entrypoint.sh"]
     volumes:
       - ../iac/spike/jars:/opt/jars:ro
-      - ../apps/pipelines:/opt/pipelines:ro
+      - ../src/alembic_platform/compute/pipelines:/opt/pipelines:ro
       - ../data/uc-tokens:/tokens:ro
-      - ../iac/spark/connect-entrypoint.sh:/opt/spark-connect-entrypoint.sh:ro
+      - ../iac/compute/spark/connect-entrypoint.sh:/opt/spark-connect-entrypoint.sh:ro
     environment:
       UC_CATALOG: platform
       UC_TOKEN_FILE: /tokens/platform.token
@@ -526,7 +526,7 @@ services:
       UC_TOKEN_FILE: /tokens/platform.token
     volumes:
       - ../iac/spike/livy:/opt/livy
-      - ../apps/pipelines:/opt/pipelines:ro
+      - ../src/alembic_platform/compute/pipelines:/opt/pipelines:ro
       - ../data/uc-tokens:/tokens:ro
     ports:
       - "127.0.0.1:8998:8998"
@@ -553,7 +553,7 @@ services:
       - ../iac/spike/kyuubi/conf:/opt/kyuubi-conf:ro
       - ../iac/spike/jars:/opt/jars:ro
       - ../data/uc-tokens:/tokens:ro
-      - ../compose/kyuubi/entrypoint.sh:/opt/kyuubi-entrypoint.sh:ro
+      - ../compose/init/compute/kyuubi/entrypoint.sh:/opt/kyuubi-entrypoint.sh:ro
       - flink-dist:/opt/flink:ro
     depends_on:
       uc-token-init:
@@ -597,7 +597,7 @@ services:
       - ../iac/spike/jars/hadoop-client-api-3.3.6.jar:/opt/flink/lib/hadoop-client-api.jar:ro
       - ../iac/spike/jars/hadoop-client-runtime-3.3.6.jar:/opt/flink/lib/hadoop-client-runtime.jar:ro
       - ../iac/spike/jars/iceberg-aws-bundle-1.11.0.jar:/opt/flink/lib/iceberg-aws-bundle.jar:ro
-      - ../flink:/opt/jobs:ro
+      - ../src/alembic_platform/streaming/flink:/opt/jobs:ro
       - ../data/checkpoints:/opt/checkpoints
     ports:
       - "127.0.0.1:8081:8081"
@@ -638,7 +638,7 @@ services:
       - ../iac/spike/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar:/opt/spark/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar:ro
       - ../iac/spike/jars/iceberg-aws-bundle-1.11.0.jar:/opt/spark/jars/iceberg-aws-bundle-1.11.0.jar:ro
       - ../data/uc-tokens:/tokens:ro
-      - ../iac/spark/sts-entrypoint.sh:/opt/spark/sts-entrypoint.sh:ro
+      - ../iac/compute/spark/sts-entrypoint.sh:/opt/spark/sts-entrypoint.sh:ro
     depends_on:
       unitycatalog:
         condition: service_started
@@ -653,11 +653,11 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-NOTEBOOKS.CMP-JUPYTER"
     profiles: ["apps"]
     image: data-platform/jupyter:latest
-    build: { context: ../apps/notebooks }
+    build: { context: ../src/alembic_platform/compute/notebooks }
     command: ["jupyter", "lab", "--ip=0.0.0.0", "--port=8888", "--no-browser", "--allow-root", "--ServerApp.token=platform"]
     volumes:
       # Curated examples are read-only; user notebooks persist on the host.
-      - ../apps/notebooks:/work/examples:ro
+      - ../src/alembic_platform/compute/notebooks:/work/examples:ro
       - ../data/notebooks:/work/notebooks
     depends_on:
       spark-connect:
@@ -674,10 +674,10 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.portal.app:app", "--host", "0.0.0.0", "--port", "8005"]
+    command: ["uvicorn", "alembic_platform.serving.portal.app:app", "--host", "0.0.0.0", "--port", "8005"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
       # Directory mounts (not single-file) so atomic sidecar replacements are
       # picked up without recreating the container. compose/.env is masked:
       # the registry must never see secret values or key names. The app opens
@@ -687,7 +687,7 @@ services:
     environment:
       ARCH_FILE: /repo/system.arch.yaml
       COMPOSE_FILE: /repo/compose/docker-compose.yml
-      VERSIONS_FILE: /repo/docs/versions.md
+      VERSIONS_FILE: /repo/docs/reference/versions.md
       DOCS_URL: http://127.0.0.1:8086
       CUBE_URL: http://127.0.0.1:14000
       METABASE_URL: http://127.0.0.1:13001
@@ -718,14 +718,14 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-CHAOS.CMP-ROLLER"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.chaos.api:app", "--host", "0.0.0.0", "--port", "8010"]
+    command: ["uvicorn", "alembic_platform.operations.chaos.api:app", "--host", "0.0.0.0", "--port", "8010"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
       - ../data/uc-tokens:/tokens:ro
       - /var/run/docker.sock:/var/run/docker.sock
     environment:
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       COMPOSE_PROJECT_NAME: data-platform
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
@@ -746,7 +746,7 @@ services:
     profiles: ["apps"]
     image: portainer/portainer-ce:2.45.6
     # Initial admin password is a bcrypt hash (local reference credential,
-    # documented in docs/spikes/portainer.md); it is applied only when
+    # documented in docs/evidence/portainer.md); it is applied only when
     # data/portainer/ is empty. The local Docker environment is registered
     # explicitly from the mounted socket.
     command: ["--admin-password", "${PORTAINER_ADMIN_PASSWORD_HASH}", "--host", "unix:///var/run/docker.sock"]
@@ -766,7 +766,7 @@ services:
     profiles: ["apps"]
     build:
       context: ..
-      dockerfile: apps/docs/Dockerfile
+      dockerfile: src/alembic_platform/docs/Dockerfile
       target: docs
     read_only: true
     tmpfs:
@@ -789,7 +789,7 @@ services:
     profiles: ["apps"]
     build:
       context: ..
-      dockerfile: apps/docs/Dockerfile
+      dockerfile: src/alembic_platform/docs/Dockerfile
       target: docs-mcp
     read_only: true
     tmpfs:
@@ -867,9 +867,9 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-METRICS.CMP-TSDB"
     profiles: ["apps"]
     image: prom/prometheus:v2.54.1
-    command: ["--config.file=/etc/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
+    command: ["--config.file=/etc/iac/observability/prometheus/prometheus.yml", "--storage.tsdb.path=/prometheus"]
     volumes:
-      - ../prometheus/prometheus.yml:/etc/prometheus/prometheus.yml:ro
+      - ../iac/observability/prometheus/prometheus.yml:/etc/iac/observability/prometheus/prometheus.yml:ro
       - ../data/prometheus:/prometheus
     depends_on:
       serving:
@@ -888,8 +888,8 @@ services:
       GF_AUTH_ANONYMOUS_ORG_ROLE: Admin
       GF_SECURITY_ADMIN_PASSWORD: ${GRAFANA_ADMIN_PASSWORD:-change-me-grafana}
     volumes:
-      - ../apps/grafana/provisioning:/etc/grafana/provisioning:ro
-      - ../apps/grafana/dashboards:/etc/grafana/dashboards:ro
+      - ../src/alembic_platform/observability/grafana/provisioning:/etc/grafana/provisioning:ro
+      - ../src/alembic_platform/observability/grafana/dashboards:/etc/grafana/dashboards:ro
       - ../data/grafana:/var/lib/grafana
     depends_on:
       serving:
@@ -903,10 +903,10 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-GRAFANA.CMP-ALERTBRIDGE"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.grafana.bridge:app", "--host", "0.0.0.0", "--port", "8003"]
+    command: ["uvicorn", "alembic_platform.observability.grafana.bridge:app", "--host", "0.0.0.0", "--port", "8003"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
     environment:
       KAFKA_BOOTSTRAP: kafka:9092
       ALERT_TOPIC: alerts
@@ -923,20 +923,20 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-ONTOLOGY.CMP-GRAPH"
     profiles: ["apps"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.ontology.api:app", "--host", "0.0.0.0", "--port", "8004"]
+    command: ["uvicorn", "alembic_platform.semantics.ontology.api:app", "--host", "0.0.0.0", "--port", "8004"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
       - ../data/ontology:/data
       - ../data/uc-tokens:/tokens:ro
     environment:
       ONTOLOGY_DB: /data/ontology.db
-      MODELS_DIR: /app/apps/semantic/models
+      MODELS_DIR: /app/src/alembic_platform/semantics/models
       UC_BASE: http://unitycatalog:8080/api/2.1/unity-catalog
       UC_TOKEN_FILE: /tokens/serving.token
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
     depends_on:
       uc-token-init:
@@ -977,7 +977,7 @@ services:
       MARQUEZ_DB_USER: ${MARQUEZ_DB_USER:-marquez}
       MARQUEZ_DB_PASSWORD: ${MARQUEZ_DB_PASSWORD:-change-me-marquez}
     volumes:
-      - ../iac/marquez/marquez.yml:/opt/marquez/marquez.yml:ro
+      - ../iac/catalog/marquez/marquez.yml:/opt/marquez/marquez.yml:ro
     depends_on:
       marquez-db:
         condition: service_healthy
@@ -1028,7 +1028,7 @@ services:
         cp -a /seed/. /data/supabase/db-config/ &&
         chmod -R a+rwX /data/supabase/db-config
     volumes:
-      - ../iac/supabase/postgres-config:/seed:ro
+      - ../iac/serving/supabase/postgres-config:/seed:ro
       - ../data:/data
 
   supabase-db:
@@ -1050,17 +1050,17 @@ services:
       POSTGRES_DB: postgres
       JWT_EXP: "3600"
     volumes:
-      - ../iac/supabase/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
-      - ../iac/supabase/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql:ro
-      - ../iac/supabase/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
-      - ../iac/supabase/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:ro
+      - ../iac/serving/supabase/volumes/db/realtime.sql:/docker-entrypoint-initdb.d/migrations/99-realtime.sql:ro
+      - ../iac/serving/supabase/volumes/db/webhooks.sql:/docker-entrypoint-initdb.d/init-scripts/98-webhooks.sql:ro
+      - ../iac/serving/supabase/volumes/db/roles.sql:/docker-entrypoint-initdb.d/init-scripts/99-roles.sql:ro
+      - ../iac/serving/supabase/volumes/db/jwt.sql:/docker-entrypoint-initdb.d/init-scripts/99-jwt.sql:ro
       - ../data/supabase/db:/var/lib/postgresql/data
       - ../data/supabase/db-config:/etc/postgresql-custom
-      - ../iac/supabase/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
-      - ../iac/supabase/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
-      - ../iac/supabase/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
-      - ../iac/supabase/volumes/db/privileges.sql:/docker-entrypoint-initdb.d/migrations/99-privileges.sql:ro
-      - ../iac/supabase/volumes/db/platform.sql:/docker-entrypoint-initdb.d/migrations/98-platform.sql:ro
+      - ../iac/serving/supabase/volumes/db/_supabase.sql:/docker-entrypoint-initdb.d/migrations/97-_supabase.sql:ro
+      - ../iac/serving/supabase/volumes/db/logs.sql:/docker-entrypoint-initdb.d/migrations/99-logs.sql:ro
+      - ../iac/serving/supabase/volumes/db/pooler.sql:/docker-entrypoint-initdb.d/migrations/99-pooler.sql:ro
+      - ../iac/serving/supabase/volumes/db/privileges.sql:/docker-entrypoint-initdb.d/migrations/99-privileges.sql:ro
+      - ../iac/serving/supabase/volumes/db/platform.sql:/docker-entrypoint-initdb.d/migrations/98-platform.sql:ro
     command:
       - postgres
       - -c
@@ -1097,10 +1097,10 @@ services:
       DASHBOARD_USERNAME: ${SUPABASE_DASHBOARD_USERNAME:-supabase}
       DASHBOARD_PASSWORD: ${SUPABASE_DASHBOARD_PASSWORD}
     volumes:
-      - ../iac/supabase/volumes/api/envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
-      - ../iac/supabase/volumes/api/envoy/cds.yaml:/etc/envoy/cds.yaml:ro
-      - ../iac/supabase/volumes/api/envoy/lds.template.yaml:/etc/envoy/lds.template.yaml:ro
-      - ../iac/supabase/volumes/api/envoy/docker-entrypoint.sh:/docker-entrypoint.sh:ro
+      - ../iac/serving/supabase/volumes/api/envoy/envoy.yaml:/etc/envoy/envoy.yaml:ro
+      - ../iac/serving/supabase/volumes/api/envoy/cds.yaml:/etc/envoy/cds.yaml:ro
+      - ../iac/serving/supabase/volumes/api/envoy/lds.template.yaml:/etc/envoy/lds.template.yaml:ro
+      - ../iac/serving/supabase/volumes/api/envoy/docker-entrypoint.sh:/docker-entrypoint.sh:ro
     depends_on:
       supabase-auth:
         condition: service_started
@@ -1259,7 +1259,7 @@ services:
       EDGE_FUNCTIONS_MANAGEMENT_FOLDER: /app/edge-functions
     volumes:
       - ../data/supabase/snippets:/app/snippets
-      - ../iac/supabase/volumes/functions:/app/edge-functions:ro
+      - ../iac/serving/supabase/volumes/functions:/app/edge-functions:ro
     depends_on:
       supabase-meta:
         condition: service_healthy
@@ -1367,7 +1367,7 @@ services:
       RUN_JANITOR: "true"
       DISABLE_HEALTHCHECK_LOGGING: "true"
     volumes:
-      - ../iac/supabase/volumes/realtime/docker-entrypoint.sh:/docker-entrypoint.sh:ro
+      - ../iac/serving/supabase/volumes/realtime/docker-entrypoint.sh:/docker-entrypoint.sh:ro
     entrypoint: ["/bin/sh", "/docker-entrypoint.sh"]
     command: ["/app/bin/server"]
     depends_on:
@@ -1401,7 +1401,7 @@ services:
       SUPABASE_DB_URL: postgresql://postgres:${SUPABASE_DB_PASSWORD}@supabase-db:5432/postgres
       VERIFY_JWT: "false"
     volumes:
-      - ../iac/supabase/volumes/functions:/home/deno/functions:ro
+      - ../iac/serving/supabase/volumes/functions:/home/deno/functions:ro
       - ../data/supabase/deno-cache:/root/.cache/deno
     command:
       - start
@@ -1445,7 +1445,7 @@ services:
       POOLER_POOL_MODE: transaction
       DB_POOL_SIZE: "5"
     volumes:
-      - ../iac/supabase/volumes/pooler/pooler.exs:/etc/pooler/pooler.exs:ro
+      - ../iac/serving/supabase/volumes/pooler/pooler.exs:/etc/pooler/pooler.exs:ro
     command:
       - /bin/sh
       - -c
@@ -1468,7 +1468,7 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP"
     # ArchID = "SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA"
     profiles: ["apps"]
-    build: { context: ../apps/webapp }
+    build: { context: ../src/alembic_platform/serving/webapp }
     image: data-platform/webapp:latest
     environment:
       SUPABASE_URL: ${SUPABASE_PUBLIC_URL:-http://127.0.0.1:54321}
@@ -1506,9 +1506,9 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER"
     profiles: ["apps"]
     image: python:3.12-slim
-    command: ["python", "/scripts/seed_deployment_secrets.py"]
+    command: ["python", "/scripts/delivery/seed_deployment_secrets.py"]
     volumes:
-      - ../scripts/seed_deployment_secrets.py:/scripts/seed_deployment_secrets.py:ro
+      - ../scripts/delivery/seed_deployment_secrets.py:/scripts/delivery/seed_deployment_secrets.py:ro
     environment:
       OPENBAO_URL: http://openbao:8200
       OPENBAO_DEV_ROOT_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN:-change-me-openbao-dev-root-token}
@@ -1531,16 +1531,16 @@ services:
     profiles: ["apps"]
     image: data-platform/deployment-api:latest
     build:
-      context: ../apps
-      dockerfile: deployment/Dockerfile
-    command: ["uvicorn", "apps.deployment.app:app", "--host", "0.0.0.0", "--port", "8206"]
+      context: ../src
+      dockerfile: alembic_platform/deployment/Dockerfile
+    command: ["uvicorn", "alembic_platform.deployment.app:app", "--host", "0.0.0.0", "--port", "8206"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
-      - ../config/deployment.yaml:/config/deployment.yaml:ro
+      - ../src:/app/src:ro
+      - ../config/deployment/deployment.yaml:/config/deployment/deployment.yaml:ro
     environment:
-      PYTHONPATH: /app
-      DEPLOYMENT_CONFIG: /config/deployment.yaml
+      PYTHONPATH: /app/src
+      DEPLOYMENT_CONFIG: /config/deployment/deployment.yaml
       DEPLOYMENT_DATABASE_URL: postgresql://${DEPLOYMENT_DB_USER:-deployment}:${DEPLOYMENT_DB_PASSWORD:-change-me-deployment-db}@deployment-db:5432/${DEPLOYMENT_DB_NAME:-deployment}
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
@@ -1602,12 +1602,12 @@ services:
     # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER"
     profiles: ["apps", "keyvault"]
     image: data-platform/apps:latest
-    command: ["uvicorn", "apps.keyvault_broker.app:app", "--host", "0.0.0.0", "--port", "8205"]
+    command: ["uvicorn", "alembic_platform.governance.keyvault_broker.app:app", "--host", "0.0.0.0", "--port", "8205"]
     working_dir: /app
     volumes:
-      - ../apps:/app/apps:ro
+      - ../src:/app/src:ro
     environment:
-      PYTHONPATH: /app
+      PYTHONPATH: /app/src
       SECRET_MANAGER_PROVIDER: openbao
       OPENBAO_URL: http://openbao:8200
       OPENBAO_KV_MOUNT: secret
@@ -1644,7 +1644,7 @@ services:
       WOODPECKER_DB_NAME: ${WOODPECKER_DB_NAME:-woodpecker}
     volumes:
       - ../data/forgejo-db:/var/lib/postgresql/data
-      - ../scripts/forgejo-db-init.sh:/docker-entrypoint-initdb.d/10-woodpecker.sh:ro
+      - ../scripts/delivery/forgejo-db-init.sh:/docker-entrypoint-initdb.d/10-woodpecker.sh:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U ${FORGEJO_DB_USER:-forgejo} -d ${FORGEJO_DB_NAME:-forgejo}"]
       interval: 5s

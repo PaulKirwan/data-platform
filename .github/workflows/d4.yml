@@ -28,13 +28,13 @@ jobs:
           python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
           python3 tools/d4.py policy validate --policy d4.policy.yaml
       - name: Compile all declared views (drift check)
-        run: python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check
+        run: python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check
       - name: Tickets are fresh
         run: |
           python3 tools/d4_compile.py tickets --arch system.arch.yaml --out /tmp/tickets.md
           diff -u docs/planning/tickets.md /tmp/tickets.md
       - name: Zensical navigation covers generated pages
-        run: python3 scripts/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
+        run: python3 scripts/docs/check-docs-nav.py --arch system.arch.yaml --config d4.config.yaml --zensical zensical.toml
       - name: Governed Intent artifacts
         run: |
           python3 tools/d4.py contracts validate --contracts d4.contracts.yaml --arch system.arch.yaml
@@ -57,7 +57,7 @@ jobs:
           python3 tools/d4.py scan --arch system.arch.yaml \
             --src src --src apps --tests tests --iac iac --iac compose \
             --report-out build/d4/scan.json --json >/dev/null
-          python3 scripts/collect-runtime.py --arch system.arch.yaml \
+          python3 scripts/d4/collect-runtime.py --arch system.arch.yaml \
             --compose compose/docker-compose.yml --contracts d4.contracts.yaml \
             --inventory compose --out build/d4/runtime.yaml
           python3 tools/d4.py runtime validate --runtime build/d4/runtime.yaml \

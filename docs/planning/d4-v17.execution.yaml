@@ -9,7 +9,7 @@ requests:
       - type: write
         paths:
           - ".github/workflows/d4.yml"
-          - "scripts/collect-runtime.py"
+          - "scripts/d4/collect-runtime.py"
           - "d4.agents.yaml"
           - "d4.registry.yaml"
           - "tools/**"
@@ -19,7 +19,7 @@ requests:
         status: done
         result: "D4 v1.7.0 vendored, pilot artifacts and CI checks added."
       - type: run-tests
-        command: python3 -m pytest -q --ignore=tests/test_docs_mcp.py
+        command: python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py
         status: done
         result: "54 passed, 75 skipped; verify-apps 50/50."
       - type: run-lint

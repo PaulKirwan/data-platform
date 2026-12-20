@@ -7,7 +7,7 @@ contracts_version: "1.0"
 contracts:
   - id: CONTRACT-DP-TRIP-EVENT-JSON
     kind: json-schema
-    path: apps/ingest/trip_event.schema.json
+    path: src/alembic_platform/streaming/ingest/trip_event.schema.json
     version: "2026-12-12"
     owner: data-platform-team
     description: Producer contract for trips.raw; registered in Apicurio with BACKWARD compatibility.
@@ -20,7 +20,7 @@ contracts:
 
   - id: CONTRACT-DP-TRIPS-BY-VENDOR
     kind: other
-    path: apps/semantic/contracts/exports.trips_by_vendor.yaml
+    path: src/alembic_platform/semantics/contracts/exports.trips_by_vendor.yaml
     version: "1"
     owner: data-platform-team
     description: DEC-DP-015 data-product contract for the vendor-revenue BI export.
@@ -30,7 +30,7 @@ contracts:
 
   - id: CONTRACT-DP-TELEMETRY-ENVELOPE
     kind: other
-    path: docs/telemetry-schema.md
+    path: docs/reference/telemetry-schema.md
     version: "0.1"
     owner: data-platform-team
     description: JSON envelope and topic contract for platform telemetry.
@@ -40,7 +40,7 @@ contracts:
 
   - id: CONTRACT-DP-OSSIE-TRIPS
     kind: other
-    path: apps/semantic/models/trips.ossie.yaml
+    path: src/alembic_platform/semantics/models/trips.ossie.yaml
     version: "0.3.0.dev0"
     owner: data-platform-team
     description: Ossie semantic model for TLC trip metrics and dimensions.
@@ -50,7 +50,7 @@ contracts:
 
   - id: CONTRACT-DP-DEPLOYMENT-API
     kind: openapi
-    path: contracts/deployment-api.openapi.yaml
+    path: contracts/delivery/deployment-api.openapi.yaml
     version: "1.0.0"
     owner: data-platform-team
     description: "Environment-scoped platform Deployment API contract: immutable project versions, idempotent plan/apply/rollback, plan-hash binding and source provenance for Git pipelines and control-plane UI promotion."
@@ -62,7 +62,7 @@ contracts:
 
   - id: CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
     kind: json-schema
-    path: contracts/deployment-environment.schema.json
+    path: contracts/delivery/deployment-environment.schema.json
     version: "1.0.0"
     owner: data-platform-team
     description: "Logical deployment environment registry (develop/uat/production), secret:// credential references and project/environment/action OIDC scope grants."

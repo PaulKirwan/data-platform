@@ -43,7 +43,7 @@ packages:
       - id: T-03
         title: Add repeatable verification
         status: done
-        acceptance: verify-registry.sh passes all checks.
+        acceptance: compose/verify/streaming/verify-registry.sh passes all checks.
     acceptance_criteria:
       - id: AC-01
         text: The trip-event schema is registered with a BACKWARD compatibility rule.
@@ -57,7 +57,7 @@ packages:
     evidence_requirements:
       - id: EVR-01
         type: test
-        description: compose/verify-registry.sh passes.
+        description: compose/verify/streaming/verify-registry.sh passes.
         required: true
     permissions:
       enforcement: declarative
@@ -65,7 +65,7 @@ packages:
         - data-platform
       paths:
         allow:
-          - "apps/ingest/**"
+          - "src/alembic_platform/streaming/ingest/**"
           - "compose/**"
           - "docs/**"
           - "tests/**"
@@ -76,4 +76,4 @@ packages:
         allow: [read, write, run-tests, run-lint]
         deny: [deploy, delete]
     plan_refs:
-      - "docs/spikes/registry.md"
+      - "docs/evidence/registry.md"

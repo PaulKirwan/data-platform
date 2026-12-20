@@ -76,7 +76,7 @@ packages:
         - "data-platform"
       paths:
         allow:
-          - "apps/**"
+          - "src/**"
           - "tests/**"
           - "compose/**"
           - "docs/**"
@@ -97,7 +97,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/keyvault-broker.md"
+      - "docs/evidence/keyvault-broker.md"
       - "docs/decisions.md"
     transitions:
       - from: approved
@@ -182,7 +182,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/portainer.md"
+      - "docs/evidence/portainer.md"
     transitions:
       - from: approved
         to: in-progress
@@ -230,7 +230,7 @@ packages:
       - id: T-02
         title: "Provision product deploy/runtime Unity Catalog identities and grants"
         status: done
-        acceptance: "provision-uc-authz.sh creates UC users/grants for product principals and leaves existing platform identities intact."
+        acceptance: "compose/init/governance/provision-uc-authz.sh creates UC users/grants for product principals and leaves existing platform identities intact."
       - id: T-03
         title: "Support live control-plane end-to-end drill and rollback verification"
         status: done
@@ -288,7 +288,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/control-plane-integration.md"
+      - "docs/evidence/control-plane-integration.md"
     transitions:
       - from: approved
         to: in-progress
@@ -329,11 +329,11 @@ packages:
       - id: T-01
         title: "Vendor D4 v2.11.0 compiler, linter, schema and skill"
         status: done
-        acceptance: "tools/, d4_linter.py, schema/ and skills/d4 match upstream v2.11.0; docs/versions.md and the config comment are updated."
+        acceptance: "tools/, d4_linter.py, schema/ and skills/d4 match upstream v2.11.0; docs/reference/versions.md and the config comment are updated."
       - id: T-02
         title: "Rename display names to Alembic"
         status: done
-        acceptance: "Sidecar names, docs, site title, compose display names, docs MCP and web-app titles say Alembic; IDs and infrastructure identifiers are unchanged; verify-docs.sh and setup-metabase.sh use the new name."
+        acceptance: "Sidecar names, docs, site title, compose display names, docs MCP and web-app titles say Alembic; IDs and infrastructure identifiers are unchanged; compose/verify/docs/verify-docs.sh and compose/init/analytics/setup-metabase.sh use the new name."
       - id: T-03
         title: "Adopt the anatomy candidate theme"
         status: done
@@ -363,7 +363,7 @@ packages:
         required: true
       - id: EVR-02
         type: test
-        description: "Host pytest suite passes (tests/test_docs_mcp.py needs the mcp package, which CI installs)"
+        description: "Host pytest suite passes (tests/docs/test_docs_mcp.py needs the mcp package, which CI installs)"
         required: true
     permissions:
       enforcement: declarative
@@ -372,7 +372,7 @@ packages:
       paths:
         allow:
           - "src/**"
-          - "apps/**"
+          - "src/**"
           - "tests/**"
           - "contracts/**"
           - "docs/**"
@@ -518,7 +518,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/project-git-deployment.md"
+      - "docs/evidence/project-git-deployment.md"
       - "docs/decisions.md"
   - id: EWP-DP-PHASEE-01
     title: "Implement platform Deployment API/shared engine, Forgejo/Woodpecker testbed and control-plane Git promotion"
@@ -618,7 +618,7 @@ packages:
         - "data-platform"
       paths:
         allow:
-          - "apps/**"
+          - "src/**"
           - "contracts/**"
           - "config/**"
           - "compose/**"
@@ -640,7 +640,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/project-git-deployment.md"
+      - "docs/evidence/project-git-deployment.md"
       - "docs/decisions.md"
     transitions:
       - from: approved
@@ -651,3 +651,112 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-20T11:25:00Z"
+  - id: EWP-DP-REORG-01
+    title: "Domain-aligned platform repository, documentation IA and control-plane architecture publication"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Reorganize the data-platform application and documentation into logical platform
+      domains, update user/operator guides for Git/CI and deployment flows, and publish
+      the control-plane D4 architecture in the central documentation site with provenance
+      and drift checks while keeping D4-generated paths stable.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+    constraints:
+      - "Keep D4 sidecar/generated architecture paths stable; never hand-edit generated views."
+      - "No secrets or credentials in docs, site snapshot, manifests, git or logs; loopback placeholders only."
+      - "Clean cutover from apps/ with all templates, scripts, compose/Docker paths, tests and docs updated."
+      - "Control-plane snapshot is generated from its D4 source with provenance and drift checking; site build remains self-contained."
+    contracts:
+      - CONTRACT-DP-DEPLOYMENT-API
+      - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+    tasks:
+      - id: T-01
+        title: "Reorganize data-platform code/tests/config/IaC/scripts into ten domains"
+        status: done
+        acceptance: "src/alembic_platform domains, tests/<domain>, domain config/contracts/IaC/scripts, updated compose/Docker/imports/D4 roots; full suite green."
+      - id: T-02
+        title: "Reorganize documentation and update user/operator guides"
+        status: done
+        acceptance: "Domain IA under docs/domains plus start/connecting/reference/evidence, updated Deployment API/Git/control-plane guides, links and nav valid."
+      - id: T-03
+        title: "Publish control-plane D4 architecture snapshot"
+        status: done
+        acceptance: "Sync script with provenance/--check; snapshot architecture + selected docs; six-format tabs, SVGs, nav and docs MCP indexing."
+      - id: T-04
+        title: "Verify, evidence and release"
+        status: done
+        acceptance: "Tests, docs build, MCP, compose config, D4 gates and evidence refreshed; both repos committed/tagged/pushed."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Repository code, tests, configs, IaC and docs follow the shared ten-domain taxonomy."
+        verification: test
+      - id: AC-02
+        text: "User and operator docs cover Deployment API, Forgejo/Woodpecker, Git-managed and UI-managed workflows."
+        verification: lint
+      - id: AC-03
+        text: "Control-plane D4 architecture is published in the site with tabbed diagrams, provenance and drift checks."
+        verification: test
+      - id: AC-04
+        text: "All tests, docs build, docs MCP and D4 gates pass with refreshed evidence."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Host tests, docs site prep/sync/MCP tests and control-plane publish checks"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 compile/determinism/contracts/EWP/evidence/execution/linter and strict docs build"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "src/**"
+          - "tests/**"
+          - "config/**"
+          - "contracts/**"
+          - "compose/**"
+          - "iac/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T12:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T12:50:00Z"

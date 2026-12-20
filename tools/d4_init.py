@@ -234,7 +234,7 @@ def main(argv: list[str] | None = None) -> int:
         print("\nLeft untouched (scaffold-once/project-owned):")
         for relative in manifest.get("scaffold_once", []) or []:
             print(f"  {relative}")
-        print("\nReview and commit the tooling update; re-run scripts/compile-all.py")
+        print("\nReview and commit the tooling update; re-run scripts/d4/compile-all.py")
         print("if the sidecar/tool contracts changed.")
         return 0
 
@@ -275,7 +275,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"  existing files kept: {skipped} (use --force to overwrite)")
     print("\nNext steps:")
     print("  1. Replace the placeholders in system.arch.yaml.")
-    print("  2. Compile every view with scripts/compile-all.py --arch system.arch.yaml.")
+    print("  2. Compile every view with scripts/d4/compile-all.py --arch system.arch.yaml.")
     print("  3. Run d4_linter.py against src/, tests/, and iac/.")
     print("     Add one --src/--iac per source and IaC root (e.g. --src apps --iac compose).")
     print("\nTo refresh vendored tooling later:")

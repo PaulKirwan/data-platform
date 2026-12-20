@@ -1,42 +1,48 @@
 # Alembic
 
-A model data platform built on open source projects and open standards, and
-documented as code with [D4](https://github.com/PaulKirwan/d4-docs). The
-architecture source of truth is
+Alembic is a model data platform built on open source projects and open
+standards, documented as code with [D4](https://github.com/PaulKirwan/d4-docs).
+The architecture source of truth is
 [`system.arch.yaml`](https://github.com/PaulKirwan/data-platform/blob/main/system.arch.yaml);
-this site is a compiled, searchable view of the repository.
+this site is the compiled, searchable view of the repository, organized by
+logical platform domain.
 
 ## Start here
 
 | If you want to… | Start with |
 | :--- | :--- |
-| Start the stack, connect with DBCode and run your first queries | [User guide](user/index.md) |
-| Read the system context, container and component views | [Architecture](architecture/overview.md) |
-| See every open-source product in the stack by layer | [Open source products](user/oss-products.md) |
-| Connect any MCP-capable agent to the read-only documentation server | [Documentation MCP](user/agents/mcp.md) |
-| Move from a governed table to a data product | [Building products](user/building-products.md) |
+| Start the stack, connect with DBCode and run your first queries | [Getting started](start/getting-started.md) |
+| Understand the platform by logical domain | [Platform domains](domains/index.md) |
+| See the architecture context, containers and component views | [Architecture](architecture/overview.md) |
+| Read all service URLs, profiles and components | [Platform overview](start/platform-overview.md) |
+| See every open-source product in the stack | [Open source products](start/oss-products.md) |
+| Move from a governed table to a data product | [Building products](start/building-products.md) |
+| Wire an agent to the documentation MCP | [Documentation MCP](domains/docs/guides/mcp.md) |
 
-## What runs here
+## Platform domains
 
-| Layer | Technology | What it does |
-| :--- | :--- | :--- |
-| Event streaming | Apache Kafka | Carries trip events, alerts and the platform's own telemetry |
-| Lakehouse | Apache Iceberg on S3-compatible storage | Bronze, lambda, kappa, observability and export tables |
-| Catalog and governance | OSS Unity Catalog + PostgreSQL | Iceberg REST Catalog, namespaces, tables and vended credentials |
-| Compute | Apache Spark 4.1 and 3.5 | Spark Connect, Livy job submission, JDBC access |
-| SQL gateway | Apache Kyuubi | Multi-tenant HiveServer2/Thrift SQL over pooled Spark engines |
-| Stream alternative | Apache Flink | The kappa comparison engine writing `kappa_flink` |
-| Serving | FastAPI | Curated data products, observability queries and bi-temporal views |
-| BI semantic layer | Cube Core | Versioned cubes over the governed vendor-revenue export, Postgres SQL API |
-| BI application | Metabase | Dashboards and self-service questions over Cube |
-| Lineage | OpenLineage + Marquez | Spark dataset/job/run lineage events, queryable API and UI |
-| Application backend | Self-hosted Supabase | PostgreSQL, PostgREST, Auth, Storage, Realtime, Edge Functions, Studio, gateway |
-| BaaS front end | BaaS web app (`:13005`) | Auth signup/sign-in, catalog mirror browser and Edge Function demo over Supabase BaaS APIs |
-| AI | Workbench Model Gateway | OpenAI-compatible LLM seam for agents and Metabase AI |
-| Semantics | Apache Ossie | Datasets, metrics, dimensions and data-product contracts |
-| Observability | OpenTelemetry → Kafka → Iceberg, Prometheus, Grafana | Telemetry as governed, replayable data |
-| Agents | Docs MCP + read-only tool APIs | Grounded understanding and prototype monitoring |
-| Documentation | Zensical + nginx | This site, built from `docs/` on every image build |
+| Domain | What it does |
+| :--- | :--- |
+| [Storage & Lakehouse](domains/storage/index.md) | S3-compatible Silo storage, Apache Iceberg tables and governed Parquet exports |
+| [Streaming & Ingestion](domains/streaming/index.md) | Apache Kafka, Apicurio schema contracts, TLC ingestion/replay, DLQ/events and Flink streaming |
+| [Compute & Query](domains/compute/index.md) | Spark 4.1/3.5, Livy, Kyuubi, Trino, pipelines, Dagster orchestration, notebooks and SQL cookbook |
+| [Catalog & Governance](domains/catalog/index.md) | Unity Catalog, Dex/OIDC, KeyVault broker, OpenLineage/Marquez and policy boundaries |
+| [Semantics & Analytics](domains/semantics/index.md) | Ossie semantic models, ontology, Cube Core and Metabase BI |
+| [Serving & Applications](domains/serving/index.md) | Serving API, self-hosted Supabase, BaaS web app and Platform Portal |
+| [Observability & Operations](domains/observability/index.md) | OpenTelemetry → Kafka → Iceberg telemetry, Prometheus, Grafana, chaos and recovery drills |
+| [Agents & AI](domains/agents/index.md) | Read-only agent runtime, tool APIs, Model Gateway and documentation MCP |
+| [Delivery & Deployment](domains/delivery/index.md) | Platform Deployment API, Forgejo/Woodpecker Git/CI, Git-managed and UI-managed projects, control plane |
+| [Documentation & Developer Experience](domains/docs/index.md) | Documentation site, MCP knowledge surface, standards and repository layout |
+
+## Platform architecture
+
+- **Platform D4 views** are compiled from `system.arch.yaml` under
+  [`docs/architecture/`](architecture/overview.md): L1 context, filtered L2
+  container views and L3 component views.
+- **Control-plane D4 architecture** is published from the sibling
+  `data-platform-control-plane` repository as a checked-in snapshot under
+  [Delivery → Control plane](domains/delivery/control-plane/index.md), with
+  Draw.io, PlantUML, Structurizr, Mermaid and source tabs.
 
 ## Running the platform
 
@@ -44,36 +50,28 @@ this site is a compiled, searchable view of the repository.
 cd compose
 cp .env.example .env
 docker compose --profile apps --profile compute up -d
+
+# Optional local Git/CI testbed (loopback-only, root-equivalent Docker runner)
+docker compose -f compose/docker-compose.yml --profile gitci --profile apps --profile compute --profile keyvault up -d
 ```
 
-The docs services are part of the `apps` profile:
-
-| Service | URL | Purpose |
-| :--- | :--- | :--- |
-| Platform Portal | <http://127.0.0.1:8005> | Landing page and configuration registry |
-| Documentation site | <http://127.0.0.1:8086> | This site |
-| Documentation MCP | <http://127.0.0.1:8087/mcp> | Agent knowledge surface |
-| Cube semantic API | <http://127.0.0.1:14000> | BI semantic layer |
-| Metabase | <http://127.0.0.1:13001> | BI dashboards and questions |
-| Marquez lineage UI | <http://127.0.0.1:13003> | OpenLineage jobs, datasets and runs |
-| Supabase API / Studio | <http://127.0.0.1:54321> | Application gateway (Studio requires basic auth; credentials in `compose/.env`) |
-| BaaS web app | <http://127.0.0.1:13005> | Front end consuming Supabase Auth, PostgREST and Edge Functions |
-| Grafana | <http://127.0.0.1:13000> | Dashboards |
-| JupyterLab | <http://127.0.0.1:8888> | Notebook analytics |
-| Kyuubi JDBC | `127.0.0.1:10009` | Governed SQL |
-| Kafka (host listener) | `127.0.0.1:9094` | Topic browsing from host tools |
-
-See the [getting-started guide](user/getting-started.md) for prerequisites and
-the connection matrix.
+See [Platform overview](start/platform-overview.md) for service URLs, profiles
+and ports, and [Getting started](start/getting-started.md) for prerequisites
+and verification commands.
 
 ## How the documentation works
 
-- **Architecture** pages are compiled from `system.arch.yaml` by D4. Do not
-  edit generated diagrams or Markdown pages by hand; edit the sidecar and run
-  the compiler.
-- **User guide** pages under `docs/user/` are hand-written and reviewed like
-  code.
-- **Decisions** are append-only records in `docs/decisions.md`.
+- **Domain pages** under `docs/domains/` group user guides, operations and
+  architecture links for each logical platform domain.
+- **Architecture** pages are compiled from `system.arch.yaml` by D4. Never edit
+  generated diagrams or Markdown pages by hand; edit the sidecar and run the
+  compiler.
+- **Decisions** are append-only records in `docs/decisions.md`; planning and
+  verification evidence stay under `docs/planning/` and `docs/evidence/`.
+- **Control-plane publication** uses
+  `scripts/docs/sync-control-plane-docs.py` with a provenance manifest and
+  drift check; the site build remains self-contained from the checked-in
+  snapshot.
 - **Agent knowledge** is built from the same content into a read-only SQLite
-  index and served over MCP. The site and the MCP cannot drift from each other
-  because they are built from the same source tree.
+  index served over MCP, including the platform domains and published
+  control-plane architecture.

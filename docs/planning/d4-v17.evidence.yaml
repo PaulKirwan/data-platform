@@ -10,19 +10,19 @@ records:
     - EWP-DP-D4-V17-01
   result: verify-apps 50/50; D4 v1.7 pilot commands pass
   provenance:
-    tool: compose/verify-apps.sh
+    tool: compose/verify/serving/verify-apps.sh
     tool_version: 1.0.0
     generated_at: '2026-12-15T16:56:20.629504Z'
     sidecar_sha256: 33021031da6c896c07e0a43ff14157a69886dda926ddad6ba2fd1f6eb7e98029
-  command: bash compose/verify-apps.sh
+  command: bash compose/verify/serving/verify-apps.sh
   artifacts:
-  - path: ../spikes/governance.md
-    sha256: ad3b1979b0ee6e85e56654635ab3a620a88723529259ea9b0d8d223c8b83dbdd
+  - path: ../evidence/governance.md
+    sha256: ec5130d75e7b735f4b4e8dfe90b4660eda26cf46099c4ca40743f409ed200abe
   - path: ../../d4.agents.yaml
-    sha256: bd592bb3a37121ee0ee1e883a9ecb9fe12fd459a6d81b1404114518e566b3178
+    sha256: b7eb77ad6a8bf8586d87f5ff581f141e021dca142c8c673c6b8ca429cd641add
   - path: ../../d4.registry.yaml
     sha256: 05640c91f7e0380adcc12077f57a096d020acfd0016c0cf61ea543175350143a
   - path: d4-v17.ewp.yaml
-    sha256: 8f6290a79bcc2b5b33c78f5a4a40102f0110397d87575b49aa9b598a09dc1d89
+    sha256: cb93d5ed8227b78622978a85720e5f5d7cb255319722fa5160653198cd917d79
   notes: Execution governance and continuous assurance pilot evidence; runtime snapshot
     clean drift, assurance 6 sections, portfolio warning attention from existing warnings.

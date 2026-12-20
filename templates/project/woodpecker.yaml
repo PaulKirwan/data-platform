@@ -28,7 +28,7 @@ steps:
         elif [ "${CI_COMMIT_BRANCH:-main}" = "production" ]; then
           ENVIRONMENT=production
         fi
-        python -m apps.deployment.cli \
+        python -m alembic_platform.deployment.cli \
           --config project.yaml \
           --project "$CI_REPO_NAME" \
           --workspace demo-workspace \

@@ -15,7 +15,6 @@ theme: ./themes/anatomy.yaml
 
 src:
   - src
-  - apps
 tests:
   - tests
 iac:
