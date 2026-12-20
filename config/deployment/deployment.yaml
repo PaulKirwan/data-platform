@@ -1,0 +1,67 @@
+# Platform Deployment API configuration (DEC-DP-031, DP-T-012).
+# Project manifests reference logical environment names only; targets and
+# secret:// credential references are platform-owned. Local reference values
+# are loopback placeholders seeded into OpenBao by deployment-secret-init.
+version: "1.0"
+
+environments:
+  develop:
+    catalog: platform
+    schemaPrefix: dev
+    topicPrefix: "dev."
+    servicePrincipal: product-orders-deploy
+    credentialsRef: secret://platform/deployment/develop/credentials
+    targets:
+      unityCatalogUrl: http://unitycatalog:8080/api/2.1/unity-catalog
+      icebergUrl: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      tokenExchangeUrl: http://unitycatalog:8080/api/1.0/unity-control/auth/tokens
+      kafkaBootstrapServers: kafka:9092
+      apicurioRegistryUrl: http://registry:8080
+      grafanaUrl: http://grafana:3000
+      metabaseUrl: http://metabase:3000
+  uat:
+    catalog: platform
+    schemaPrefix: uat
+    topicPrefix: "uat."
+    servicePrincipal: product-orders-deploy
+    credentialsRef: secret://platform/deployment/uat/credentials
+    targets:
+      unityCatalogUrl: http://unitycatalog:8080/api/2.1/unity-catalog
+      icebergUrl: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      tokenExchangeUrl: http://unitycatalog:8080/api/1.0/unity-control/auth/tokens
+      kafkaBootstrapServers: kafka:9092
+      apicurioRegistryUrl: http://registry:8080
+      grafanaUrl: http://grafana:3000
+      metabaseUrl: http://metabase:3000
+  production:
+    catalog: platform
+    schemaPrefix: prod
+    topicPrefix: "prod."
+    servicePrincipal: product-orders-deploy
+    credentialsRef: secret://platform/deployment/production/credentials
+    targets:
+      unityCatalogUrl: http://unitycatalog:8080/api/2.1/unity-catalog
+      icebergUrl: http://unitycatalog:8080/api/2.1/unity-catalog/iceberg
+      tokenExchangeUrl: http://unitycatalog:8080/api/1.0/unity-control/auth/tokens
+      kafkaBootstrapServers: kafka:9092
+      apicurioRegistryUrl: http://registry:8080
+      grafanaUrl: http://grafana:3000
+      metabaseUrl: http://metabase:3000
+
+scopes:
+  - principal: svc-platform
+    projects: ["*"]
+    environments: ["*"]
+    actions: [read, plan, apply, rollback, version.write]
+  - principal: svc-control-plane
+    projects: ["*"]
+    environments: ["*"]
+    actions: [read, plan, apply, rollback, version.write]
+  - principal: woodpecker-demo
+    projects: [demo-project]
+    environments: [develop, uat, production]
+    actions: [read, plan, apply, rollback]
+  - principal: product-orders-deploy
+    projects: [orders]
+    environments: [develop]
+    actions: [read, plan, apply, rollback]

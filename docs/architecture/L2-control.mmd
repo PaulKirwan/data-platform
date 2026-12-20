@@ -1,16 +1,16 @@
-%% d4-generated: model-sha256=1fa4aff422784ec075219648d2c7d08f9064fe4c5baa3748e6944e447a723879 sidecar-sha256=755ce9c412f55e71cf55edf90cbdf3ac9ae73f7e3079fa063b2d92888b7606fd theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=824d9acaaaa6382ad57b8c9380d533c8f99b5ff27f0691d1026006083e34fedf sidecar-sha256=c1c43b54d4ee4a9766864bc8d639b97b4ba0ea823ec10d5366808abbfcd78fe0 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=2 focus=- target=mermaid generator=d4-compiler/2.14.0 display-width=688
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
@@ -30,18 +30,19 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
-  PER_DEV -->|"[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)"| SYS_DATA_PLATFORM_CNT_EVENTAPPS
-  PER_ENG -->|"[REL-ENG-PORTAINER-01] Manage the local container stack (Docker Engine API)"| SYS_DATA_PLATFORM_CNT_PORTAINER
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))"| SYS_DATA_PLATFORM_CNT_FLINK
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01] Run the Gold Export Publisher (Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
+  style SYS_DATA_PLATFORM fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  PER_DEV -->|"[REL-DEV-EVENTAPPS-01]<br/>Build and deploy event-driven<br/>services (CI/CD)"| SYS_DATA_PLATFORM_CNT_EVENTAPPS
+  PER_ENG -->|"[REL-ENG-PORTAINER-01]<br/>Manage the local container stack<br/>(Docker Engine API)"| SYS_DATA_PLATFORM_CNT_PORTAINER
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01]<br/>Crash, lose disks and restore for<br/>recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01]<br/>Crash, lose disks and restore for<br/>recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01]<br/>Back up and restore the Metabase<br/>application database (pg_dump /…"| SYS_DATA_PLATFORM_CNT_METABASE
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01]<br/>Crash and restart for recovery<br/>drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01]<br/>Crash and restart for recovery<br/>drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01]<br/>Crash, back up and restore catalog<br/>state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01]<br/>[REL-INGEST-REGISTRY-02]<br/>Validate against registered schemas…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01]<br/>Front Flink SQL engines<br/>(experimental) (JDBC / Kyuubi Thrif…"| SYS_DATA_PLATFORM_CNT_FLINK
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01]<br/>Run the Gold Export Publisher<br/>(Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01]<br/>Submit scheduled Spark jobs (Docker<br/>exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01]<br/>Run recovery drills (HTTPS / chaos<br/>API)"| SYS_DATA_PLATFORM_CNT_CHAOS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01]<br/>Trigger scheduled jobs (HTTPS /<br/>orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LINEAGE-01]<br/>Emit OpenLineage run events<br/>(OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE

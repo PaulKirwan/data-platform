@@ -26,6 +26,7 @@ and boundary findings) are recorded in linter.md §5a and DEC-D4-015:
 - D4-L059 edge route passes through a non-incident node or view has excessive crossings (error/warning)
 - D4-L060 view definition references a sidecar that is not loaded (error)
 - D4-L061 label placement overlaps a node or another label (error)
+- D4-L062 effective body font below 9 px at the declared display width (warning)
 - D4-L030 changed cross-boundary flow without security label (error)
 - D4-L031 changed cross-boundary flow reported for review (advisory)
 - D4-L032 boundary-audit input failure (bad --base-ref / --changed-files)
@@ -52,7 +53,7 @@ import sys
 import xml.etree.ElementTree as ET
 from typing import Any, Dict, List, Optional, Set, Tuple
 
-VERSION = "2.3.1"
+VERSION = "2.14.0"
 REPO_ROOT = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(REPO_ROOT, "tools"))
 
@@ -64,6 +65,7 @@ from d4_model import (  # noqa: E402
     ModelError,
     apply_defaults,
     check_schema_version,
+    label_padding,
     collect_entities,
     load_sidecar_file,
     load_sidecar_text,
@@ -126,7 +128,8 @@ HEADER_RE = re.compile(
     r"d4-generated:\s*model-sha256=([0-9a-f]{64})\s+sidecar-sha256=([0-9a-f]{64})\s+"
     r"(?:theme-name=(\S+)\s+theme-sha256=([0-9a-f]{64})\s+)?"
     r"schema_version=([0-9.]+)\s+level=([123])\s+focus=(\S+)\s+"
-    r"target=(mermaid|drawio|plantuml|structurizr|markdown|architecture-index)\s+generator=d4-compiler/(\S+)")
+    r"target=(mermaid|drawio|plantuml|structurizr|markdown|architecture-index)\s+"
+    r"generator=d4-compiler/(\S+)(?:\s+display-width=([0-9]+))?\b")
 
 DOC_EXT = {".md", ".mdx", ".rst", ".txt", ".adoc", ".asciidoc"}
 
@@ -242,7 +245,11 @@ def scan_annotations(src_roots: List[str], iac_roots: List[str]) -> Dict[str, st
 
 def scan_rel_annotations(src_roots: List[str], test_roots: List[str],
                         declared_rels: Set[str]) -> Dict[str, str]:
-    """Relationship ID -> first source path annotated via @arch-rel or tests."""
+    """Relationship ID -> first path annotated via @arch-rel or tests.
+
+    v2.13: callers pass source and IaC roots together, so @arch-rel in
+    Terraform/Kubernetes/compose files is honoured as well.
+    """
     found: Dict[str, str] = {}
     for path in walk_files(src_roots):
         if is_documentation(path):
@@ -661,7 +668,8 @@ def main(argv: Optional[List[str]] = None) -> int:
         root for roots in sidecar_roots.values() for root in roots["iac"]
     ))
     raw_nodes = scan_annotations(all_src, all_iac)
-    raw_rels = scan_rel_annotations(all_src, [], declared_rels)
+    all_rel_roots = list(dict.fromkeys(all_src + all_iac))
+    raw_rels = scan_rel_annotations(all_rel_roots, [], declared_rels)
 
     annotated_nodes: Dict[str, Set[str]] = {
         system_id: set() for system_id in declared_nodes_by_system
@@ -932,11 +940,38 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
             canvas_width, canvas_height = canvas_size(artifact_path)
         except (OSError, ET.ParseError):
             canvas_width = canvas_height = None
+        # Reader budget (v2.6): when the theme declares the width the
+        # diagram is displayed at, warn when the effective body font size
+        # drops below 9 px (review 049 P1.3).
+        display_width = int(
+            (theme.get("layout") or {}).get("display_width", 0) or 0)
+        if display_width > 0 and canvas_width:
+            scale = display_width / canvas_width
+            body = float((theme.get("typography") or {}).get(
+                "body_size", 12) or 12)
+            effective = body * scale
+            if effective < 9:
+                body = float((theme.get("typography") or {}).get(
+                    "body_size", 12) or 12)
+                if body >= 14:
+                    hint = ("split the view so it fits the column "
+                            "(see D4-L057)")
+                else:
+                    hint = ("tighten the layout wrap or use a reader "
+                            "profile so text stays >= 9px")
+                add("D4-L062", "warning",
+                    f"{out_path}: effective body font size is "
+                    f"{effective:.1f}px at display width {display_width} "
+                    f"(natural {canvas_width:.0f}px including edge labels, "
+                    f"scale {scale:.2f}; geometry-based estimate); {hint}",
+                    path)
     for severity, message in density_findings(
         int(level) if level in (1, 2, 3) else 2,
         len(expected_nodes), len(expected_rels),
         canvas_width, canvas_height,
         override=budget_override,
+        body_size=float((theme.get("typography") or {}).get(
+            "body_size", 12) or 12),
     ):
         add("D4-L057", severity, f"{out_path}: {message}", path)
 
@@ -954,7 +989,11 @@ def validate_target(model: Dict[str, Any], target: Dict[str, Any], path: str,
 
     if fmt == "drawio":
         check_drawio_structure(artifact_path, out_path, path, add)
-        for code, severity, message in geometry_findings(artifact_path):
+        body_size = float((theme.get("typography") or {}).get(
+            "body_size", 12) or 12)
+        for code, severity, message in geometry_findings(
+                artifact_path, body_size=body_size,
+                label_padding=label_padding(theme)):
             add(code, severity, f"{out_path}: {message}", artifact_path)
 
     if fmt == "structurizr":
@@ -1021,7 +1060,7 @@ def check_header(header: "re.Match[str]", model: Dict[str, Any], level: int,
                  focus: Optional[str], fmt: str, out_path: str, path: str,
                  add, args, theme: Dict[str, Any]) -> None:
     (model_hash, sidecar_hash, hdr_theme_name, hdr_theme_hash,
-     schema_version, hdr_level, hdr_focus, hdr_target, _) = header.groups()
+     schema_version, hdr_level, hdr_focus, hdr_target, _, hdr_display) = header.groups()
     if is_default_theme(theme):
         if hdr_theme_name is not None:
             add("D4-L053", "error",
@@ -1055,6 +1094,16 @@ def check_header(header: "re.Match[str]", model: Dict[str, Any], level: int,
         add(DIAG_CODES["lint_schema_version"], "error",
             f"{out_path}: header schema_version {schema_version} != sidecar "
             f"{model.get('schema_version', '')}", path)
+    want_display = int(
+        (theme.get("layout") or {}).get("display_width", 0) or 0)
+    if want_display and hdr_display != str(want_display):
+        add(DIAG_CODES["lint_header"], "error",
+            f"{out_path}: header display-width {hdr_display!r} does not match "
+            f"theme layout.display_width {want_display} (recompile)", path)
+    if not want_display and hdr_display is not None:
+        add(DIAG_CODES["lint_header"], "error",
+            f"{out_path}: header declares display-width {hdr_display!r} but "
+            "the theme does not set layout.display_width (recompile)", path)
     expected = model_sha256(model, fmt, level, focus if level == 3 else None)
     if model_hash != expected:
         add(DIAG_CODES["lint_drift"], "error",

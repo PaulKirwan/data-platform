@@ -12,7 +12,7 @@ cp .env.example .env                    # local credentials, git-ignored
 # fetch the Spark/Iceberg client jars first (see iac/spike/README.md):
 #   iac/spike/jars/iceberg-spark-runtime-4.1_2.13-1.11.0.jar
 #   iac/spike/jars/iceberg-aws-bundle-1.11.0.jar
-bash verify-foundation.sh              # up + full spine verification
+bash compose/verify/storage/verify-foundation.sh              # up + full spine verification
 ```
 
 Services and ports (loopback only): lakehouse :9000/:9001, UC :8080,
@@ -26,7 +26,7 @@ Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 
 ## Verification
 
-`verify-foundation.sh` asserts:
+`compose/verify/storage/verify-foundation.sh` asserts:
 
 1. UC REST API live on PostgreSQL
 2. Catalog metadata survives a UC restart
@@ -34,37 +34,37 @@ Durable state lives in the repo-top-level `data/` tree (`lakehouse/`,
 4. Kafka produce/consume round-trip (`trips.raw`)
 5. Spark 4.1 + Iceberg REST managed-table round-trip with vended credentials
 
-Evidence: `docs/spikes/foundation-verification.md`.
+Evidence: `docs/evidence/foundation-verification.md`.
 
 ## Workloads (application layer)
 
 ```bash
-bash verify-workloads.sh   # requires the foundation up + fetched jars
+bash compose/verify/compute/verify-workloads.sh   # requires the foundation up + fetched jars
 ```
 
 Covers: pinned real TLC download/checksum, real TLC batch + stream seed loader,
 Bronze batch load, Bronze pickup-window replay onto Kafka, Kappa streaming into
 Iceberg, serving API (PyIceberg over UC REST), Ossie semantic API + validator,
 ontology build, monitoring agents, OTel collector -> Kafka, and the chaos
-drill. Evidence: `docs/spikes/workload-verification.md` and
-`docs/spikes/tlc-ingestion.md`.
+drill. Evidence: `docs/evidence/workload-verification.md` and
+`docs/evidence/tlc-ingestion.md`.
 
 ```bash
-bash verify-apps.sh   # extended: UIs, event apps, agents, streaming extras
-bash verify-telemetry.sh  # OTLP producer -> collector -> Kafka
+bash compose/verify/serving/verify-apps.sh   # extended: UIs, event apps, agents, streaming extras
+bash compose/verify/observability/verify-telemetry.sh  # OTLP producer -> collector -> Kafka
 ```
 
 `telemetry-agent` runs with the `apps`/`compute` profiles. It uses the Docker
 Engine API (GET only) to ship infrastructure container logs, container stats
-and availability probes to the collector; see `otel/infra-targets.yaml`.
+and availability probes to the collector; see `iac/observability/otel/infra-targets.yaml`.
 
-Extended layer (current count in `docs/spikes/apps-verification.md`): lambda
+Extended layer (current count in `docs/evidence/apps-verification.md`): lambda
 speed layer, telemetry landing/rollup/replay, reconciliation, maintenance, DLQ
 quarantine, event apps, Livy/Connect/Thrift, Jupyter notebook execution,
 Grafana dashboard (+13000), alert bridge, ontology graph store, agent tools,
 the Model Gateway contract client, OpenLineage/Marquez lineage and the
-self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
-`docs/spikes/lineage-supabase.md`.
+self-hosted Supabase backend. Evidence: `docs/evidence/apps-verification.md` and
+`docs/evidence/lineage-supabase.md`.
 
 ### Using the UIs
 
@@ -79,7 +79,7 @@ self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
   decisions. Built by Zensical; strict link validation (DEC-DP-022).
 - Documentation MCP: http://127.0.0.1:8087/mcp - read-only agent knowledge
   server over the same docs (DEC-DP-024). Health at `/health`; client setup in
-  `docs/user/agents/mcp.md`.
+  `docs/domains/docs/guides/mcp.md`.
 - Cube semantic API: http://127.0.0.1:14000 - BI semantic layer over the
   governed Iceberg tables through Trino; SQL API on `127.0.0.1:15432`
   (DEC-DP-025).
@@ -93,7 +93,7 @@ self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
   reconciliation, maintenance and ontology-rebuild jobs; state in
   `data/orch/`.
 - Metabase: http://127.0.0.1:13001 - BI dashboards and questions over Cube;
-  setup via `bash setup-metabase.sh`.
+  setup via `bash compose/init/analytics/setup-metabase.sh`.
 - Marquez: http://127.0.0.1:13003 - OpenLineage lineage UI; API at
   http://127.0.0.1:15000; durable store `data/marquez-db/`.
 - Supabase: http://127.0.0.1:54321 - self-hosted gateway (REST/Auth/Storage/
@@ -117,29 +117,29 @@ self-hosted Supabase backend. Evidence: `docs/spikes/apps-verification.md` and
 ### Documentation verification
 
 ```bash
-bash verify-docs.sh
+bash compose/verify/docs/verify-docs.sh
 ```
 
 Builds the pinned docs images, starts `docs` + `docs-mcp`, checks the rendered
 site, the raw D4 artifacts, the MCP health endpoint and a Streamable HTTP tool
-call. Evidence: `docs/spikes/docs-site.md` and `docs/spikes/docs-mcp.md`.
+call. Evidence: `docs/evidence/docs-site.md` and `docs/evidence/docs-mcp.md`.
 
 ### Cube and Metabase verification
 
 ```bash
-bash verify-cube-metabase.sh
-bash setup-metabase-reports.sh
-bash start-llm-gateway.sh
-bash verify-metabase-ai.sh
+bash compose/verify/semantics/verify-cube-metabase.sh
+bash compose/init/analytics/setup-metabase-reports.sh
+bash compose/init/agents/start-llm-gateway.sh
+bash compose/verify/semantics/verify-metabase-ai.sh
 ```
 
-`verify-cube-metabase.sh` starts the lakehouse, Cube, Metabase and the Metabase
+`compose/verify/semantics/verify-cube-metabase.sh` starts the lakehouse, Cube, Metabase and the Metabase
 application database, runs a Cube SQL query, initialises Metabase, connects it
 to Cube and executes a Cube SQL question through Metabase.
-`setup-metabase-reports.sh` creates the six TLC saved questions and the **TLC
-Trip Analytics** dashboard. `verify-metabase-ai.sh` checks the Metabase →
+`compose/init/analytics/setup-metabase-reports.sh` creates the six TLC saved questions and the **TLC
+Trip Analytics** dashboard. `compose/verify/semantics/verify-metabase-ai.sh` checks the Metabase →
 Workbench Model Gateway AI provider and runs a real Metabot chat turn.
-Evidence: `docs/spikes/cube-metabase.md`.
+Evidence: `docs/evidence/cube-metabase.md`.
 
 ### DBCode
 
@@ -147,33 +147,33 @@ DBCode connects from the host to the loopback listeners: Kyuubi
 `127.0.0.1:10009` (Apache Hive driver), UC PostgreSQL `127.0.0.1:5432`
 (read-only metadata), Kafka `127.0.0.1:9094` (host listener) and downloaded
 Parquet exports. The Spark Thrift Server on `:10000` is a smoke-test endpoint,
-not a catalog-configured data path. Full recipes: `docs/user/connecting/`.
+not a catalog-configured data path. Full recipes: `docs/connecting/`.
 
 ```bash
-bash verify-dbcode.sh       # Kyuubi, UC PostgreSQL, Kafka and Parquet paths
-bash download-parquet.sh    # stream an export to data/lakehouse/dbcode/
+bash compose/verify/access/verify-dbcode.sh       # Kyuubi, UC PostgreSQL, Kafka and Parquet paths
+bash compose/init/storage/download-parquet.sh    # stream an export to data/lakehouse/dbcode/
 ```
 
 Silo's bind-mounted objects are not directly readable Parquet, so the helper
 downloads a real object through the S3 API first. Evidence:
-`docs/spikes/dbcode-connectivity.md`.
+`docs/evidence/dbcode-connectivity.md`.
 
 ### Schema registry verification
 
 ```bash
-bash verify-registry.sh
+bash compose/verify/streaming/verify-registry.sh
 ```
 
 Checks registry readiness, the registered `trip-event` schema, the BACKWARD
 compatibility rule and producer-side validation. Evidence:
-`docs/spikes/registry.md`.
+`docs/evidence/registry.md`.
 
 ### Identity provider and authorization
 
 ```bash
 docker compose up -d dex uc-token-init
-bash provision-uc-authz.sh
-bash verify-idp.sh
+bash compose/init/governance/provision-uc-authz.sh
+bash compose/verify/governance/verify-idp.sh
 ```
 
 Dex issues client-credentials service tokens; `uc-token-init` exchanges them
@@ -181,7 +181,7 @@ for UC tokens at `data/uc-tokens/`. UC authorization is enabled, anonymous
 catalog access is rejected, and the platform/serving/agent identities have
 least-privilege grants. The UC signing key and config persist under
 `data/uc/conf/`, so tokens survive UC restarts. Evidence:
-`docs/spikes/governance.md`.
+`docs/evidence/governance.md`.
 
 Tokens expire after 24 hours; rerun `uc-token-init` and restart clients that
 cached a token at startup after expiry until a refresh sidecar lands.
@@ -189,20 +189,20 @@ cached a token at startup after expiry until a refresh sidecar lands.
 ### Orchestration verification
 
 ```bash
-bash verify-orchestration.sh
+bash compose/verify/compute/verify-orchestration.sh
 ```
 
 Starts Dagster and its daemon, runs the Docker-socket smoke job, the export
 job and the ontology-rebuild job, and checks the daily schedule. Evidence:
-`docs/spikes/orchestration.md`. Control-plane RBAC, chaos API and Portal job
-launches are covered by `docs/spikes/control-plane.md` and `verify-apps.sh`.
+`docs/evidence/orchestration.md`. Control-plane RBAC, chaos API and Portal job
+launches are covered by `docs/evidence/control-plane.md` and `compose/verify/serving/verify-apps.sh`.
 
 
 ## Notes
 
 - The UC container needs `uc/classpath` (PostgreSQL driver) and the
   `uc/extensions` credential generator — spike findings, see the entrypoint
-  comments and `docs/spikes/dec-dp-013-stage2.md`.
+  comments and `docs/evidence/dec-dp-013-stage2.md`.
 - `MINIO_DOMAIN` + the `lakehouse.lakehouse` alias unify S3 addressing styles
   for the UC server's SDK.
 - When the application workloads land (pipelines, serving, agents), the D4

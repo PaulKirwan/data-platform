@@ -1,7 +1,7 @@
-<!-- d4-generated: model-sha256=0f6018426689734983ff4cb121f0fb932e9cb8d39c378c256de0651bcaa0f070 sidecar-sha256=755ce9c412f55e71cf55edf90cbdf3ac9ae73f7e3079fa063b2d92888b7606fd theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
-# [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
+<!-- d4-generated: model-sha256=ade3f185249a45d3c6dc236f8f6ad29e7665b1e7d3df37d1af91c0988bdb07b7 sidecar-sha256=c1c43b54d4ee4a9766864bc8d639b97b4ba0ea823ec10d5366808abbfcd78fe0 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
+# Alembic — L2 Container View — L2 control and delivery
 
-**View:** L2 Container View · **Focus:** —
+**View:** L2 Container View · **Named view:** L2 control and delivery · **Traceability:** `SYS-DATA-PLATFORM`
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
 
@@ -9,9 +9,9 @@
 
 ## Overview
 
-This container view shows the deployable/runtime units inside **Open Standards Data Platform**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
+This container view shows the deployable/runtime units inside **Alembic**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
 
-- **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
+- **System:** [SYS-DATA-PLATFORM] Alembic
 - **View:** L2 — Container View
 - **Nodes:** 18 — 1 system, 15 containers, 2 persons
 - **Relationships:** 15; **boundary crossings:** 0
@@ -20,17 +20,17 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_EVENTAPPS["<code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code><br/><b>Event-Driven Applications</b><br/><i>[Container: service; Python, Kafka Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_FLINK["<code>[SYS-DATA-PLATFORM.CNT-FLINK]</code><br/><b>Stream Processing (Flink)</b><br/><i>[Container: service; Apache Flink]</i>"]:::container
@@ -50,82 +50,310 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
-  PER_DEV -->|"[REL-DEV-EVENTAPPS-01] Build and deploy event-driven services (CI/CD)"| SYS_DATA_PLATFORM_CNT_EVENTAPPS
-  PER_ENG -->|"[REL-ENG-PORTAINER-01] Manage the local container stack (Docker Engine API)"| SYS_DATA_PLATFORM_CNT_PORTAINER
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01] Crash, lose disks and restore for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)"| SYS_DATA_PLATFORM_CNT_METABASE
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01] Crash and restart for recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01] Crash, back up and restore catalog state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02] Validate against registered schemas; Resolve trip schemas (Apicurio REST / HTTP)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01] Front Flink SQL engines (experimental) (JDBC / Kyuubi Thrift (Flink SQL engine))"| SYS_DATA_PLATFORM_CNT_FLINK
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01] Run the Gold Export Publisher (Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01] Submit scheduled Spark jobs (Docker exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01] Run recovery drills (HTTPS / chaos API)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01] Trigger scheduled jobs (HTTPS / orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LINEAGE-01] Emit OpenLineage run events (OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
+  style SYS_DATA_PLATFORM fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  PER_DEV -->|"[REL-DEV-EVENTAPPS-01]<br/>Build and deploy event-driven<br/>services (CI/CD)"| SYS_DATA_PLATFORM_CNT_EVENTAPPS
+  PER_ENG -->|"[REL-ENG-PORTAINER-01]<br/>Manage the local container stack<br/>(Docker Engine API)"| SYS_DATA_PLATFORM_CNT_PORTAINER
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-KAFKA-01]<br/>Crash, lose disks and restore for<br/>recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-LAKEHOUSE-01]<br/>Crash, lose disks and restore for<br/>recovery drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-METABASE-01]<br/>Back up and restore the Metabase<br/>application database (pg_dump /…"| SYS_DATA_PLATFORM_CNT_METABASE
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-ORCH-01]<br/>Crash and restart for recovery<br/>drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-SPARK-01]<br/>Crash and restart for recovery<br/>drills (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_CHAOS -->|"[REL-CHAOS-UC-01]<br/>Crash, back up and restore catalog<br/>state (Docker Compose API)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-REGISTRY-01]<br/>[REL-INGEST-REGISTRY-02]<br/>Validate against registered schemas…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-FLINK-01]<br/>Front Flink SQL engines<br/>(experimental) (JDBC / Kyuubi Thrif…"| SYS_DATA_PLATFORM_CNT_FLINK
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SERVING-01]<br/>Run the Gold Export Publisher<br/>(Docker exec / Python)"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-SPARK-01]<br/>Submit scheduled Spark jobs (Docker<br/>exec / Spark submit)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CHAOS-01]<br/>Run recovery drills (HTTPS / chaos<br/>API)"| SYS_DATA_PLATFORM_CNT_CHAOS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ORCH-01]<br/>Trigger scheduled jobs (HTTPS /<br/>orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LINEAGE-01]<br/>Emit OpenLineage run events<br/>(OpenLineage HTTP / JSON)"| SYS_DATA_PLATFORM_CNT_LINEAGE
 ```
+
+## Legend
+
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#FFE4E6; border:1.5px solid #DB2777; color:#0F172A">Queue</span>
+<span class="d4-chip" style="background:#C7D2FE; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+Dashed connectors are asynchronous (open arrowhead).
 
 ## Nodes
 
-| ID | Name | Kind | Type / technology | Status | Standards |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
-| `[PER-ENG]` | Data Engineer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM]` | Open Standards Data Platform | System | — | — | — |
-| `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
-| `[SYS-DATA-PLATFORM.CNT-INGEST]` | Ingestion Gateway | Container | gateway; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LINEAGE]` | OpenLineage Lineage Service | Container | service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAINER]` | Container Management UI | Container | ui; Portainer CE 2.45.6 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
-| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Kind</th><th>Technology</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[PER-DEV]</code></td>
+      <td>Application Developer</td>
+      <td>Person · internal</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-ENG]</code></td>
+      <td>Data Engineer</td>
+      <td>Person · internal</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM]</code></td>
+      <td>Alembic</td>
+      <td>System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></td>
+      <td>Chaos Harness</td>
+      <td>Container · service</td>
+      <td>Docker Compose, Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></td>
+      <td>Event-Driven Applications</td>
+      <td>Container · service</td>
+      <td>Python, Kafka Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></td>
+      <td>Stream Processing (Flink)</td>
+      <td>Container · service</td>
+      <td>Apache Flink</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></td>
+      <td>Ingestion Gateway</td>
+      <td>Container · gateway</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></td>
+      <td>Event Streaming</td>
+      <td>Container · queue</td>
+      <td>Apache Kafka</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></td>
+      <td>SQL Gateway</td>
+      <td>Container · gateway</td>
+      <td>Apache Kyuubi</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></td>
+      <td>Iceberg Lakehouse</td>
+      <td>Container · database</td>
+      <td>pgsty/silo (MinIO fork, S3 API), Apache Iceberg</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></td>
+      <td>OpenLineage Lineage Service</td>
+      <td>Container · service</td>
+      <td>OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></td>
+      <td>Metabase BI</td>
+      <td>Container · ui</td>
+      <td>Metabase 0.65.9.4, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></td>
+      <td>Orchestration</td>
+      <td>Container · service</td>
+      <td>Dagster</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PORTAINER]</code></td>
+      <td>Container Management UI</td>
+      <td>Container · ui</td>
+      <td>Portainer CE 2.45.6</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></td>
+      <td>Platform Portal</td>
+      <td>Container · ui</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></td>
+      <td>Query Serving App</td>
+      <td>Container · service</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></td>
+      <td>Spark Compute</td>
+      <td>Container · service</td>
+      <td>Apache Spark 4.1, Apache Spark 3.5 (Livy path)</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></td>
+      <td>Unity Catalog</td>
+      <td>Container · service</td>
+      <td>Unity Catalog OSS</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ### Node notes
 
-- **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
-- **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
-- **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications** — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)** — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway** — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service** — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PORTAINER] Container Management UI** — Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference admin credential is documented in docs/spikes/portainer.md; change it before any non-local use. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
+- **Application Developer** `[PER-DEV]` — Builds traditional applications on the platform: event-driven services and query serving.
+- **Data Engineer** `[PER-ENG]` — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
+- **Chaos Harness** `[SYS-DATA-PLATFORM.CNT-CHAOS]` · owner: data-platform-team — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted scripts/operations/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009.
+- **Event-Driven Applications** `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` · owner: data-platform-team — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks.
+- **Stream Processing (Flink)** `[SYS-DATA-PLATFORM.CNT-FLINK]` · owner: data-platform-team — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture.
+- **Ingestion Gateway** `[SYS-DATA-PLATFORM.CNT-INGEST]` · owner: data-platform-team — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008).
+- **Event Streaming** `[SYS-DATA-PLATFORM.CNT-KAFKA]` · owner: data-platform-team — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023).
+- **SQL Gateway** `[SYS-DATA-PLATFORM.CNT-KYUUBI]` · owner: data-platform-team — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
+- **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
+- **OpenLineage Lineage Service** `[SYS-DATA-PLATFORM.CNT-LINEAGE]` · owner: data-platform-team — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/.
+- **Metabase BI** `[SYS-DATA-PLATFORM.CNT-METABASE]` · owner: data-platform-team — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/init/analytics/setup-metabase.sh; the reference is loopback-only with no SSO.
+- **Orchestration** `[SYS-DATA-PLATFORM.CNT-ORCH]` · owner: data-platform-team — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory.
+- **Container Management UI** `[SYS-DATA-PLATFORM.CNT-PORTAINER]` · owner: data-platform-team — Portainer CE web console for the local Docker stack, reachable only on loopback. It mounts the Docker socket to list, inspect, start/stop and restart the platform's containers and stacks (including the chaos-harness targets), so it is an operator convenience surface rather than part of the data path. Durable Portainer state (admin account and settings) is bind-mounted under data/portainer/ (DEC-DP-009). The local reference admin credential is documented in docs/evidence/portainer.md; change it before any non-local use.
+- **Platform Portal** `[SYS-DATA-PLATFORM.CNT-PORTAL]` · owner: data-platform-team — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020/034).
+- **Query Serving App** `[SYS-DATA-PLATFORM.CNT-SERVING]` · owner: data-platform-team — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana.
+- **Spark Compute** `[SYS-DATA-PLATFORM.CNT-SPARK]` · owner: data-platform-team — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog.
+- **Unity Catalog** `[SYS-DATA-PLATFORM.CNT-UC]` · owner: data-platform-team — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it.
 
 ## Relationships
 
-| Relationship IDs | From | To | Action | Protocol | Sync | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-DEV-EVENTAPPS-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications | Build and deploy event-driven services | CI/CD | sync | active |
-| `[REL-ENG-PORTAINER-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-PORTAINER] Container Management UI | Manage the local container stack | Docker Engine API | sync | active |
-| `[REL-CHAOS-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Crash, lose disks and restore for recovery drills | Docker Compose API | sync | active |
-| `[REL-CHAOS-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Crash, lose disks and restore for recovery drills | Docker Compose API | sync | active |
-| `[REL-CHAOS-METABASE-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | Back up and restore the Metabase application database | pg_dump / pg_restore | sync | active |
-| `[REL-CHAOS-ORCH-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | Crash and restart for recovery drills | Docker Compose API | sync | active |
-| `[REL-CHAOS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Crash and restart for recovery drills | Docker Compose API | sync | active |
-| `[REL-CHAOS-UC-01]` | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Crash, back up and restore catalog state | Docker Compose API | sync | active |
-| `[REL-INGEST-REGISTRY-01, REL-INGEST-REGISTRY-02]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Validate against registered schemas; Resolve trip schemas | Apicurio REST / HTTP | sync | active |
-| `[REL-KYUUBI-FLINK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | Front Flink SQL engines (experimental) | JDBC / Kyuubi Thrift (Flink SQL engine) | sync | active |
-| `[REL-ORCH-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Run the Gold Export Publisher | Docker exec / Python | sync | active |
-| `[REL-ORCH-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Submit scheduled Spark jobs | Docker exec / Spark submit | sync | active |
-| `[REL-PORTAL-CHAOS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Run recovery drills | HTTPS / chaos API | sync | active |
-| `[REL-PORTAL-ORCH-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | Trigger scheduled jobs | HTTPS / orchestrator API | sync | active |
-| `[REL-SPARK-LINEAGE-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service | Emit OpenLineage run events | OpenLineage HTTP / JSON | async | active |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>Relationship</th><th>From</th><th>To</th><th>Action</th><th>Protocol</th><th>Sync</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-EVENTAPPS-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Event-Driven Applications<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></span></td>
+      <td>Build and deploy event-driven services</td>
+      <td>CI/CD</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-PORTAINER-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Container Management UI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAINER]</code></span></td>
+      <td>Manage the local container stack</td>
+      <td>Docker Engine API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-KAFKA-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Crash, lose disks and restore for recovery drills</td>
+      <td>Docker Compose API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-LAKEHOUSE-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Crash, lose disks and restore for recovery drills</td>
+      <td>Docker Compose API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-METABASE-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Metabase BI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></span></td>
+      <td>Back up and restore the Metabase application database</td>
+      <td>pg_dump / pg_restore</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-ORCH-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Crash and restart for recovery drills</td>
+      <td>Docker Compose API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-SPARK-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Crash and restart for recovery drills</td>
+      <td>Docker Compose API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CHAOS-UC-01]</code></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Crash, back up and restore catalog state</td>
+      <td>Docker Compose API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-REGISTRY-01]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Validate against registered schemas</td>
+      <td>Apicurio REST / HTTP</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-REGISTRY-02]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Resolve trip schemas</td>
+      <td>Apicurio REST / HTTP</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-KYUUBI-FLINK-01]</code></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Stream Processing (Flink)<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></span></td>
+      <td>Front Flink SQL engines (experimental)</td>
+      <td>JDBC / Kyuubi Thrift (Flink SQL engine)</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ORCH-SERVING-01]</code></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Run the Gold Export Publisher</td>
+      <td>Docker exec / Python</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ORCH-SPARK-01]</code></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Submit scheduled Spark jobs</td>
+      <td>Docker exec / Spark submit</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-CHAOS-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Run recovery drills</td>
+      <td>HTTPS / chaos API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-ORCH-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Trigger scheduled jobs</td>
+      <td>HTTPS / orchestrator API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SPARK-LINEAGE-01]</code></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>OpenLineage Lineage Service<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></span></td>
+      <td>Emit OpenLineage run events</td>
+      <td>OpenLineage HTTP / JSON</td>
+      <td>async</td>
+    </tr>
+  </tbody>
+</table>
+</div>
+

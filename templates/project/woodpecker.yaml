@@ -1,0 +1,40 @@
+# Reusable Woodpecker pipeline template for a data-platform project repository.
+# The project repo holds its own contract/config and pipeline; deployment logic
+# stays in the portable platform deployment CLI. Copy this file to
+# .woodpecker.yaml in the project repository. Set repository secrets
+# `deployment_client_id` and `deployment_client_secret` (scoped project/env
+# service principal from Dex/OpenBao) in Woodpecker.
+when:
+  - event: [push, manual]
+
+steps:
+  - name: deploy-platform
+    image: data-platform/deployment-api:latest
+    environment:
+      DEPLOYMENT_API_URL: http://deployment-api:8206
+      DEX_TOKEN_URL: http://dex:5556/token
+      DEPLOYMENT_CLIENT_ID:
+        from_secret: deployment_client_id
+      DEPLOYMENT_CLIENT_SECRET:
+        from_secret: deployment_client_secret
+    commands:
+      - |
+        set -eu
+        ENVIRONMENT=develop
+        if [ -n "${CI_COMMIT_TAG:-}" ]; then
+          ENVIRONMENT=production
+        elif [ "${CI_COMMIT_BRANCH:-main}" = "uat" ]; then
+          ENVIRONMENT=uat
+        elif [ "${CI_COMMIT_BRANCH:-main}" = "production" ]; then
+          ENVIRONMENT=production
+        fi
+        python -m alembic_platform.deployment.cli \
+          --config project.yaml \
+          --project "$CI_REPO_NAME" \
+          --workspace demo-workspace \
+          --environment "$ENVIRONMENT" \
+          --action apply \
+          --provider forgejo \
+          --repository "$CI_REPO" \
+          --commit "$CI_COMMIT_SHA" \
+          --pipeline-run "$CI_PIPELINE_NUMBER"

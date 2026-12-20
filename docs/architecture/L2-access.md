@@ -1,7 +1,7 @@
-<!-- d4-generated: model-sha256=5fa7662c3b2c5bf55f850a661108a862f772c5c444015343d86d8c0d550e46c7 sidecar-sha256=3d1b39bc64ba73ed0a1a5a2a2deee58691c051879bf05618e87949c829ae5567 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
-# [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
+<!-- d4-generated: model-sha256=4fb538f4d681846c72c3a92e7d6ce44cbc01ec25e0e5d071cb631a4bdd0ba54a sidecar-sha256=529d01e9312f3ddf3feee511690647383492e7aa2f61e9c9a4f443ade28ff936 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
+# Alembic — L2 Container View — L2 access and documentation
 
-**View:** L2 Container View · **Focus:** —
+**View:** L2 Container View · **Named view:** L2 access and documentation · **Traceability:** `SYS-DATA-PLATFORM`
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
 
@@ -9,9 +9,9 @@
 
 ## Overview
 
-This container view shows the deployable/runtime units inside **Open Standards Data Platform**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
+This container view shows the deployable/runtime units inside **Alembic**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
 
-- **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
+- **System:** [SYS-DATA-PLATFORM] Alembic
 - **View:** L2 — Container View
 - **Nodes:** 26 — 1 system, 18 containers, 4 externals, 3 persons
 - **Relationships:** 43; **boundary crossings:** 6
@@ -20,17 +20,17 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
@@ -52,177 +52,702 @@ flowchart TD
   end
   EXT_AGENT["<code>[EXT-AGENT]</code><br/><b>AI Agents</b><br/><i>[External System]</i>"]:::external
   EXT_BI["<code>[EXT-BI]</code><br/><b>BI and Analytics Tools</b><br/><i>[External SaaS]</i>"]:::external
-  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Data Platform Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
+  EXT_CONTROL_PLANE["<code>[EXT-CONTROL-PLANE]</code><br/><b>Alembic Control Plane</b><br/><i>[External System]</i><br/>🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x"]:::external
   EXT_DBCODE["<code>[EXT-DBCODE]</code><br/><b>DBCode Database Client</b><br/><i>[External System]</i>"]:::external
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
-  EXT_AGENT -->|"[REL-AGENT-DOCS-01] 🔒 Retrieve documentation context (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
+  style SYS_DATA_PLATFORM fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  EXT_AGENT -->|"[REL-AGENT-DOCS-01]<br/>🔒 Retrieve documentation context<br/>(MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01]<br/>🔒 Fetch AI-ready semantic context<br/>(HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  EXT_BI -->|"[REL-BI-SEMANTIC-01]<br/>🔒 Fetch Ossie semantic models (HTTPS<br/>/ JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-IDP-01]<br/>🔒 Authenticate users and product<br/>service principals and resolve OIDC…"| SYS_DATA_PLATFORM_CNT_IDP
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01] 🔒 Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_UC
+  EXT_CONTROL_PLANE -->|"[REL-CONTROL-PLANE-UC-01]<br/>🔒 Plan and apply database assets<br/>through Unity Catalog and Iceberg…"| SYS_DATA_PLATFORM_CNT_UC
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01] 🔒 Inspect downloaded Parquet exports (read-only) (S3 API download / local Parquet)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  EXT_DBCODE -.->|"[REL-DBCODE-LAKEHOUSE-01]<br/>🔒 Inspect downloaded Parquet exports<br/>(read-only) (S3 API download / loc…"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-CUBE-01] Explore cubes and metrics (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_CUBE
-  PER_ANALYST -->|"[REL-ANALYST-DOCS-01] Read getting-started and SQL connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
-  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01] Monitor dashboards (HTTPS)"| SYS_DATA_PLATFORM_CNT_GRAFANA
-  PER_ANALYST -->|"[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE
-  PER_ANALYST -->|"[REL-ANALYST-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  PER_ANALYST -->|"[REL-ANALYST-SERVING-01] Consume curated data products (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
-  PER_DEV -->|"[REL-DEV-CUBE-01] Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE
-  PER_DEV -->|"[REL-DEV-DOCS-01] Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
-  PER_DEV -->|"[REL-DEV-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  PER_DEV -->|"[REL-DEV-SUPABASE-01] Build applications against Supabase APIs (HTTPS)"| SYS_DATA_PLATFORM_CNT_SUPABASE
-  PER_ENG -->|"[REL-ENG-CHAOS-01] Trigger recovery drills (HTTPS)"| SYS_DATA_PLATFORM_CNT_CHAOS
-  PER_ENG -->|"[REL-ENG-DOCS-01] Read the user guide and architecture docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
-  PER_ENG -->|"[REL-ENG-LINEAGE-01] Inspect Spark lineage (HTTPS)"| SYS_DATA_PLATFORM_CNT_LINEAGE
-  PER_ENG -->|"[REL-ENG-NOTEBOOKS-01] Author and run notebooks (HTTPS)"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  PER_ENG -->|"[REL-ENG-ONTOLOGY-01] Curate ontology relations (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  PER_ENG -->|"[REL-ENG-PORTAL-01] Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)"| SYS_DATA_PLATFORM_CNT_DOCS
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-ONTOLOGY-01] Trigger ontology rebuilds (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01] Link to the Cube semantic API (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01] Link to the documentation site (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-GRAFANA-01] Link to dashboards (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-LAKEHOUSE-01] Link to the object-store console (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-LINEAGE-01] Link to the lineage UI (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LINEAGE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_METABASE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-NOTEBOOKS-01] Link to notebooks (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ONTOLOGY-01] Link to ontology API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SERVING-01] Link to curated-data API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SUPABASE-01] Link to Supabase Studio (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-WEBAPP-01] Link to the BaaS web app (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP
-  SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-IDP-01] Exchange and verify identity tokens (OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
+  PER_ANALYST -->|"[REL-ANALYST-CUBE-01]<br/>Explore cubes and metrics (HTTPS /<br/>JSON)"| SYS_DATA_PLATFORM_CNT_CUBE
+  PER_ANALYST -->|"[REL-ANALYST-DOCS-01]<br/>Read getting-started and SQL<br/>connection guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
+  PER_ANALYST -->|"[REL-ANALYST-GRAFANA-01]<br/>Monitor dashboards (HTTPS)"| SYS_DATA_PLATFORM_CNT_GRAFANA
+  PER_ANALYST -->|"[REL-ANALYST-METABASE-01]<br/>Build dashboards and questions<br/>(HTTPS)"| SYS_DATA_PLATFORM_CNT_METABASE
+  PER_ANALYST -->|"[REL-ANALYST-PORTAL-01]<br/>Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
+  PER_ANALYST -->|"[REL-ANALYST-SERVING-01]<br/>Consume curated data products (HTTPS<br/>/ JSON)"| SYS_DATA_PLATFORM_CNT_SERVING
+  PER_DEV -->|"[REL-DEV-CUBE-01]<br/>Author Cube data models (Git)"| SYS_DATA_PLATFORM_CNT_CUBE
+  PER_DEV -->|"[REL-DEV-DOCS-01]<br/>Read API and platform guides (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
+  PER_DEV -->|"[REL-DEV-PORTAL-01]<br/>Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
+  PER_DEV -->|"[REL-DEV-SEMANTIC-01]<br/>Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  PER_DEV -->|"[REL-DEV-SUPABASE-01]<br/>Build applications against Supabase<br/>APIs (HTTPS)"| SYS_DATA_PLATFORM_CNT_SUPABASE
+  PER_ENG -->|"[REL-ENG-CHAOS-01]<br/>Trigger recovery drills (HTTPS)"| SYS_DATA_PLATFORM_CNT_CHAOS
+  PER_ENG -->|"[REL-ENG-DOCS-01]<br/>Read the user guide and architecture<br/>docs (HTTPS)"| SYS_DATA_PLATFORM_CNT_DOCS
+  PER_ENG -->|"[REL-ENG-LINEAGE-01]<br/>Inspect Spark lineage (HTTPS)"| SYS_DATA_PLATFORM_CNT_LINEAGE
+  PER_ENG -->|"[REL-ENG-NOTEBOOKS-01]<br/>Author and run notebooks (HTTPS)"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
+  PER_ENG -->|"[REL-ENG-ONTOLOGY-01]<br/>Curate ontology relations (Git)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  PER_ENG -->|"[REL-ENG-PORTAL-01]<br/>Open the platform portal (HTTPS)"| SYS_DATA_PLATFORM_CNT_PORTAL
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-DOCS-01]<br/>Ground tool use in platform<br/>documentation (MCP / Streamable…"| SYS_DATA_PLATFORM_CNT_DOCS
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-IDP-01]<br/>Obtain read-only service identity<br/>(OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-ONTOLOGY-01]<br/>Resolve entities and ownership<br/>(HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01]<br/>Fetch metric definitions (HTTPS /<br/>JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01]<br/>Mirror governed metric definitions<br/>(Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01]<br/>Ingest Ossie semantic models (File /<br/>HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_ORCH -->|"[REL-ORCH-ONTOLOGY-01]<br/>Trigger ontology rebuilds (HTTPS /<br/>JSON)"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-CUBE-01]<br/>Link to the Cube semantic API (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-DOCS-01]<br/>Link to the documentation site<br/>(HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-GRAFANA-01]<br/>Link to dashboards (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-LAKEHOUSE-01]<br/>Link to the object-store console<br/>(HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-LINEAGE-01]<br/>Link to the lineage UI (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_LINEAGE
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-METABASE-01]<br/>Link to Metabase (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_METABASE
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-NOTEBOOKS-01]<br/>Link to notebooks (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_NOTEBOOKS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-ONTOLOGY-01]<br/>Link to ontology API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_ONTOLOGY
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01]<br/>Link to semantic API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SERVING-01]<br/>Link to curated-data API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SUPABASE-01]<br/>Link to Supabase Studio (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-WEBAPP-01]<br/>Link to the BaaS web app (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP
+  SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-IDP-01]<br/>Exchange and verify identity tokens<br/>(OIDC / HTTPS)"| SYS_DATA_PLATFORM_CNT_IDP
 ```
+
+## Legend
+
+<span class="d4-chip" style="background:#CBD5E1; border:1.5px solid #64748B; color:#334155">External system</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#C7D2FE; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+<span class="d4-chip" style="border:1.5px solid #DC2626; color:#DC2626">🔒 Cross-boundary</span> — requires security review.
+Dashed connectors are asynchronous (open arrowhead).
 
 ## Nodes
 
-| ID | Name | Kind | Type / technology | Status | Standards |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `[EXT-AGENT]` | AI Agents | External | external_system | — | — |
-| `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
-| `[EXT-CONTROL-PLANE]` | Data Platform Control Plane | External | external_system | — | OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x |
-| `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
-| `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
-| `[PER-DEV]` | Application Developer | Person | internal_person | — | — |
-| `[PER-ENG]` | Data Engineer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM]` | Open Standards Data Platform | System | — | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-CHAOS]` | Chaos Harness | Container | service; Docker Compose, Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, Trino driver, Postgres SQL API | active | — |
-| `[SYS-DATA-PLATFORM.CNT-DOCS]` | Documentation Site | Container | ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose | active | — |
-| `[SYS-DATA-PLATFORM.CNT-GRAFANA]` | Grafana Dashboards | Container | ui; Grafana | active | — |
-| `[SYS-DATA-PLATFORM.CNT-IDP]` | Identity Provider | Container | service; Dex | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LINEAGE]` | OpenLineage Lineage Service | Container | service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ORCH]` | Orchestration | Container | service; Dagster | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PORTAL]` | Platform Portal | Container | ui; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SUPABASE]` | Supabase Application Backend | Container | service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
-| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Kind</th><th>Technology</th><th>Standards</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[EXT-AGENT]</code></td>
+      <td>AI Agents</td>
+      <td>External · External System</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[EXT-BI]</code></td>
+      <td>BI and Analytics Tools</td>
+      <td>External · External SaaS</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[EXT-CONTROL-PLANE]</code></td>
+      <td>Alembic Control Plane</td>
+      <td>External · External System</td>
+      <td></td>
+      <td class="d4-std">OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[EXT-DBCODE]</code></td>
+      <td>DBCode Database Client</td>
+      <td>External · External System</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-ANALYST]</code></td>
+      <td>Data Analyst</td>
+      <td>Person · internal</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-DEV]</code></td>
+      <td>Application Developer</td>
+      <td>Person · internal</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-ENG]</code></td>
+      <td>Data Engineer</td>
+      <td>Person · internal</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM]</code></td>
+      <td>Alembic</td>
+      <td>System</td>
+      <td></td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></td>
+      <td>Agent Runtime</td>
+      <td>Container · service</td>
+      <td>Python, HTTP APIs, Model Gateway Client</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></td>
+      <td>Chaos Harness</td>
+      <td>Container · service</td>
+      <td>Docker Compose, Python, FastAPI</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></td>
+      <td>Cube Core Semantic Layer</td>
+      <td>Container · service</td>
+      <td>Cube Core 1.8.39, Trino driver, Postgres SQL API</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></td>
+      <td>Documentation Site</td>
+      <td>Container · ui</td>
+      <td>Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></td>
+      <td>Grafana Dashboards</td>
+      <td>Container · ui</td>
+      <td>Grafana</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></td>
+      <td>Identity Provider</td>
+      <td>Container · service</td>
+      <td>Dex</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></td>
+      <td>Iceberg Lakehouse</td>
+      <td>Container · database</td>
+      <td>pgsty/silo (MinIO fork, S3 API), Apache Iceberg</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></td>
+      <td>OpenLineage Lineage Service</td>
+      <td>Container · service</td>
+      <td>OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></td>
+      <td>Metabase BI</td>
+      <td>Container · ui</td>
+      <td>Metabase 0.65.9.4, PostgreSQL 16.9</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></td>
+      <td>Notebook Analytics</td>
+      <td>Container · ui</td>
+      <td>JupyterLab, Spark Connect Client</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></td>
+      <td>Semantic Ontology Layer</td>
+      <td>Container · service</td>
+      <td>Python, SQLite</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></td>
+      <td>Orchestration</td>
+      <td>Container · service</td>
+      <td>Dagster</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></td>
+      <td>Platform Portal</td>
+      <td>Container · ui</td>
+      <td>Python, FastAPI</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></td>
+      <td>Semantic Layer</td>
+      <td>Container · service</td>
+      <td>Apache Ossie (YAML spec), Python</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></td>
+      <td>Query Serving App</td>
+      <td>Container · service</td>
+      <td>Python, FastAPI</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></td>
+      <td>Supabase Application Backend</td>
+      <td>Container · service</td>
+      <td>Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></td>
+      <td>Unity Catalog</td>
+      <td>Container · service</td>
+      <td>Unity Catalog OSS</td>
+      <td class="d4-std"></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></td>
+      <td>BaaS Web Application</td>
+      <td>Container · ui</td>
+      <td>HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions</td>
+      <td class="d4-std"></td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ### Node notes
 
-- **[EXT-AGENT] AI Agents** — External LLM applications fetching AI-ready semantic context from the semantic API. Owner: external
-- **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
-- **[EXT-CONTROL-PLANE] Data Platform Control Plane** — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, Git-deployable manifests and deterministic deployments. Platform-side integration requirements are tracked in docs/spikes/control-plane-integration.md. Owner: data-platform-team
-- **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
-- **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
-- **[PER-DEV] Application Developer** — Builds traditional applications on the platform: event-driven services and query serving.
-- **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness** — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted chaos/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site** — Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards** — Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/spikes/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -> Iceberg -> serving, not Prometheus. Alerting fires webhooks at the alert bridge. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider** — Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service** — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ORCH] Orchestration** — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal** — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, with its technology icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend** — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
+- **AI Agents** `[EXT-AGENT]` · owner: external — External LLM applications fetching AI-ready semantic context from the semantic API.
+- **BI and Analytics Tools** `[EXT-BI]` · owner: external — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server.
+- **Alembic Control Plane** `[EXT-CONTROL-PLANE]` · owner: data-platform-team — Separate multi-product control plane repository (SYS-CONTROL-PLANE) for projects/workspaces, asset definitions, project-profile authorization, design proposals committed to external project repositories and UI-managed promotion. Project repositories and their deployment pipelines are external to the platform core repos. Platform-side integration requirements are tracked in docs/evidence/control-plane-integration.md and docs/evidence/project-git-deployment.md.
+- **DBCode Database Client** `[EXT-DBCODE]` · owner: external — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners.
+- **Data Analyst** `[PER-ANALYST]` — Explores curated data in notebooks and consumes data products.
+- **Application Developer** `[PER-DEV]` — Builds traditional applications on the platform: event-driven services and query serving.
+- **Data Engineer** `[PER-ENG]` — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
+- **Agent Runtime** `[SYS-DATA-PLATFORM.CNT-AGENTS]` · owner: data-platform-team — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models.
+- **Chaos Harness** `[SYS-DATA-PLATFORM.CNT-CHAOS]` · owner: data-platform-team — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted scripts/operations/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009.
+- **Cube Core Semantic Layer** `[SYS-DATA-PLATFORM.CNT-CUBE]` · owner: data-platform-team — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025).
+- **Documentation Site** `[SYS-DATA-PLATFORM.CNT-DOCS]` · owner: data-platform-team — Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API.
+- **Grafana Dashboards** `[SYS-DATA-PLATFORM.CNT-GRAFANA]` · owner: data-platform-team — Visualization and alerting surface. All provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API): the live curated trips view and the bi-temporal view (Iceberg snapshot history plus valid-time distribution). Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Spark/Kafka/catalog metrics reach dashboards only through telemetry -&gt; Iceberg -&gt; serving, not Prometheus. Alerting fires webhooks at the alert bridge.
+- **Identity Provider** `[SYS-DATA-PLATFORM.CNT-IDP]` · owner: data-platform-team — Dex OIDC provider issuing client-credentials service tokens for the platform, serving and agent identities. UC exchanges these tokens for UC-issued tokens and enforces grants (DEC-DP-018). Persons reach governed data through front-door service identities in phase 1, with per-person end-user context propagation as the upgrade path (DEC-DP-014). Tokens and client secrets live in git-ignored env files; TLS is the upgrade path.
+- **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
+- **OpenLineage Lineage Service** `[SYS-DATA-PLATFORM.CNT-LINEAGE]` · owner: data-platform-team — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/.
+- **Metabase BI** `[SYS-DATA-PLATFORM.CNT-METABASE]` · owner: data-platform-team — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/init/analytics/setup-metabase.sh; the reference is loopback-only with no SSO.
+- **Notebook Analytics** `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` · owner: data-platform-team — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP.
+- **Semantic Ontology Layer** `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` · owner: data-platform-team — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step.
+- **Orchestration** `[SYS-DATA-PLATFORM.CNT-ORCH]` · owner: data-platform-team — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export and ontology-rebuild workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect and the ontology rebuild through the ontology API over HTTPS/JSON. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory.
+- **Platform Portal** `[SYS-DATA-PLATFORM.CNT-PORTAL]` · owner: data-platform-team — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020/034).
+- **Semantic Layer** `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` · owner: data-platform-team — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency).
+- **Query Serving App** `[SYS-DATA-PLATFORM.CNT-SERVING]` · owner: data-platform-team — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana.
+- **Supabase Application Backend** `[SYS-DATA-PLATFORM.CNT-SUPABASE]` · owner: data-platform-team — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/.
+- **Unity Catalog** `[SYS-DATA-PLATFORM.CNT-UC]` · owner: data-platform-team — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it.
+- **BaaS Web Application** `[SYS-DATA-PLATFORM.CNT-WEBAPP]` · owner: data-platform-team — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal.
 
 ## Relationships
 
-| Relationship IDs | From | To | Action | Protocol | Sync | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-AGENT-DOCS-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Retrieve documentation context | MCP / Streamable HTTP | sync | active |
-| `[REL-AGENT-SEMANTIC-01]` | [EXT-AGENT] AI Agents | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch AI-ready semantic context | HTTPS / JSON | sync | active |
-| `[REL-BI-SEMANTIC-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch Ossie semantic models | HTTPS / JSON | sync | active |
-| `[REL-CONTROL-PLANE-IDP-01]` | [EXT-CONTROL-PLANE] Data Platform Control Plane | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Authenticate users and product service principals and resolve OIDC security-group claims | OIDC / HTTPS | sync | planned |
-| `[REL-CONTROL-PLANE-UC-01]` | [EXT-CONTROL-PLANE] Data Platform Control Plane | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals | HTTPS / JSON | sync | planned |
-| `[REL-DBCODE-LAKEHOUSE-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Inspect downloaded Parquet exports (read-only) | S3 API download / local Parquet | async | active |
-| `[REL-ANALYST-CUBE-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Explore cubes and metrics | HTTPS / JSON | sync | active |
-| `[REL-ANALYST-DOCS-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Read getting-started and SQL connection guides | HTTPS | sync | active |
-| `[REL-ANALYST-GRAFANA-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | Monitor dashboards | HTTPS | sync | active |
-| `[REL-ANALYST-METABASE-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | Build dashboards and questions | HTTPS | sync | active |
-| `[REL-ANALYST-PORTAL-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
-| `[REL-ANALYST-SERVING-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Consume curated data products | HTTPS / JSON | sync | active |
-| `[REL-DEV-CUBE-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Author Cube data models | Git | sync | active |
-| `[REL-DEV-DOCS-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Read API and platform guides | HTTPS | sync | active |
-| `[REL-DEV-PORTAL-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
-| `[REL-DEV-SEMANTIC-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Author Ossie semantic models | Git | sync | active |
-| `[REL-DEV-SUPABASE-01]` | [PER-DEV] Application Developer | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | Build applications against Supabase APIs | HTTPS | sync | active |
-| `[REL-ENG-CHAOS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness | Trigger recovery drills | HTTPS | sync | active |
-| `[REL-ENG-DOCS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Read the user guide and architecture docs | HTTPS | sync | active |
-| `[REL-ENG-LINEAGE-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service | Inspect Spark lineage | HTTPS | sync | active |
-| `[REL-ENG-NOTEBOOKS-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Author and run notebooks | HTTPS | sync | active |
-| `[REL-ENG-ONTOLOGY-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Curate ontology relations | Git | sync | active |
-| `[REL-ENG-PORTAL-01]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | Open the platform portal | HTTPS | sync | active |
-| `[REL-AGENTS-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Ground tool use in platform documentation | MCP / Streamable HTTP | sync | active |
-| `[REL-AGENTS-IDP-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Obtain read-only service identity | OIDC / HTTPS | sync | active |
-| `[REL-AGENTS-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Resolve entities and ownership | HTTPS / JSON | sync | active |
-| `[REL-AGENTS-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Fetch metric definitions | HTTPS / JSON | sync | active |
-| `[REL-CUBE-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Mirror governed metric definitions | Git / review | sync | active |
-| `[REL-ONTOLOGY-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Ingest Ossie semantic models | File / HTTPS | sync | active |
-| `[REL-ORCH-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-ORCH] Orchestration | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Trigger ontology rebuilds | HTTPS / JSON | sync | active |
-| `[REL-PORTAL-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Link to the Cube semantic API | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-DOCS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site | Link to the documentation site | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-GRAFANA-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-GRAFANA] Grafana Dashboards | Link to dashboards | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Link to the object-store console | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-LINEAGE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service | Link to the lineage UI | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-METABASE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | Link to Metabase | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-NOTEBOOKS-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | Link to notebooks | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-ONTOLOGY-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | Link to ontology API docs | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-SEMANTIC-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | Link to semantic API docs | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-SERVING-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | Link to curated-data API docs | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-SUPABASE-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | Link to Supabase Studio | HTTPS (navigation) | sync | active |
-| `[REL-PORTAL-WEBAPP-01]` | [SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | Link to the BaaS web app | HTTPS (navigation) | sync | active |
-| `[REL-UC-IDP-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-IDP] Identity Provider | Exchange and verify identity tokens | OIDC / HTTPS | sync | active |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>Relationship</th><th>From</th><th>To</th><th>Action</th><th>Protocol</th><th>Sync</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENT-DOCS-01]</code></td>
+      <td>AI Agents<br><span class="d4-muted"><code>[EXT-AGENT]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Retrieve documentation context</td>
+      <td>MCP / Streamable HTTP</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENT-SEMANTIC-01]</code></td>
+      <td>AI Agents<br><span class="d4-muted"><code>[EXT-AGENT]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Fetch AI-ready semantic context</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-BI-SEMANTIC-01]</code></td>
+      <td>BI and Analytics Tools<br><span class="d4-muted"><code>[EXT-BI]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Fetch Ossie semantic models</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CONTROL-PLANE-IDP-01]</code></td>
+      <td>Alembic Control Plane<br><span class="d4-muted"><code>[EXT-CONTROL-PLANE]</code></span></td>
+      <td>Identity Provider<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></span></td>
+      <td>Authenticate users and product service principals and resolve OIDC security-group claims</td>
+      <td>OIDC / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">planned</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CONTROL-PLANE-UC-01]</code></td>
+      <td>Alembic Control Plane<br><span class="d4-muted"><code>[EXT-CONTROL-PLANE]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">planned</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DBCODE-LAKEHOUSE-01]</code></td>
+      <td>DBCode Database Client<br><span class="d4-muted"><code>[EXT-DBCODE]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Inspect downloaded Parquet exports (read-only)</td>
+      <td>S3 API download / local Parquet</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-CUBE-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Explore cubes and metrics</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-DOCS-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Read getting-started and SQL connection guides</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-GRAFANA-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Monitor dashboards</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-METABASE-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Metabase BI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></span></td>
+      <td>Build dashboards and questions</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-PORTAL-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Open the platform portal</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-SERVING-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Consume curated data products</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-CUBE-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Author Cube data models</td>
+      <td>Git</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-DOCS-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Read API and platform guides</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-PORTAL-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Open the platform portal</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-SEMANTIC-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Author Ossie semantic models</td>
+      <td>Git</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DEV-SUPABASE-01]</code></td>
+      <td>Application Developer<br><span class="d4-muted"><code>[PER-DEV]</code></span></td>
+      <td>Supabase Application Backend<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></span></td>
+      <td>Build applications against Supabase APIs</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-CHAOS-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Chaos Harness<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code></span></td>
+      <td>Trigger recovery drills</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-DOCS-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Read the user guide and architecture docs</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-LINEAGE-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>OpenLineage Lineage Service<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></span></td>
+      <td>Inspect Spark lineage</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-NOTEBOOKS-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Notebook Analytics<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></span></td>
+      <td>Author and run notebooks</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-ONTOLOGY-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Curate ontology relations</td>
+      <td>Git</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-PORTAL-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Open the platform portal</td>
+      <td>HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-DOCS-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Ground tool use in platform documentation</td>
+      <td>MCP / Streamable HTTP</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-IDP-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Identity Provider<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></span></td>
+      <td>Obtain read-only service identity</td>
+      <td>OIDC / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-ONTOLOGY-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Resolve entities and ownership</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-SEMANTIC-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Fetch metric definitions</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CUBE-SEMANTIC-01]</code></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Mirror governed metric definitions</td>
+      <td>Git / review</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ONTOLOGY-SEMANTIC-01]</code></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Ingest Ossie semantic models</td>
+      <td>File / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ORCH-ONTOLOGY-01]</code></td>
+      <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Trigger ontology rebuilds</td>
+      <td>HTTPS / JSON</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-CUBE-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Link to the Cube semantic API</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-DOCS-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Documentation Site<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></span></td>
+      <td>Link to the documentation site</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-GRAFANA-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Grafana Dashboards<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code></span></td>
+      <td>Link to dashboards</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-LAKEHOUSE-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Link to the object-store console</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-LINEAGE-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>OpenLineage Lineage Service<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></span></td>
+      <td>Link to the lineage UI</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-METABASE-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Metabase BI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></span></td>
+      <td>Link to Metabase</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-NOTEBOOKS-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Notebook Analytics<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></span></td>
+      <td>Link to notebooks</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-ONTOLOGY-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Link to ontology API docs</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-SEMANTIC-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Link to semantic API docs</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-SERVING-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Link to curated-data API docs</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-SUPABASE-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>Supabase Application Backend<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></span></td>
+      <td>Link to Supabase Studio</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-WEBAPP-01]</code></td>
+      <td>Platform Portal<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL]</code></span></td>
+      <td>BaaS Web Application<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></span></td>
+      <td>Link to the BaaS web app</td>
+      <td>HTTPS (navigation)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-UC-IDP-01]</code></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Identity Provider<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-IDP]</code></span></td>
+      <td>Exchange and verify identity tokens</td>
+      <td>OIDC / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ## Boundary crossings
 
 These relationships cross the system boundary and require security review.
 
-- **[REL-AGENT-DOCS-01]** EXT-AGENT → SYS-DATA-PLATFORM.CNT-DOCS — Retrieve documentation context
-- **[REL-AGENT-SEMANTIC-01]** EXT-AGENT → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch AI-ready semantic context
-- **[REL-BI-SEMANTIC-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch Ossie semantic models
-- **[REL-CONTROL-PLANE-IDP-01]** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-IDP — Authenticate users and product service principals and resolve OIDC security-group claims
-- **[REL-CONTROL-PLANE-UC-01]** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-UC — Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals
-- **[REL-DBCODE-LAKEHOUSE-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-LAKEHOUSE — Inspect downloaded Parquet exports (read-only)
+- **`[REL-AGENT-DOCS-01]`** EXT-AGENT → SYS-DATA-PLATFORM.CNT-DOCS — Retrieve documentation context
+- **`[REL-AGENT-SEMANTIC-01]`** EXT-AGENT → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch AI-ready semantic context
+- **`[REL-BI-SEMANTIC-01]`** EXT-BI → SYS-DATA-PLATFORM.CNT-SEMANTIC — Fetch Ossie semantic models
+- **`[REL-CONTROL-PLANE-IDP-01]`** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-IDP — Authenticate users and product service principals and resolve OIDC security-group claims
+- **`[REL-CONTROL-PLANE-UC-01]`** EXT-CONTROL-PLANE → SYS-DATA-PLATFORM.CNT-UC — Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals
+- **`[REL-DBCODE-LAKEHOUSE-01]`** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-LAKEHOUSE — Inspect downloaded Parquet exports (read-only)

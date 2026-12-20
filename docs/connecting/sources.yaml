@@ -1,0 +1,121 @@
+# Structured, secret-free connection catalog for the documentation MCP.
+# Values here are endpoints and environment-variable NAMES only. Never add
+# passwords, tokens or customer data.
+sources:
+  - id: kyuubi
+    name: "Kyuubi SQL gateway"
+    driver: "Apache Hive"
+    endpoint: "127.0.0.1:10009"
+    database: ""
+    username: "anonymous"
+    auth: "plain"
+    credentials_env: []
+    status: active
+    tier: "primary governed SQL"
+    doc: "domains/compute/guides/kyuubi.md"
+    summary: "HiveServer2/Thrift over pooled Spark SQL engines. Primary path for managed Iceberg tables and exports.*."
+    caveats:
+      - "Use SASL/PLAIN (DBCode Plain, user anonymous, empty password); NOSASL fails with Invalid status -128."
+      - "First query may take 30-90 seconds while the Spark engine starts."
+      - "Use SELECT only; there is no enforced read-only principal."
+    objects:
+      - "unity.bronze.trips"
+      - "unity.lambda.trips"
+      - "unity.kappa.trips"
+      - "unity.kappa_flink.trips"
+      - "unity.exports.trips_by_vendor"
+      - "unity.obs.logs"
+      - "unity.obs.metrics"
+      - "unity.obs.traces"
+      - "unity.obs.audit"
+      - "unity.obs.rollup_logs"
+      - "unity.ops.reconciliation"
+      - "unity.quarantine.trips"
+
+  - id: uc-postgres
+    name: "Unity Catalog PostgreSQL metastore"
+    driver: "PostgreSQL"
+    endpoint: "127.0.0.1:5432"
+    database: "unitycatalog"
+    username_env: "UCDB_USER"
+    auth: "password"
+    credentials_env: ["UCDB_USER", "UCDB_PASSWORD"]
+    status: active
+    tier: "metadata inspection"
+    doc: "domains/catalog/guides/uc-postgres.md"
+    summary: "Catalog metadata only: catalogs, schemas, tables, credentials bindings and grants."
+    caveats:
+      - "Read-only. Direct writes bypass catalog invariants and can corrupt the metastore."
+      - "Does not contain Iceberg table data."
+      - "SSL is off in the reference phase."
+
+  - id: kafka
+    name: "Kafka host listener"
+    driver: "Apache Kafka"
+    endpoint: "127.0.0.1:9094"
+    database: ""
+    username: ""
+    auth: "none"
+    credentials_env: []
+    status: active
+    tier: "event streaming"
+    doc: "domains/streaming/guides/kafka.md"
+    summary: "Browse topics, inspect messages, monitor consumer groups and produce test messages."
+    caveats:
+      - "Use 9094, not 9092; the broker advertises kafka:9092 to internal clients."
+      - "No TLS or SASL in the reference phase."
+      - "Producing messages feeds real pipelines; the ingest producer validates trip events against Apicurio first."
+      - "Registry: http://127.0.0.1:18081, group default, artifact trip-event."
+
+  - id: parquet
+    name: "Local Parquet files"
+    driver: "Parquet file"
+    endpoint: "data/lakehouse/dbcode/"
+    database: ""
+    username: ""
+    auth: "none"
+    credentials_env: []
+    status: active
+    tier: "file inspection"
+    doc: "domains/storage/guides/parquet.md"
+    summary: "Download one Parquet export through the S3 API, then open the local copy with DuckDB-backed Parquet support."
+    caveats:
+      - "Silo's bind-mounted objects are not directly readable Parquet; run compose/init/storage/download-parquet.sh first."
+      - "Bypasses the catalog and Iceberg manifests."
+      - "One file is not a table snapshot; snapshot and governance semantics do not apply."
+      - "Do not delete or move files under the lakehouse bucket tree."
+
+  - id: spark-sts
+    name: "Spark Thrift Server"
+    driver: "Apache Hive"
+    endpoint: "127.0.0.1:10000"
+    database: "kappa"
+    username: "anonymous"
+    auth: "none"
+    credentials_env: []
+    status: active
+    tier: "single-tenant JDBC / semantic alternative"
+    doc: "connecting/index.md"
+    summary: "Spark 4.1 Thrift Server configured against the Unity Catalog Iceberg REST surface with the read-only serving token; alternative semantic metric execution path (engine=spark-thrift)."
+    caveats:
+      - "Use database kappa; fully qualify platform tables as unity.<schema>.<table>."
+      - "Read-only serving identity; Kyuubi remains the primary multi-tenant gateway."
+
+  - id: supabase-postgres
+    name: "Supabase PostgreSQL (Supavisor)"
+    driver: "PostgreSQL"
+    endpoint: "127.0.0.1:54322"
+    database: "postgres"
+    username: "postgres.data-platform"
+    username_env: "SUPABASE_POSTGRES_USER"
+    auth: "password"
+    credentials_env: ["SUPABASE_DB_PASSWORD"]
+    status: active
+    tier: "application backend database"
+    doc: "domains/serving/guides/lineage-supabase.md"
+    summary: "Session-mode Supavisor endpoint for the self-hosted Supabase PostgreSQL database; transaction mode is 127.0.0.1:54324."
+    caveats:
+      - "Supavisor requires the tenant suffix on the user (postgres.data-platform or pgbouncer.data-platform); a bare postgres user fails with no tenant identifier provided."
+      - "Use sslmode=disable in this reference phase (TLS remains an upgrade path; loopback only)."
+      - "Supabase REST/Auth/Storage/Realtime/Studio are served through the Envoy gateway at http://127.0.0.1:54321; REST requires the anon or service-role apikey header."
+      - "Legacy HS256 API keys (SUPABASE_ANON_KEY, SUPABASE_SERVICE_ROLE_KEY) come from compose/.env; never expose the service-role key to clients."

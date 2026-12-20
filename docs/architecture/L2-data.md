@@ -1,7 +1,7 @@
-<!-- d4-generated: model-sha256=5a5458e32f72d8bfb00e01dfd61ea4ac7efb8cc16de740f1a08f088c2b3cb3b6 sidecar-sha256=fb23299c97a83663a840d173713df8354ac5d29874fe20bd236c047c2b9164f0 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.3.1 -->
-# [SYS-DATA-PLATFORM] Open Standards Data Platform — L2 Container View
+<!-- d4-generated: model-sha256=07fcdad986dcfa7ff559474056c57f4b21c34d2faae78b714f93fe28292e2f91 sidecar-sha256=a512bdae7d0ab08b9e13ebaefa140af05e71edd507be3e359b1ae3cb2a72fd7a theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=2 focus=- target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
+# Alembic — L2 Container View — L2 data plane
 
-**View:** L2 Container View · **Focus:** —
+**View:** L2 Container View · **Named view:** L2 data plane · **Traceability:** `SYS-DATA-PLATFORM`
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)
 
@@ -9,9 +9,9 @@
 
 ## Overview
 
-This container view shows the deployable/runtime units inside **Open Standards Data Platform**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
+This container view shows the deployable/runtime units inside **Alembic**, plus the external systems and people they connect to. Component-level detail is intentionally hidden.
 
-- **System:** [SYS-DATA-PLATFORM] Open Standards Data Platform
+- **System:** [SYS-DATA-PLATFORM] Alembic
 - **View:** L2 — Container View
 - **Nodes:** 27 — 1 system, 21 containers, 3 externals, 2 persons
 - **Relationships:** 40; **boundary crossings:** 6
@@ -20,17 +20,17 @@ This container view shows the deployable/runtime units inside **Open Standards D
 
 ```mermaid
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Open Standards Data Platform"]
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  subgraph SYS_DATA_PLATFORM["[SYS-DATA-PLATFORM] Alembic"]
     SYS_DATA_PLATFORM_CNT_AGENTS["<code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code><br/><b>Agent Runtime</b><br/><i>[Container: service; Python, HTTP APIs, Model Gateway Client]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
     SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
@@ -59,167 +59,801 @@ flowchart TD
   PER_ANALYST["<code>[PER-ANALYST]</code><br/><b>Data Analyst</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   class SYS_DATA_PLATFORM sysBoundary
-  EXT_BI -->|"[REL-BI-KYUUBI-01] 🔒 Query governed tables over JDBC/ODBC (JDBC/ODBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  style SYS_DATA_PLATFORM fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  EXT_BI -->|"[REL-BI-KYUUBI-01]<br/>🔒 Query governed tables over<br/>JDBC/ODBC (JDBC/ODBC / Kyuubi…"| SYS_DATA_PLATFORM_CNT_KYUUBI
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SPARK-01] 🔒 Query Spark SQL over JDBC (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
+  EXT_BI -->|"[REL-BI-SPARK-01]<br/>🔒 Query Spark SQL over JDBC (JDBC /<br/>Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01] 🔒 Browse topics and inspect messages (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  EXT_DBCODE -.->|"[REL-DBCODE-KAFKA-01]<br/>🔒 Browse topics and inspect messages<br/>(Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
   linkStyle 2 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01] 🔒 Query governed tables over HiveServer2/Thrift (HiveServer2 / Thrift (binary))"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  EXT_DBCODE -->|"[REL-DBCODE-KYUUBI-01]<br/>🔒 Query governed tables over<br/>HiveServer2/Thrift (HiveServer2 /…"| SYS_DATA_PLATFORM_CNT_KYUUBI
   linkStyle 3 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_DBCODE -->|"[REL-DBCODE-UC-01] 🔒 Inspect catalog metadata (read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC
+  EXT_DBCODE -->|"[REL-DBCODE-UC-01]<br/>🔒 Inspect catalog metadata<br/>(read-only) (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_UC
   linkStyle 4 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_TLC -.->|"[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
+  EXT_TLC -.->|"[REL-TLC-INGEST-01]<br/>🔒 Provide public trip datasets<br/>(HTTPS / Parquet)"| SYS_DATA_PLATFORM_CNT_INGEST
   linkStyle 5 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_ANALYST -->|"[REL-ANALYST-SPARK-01] Run ad-hoc SQL and analysis (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
-  PER_ENG -->|"[REL-ENG-SPARK-01, REL-ENG-SPARK-02] Submit batch Spark jobs; Develop pipelines interactively (Livy REST / HTTPS; Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01] Query governed tables through Hive/SparkSQL (retired) (HiveServer2 / Thrift (SASL/PLAIN))"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-LAKEHOUSE-01] Read the governed Parquet snapshots (retired) (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-TRINO-01] Query Iceberg tables through Trino (Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
-  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-01] Consume trip events and publish processed results (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-KAFKA-01] Consume event streams (Flink kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-LAKEHOUSE-01] Write table files and checkpoints (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01] Commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03] Publish raw trip events; Consume dead-letter topic (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03] Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01, REL-INGEST-UC-02] Commit Bronze batch loads (superseded); Commit quarantine tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-SPARK-01] Launch and pool Spark SQL engines (spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)"| SYS_DATA_PLATFORM_CNT_CUBE
-  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01] Execute Spark sessions from notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01] Harvest catalog metadata (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-01, REL-PIPELINES-KAFKA-02] Consume event streams; Consume event streams (Kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-01, REL-PIPELINES-LAKEHOUSE-02, REL-PIPELINES-LAKEHOUSE-03, REL-PIPELINES-LAKEHOUSE-06, REL-PIPELINES-LAKEHOUSE-08] Write Silver speed-view files; Read Bronze, write Silver and Gold files; Write streaming-served table files; Compact, expire and clean up table files; Write export files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10] Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Publish comparison metrics table; Register external export tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-KYUUBI-01] Execute metric queries via JDBC (JDBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (reference path) (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02] Bind metrics to governed tables; Verify bound tables exist (Iceberg REST / UC APIs; Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-BITEMPORAL-LAKEHOUSE-01] Read Iceberg snapshots and data files (PyIceberg / S3)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-LAKEHOUSE-01] Read table files with vended credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01] Resolve and query governed tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LAKEHOUSE-01] Read and write table data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01] Resolve and commit tables via Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SUPABASE -->|"[REL-SUPABASE-UC-01] Harvest governed table inventory (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-LAKEHOUSE-01] Read Iceberg data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01] Resolve catalog namespaces and tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-LAKEHOUSE-01] Manage metadata and vend storage credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_WEBAPP -->|"[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE
+  PER_ANALYST -->|"[REL-ANALYST-SPARK-01]<br/>Run ad-hoc SQL and analysis (Spark<br/>Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  PER_ENG -->|"[REL-ENG-SPARK-01,REL-ENG-SPARK-02]<br/>Submit batch Spark jobs; Develop<br/>pipelines interactively (Livy REST…"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SPARK-01]<br/>Interrogate tables via Spark SQL<br/>(Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-KYUUBI-01]<br/>Query governed tables through<br/>Hive/SparkSQL (retired) (HiveServer…"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-LAKEHOUSE-01]<br/>Read the governed Parquet snapshots<br/>(retired) (S3 API / DuckDB HTTPFS)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-TRINO-01]<br/>Query Iceberg tables through Trino<br/>(Trino HTTP / SQL)"| SYS_DATA_PLATFORM_CNT_TRINO
+  SYS_DATA_PLATFORM_CNT_EVENTAPPS -.->|"[REL-EVENTAPPS-KAFKA-01]<br/>Consume trip events and publish<br/>processed results (Kafka wire…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-KAFKA-01]<br/>Consume event streams (Flink kappa)<br/>(Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_FLINK -.->|"[REL-FLINK-LAKEHOUSE-01]<br/>Write table files and checkpoints<br/>(S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_FLINK -->|"[REL-FLINK-UC-01]<br/>Commit tables via Iceberg REST<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-KAFKA-01]<br/>[REL-INGEST-KAFKA-03]<br/>Publish raw trip events; Consume…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_INGEST -.->|"[REL-INGEST-LAKEHOUSE-01]<br/>[REL-INGEST-LAKEHOUSE-02]<br/>[REL-INGEST-LAKEHOUSE-03]<br/>Write Bronze trip files…"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_INGEST -->|"[REL-INGEST-UC-01,REL-INGEST-UC-02]<br/>Commit Bronze batch loads<br/>(superseded); Commit quarantine…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_KYUUBI -->|"[REL-KYUUBI-SPARK-01]<br/>Launch and pool Spark SQL engines<br/>(spark-submit / internal RPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_METABASE -->|"[REL-METABASE-CUBE-01]<br/>Query semantic cubes over the<br/>Postgres protocol (PostgreSQL wire…"| SYS_DATA_PLATFORM_CNT_CUBE
+  SYS_DATA_PLATFORM_CNT_NOTEBOOKS -->|"[REL-NOTEBOOKS-SPARK-01]<br/>Execute Spark sessions from<br/>notebooks (Spark Connect / gRPC)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-UC-01]<br/>Harvest catalog metadata (Iceberg<br/>REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-KAFKA-01]<br/>[REL-PIPELINES-KAFKA-02]<br/>Consume event streams; Consume even…"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-LAKEHOUSE-01]<br/>[REL-PIPELINES-LAKEHOUSE-02]<br/>[REL-PIPELINES-LAKEHOUSE-03]<br/>[REL-PIPELINES-LAKEHOUSE-06]<br/>[REL-PIPELINES-LAKEHOUSE-08]<br/>Write Silver speed-view files; Read…"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01]<br/>Execute batch, streaming and<br/>maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_PIPELINES -->|"[REL-PIPELINES-UC-01]<br/>[REL-PIPELINES-UC-02]<br/>[REL-PIPELINES-UC-03]<br/>[REL-PIPELINES-UC-06]<br/>[REL-PIPELINES-UC-07]<br/>[REL-PIPELINES-UC-09]<br/>[REL-PIPELINES-UC-10]<br/>Commit streaming micro-batches;…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-KYUUBI-01]<br/>Execute metric queries via JDBC<br/>(JDBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-SPARK-01]<br/>Execute metric expressions via Spark<br/>SQL (reference path) (JDBC / Spark…"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -->|"[REL-SEMANTIC-UC-01]<br/>[REL-SEMANTIC-UC-02]<br/>Bind metrics to governed tables;…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-BITEMPORAL-LAKEHOUSE-01]<br/>Read Iceberg snapshots and data<br/>files (PyIceberg / S3)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_SERVING -.->|"[REL-SERVING-LAKEHOUSE-01]<br/>Read table files with vended<br/>credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_SERVING -->|"[REL-SERVING-UC-01]<br/>Resolve and query governed tables<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SPARK -.->|"[REL-SPARK-LAKEHOUSE-01]<br/>Read and write table data files (S3<br/>API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_SPARK -->|"[REL-SPARK-UC-01]<br/>Resolve and commit tables via<br/>Iceberg REST (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SUPABASE -->|"[REL-SUPABASE-UC-01]<br/>Harvest governed table inventory<br/>(Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-LAKEHOUSE-01]<br/>Read Iceberg data files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_TRINO -->|"[REL-TRINO-UC-01]<br/>Resolve catalog namespaces and<br/>tables (Iceberg REST / HTTP)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_UC -->|"[REL-UC-LAKEHOUSE-01]<br/>Manage metadata and vend storage<br/>credentials (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_WEBAPP -->|"[REL-WEBAPP-SUPABASE-01]<br/>Call BaaS APIs through the gateway<br/>(HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE
 ```
+
+## Legend
+
+<span class="d4-chip" style="background:#CBD5E1; border:1.5px solid #64748B; color:#334155">External system</span>
+<span class="d4-chip" style="background:#EDE9FE; border:1.5px solid #60A5FA; color:#1E3A8A">Person (internal)</span>
+<span class="d4-chip" style="background:#FFFFFF; border:1.5px solid #64748B; color:#0F172A">System boundary</span>
+<span class="d4-chip" style="background:#DBEAFE; border:1.5px solid #2563EB; color:#0F172A">Container</span>
+<span class="d4-chip" style="background:#FFE4E6; border:1.5px solid #DB2777; color:#0F172A">Queue</span>
+<span class="d4-chip" style="background:#C7D2FE; border:1.5px solid #4F46E5; color:#0F172A">Datastore</span>
+<span class="d4-chip" style="border:1.5px solid #DC2626; color:#DC2626">🔒 Cross-boundary</span> — requires security review.
+Dashed connectors are asynchronous (open arrowhead).
 
 ## Nodes
 
-| ID | Name | Kind | Type / technology | Status | Standards |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `[EXT-BI]` | BI and Analytics Tools | External | external_saas | — | — |
-| `[EXT-DBCODE]` | DBCode Database Client | External | external_system | — | — |
-| `[EXT-TLC]` | NYC TLC Open Data | External | external_system | — | — |
-| `[PER-ANALYST]` | Data Analyst | Person | internal_person | — | — |
-| `[PER-ENG]` | Data Engineer | Person | internal_person | — | — |
-| `[SYS-DATA-PLATFORM]` | Open Standards Data Platform | System | — | — | — |
-| `[SYS-DATA-PLATFORM.CNT-AGENTS]` | Agent Runtime | Container | service; Python, HTTP APIs, Model Gateway Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-CUBE]` | Cube Core Semantic Layer | Container | service; Cube Core 1.8.39, Trino driver, Postgres SQL API | active | — |
-| `[SYS-DATA-PLATFORM.CNT-DOCS]` | Documentation Site | Container | ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose | active | — |
-| `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` | Event-Driven Applications | Container | service; Python, Kafka Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-FLINK]` | Stream Processing (Flink) | Container | service; Apache Flink | active | — |
-| `[SYS-DATA-PLATFORM.CNT-INGEST]` | Ingestion Gateway | Container | gateway; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KAFKA]` | Event Streaming | Container | queue; Apache Kafka | active | — |
-| `[SYS-DATA-PLATFORM.CNT-KYUUBI]` | SQL Gateway | Container | gateway; Apache Kyuubi | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` | Iceberg Lakehouse | Container | database; pgsty/silo (MinIO fork, S3 API), Apache Iceberg | active | — |
-| `[SYS-DATA-PLATFORM.CNT-LINEAGE]` | OpenLineage Lineage Service | Container | service; OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-METABASE]` | Metabase BI | Container | ui; Metabase 0.65.9.4, PostgreSQL 16.9 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` | Notebook Analytics | Container | ui; JupyterLab, Spark Connect Client | active | — |
-| `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` | Semantic Ontology Layer | Container | service; Python, SQLite | active | — |
-| `[SYS-DATA-PLATFORM.CNT-PIPELINES]` | Data Pipelines | Container | service; Apache Spark, Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` | Semantic Layer | Container | service; Apache Ossie (YAML spec), Python | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SERVING]` | Query Serving App | Container | service; Python, FastAPI | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SPARK]` | Spark Compute | Container | service; Apache Spark 4.1, Apache Spark 3.5 (Livy path) | active | — |
-| `[SYS-DATA-PLATFORM.CNT-SUPABASE]` | Supabase Application Backend | Container | service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2 | active | — |
-| `[SYS-DATA-PLATFORM.CNT-TRINO]` | Trino Query Engine | Container | gateway; Trino 484, Iceberg REST Catalog, S3 file system | active | — |
-| `[SYS-DATA-PLATFORM.CNT-UC]` | Unity Catalog | Container | service; Unity Catalog OSS | active | — |
-| `[SYS-DATA-PLATFORM.CNT-WEBAPP]` | BaaS Web Application | Container | ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions | active | — |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>ID</th><th>Name</th><th>Kind</th><th>Technology</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[EXT-BI]</code></td>
+      <td>BI and Analytics Tools</td>
+      <td>External · External SaaS</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[EXT-DBCODE]</code></td>
+      <td>DBCode Database Client</td>
+      <td>External · External System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[EXT-TLC]</code></td>
+      <td>NYC TLC Open Data</td>
+      <td>External · External System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-ANALYST]</code></td>
+      <td>Data Analyst</td>
+      <td>Person · internal</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[PER-ENG]</code></td>
+      <td>Data Engineer</td>
+      <td>Person · internal</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM]</code></td>
+      <td>Alembic</td>
+      <td>System</td>
+      <td></td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></td>
+      <td>Agent Runtime</td>
+      <td>Container · service</td>
+      <td>Python, HTTP APIs, Model Gateway Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></td>
+      <td>Cube Core Semantic Layer</td>
+      <td>Container · service</td>
+      <td>Cube Core 1.8.39, Trino driver, Postgres SQL API</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-DOCS]</code></td>
+      <td>Documentation Site</td>
+      <td>Container · ui</td>
+      <td>Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></td>
+      <td>Event-Driven Applications</td>
+      <td>Container · service</td>
+      <td>Python, Kafka Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></td>
+      <td>Stream Processing (Flink)</td>
+      <td>Container · service</td>
+      <td>Apache Flink</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></td>
+      <td>Ingestion Gateway</td>
+      <td>Container · gateway</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></td>
+      <td>Event Streaming</td>
+      <td>Container · queue</td>
+      <td>Apache Kafka</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></td>
+      <td>SQL Gateway</td>
+      <td>Container · gateway</td>
+      <td>Apache Kyuubi</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></td>
+      <td>Iceberg Lakehouse</td>
+      <td>Container · database</td>
+      <td>pgsty/silo (MinIO fork, S3 API), Apache Iceberg</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-LINEAGE]</code></td>
+      <td>OpenLineage Lineage Service</td>
+      <td>Container · service</td>
+      <td>OpenLineage spec, Marquez 0.51.1, Marquez Web 0.51.1, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></td>
+      <td>Metabase BI</td>
+      <td>Container · ui</td>
+      <td>Metabase 0.65.9.4, PostgreSQL 16.9</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></td>
+      <td>Notebook Analytics</td>
+      <td>Container · ui</td>
+      <td>JupyterLab, Spark Connect Client</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></td>
+      <td>Semantic Ontology Layer</td>
+      <td>Container · service</td>
+      <td>Python, SQLite</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></td>
+      <td>Data Pipelines</td>
+      <td>Container · service</td>
+      <td>Apache Spark, Python</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></td>
+      <td>Semantic Layer</td>
+      <td>Container · service</td>
+      <td>Apache Ossie (YAML spec), Python</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></td>
+      <td>Query Serving App</td>
+      <td>Container · service</td>
+      <td>Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></td>
+      <td>Spark Compute</td>
+      <td>Container · service</td>
+      <td>Apache Spark 4.1, Apache Spark 3.5 (Livy path)</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></td>
+      <td>Supabase Application Backend</td>
+      <td>Container · service</td>
+      <td>Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-TRINO]</code></td>
+      <td>Trino Query Engine</td>
+      <td>Container · gateway</td>
+      <td>Trino 484, Iceberg REST Catalog, S3 file system</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></td>
+      <td>Unity Catalog</td>
+      <td>Container · service</td>
+      <td>Unity Catalog OSS</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></td>
+      <td>BaaS Web Application</td>
+      <td>Container · ui</td>
+      <td>HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ### Node notes
 
-- **[EXT-BI] BI and Analytics Tools** — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server. Owner: external
-- **[EXT-DBCODE] DBCode Database Client** — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners. Owner: external
-- **[EXT-TLC] NYC TLC Open Data** — New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing monthly parquet batch history and a replayable live-trip feed. The loader pins green/yellow May 2024 datasets by URL and SHA-256; trip event schemas are the domain contract for every pipeline and app. Owner: NYC Open Data
-- **[PER-ANALYST] Data Analyst** — Explores curated data in notebooks and consumes data products.
-- **[PER-ENG] Data Engineer** — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
-- **[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime** — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer** — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site** — Zensical-generated static documentation site published as a loopback-only container. It combines the hand-written user guide (docs/user/), the compiled D4 architecture views, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications** — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink)** — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway** — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming** — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway** — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse** — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-LINEAGE] OpenLineage Lineage Service** — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI** — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/setup-metabase.sh; the reference is loopback-only with no SSO. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics** — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer** — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines** — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer** — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency). Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App** — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute** — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend** — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine** — Trino 484 coordinator querying the Iceberg REST catalog directly. The Iceberg connector uses the Unity Catalog REST endpoint with vended credentials and the native S3 file system, restricted to READ_ONLY operations. Cube uses Trino as its direct lakehouse path; the container is loopback-only and has no authentication in the reference phase. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog** — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it. Owner: data-platform-team
-- **[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application** — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal. Owner: data-platform-team
+- **BI and Analytics Tools** `[EXT-BI]` · owner: external — External BI platforms consuming Ossie semantic models over HTTPS and querying governed tables over JDBC through the Spark Thrift Server.
+- **DBCode Database Client** `[EXT-DBCODE]` · owner: external — Third-party database IDE extension for VS Code and compatible editors, used as the documented direct-access client for the platform's data sources. It speaks PostgreSQL, HiveServer2/Thrift (Kyuubi and the Spark Thrift Server) and Kafka natively; its Apache Iceberg connector supports only AWS Glue and S3 Tables, so Iceberg table access goes through the governed SQL gateways rather than a direct REST-catalog attachment. The reference phase has no TLS or SASL on these loopback listeners.
+- **NYC TLC Open Data** `[EXT-TLC]` · owner: NYC Open Data — New York City Taxi and Limousine Commission public trip datasets: the platform's single common data domain, providing monthly parquet batch history and a replayable live-trip feed. The loader pins green/yellow May 2024 datasets by URL and SHA-256; trip event schemas are the domain contract for every pipeline and app.
+- **Data Analyst** `[PER-ANALYST]` — Explores curated data in notebooks and consumes data products.
+- **Data Engineer** `[PER-ENG]` — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
+- **Agent Runtime** `[SYS-DATA-PLATFORM.CNT-AGENTS]` · owner: data-platform-team — Agentic layer providing read-only metadata and metric resolution, rule-based monitoring and an evaluation harness. Strictly read-only Spark SQL interrogation uses the read-only svc-agents Unity Catalog principal, per-query row/time limits, strictly read-only statement validation and action audit (DEC-DP-012). LLM access goes through the local-ai-tools Workbench Model Gateway abstraction; egress policy keeps sensitive prompts on local models.
+- **Cube Core Semantic Layer** `[SYS-DATA-PLATFORM.CNT-CUBE]` · owner: data-platform-team — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level and vendor-revenue cubes over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025).
+- **Documentation Site** `[SYS-DATA-PLATFORM.CNT-DOCS]` · owner: data-platform-team — Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API.
+- **Event-Driven Applications** `[SYS-DATA-PLATFORM.CNT-EVENTAPPS]` · owner: data-platform-team — Traditional microservices triggered by messages on the event bus, publishing their own processed events, and routing platform alerts to notification sinks.
+- **Stream Processing (Flink)** `[SYS-DATA-PLATFORM.CNT-FLINK]` · owner: data-platform-team — Apache Flink: stateful stream-processing engine used as the alternative to Spark Structured Streaming for the kappa engine comparison (separate kappa_flink schema). Commits Iceberg tables through the Unity Catalog REST surface. The reference deployment runs the kappa job in bounded batch mode (earliest to latest offset) so reconciliation is deterministic; checkpointing on the bind-mounted tree and continuous streaming are the production posture.
+- **Ingestion Gateway** `[SYS-DATA-PLATFORM.CNT-INGEST]` · owner: data-platform-team — Seeds and feeds the platform from the TLC public data domain and publishes to Kafka. Delivery semantics: at-least-once with idempotent consumers keyed on a deterministic composite trip key (see DEC-DP-008).
+- **Event Streaming** `[SYS-DATA-PLATFORM.CNT-KAFKA]` · owner: data-platform-team — Apache Kafka event bus carrying raw and processed domain events plus the platform's own telemetry. Partition log dirs are bind-mounted (data/kafka/) for durable streaming across restarts. Every topic has an explicit retention policy (finite, per-topic; see DEC-DP-010): the durable replay log for the domain is the Bronze Iceberg tables, not Kafka. Host tools such as DBCode use a dedicated host-facing EXTERNAL listener advertised at 127.0.0.1:9094; internal services stay on kafka:9092 (DEC-DP-023).
+- **SQL Gateway** `[SYS-DATA-PLATFORM.CNT-KYUUBI]` · owner: data-platform-team — Apache Kyuubi: multi-tenant JDBC/ODBC and REST SQL gateway over pooled Spark SQL engines. The engine pool runs the Spark 3.5 generation with iceberg 1.11 clients (the 1.11 runtime ships a Spark 3.5 build), so this path serves governed catalog-managed tables with vended credentials alongside external tables; the 4.1 Thrift Server remains the reference single-tenant JDBC path (DEC-DP-019). ZooKeeper-based HA is the production topology; the laptop reference runs single-instance without engine discovery.
+- **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
+- **OpenLineage Lineage Service** `[SYS-DATA-PLATFORM.CNT-LINEAGE]` · owner: data-platform-team — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/.
+- **Metabase BI** `[SYS-DATA-PLATFORM.CNT-METABASE]` · owner: data-platform-team — Metabase business-intelligence application for dashboards, questions and self-service analytics. It uses its own PostgreSQL application database (separate from the Unity Catalog metastore) and connects to Cube's Postgres-compatible SQL API for semantic queries. Its AI features use the external Workbench Model Gateway over an OpenAI-compatible connection. First-run setup is automated by compose/init/analytics/setup-metabase.sh; the reference is loopback-only with no SSO.
+- **Notebook Analytics** `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` · owner: data-platform-team — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP.
+- **Semantic Ontology Layer** `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` · owner: data-platform-team — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step.
+- **Data Pipelines** `[SYS-DATA-PLATFORM.CNT-PIPELINES]` · owner: data-platform-team — Spark workloads implementing the architectural patterns under study: lambda (batch + speed) and kappa, plus the platform's own telemetry, rollup, reconciliation and maintenance jobs. All jobs execute on the Spark runtime; per-table consistency contracts are defined in DEC-DP-008.
+- **Semantic Layer** `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` · owner: data-platform-team — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency).
+- **Query Serving App** `[SYS-DATA-PLATFORM.CNT-SERVING]` · owner: data-platform-team — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana.
+- **Spark Compute** `[SYS-DATA-PLATFORM.CNT-SPARK]` · owner: data-platform-team — Apache Spark in two generations per DEC-DP-017: a Spark 4.1 runtime powering Spark Connect (decoupled gRPC sessions), the Iceberg REST catalog client path (managed tables, vended credentials) and the Thrift Server (JDBC), and a Spark 3.5 runtime behind Livy 0.9.0 for REST job submission. Both runtimes reach the same governed catalog.
+- **Supabase Application Backend** `[SYS-DATA-PLATFORM.CNT-SUPABASE]` · owner: data-platform-team — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/.
+- **Trino Query Engine** `[SYS-DATA-PLATFORM.CNT-TRINO]` · owner: data-platform-team — Trino 484 coordinator querying the Iceberg REST catalog directly. The Iceberg connector uses the Unity Catalog REST endpoint with vended credentials and the native S3 file system, restricted to READ_ONLY operations. Cube uses Trino as its direct lakehouse path; the container is loopback-only and has no authentication in the reference phase.
+- **Unity Catalog** `[SYS-DATA-PLATFORM.CNT-UC]` · owner: data-platform-team — OSS Unity Catalog providing governance, ACLs, and the Iceberg REST Catalog API over the lakehouse. Catalog metadata persists in PostgreSQL (see CNT-UC.CMP-DB) whose data directory is bind-mounted (data/ucdb/); the chaos harness backs up and restores it.
+- **BaaS Web Application** `[SYS-DATA-PLATFORM.CNT-WEBAPP]` · owner: data-platform-team — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal.
 
 ## Relationships
 
-| Relationship IDs | From | To | Action | Protocol | Sync | Status |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| `[REL-BI-KYUUBI-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables over JDBC/ODBC | JDBC/ODBC / Kyuubi Thrift | sync | active |
-| `[REL-BI-SPARK-01]` | [EXT-BI] BI and Analytics Tools | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Query Spark SQL over JDBC | JDBC / Spark Thrift | sync | active |
-| `[REL-DBCODE-KAFKA-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Browse topics and inspect messages | Kafka wire protocol | async | active |
-| `[REL-DBCODE-KYUUBI-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables over HiveServer2/Thrift | HiveServer2 / Thrift (binary) | sync | active |
-| `[REL-DBCODE-UC-01]` | [EXT-DBCODE] DBCode Database Client | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Inspect catalog metadata (read-only) | PostgreSQL wire / SQL | sync | active |
-| `[REL-TLC-INGEST-01]` | [EXT-TLC] NYC TLC Open Data | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | Provide public trip datasets | HTTPS / Parquet | async | active |
-| `[REL-ANALYST-SPARK-01]` | [PER-ANALYST] Data Analyst | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Run ad-hoc SQL and analysis | Spark Connect / gRPC | sync | active |
-| `[REL-ENG-SPARK-01, REL-ENG-SPARK-02]` | [PER-ENG] Data Engineer | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Submit batch Spark jobs; Develop pipelines interactively | Livy REST / HTTPS; Spark Connect / gRPC | sync | active |
-| `[REL-AGENTS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Interrogate tables via Spark SQL | Spark Connect / gRPC | sync | active |
-| `[REL-CUBE-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Query governed tables through Hive/SparkSQL (retired) | HiveServer2 / Thrift (SASL/PLAIN) | sync | deprecated |
-| `[REL-CUBE-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read the governed Parquet snapshots (retired) | S3 API / DuckDB HTTPFS | sync | deprecated |
-| `[REL-CUBE-TRINO-01]` | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | Query Iceberg tables through Trino | Trino HTTP / SQL | sync | active |
-| `[REL-EVENTAPPS-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-EVENTAPPS] Event-Driven Applications | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume trip events and publish processed results | Kafka wire protocol | async | active |
-| `[REL-FLINK-KAFKA-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams (Flink kappa) | Kafka wire protocol | async | active |
-| `[REL-FLINK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write table files and checkpoints | S3 API | async | active |
-| `[REL-FLINK-UC-01]` | [SYS-DATA-PLATFORM.CNT-FLINK] Stream Processing (Flink) | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
-| `[REL-INGEST-KAFKA-01, REL-INGEST-KAFKA-03]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Publish raw trip events; Consume dead-letter topic | Kafka wire protocol | async | active |
-| `[REL-INGEST-LAKEHOUSE-01, REL-INGEST-LAKEHOUSE-02, REL-INGEST-LAKEHOUSE-03]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Bronze trip files (superseded); Write quarantine tables; Read Bronze to rebuild event windows | S3 API | async | active |
-| `[REL-INGEST-UC-01, REL-INGEST-UC-02]` | [SYS-DATA-PLATFORM.CNT-INGEST] Ingestion Gateway | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit Bronze batch loads (superseded); Commit quarantine tables | Iceberg REST / HTTPS | sync | active |
-| `[REL-KYUUBI-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Launch and pool Spark SQL engines | spark-submit / internal RPC | sync | active |
-| `[REL-METABASE-CUBE-01]` | [SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI | [SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer | Query semantic cubes over the Postgres protocol | PostgreSQL wire / SQL | sync | active |
-| `[REL-NOTEBOOKS-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-NOTEBOOKS] Notebook Analytics | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute Spark sessions from notebooks | Spark Connect / gRPC | sync | active |
-| `[REL-ONTOLOGY-UC-01]` | [SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Harvest catalog metadata | Iceberg REST / UC APIs | sync | active |
-| `[REL-PIPELINES-KAFKA-01, REL-PIPELINES-KAFKA-02]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming | Consume event streams; Consume event streams (Kappa) | Kafka wire protocol | async | active |
-| `[REL-PIPELINES-LAKEHOUSE-01, REL-PIPELINES-LAKEHOUSE-02, REL-PIPELINES-LAKEHOUSE-03, REL-PIPELINES-LAKEHOUSE-06, REL-PIPELINES-LAKEHOUSE-08]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Write Silver speed-view files; Read Bronze, write Silver and Gold files; Write streaming-served table files; Compact, expire and clean up table files; Write export files | S3 API | async | active |
-| `[REL-PIPELINES-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute batch, streaming and maintenance jobs | Spark execution | async | active |
-| `[REL-PIPELINES-UC-01, REL-PIPELINES-UC-02, REL-PIPELINES-UC-03, REL-PIPELINES-UC-06, REL-PIPELINES-UC-07, REL-PIPELINES-UC-09, REL-PIPELINES-UC-10]` | [SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Commit streaming micro-batches; Commit batch table updates; Commit streaming-only table updates; Read lambda, kappa and kappa_flink outputs for comparison; Commit maintenance metadata; Publish comparison metrics table; Register external export tables | Iceberg REST / HTTPS | sync | active |
-| `[REL-SEMANTIC-KYUUBI-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-KYUUBI] SQL Gateway | Execute metric queries via JDBC | JDBC / Kyuubi Thrift | sync | active |
-| `[REL-SEMANTIC-SPARK-01]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | Execute metric expressions via Spark SQL (reference path) | JDBC / Spark Thrift | sync | active |
-| `[REL-SEMANTIC-UC-01, REL-SEMANTIC-UC-02]` | [SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Bind metrics to governed tables; Verify bound tables exist | Iceberg REST / UC APIs; Iceberg REST / HTTPS | sync | active |
-| `[REL-BITEMPORAL-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Iceberg snapshots and data files | PyIceberg / S3 | sync | active |
-| `[REL-SERVING-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read table files with vended credentials | S3 API | async | active |
-| `[REL-SERVING-UC-01]` | [SYS-DATA-PLATFORM.CNT-SERVING] Query Serving App | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve and query governed tables | Iceberg REST / HTTPS | sync | active |
-| `[REL-SPARK-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read and write table data files | S3 API | async | active |
-| `[REL-SPARK-UC-01]` | [SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve and commit tables via Iceberg REST | Iceberg REST / HTTPS | sync | active |
-| `[REL-SUPABASE-UC-01]` | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Harvest governed table inventory | Iceberg REST / UC APIs | sync | active |
-| `[REL-TRINO-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Read Iceberg data files | S3 API | sync | active |
-| `[REL-TRINO-UC-01]` | [SYS-DATA-PLATFORM.CNT-TRINO] Trino Query Engine | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | Resolve catalog namespaces and tables | Iceberg REST / HTTP | sync | active |
-| `[REL-UC-LAKEHOUSE-01]` | [SYS-DATA-PLATFORM.CNT-UC] Unity Catalog | [SYS-DATA-PLATFORM.CNT-LAKEHOUSE] Iceberg Lakehouse | Manage metadata and vend storage credentials | S3 API | sync | active |
-| `[REL-WEBAPP-SUPABASE-01]` | [SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application | [SYS-DATA-PLATFORM.CNT-SUPABASE] Supabase Application Backend | Call BaaS APIs through the gateway | HTTP / Supabase API | sync | active |
+<div class="d4-table-wrap">
+<table class="d4-table">
+  <thead>
+    <tr><th>Relationship</th><th>From</th><th>To</th><th>Action</th><th>Protocol</th><th>Sync</th><th>Status</th></tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td class="d4-id"><code>[REL-BI-KYUUBI-01]</code></td>
+      <td>BI and Analytics Tools<br><span class="d4-muted"><code>[EXT-BI]</code></span></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Query governed tables over JDBC/ODBC</td>
+      <td>JDBC/ODBC / Kyuubi Thrift</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-BI-SPARK-01]</code></td>
+      <td>BI and Analytics Tools<br><span class="d4-muted"><code>[EXT-BI]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Query Spark SQL over JDBC</td>
+      <td>JDBC / Spark Thrift</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DBCODE-KAFKA-01]</code></td>
+      <td>DBCode Database Client<br><span class="d4-muted"><code>[EXT-DBCODE]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Browse topics and inspect messages</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DBCODE-KYUUBI-01]</code></td>
+      <td>DBCode Database Client<br><span class="d4-muted"><code>[EXT-DBCODE]</code></span></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Query governed tables over HiveServer2/Thrift</td>
+      <td>HiveServer2 / Thrift (binary)</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-DBCODE-UC-01]</code></td>
+      <td>DBCode Database Client<br><span class="d4-muted"><code>[EXT-DBCODE]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Inspect catalog metadata (read-only)</td>
+      <td>PostgreSQL wire / SQL</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-TLC-INGEST-01]</code></td>
+      <td>NYC TLC Open Data<br><span class="d4-muted"><code>[EXT-TLC]</code></span></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Provide public trip datasets</td>
+      <td>HTTPS / Parquet</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ANALYST-SPARK-01]</code></td>
+      <td>Data Analyst<br><span class="d4-muted"><code>[PER-ANALYST]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Run ad-hoc SQL and analysis</td>
+      <td>Spark Connect / gRPC</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-SPARK-01]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Submit batch Spark jobs</td>
+      <td>Livy REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ENG-SPARK-02]</code></td>
+      <td>Data Engineer<br><span class="d4-muted"><code>[PER-ENG]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Develop pipelines interactively</td>
+      <td>Spark Connect / gRPC</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-AGENTS-SPARK-01]</code></td>
+      <td>Agent Runtime<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-AGENTS]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Interrogate tables via Spark SQL</td>
+      <td>Spark Connect / gRPC</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CUBE-KYUUBI-01]</code></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Query governed tables through Hive/SparkSQL (retired)</td>
+      <td>HiveServer2 / Thrift (SASL/PLAIN)</td>
+      <td>sync</td>
+      <td class="d4-status">deprecated</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CUBE-LAKEHOUSE-01]</code></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read the governed Parquet snapshots (retired)</td>
+      <td>S3 API / DuckDB HTTPFS</td>
+      <td>sync</td>
+      <td class="d4-status">deprecated</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-CUBE-TRINO-01]</code></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Trino Query Engine<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TRINO]</code></span></td>
+      <td>Query Iceberg tables through Trino</td>
+      <td>Trino HTTP / SQL</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-EVENTAPPS-KAFKA-01]</code></td>
+      <td>Event-Driven Applications<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-EVENTAPPS]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume trip events and publish processed results</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-FLINK-KAFKA-01]</code></td>
+      <td>Stream Processing (Flink)<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume event streams (Flink kappa)</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-FLINK-LAKEHOUSE-01]</code></td>
+      <td>Stream Processing (Flink)<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write table files and checkpoints</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-FLINK-UC-01]</code></td>
+      <td>Stream Processing (Flink)<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-FLINK]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit tables via Iceberg REST</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-KAFKA-01]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Publish raw trip events</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-KAFKA-03]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume dead-letter topic</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-LAKEHOUSE-01]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write Bronze trip files (superseded)</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">deprecated</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-LAKEHOUSE-02]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write quarantine tables</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-LAKEHOUSE-03]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read Bronze to rebuild event windows</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-UC-01]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit Bronze batch loads (superseded)</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">deprecated</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-INGEST-UC-02]</code></td>
+      <td>Ingestion Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-INGEST]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit quarantine tables</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-KYUUBI-SPARK-01]</code></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Launch and pool Spark SQL engines</td>
+      <td>spark-submit / internal RPC</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-METABASE-CUBE-01]</code></td>
+      <td>Metabase BI<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-METABASE]</code></span></td>
+      <td>Cube Core Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></span></td>
+      <td>Query semantic cubes over the Postgres protocol</td>
+      <td>PostgreSQL wire / SQL</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-NOTEBOOKS-SPARK-01]</code></td>
+      <td>Notebook Analytics<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Execute Spark sessions from notebooks</td>
+      <td>Spark Connect / gRPC</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-ONTOLOGY-UC-01]</code></td>
+      <td>Semantic Ontology Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ONTOLOGY]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Harvest catalog metadata</td>
+      <td>Iceberg REST / UC APIs</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-KAFKA-01]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume event streams</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-KAFKA-02]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Event Streaming<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KAFKA]</code></span></td>
+      <td>Consume event streams (Kappa)</td>
+      <td>Kafka wire protocol</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-01]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write Silver speed-view files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-02]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read Bronze, write Silver and Gold files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-03]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write streaming-served table files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-06]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Compact, expire and clean up table files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-LAKEHOUSE-08]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Write export files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-SPARK-01]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Execute batch, streaming and maintenance jobs</td>
+      <td>Spark execution</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-01]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit streaming micro-batches</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-02]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit batch table updates</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-03]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit streaming-only table updates</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-06]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Read lambda, kappa and kappa_flink outputs for comparison</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-07]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Commit maintenance metadata</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-09]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Publish comparison metrics table</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PIPELINES-UC-10]</code></td>
+      <td>Data Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PIPELINES]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Register external export tables</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SEMANTIC-KYUUBI-01]</code></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>SQL Gateway<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-KYUUBI]</code></span></td>
+      <td>Execute metric queries via JDBC</td>
+      <td>JDBC / Kyuubi Thrift</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SEMANTIC-SPARK-01]</code></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Execute metric expressions via Spark SQL (reference path)</td>
+      <td>JDBC / Spark Thrift</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SEMANTIC-UC-01]</code></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Bind metrics to governed tables</td>
+      <td>Iceberg REST / UC APIs</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SEMANTIC-UC-02]</code></td>
+      <td>Semantic Layer<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Verify bound tables exist</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-BITEMPORAL-LAKEHOUSE-01]</code></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read Iceberg snapshots and data files</td>
+      <td>PyIceberg / S3</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SERVING-LAKEHOUSE-01]</code></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read table files with vended credentials</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SERVING-UC-01]</code></td>
+      <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Resolve and query governed tables</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SPARK-LAKEHOUSE-01]</code></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read and write table data files</td>
+      <td>S3 API</td>
+      <td>async</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SPARK-UC-01]</code></td>
+      <td>Spark Compute<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SPARK]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Resolve and commit tables via Iceberg REST</td>
+      <td>Iceberg REST / HTTPS</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-SUPABASE-UC-01]</code></td>
+      <td>Supabase Application Backend<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Harvest governed table inventory</td>
+      <td>Iceberg REST / UC APIs</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-TRINO-LAKEHOUSE-01]</code></td>
+      <td>Trino Query Engine<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TRINO]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Read Iceberg data files</td>
+      <td>S3 API</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-TRINO-UC-01]</code></td>
+      <td>Trino Query Engine<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-TRINO]</code></span></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Resolve catalog namespaces and tables</td>
+      <td>Iceberg REST / HTTP</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-UC-LAKEHOUSE-01]</code></td>
+      <td>Unity Catalog<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-UC]</code></span></td>
+      <td>Iceberg Lakehouse<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]</code></span></td>
+      <td>Manage metadata and vend storage credentials</td>
+      <td>S3 API</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-WEBAPP-SUPABASE-01]</code></td>
+      <td>BaaS Web Application<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code></span></td>
+      <td>Supabase Application Backend<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></span></td>
+      <td>Call BaaS APIs through the gateway</td>
+      <td>HTTP / Supabase API</td>
+      <td>sync</td>
+      <td class="d4-status">active</td>
+    </tr>
+  </tbody>
+</table>
+</div>
 
 ## Boundary crossings
 
 These relationships cross the system boundary and require security review.
 
-- **[REL-BI-KYUUBI-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-KYUUBI — Query governed tables over JDBC/ODBC
-- **[REL-BI-SPARK-01]** EXT-BI → SYS-DATA-PLATFORM.CNT-SPARK — Query Spark SQL over JDBC
-- **[REL-DBCODE-KAFKA-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KAFKA — Browse topics and inspect messages
-- **[REL-DBCODE-KYUUBI-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KYUUBI — Query governed tables over HiveServer2/Thrift
-- **[REL-DBCODE-UC-01]** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-UC — Inspect catalog metadata (read-only)
-- **[REL-TLC-INGEST-01]** EXT-TLC → SYS-DATA-PLATFORM.CNT-INGEST — Provide public trip datasets
+- **`[REL-BI-KYUUBI-01]`** EXT-BI → SYS-DATA-PLATFORM.CNT-KYUUBI — Query governed tables over JDBC/ODBC
+- **`[REL-BI-SPARK-01]`** EXT-BI → SYS-DATA-PLATFORM.CNT-SPARK — Query Spark SQL over JDBC
+- **`[REL-DBCODE-KAFKA-01]`** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KAFKA — Browse topics and inspect messages
+- **`[REL-DBCODE-KYUUBI-01]`** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-KYUUBI — Query governed tables over HiveServer2/Thrift
+- **`[REL-DBCODE-UC-01]`** EXT-DBCODE → SYS-DATA-PLATFORM.CNT-UC — Inspect catalog metadata (read-only)
+- **`[REL-TLC-INGEST-01]`** EXT-TLC → SYS-DATA-PLATFORM.CNT-INGEST — Provide public trip datasets

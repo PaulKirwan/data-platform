@@ -106,7 +106,7 @@ packages:
       - delete
       - network
   plan_refs:
-  - docs/spikes/governance.md
+  - docs/evidence/governance.md
   transitions:
   - from: approved
     to: in-progress

@@ -8,8 +8,8 @@ requests:
     actions:
       - type: write
         paths:
-          - "apps/keyvault_broker/**"
-          - "tests/test_keyvault_broker.py"
+          - "src/alembic_platform/governance/keyvault_broker/**"
+          - "tests/governance/test_keyvault_broker.py"
           - "compose/docker-compose.yml"
           - "compose/.env.example"
           - "compose/README.md"
@@ -22,7 +22,7 @@ requests:
         status: done
         result: "KeyVault broker/OpenBao provider sidecar, compose restart/start reliability and data-platform planning/tracking baseline implemented; D4-first rule and artifacts updated."
       - type: run-tests
-        command: "python3 -m pytest -q --ignore=tests/test_docs_mcp.py"
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py"
         status: done
         result: "73 passed, 109 skipped; keyvault broker tests covered provider contract, OIDC auth, prefix scoping, fail-closed errors and redaction."
       - type: run-lint
@@ -57,7 +57,7 @@ requests:
         status: done
         result: "Portainer API status 200 and HTTPS UI 200 on loopback; admin auth returned a JWT; password rotated to the 12-character reference (204) and re-authenticated."
       - type: run-lint
-        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/build-docs.sh"
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/docs/build-docs.sh"
         status: done
         result: "D4 doctor/linter/EWP/evidence/execution and strict docs build green."
     approvals: []
@@ -85,7 +85,7 @@ requests:
         status: done
         result: "Dex local users/groups, control-plane PKCE client, product service-principal clients and UC provisioning implemented; live control-plane create-plan-approve-apply-verify-rollback-teardown drill passed."
       - type: run-tests
-        command: "python3 -m pytest -q --ignore=tests/test_docs_mcp.py"
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py"
         status: done
         result: "75 passed, 109 skipped host tests including new Dex/control-plane config tests."
       - type: run-lint
@@ -98,3 +98,193 @@ requests:
     started_at: "2026-12-19T18:45:00Z"
     completed_at: "2026-12-19T20:30:00Z"
     notes: "Bounded local reference integration run under AGENT-DP-BUILDER."
+  - id: RUN-DP-D4V211-01
+    ewp: EWP-DP-D4V211-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "tools/**"
+          - "schema/**"
+          - "skills/d4/**"
+          - "d4_linter.py"
+          - "themes/**"
+          - "d4.config.yaml"
+          - "system.arch.yaml"
+          - "docs/**"
+          - "src/**"
+          - "compose/**"
+          - "scripts/**"
+          - "zensical.toml"
+          - "README.md"
+        status: done
+        result: "Vendored D4 v2.11.0; renamed display names to Alembic; adopted themes/anatomy.yaml and the d4-docs.css recipe; regenerated artifacts, SVG exports and renders; updated planning, EWP and evidence."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py"
+        status: done
+        result: "51 host tests passed, 133 skipped (tests/docs/test_docs_mcp.py needs the mcp package that CI installs)."
+      - type: run-lint
+        command: "python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/docs/build-docs.sh"
+        status: done
+        result: "106 targets fresh; linter 0 errors / 74 warnings; docs site build clean with svg_blocks=22 format_tabs=6."
+    approvals: []
+    evidence:
+      - EVD-DP-D4V211-01
+    started_at: "2026-12-19T17:31:18Z"
+    completed_at: "2026-12-19T18:51:18Z"
+    notes: "D4 v2.11.0 upgrade, Alembic display-name rename, anatomy theme and page-template adoption under AGENT-DP-BUILDER."
+  - id: RUN-DP-PROJECTGIT-01
+    ewp: EWP-DP-PROJECTGIT-01
+    agent: AGENT-DP-BUILDER
+    status: requested
+    actions:
+      - type: write
+        paths:
+          - "system.arch.yaml"
+          - "docs/**"
+          - "zensical.toml"
+        status: pending
+        result: "Document the external project-repository/deployment boundary, the Forgejo + Woodpecker local testbed recommendation and the platform Deployment API design; no code."
+      - type: run-lint
+        command: "python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/docs/build-docs.sh"
+        status: pending
+        result: "D4 views fresh, linter green and strict docs build clean after the documentation update."
+    approvals: []
+    evidence: []
+    notes: "Documentation-only design/handoff run under AGENT-DP-BUILDER; implementation is deferred to DP-T-011..014."
+  - id: RUN-DP-PHASEE-01
+    ewp: EWP-DP-PHASEE-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "contracts/**"
+          - "config/**"
+          - "compose/**"
+          - "docs/**"
+          - "scripts/**"
+          - "tests/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+        status: done
+        result: "Platform Deployment API/shared engine, environment router/secret refs/scoped OIDC auth/store/CLI; Forgejo/Woodpecker gitci profile, Dex clients, OpenBao-seeded refs and demo pipeline; control-plane Git proposal/promotion handoff and dual-workflow live verification."
+      - type: run-tests
+        command: "python3 -m pytest -q && docker compose -f compose/docker-compose.yml config -q"
+        status: done
+        result: "Data-platform 58 passed/133 skipped; control-plane 207 passed + 135 UI tests/build; compose config valid."
+      - type: run-lint
+        command: "python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets && bash scripts/docs/build-docs.sh"
+        status: done
+        result: "D4 doctor/compile/determinism/tickets/contracts/EWP/evidence/execution/linter and strict docs build green."
+    approvals: []
+    evidence:
+      - EVD-DP-PHASEE-01
+      - EVD-DP-PHASEE-02
+      - EVD-DP-PHASEE-03
+    started_at: "2026-12-20T10:40:00Z"
+    completed_at: "2026-12-20T11:25:00Z"
+    notes: "Phase E implementation under DEC-DP-032 / AGENT-DP-BUILDER."
+  - id: RUN-DP-REORG-01
+    ewp: EWP-DP-REORG-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "tests/**"
+          - "config/**"
+          - "contracts/**"
+          - "compose/**"
+          - "iac/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        status: done
+        result: "Moved code/tests/config/IaC/scripts/docs into ten domains with clean cutover; updated delivery/control-plane/telemetry guides; published synced control-plane architecture snapshot with tabs, provenance manifest and MCP indexing."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && docker compose -f compose/docker-compose.yml config -q && bash scripts/docs/build-docs.sh"
+        status: done
+        result: "Host tests 59 passed/133 skipped; compose config valid; docs build clean (30 svg blocks); docs/MCP live verification 32 passed/0 failed; sync --check OK."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/tickets/contracts/EWP/evidence/execution/linter and docs nav/sync checks green."
+    approvals: []
+    evidence:
+      - EVD-DP-REORG-01
+      - EVD-DP-REORG-02
+    started_at: "2026-12-20T12:00:00Z"
+    completed_at: "2026-12-20T12:50:00Z"
+    notes: "Domain-aligned repository/docs reorganization and control-plane architecture publication under AGENT-DP-BUILDER."
+  - id: RUN-DP-BRAND-01
+    ewp: EWP-DP-BRAND-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "docs/**"
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        status: done
+        result: "Adopted alembic-logo.png in docs/portal/control-plane branding; added explicit technology icons for all known containers; fixed portal/alert-bridge PYTHONPATH and recreated portal; added tests/docs/evidence."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && bash scripts/docs/build-docs.sh && bash compose/verify/docs/verify-docs.sh"
+        status: done
+        result: "Host tests 64 passed/133 skipped; docs build clean; live docs/MCP verification 34/34; live portal gallery 33 tiles/30 distinct tech icons; all assets served."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/tickets/contracts/EWP/evidence/execution/linter and docs nav/sync checks green."
+    approvals: []
+    evidence:
+      - EVD-DP-BRAND-01
+      - EVD-DP-BRAND-02
+    started_at: "2026-12-20T13:00:00Z"
+    completed_at: "2026-12-20T13:20:00Z"
+    notes: "Platform logo adoption and portal technology icon fix under AGENT-DP-BUILDER."
+  - id: RUN-DP-D4V214-01
+    ewp: EWP-DP-D4V214-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "tools/**"
+          - "schema/**"
+          - "skills/**"
+          - "scripts/**"
+          - "themes/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - ".github/workflows/d4.yml"
+          - "README.md"
+          - "AGENTS.md"
+        status: done
+        result: "Vendored D4 v2.14.0 tooling/schema/skills/harnesses; adopted v2.12+ anatomy theme tokens; refreshed domain-mapped scripts roots; regenerated views/SVGs/tickets."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && bash scripts/docs/build-docs.sh && bash compose/verify/docs/verify-docs.sh"
+        status: done
+        result: "Host tests and strict docs/MCP build/verification pass on D4 v2.14.0."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/tickets/contracts/policy/EWP/evidence/execution/linter and assurance/conformance green."
+    approvals: []
+    evidence:
+      - EVD-DP-D4V214-01
+      - EVD-DP-D4V214-02
+    started_at: "2026-12-20T13:30:00Z"
+    completed_at: "2026-12-20T13:45:00Z"
+    notes: "D4 v2.14.0 adoption under AGENT-DP-BUILDER."

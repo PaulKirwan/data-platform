@@ -1,0 +1,48 @@
+' d4-generated: model-sha256=dbed25908a0a46018dd0d7e4c210201263c712c57877d1e2063a348fc0b0cbc8 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-DEPLOYMENT target=plantuml generator=d4-compiler/2.14.0 display-width=688
+@startuml
+!include <C4/C4_Component>
+
+AddElementTag("d4_system", $bgColor="#FFFFFF", $borderColor="#64748B", $fontColor="#0F172A")
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#2563EB", $fontColor="#0F172A")
+AddElementTag("d4_db", $bgColor="#C7D2FE", $borderColor="#4F46E5", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FFE4E6", $borderColor="#DB2777", $fontColor="#0F172A", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#99F6E4", $borderColor="#0D9488", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#BAE6FD", $borderColor="#0284C7", $fontColor="#0F172A")
+AddElementTag("d4_ext", $bgColor="#CBD5E1", $borderColor="#64748B", $fontColor="#334155")
+AddElementTag("d4_person_internal", $bgColor="#EDE9FE", $borderColor="#60A5FA", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FDE68A", $borderColor="#F59E0B", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#E8EEF6", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
+AddRelTag("async", $lineStyle=DashedLine())
+AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626", $lineThickness=2)
+AddRelTag("deprecated", $lineColor="#CBD5E1", $textColor="#64748B", $lineStyle=DashedLine())
+skinparam defaultFontName Inter
+skinparam ArrowFontName Inter
+skinparam defaultFontSize 12
+skinparam backgroundColor #F1F5F9
+hide stereotype
+
+Container_Boundary(SYS_DATA_PLATFORM_CNT_DEPLOYMENT, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT] Platform Deployment API", $tags="d4_system") {
+  Component(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS]\n**Platform Adapters**\n//Component: module; Unity Catalog / Iceberg REST, Kafka Admin API, Apicurio Registry, Grafana HTTP API//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API]\n**Deployment API**\n//Component: gateway; FastAPI, OpenAPI 3.1, PostgreSQL//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ENVROUTER, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER]\n**Environment and Target Router**\n//Component: module; Python, Secret broker, PostgreSQL//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_STORE, "[SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE]\n**Deployment State Store**\n//Component: module; PostgreSQL, psycopg//", "", $tags="d4_component")
+}
+System_Ext(EXT_CONTROL_PLANE, "[EXT-CONTROL-PLANE]\n**Alembic Control Plane**\n//External System//\n🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x", "", $tags="d4_ext")
+Person(PER_ENG, "[PER-ENG]\n**Data Engineer**\n//Person: internal_person//", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_CICD, "[SYS-DATA-PLATFORM.CNT-CICD]\n**Project CI Pipelines**\n//Container: service; Woodpecker CI, Docker//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA]\n**Grafana Dashboards**\n//Container: ui; Grafana//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP]\n**Identity Provider**\n//Container: service; Dex//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA]\n**Event Streaming**\n//Container: queue; Apache Kafka//", "", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_KEYVAULT, "[SYS-DATA-PLATFORM.CNT-KEYVAULT]\n**KeyVault and Secret Broker**\n//Container: service; FastAPI, OpenBao 2.7.4, OIDC / Dex, Python//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC]\n**Unity Catalog**\n//Container: service; Unity Catalog OSS//", "", $tags="d4_container")
+
+Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, "[REL-CONTROL-PLANE-DEPLOYMENT-01]\n🔒 Promote UI-managed versions\nbetween environments (HTTPS /…", "HTTPS / deployment API", $tags="cross_boundary")
+Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, "[REL-ENG-DEPLOYMENT-01]\nPromote versions from the UI (HTTPS\n/ deployment API)", "HTTPS / deployment API")
+Rel(SYS_DATA_PLATFORM_CNT_CICD, SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, "[REL-CICD-DEPLOYMENT-01]\nRequest environment deployment\n(HTTPS / OIDC (deployment))", "HTTPS / OIDC (deployment)")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-DEPLOYMENT-GRAFANA-01]\nConverge governed dashboards (HTTPS\n/ deployment adapter)", "HTTPS / deployment adapter")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-DEPLOYMENT-KAFKA-01]\nConverge stream topics (HTTPS /\ndeployment adapter)", "HTTPS / deployment adapter")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ADAPTERS, SYS_DATA_PLATFORM_CNT_UC, "[REL-DEPLOYMENT-UC-01]\nConverge catalog assets (HTTPS /\ndeployment adapter)", "HTTPS / deployment adapter")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_STORE, "[REL-DEPLOYMENT-API-01]\nPersist immutable versions,\ndeployments, plans, actions,…", "In-process / PostgreSQL")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_API, SYS_DATA_PLATFORM_CNT_IDP, "[REL-DEPLOYMENT-IDP-01]\nVerify scoped OIDC tokens and obtain\nenvironment deployment principal c…", "HTTPS / OIDC")
+Rel(SYS_DATA_PLATFORM_CNT_DEPLOYMENT_CMP_ENVROUTER, SYS_DATA_PLATFORM_CNT_KEYVAULT, "[REL-DEPLOYMENT-KEYVAULT-01]\nResolve environment credential\nreferences through the secret broke…", "HTTP / secret broker API")
+@enduml

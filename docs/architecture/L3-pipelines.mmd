@@ -1,15 +1,15 @@
-%% d4-generated: model-sha256=e5e576e099a5f7d35c7dde06941714cd2d19cfa40148b82ee32052201fd4ca88 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=e5e576e099a5f7d35c7dde06941714cd2d19cfa40148b82ee32052201fd4ca88 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PIPELINES target=mermaid generator=d4-compiler/2.14.0 display-width=688
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_PIPELINES["[SYS-DATA-PLATFORM.CNT-PIPELINES] Data Pipelines"]
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-BATCH]</code><br/><b>Lambda Batch Layer</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS["<code>[SYS-DATA-PLATFORM.CNT-PIPELINES.CMP-EXPORTS]</code><br/><b>Gold Export Publisher</b><br/><i>[Component: job; Apache Spark]</i>"]:::component
@@ -27,26 +27,27 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_PIPELINES sysBoundary
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01] Execute batch, streaming and maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -.->|"[REL-PIPELINES-LAKEHOUSE-02] Read Bronze, write Silver and Gold files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -->|"[REL-PIPELINES-UC-02] Commit batch table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -.->|"[REL-PIPELINES-LAKEHOUSE-08] Write export files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -->|"[REL-PIPELINES-UC-10] Register external export tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-KAFKA-02] Consume event streams (Kappa) (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03] Write streaming-served table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03] Commit streaming-only table updates (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -.->|"[REL-PIPELINES-LAKEHOUSE-06] Compact, expire and clean up table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -->|"[REL-PIPELINES-UC-07] Commit maintenance metadata (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06, REL-PIPELINES-UC-09] Read lambda, kappa and kappa_flink outputs for comparison; Publish comparison metrics table (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-KAFKA-04] Re-emit telemetry to isolated replay topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-LAKEHOUSE-05] Read observability tables for replay windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -->|"[REL-PIPELINES-UC-08] Resolve observability tables via catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -.->|"[REL-PIPELINES-LAKEHOUSE-07] Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -->|"[REL-PIPELINES-UC-05] Commit telemetry rollup tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-KAFKA-01] Consume event streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-LAKEHOUSE-01] Write Silver speed-view files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -->|"[REL-PIPELINES-UC-01] Commit streaming micro-batches (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-KAFKA-03] Consume telemetry streams (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-LAKEHOUSE-04] Write logs, metrics and traces files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
-  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -->|"[REL-PIPELINES-UC-04] Commit observability tables (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  style SYS_DATA_PLATFORM_CNT_PIPELINES fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-SPARK-01]<br/>Execute batch, streaming and<br/>maintenance jobs (Spark execution)"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_PIPELINES -.->|"[REL-PIPELINES-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -.->|"[REL-PIPELINES-LAKEHOUSE-02]<br/>Read Bronze, write Silver and Gold<br/>files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_BATCH -->|"[REL-PIPELINES-UC-02]<br/>Commit batch table updates (Iceberg<br/>REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -.->|"[REL-PIPELINES-LAKEHOUSE-08]<br/>Write export files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_EXPORTS -->|"[REL-PIPELINES-UC-10]<br/>Register external export tables<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-KAFKA-02]<br/>Consume event streams (Kappa) (Kafka<br/>wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -.->|"[REL-PIPELINES-LAKEHOUSE-03]<br/>Write streaming-served table files<br/>(S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_KAPPA -->|"[REL-PIPELINES-UC-03]<br/>Commit streaming-only table updates<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -.->|"[REL-PIPELINES-LAKEHOUSE-06]<br/>Compact, expire and clean up table<br/>files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_MAINT -->|"[REL-PIPELINES-UC-07]<br/>Commit maintenance metadata (Iceberg<br/>REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_RECONCILE -->|"[REL-PIPELINES-UC-06]<br/>[REL-PIPELINES-UC-09]<br/>Read lambda, kappa and kappa_flink…"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-KAFKA-04]<br/>Re-emit telemetry to isolated replay<br/>topics (Kafka wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -.->|"[REL-PIPELINES-LAKEHOUSE-05]<br/>Read observability tables for replay<br/>windows (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_REPLAY -->|"[REL-PIPELINES-UC-08]<br/>Resolve observability tables via<br/>catalog (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -.->|"[REL-PIPELINES-LAKEHOUSE-07]<br/>Write rollup table files (S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_ROLLUP -->|"[REL-PIPELINES-UC-05]<br/>Commit telemetry rollup tables<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-KAFKA-01]<br/>Consume event streams (Kafka wire<br/>protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -.->|"[REL-PIPELINES-LAKEHOUSE-01]<br/>Write Silver speed-view files (S3<br/>API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_STREAM -->|"[REL-PIPELINES-UC-01]<br/>Commit streaming micro-batches<br/>(Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-KAFKA-03]<br/>Consume telemetry streams (Kafka<br/>wire protocol)"| SYS_DATA_PLATFORM_CNT_KAFKA
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -.->|"[REL-PIPELINES-LAKEHOUSE-04]<br/>Write logs, metrics and traces files<br/>(S3 API)"| SYS_DATA_PLATFORM_CNT_LAKEHOUSE
+  SYS_DATA_PLATFORM_CNT_PIPELINES_CMP_TELEMETRY -->|"[REL-PIPELINES-UC-04]<br/>Commit observability tables (Iceberg<br/>REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

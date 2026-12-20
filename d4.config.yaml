@@ -8,12 +8,13 @@ config_version: "1.0"
 # Root for generated documentation pages. Render targets use the {docs} token.
 docs_dir: docs
 
-# Local theme: v2.1 default style with wider nodes for long D4 IDs.
-theme: ./themes/default.yaml
+# Local theme: the D4 v2.11 anatomy candidate (white class cards on a tinted
+# canvas, reader-first anatomy, chip edge labels, muted connectors) with wider
+# nodes for long D4 IDs.
+theme: ./themes/anatomy.yaml
 
 src:
   - src
-  - apps
 tests:
   - tests
 iac:

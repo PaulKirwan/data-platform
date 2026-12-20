@@ -1,15 +1,15 @@
-%% d4-generated: model-sha256=1dd7dc090ed42f5dc53e3e755203d51eb96ecef871d859be91fa0802ecbcf44e sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-WEBAPP target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=1dd7dc090ed42f5dc53e3e755203d51eb96ecef871d859be91fa0802ecbcf44e sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-WEBAPP target=mermaid generator=d4-compiler/2.14.0 display-width=688
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_WEBAPP["[SYS-DATA-PLATFORM.CNT-WEBAPP] BaaS Web Application"]
     SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA]</code><br/><b>BaaS Single-Page Client</b><br/><i>[Component: service; JavaScript ES modules, Fetch API, nginx]</i>"]:::component
   end
@@ -17,6 +17,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_WEBAPP sysBoundary
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-WEBAPP-01] Link to the BaaS web app (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA
-  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA -->|"[REL-WEBAPP-SUPABASE-01] Call BaaS APIs through the gateway (HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE
+  style SYS_DATA_PLATFORM_CNT_WEBAPP fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-WEBAPP-01]<br/>Link to the BaaS web app (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA
+  SYS_DATA_PLATFORM_CNT_WEBAPP -.->|"[REL-WEBAPP-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_WEBAPP_CMP_SPA -->|"[REL-WEBAPP-SUPABASE-01]<br/>Call BaaS APIs through the gateway<br/>(HTTP / Supabase API)"| SYS_DATA_PLATFORM_CNT_SUPABASE

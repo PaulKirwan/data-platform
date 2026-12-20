@@ -1,15 +1,15 @@
-%% d4-generated: model-sha256=bc0cf338cdf812cafb80b1b908349b1b76aa4b3ddc955a331c24b7d08b13df2f sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=mermaid generator=d4-compiler/2.3.1
+%% d4-generated: model-sha256=bc0cf338cdf812cafb80b1b908349b1b76aa4b3ddc955a331c24b7d08b13df2f sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-SEMANTIC target=mermaid generator=d4-compiler/2.14.0 display-width=688
 flowchart TD
-  classDef sysBoundary fill:#F8FAFC,stroke:#94A3B8,stroke-width:1.5px,stroke-dasharray: 4 4,color:#1E293B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef container fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef datastore fill:#EEF2FF,stroke:#818CF8,stroke-width:1.5px,color:#3730A3,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef queue fill:#FFF1F2,stroke:#FB7185,stroke-width:1.5px,color:#BE123C,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef cache fill:#F0FDFA,stroke:#2DD4BF,stroke-width:1.5px,color:#0F766E,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef component fill:#F8FAFC,stroke:#38BDF8,stroke-width:1.25px,color:#0369A1,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef external fill:#E2E8F0,stroke:#94A3B8,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personInternal fill:#EFF6FF,stroke:#60A5FA,stroke-width:1.5px,color:#1D4ED8,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef personExternal fill:#FFFBEB,stroke:#FBBF24,stroke-width:1.5px,color:#B45309,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
-  classDef deprecated fill:#F8FAFC,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef sysBoundary fill:#FFFFFF,stroke:#64748B,stroke-width:1.5px,stroke-dasharray: 4 4,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef container fill:#DBEAFE,stroke:#2563EB,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef datastore fill:#C7D2FE,stroke:#4F46E5,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef queue fill:#FFE4E6,stroke:#DB2777,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef cache fill:#99F6E4,stroke:#0D9488,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef component fill:#BAE6FD,stroke:#0284C7,stroke-width:1.5px,color:#0F172A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef external fill:#CBD5E1,stroke:#64748B,stroke-width:1.5px,color:#334155,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personInternal fill:#EDE9FE,stroke:#60A5FA,stroke-width:1.5px,color:#1E3A8A,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef personExternal fill:#FDE68A,stroke:#F59E0B,stroke-width:1.5px,color:#78350F,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
+  classDef deprecated fill:#E8EEF6,stroke:#CBD5E1,stroke-width:1.5px,stroke-dasharray: 4 2,color:#64748B,font-family:Inter,Segoe UI,Roboto,Helvetica Neue,Arial,sans-serif
   subgraph SYS_DATA_PLATFORM_CNT_SEMANTIC["[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer"]
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-MODELS]</code><br/><b>Ossie Semantic Models</b><br/><i>[Component: module; Apache Ossie (YAML spec)]</i>"]:::component
     SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC.CMP-SERVICE]</code><br/><b>Semantic API</b><br/><i>[Component: service; Python, FastAPI, Ossie Converters]</i>"]:::component
@@ -27,19 +27,20 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_UC["<code>[SYS-DATA-PLATFORM.CNT-UC]</code><br/><b>Unity Catalog</b><br/><i>[Container: service; Unity Catalog OSS]</i>"]:::container
   class SYS_DATA_PLATFORM_CNT_SEMANTIC sysBoundary
-  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01] 🔒 Fetch AI-ready semantic context (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
+  style SYS_DATA_PLATFORM_CNT_SEMANTIC fill:#FFFFFF,stroke:#64748B,stroke-dasharray:4 4
+  EXT_AGENT -->|"[REL-AGENT-SEMANTIC-01]<br/>🔒 Fetch AI-ready semantic context<br/>(HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   linkStyle 0 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  EXT_BI -->|"[REL-BI-SEMANTIC-01] 🔒 Fetch Ossie semantic models (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
+  EXT_BI -->|"[REL-BI-SEMANTIC-01]<br/>🔒 Fetch Ossie semantic models (HTTPS<br/>/ JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
   linkStyle 1 stroke:#DC2626,stroke-width:2px,color:#DC2626
-  PER_DEV -->|"[REL-DEV-SEMANTIC-01] Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
-  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
-  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01] Mirror governed metric definitions (Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
-  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01] Ingest Ossie semantic models (File / HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
-  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01] Link to semantic API docs (HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
-  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01] Export OTLP logs, metrics, traces (OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-KYUUBI-01] Execute metric queries via JDBC (JDBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SEMANTIC-01] Read semantic model definitions (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SPARK-01] Execute metric expressions via Spark SQL (reference path) (JDBC / Spark Thrift)"| SYS_DATA_PLATFORM_CNT_SPARK
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-UC-01] Bind metrics to governed tables (Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR -->|"[REL-SEMANTIC-VALIDATOR-01] Validate Ossie models in CI (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
-  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR -->|"[REL-SEMANTIC-UC-02] Verify bound tables exist (Iceberg REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC
+  PER_DEV -->|"[REL-DEV-SEMANTIC-01]<br/>Author Ossie semantic models (Git)"| SYS_DATA_PLATFORM_CNT_SEMANTIC
+  SYS_DATA_PLATFORM_CNT_AGENTS -->|"[REL-AGENTS-SEMANTIC-01]<br/>Fetch metric definitions (HTTPS /<br/>JSON)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
+  SYS_DATA_PLATFORM_CNT_CUBE -->|"[REL-CUBE-SEMANTIC-01]<br/>Mirror governed metric definitions<br/>(Git / review)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_ONTOLOGY -->|"[REL-ONTOLOGY-SEMANTIC-01]<br/>Ingest Ossie semantic models (File /<br/>HTTPS)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_PORTAL -->|"[REL-PORTAL-SEMANTIC-01]<br/>Link to semantic API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE
+  SYS_DATA_PLATFORM_CNT_SEMANTIC -.->|"[REL-SEMANTIC-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-KYUUBI-01]<br/>Execute metric queries via JDBC<br/>(JDBC / Kyuubi Thrift)"| SYS_DATA_PLATFORM_CNT_KYUUBI
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SEMANTIC-01]<br/>Read semantic model definitions<br/>(File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-SPARK-01]<br/>Execute metric expressions via Spark<br/>SQL (reference path) (JDBC / Spark…"| SYS_DATA_PLATFORM_CNT_SPARK
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_SERVICE -->|"[REL-SEMANTIC-UC-01]<br/>Bind metrics to governed tables<br/>(Iceberg REST / UC APIs)"| SYS_DATA_PLATFORM_CNT_UC
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR -->|"[REL-SEMANTIC-VALIDATOR-01]<br/>Validate Ossie models in CI (File)"| SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_MODELS
+  SYS_DATA_PLATFORM_CNT_SEMANTIC_CMP_VALIDATOR -->|"[REL-SEMANTIC-UC-02]<br/>Verify bound tables exist (Iceberg<br/>REST / HTTPS)"| SYS_DATA_PLATFORM_CNT_UC

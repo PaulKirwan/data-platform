@@ -1,6 +1,6 @@
 # Spike stage 1 — Unity Catalog ↔ PostgreSQL ↔ object storage
 #
-# DEC-DP-013 pre-build integration spike (docs/decisions.md, docs/versions.md).
+# DEC-DP-013 pre-build integration spike (docs/decisions.md, docs/reference/versions.md).
 # Verifies, before anything else is built:
 #   1. UC serves the Iceberg REST Catalog API
 #   2. Catalog metadata persists in PostgreSQL and survives a UC restart
@@ -14,7 +14,7 @@
 # Docker Hub in September 2026 (community edition is source-only; quay.io
 # refuses anonymous pulls). The lakehouse runs pgsty/silo, a maintained MinIO
 # fork with the same S3 API, env contract and on-disk format. See
-# docs/versions.md for the pin.
+# docs/reference/versions.md for the pin.
 
 services:
   lakehouse:

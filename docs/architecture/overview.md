@@ -8,6 +8,17 @@ D4 **2.3.1** tooling compiles them; project roots and `docs_dir` live in
 Start with the generated landing page: [`index.md`](index.md) — it embeds the
 L1 system-context view and links every declared view.
 
+## Documentation domains
+
+The hand-written documentation is organized by logical platform domain under
+[`../domains/`](../domains/index.md), with shared start pages under
+[`../start/`](../start/getting-started.md), shared connection guidance under
+[`../connecting/`](../connecting/index.md), reference pages under
+[`../reference/`](../reference/versions.md), and evidence under
+[`../evidence/`](../evidence/project-git-deployment.md). The documentation site
+also publishes a synced control-plane architecture snapshot under
+[`../domains/delivery/control-plane/`](../domains/delivery/control-plane/index.md).
+
 ## Human-readable views
 
 Every view has a compiled Markdown page with the diagram embedded — start
@@ -28,6 +39,7 @@ here for review:
 | Telemetry Collection | L3 | `CNT-TELEMETRY` | [`L3-telemetry.md`](L3-telemetry.md) |
 | Agent Runtime | L3 | `CNT-AGENTS` | [`L3-agents.md`](L3-agents.md) |
 | Documentation Site | L3 | `CNT-DOCS` | [`L3-docs.md`](L3-docs.md) |
+| Platform Deployment and Project Git/CI | L3 | `CNT-DEPLOYMENT` | [`L3-deployment.md`](L3-deployment.md) |
 | Cube Core | L3 | `CNT-CUBE` | [`L3-cube.md`](L3-cube.md) |
 | Metabase | L3 | `CNT-METABASE` | [`L3-metabase.md`](L3-metabase.md) |
 | Platform Portal | L3 | `CNT-PORTAL` | [`L3-portal.md`](L3-portal.md) |
@@ -47,11 +59,11 @@ The site uses static SVG exports from the four-format D4 artifacts:
 
 ```bash
 python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml
-python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
-bash scripts/export-architecture-svg.sh
-bash scripts/render-puml-svgs.sh
-bash scripts/render-structurizr-svgs.sh
-bash scripts/build-docs.sh
+python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
+bash scripts/d4/export-architecture-svg.sh
+bash scripts/d4/render-puml-svgs.sh
+bash scripts/d4/render-structurizr-svgs.sh
+bash scripts/docs/build-docs.sh
 ```
 
 `export-architecture-svg.sh` requires the draw.io desktop CLI (`drawio` on
@@ -82,13 +94,13 @@ page that links all four.
 
 The planning work breakdown (Epic/Story/Integration tasks) is compiled to
 [`../planning/tickets.md`](../planning/tickets.md). The telemetry flow
-contract is [`../telemetry-schema.md`](../telemetry-schema.md).
+contract is [`../telemetry-schema.md`](../reference/telemetry-schema.md).
 
 ## Generate views
 
 ```bash
 # compile every sidecar target and every named L2 view
-python3 scripts/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
+python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml
 
 # one named view at a time
 python3 tools/d4_compile.py render --arch system.arch.yaml \

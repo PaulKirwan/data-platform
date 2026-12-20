@@ -1,42 +1,45 @@
-' d4-generated: model-sha256=3be038d8aafbda1cef7475c62e2fc1a7f074fed36733b8f146423ea0848ab1b3 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/2.3.1
+' d4-generated: model-sha256=f606bc3cfed0c1864e5b1155619252249614351a132ccade98e8550ce7e69630 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=1 focus=- target=plantuml generator=d4-compiler/2.14.0 display-width=688
 @startuml
 !include <C4/C4_Container>
 
-AddElementTag("d4_container", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_db", $bgColor="#EEF2FF", $borderColor="#818CF8", $fontColor="#3730A3", $shape=Cylinder())
-AddElementTag("d4_queue", $bgColor="#FFF1F2", $borderColor="#FB7185", $fontColor="#BE123C", $shape=Queue())
-AddElementTag("d4_cache", $bgColor="#F0FDFA", $borderColor="#2DD4BF", $fontColor="#0F766E", $shape=Cylinder())
-AddElementTag("d4_component", $bgColor="#F8FAFC", $borderColor="#38BDF8", $fontColor="#0369A1")
-AddElementTag("d4_ext", $bgColor="#E2E8F0", $borderColor="#94A3B8", $fontColor="#334155")
-AddElementTag("d4_person_internal", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_person_external", $bgColor="#FFFBEB", $borderColor="#FBBF24", $fontColor="#B45309")
-AddElementTag("d4_deprecated", $bgColor="#F8FAFC", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
+AddElementTag("d4_system", $bgColor="#FFFFFF", $borderColor="#64748B", $fontColor="#0F172A")
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#2563EB", $fontColor="#0F172A")
+AddElementTag("d4_db", $bgColor="#C7D2FE", $borderColor="#4F46E5", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FFE4E6", $borderColor="#DB2777", $fontColor="#0F172A", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#99F6E4", $borderColor="#0D9488", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#BAE6FD", $borderColor="#0284C7", $fontColor="#0F172A")
+AddElementTag("d4_ext", $bgColor="#CBD5E1", $borderColor="#64748B", $fontColor="#334155")
+AddElementTag("d4_person_internal", $bgColor="#EDE9FE", $borderColor="#60A5FA", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FDE68A", $borderColor="#F59E0B", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#E8EEF6", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
 AddRelTag("async", $lineStyle=DashedLine())
 AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626", $lineThickness=2)
 AddRelTag("deprecated", $lineColor="#CBD5E1", $textColor="#64748B", $lineStyle=DashedLine())
 skinparam defaultFontName Inter
+skinparam ArrowFontName Inter
 skinparam defaultFontSize 12
-skinparam backgroundColor #F8FAFC
+skinparam backgroundColor #F1F5F9
+hide stereotype
 
-System(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Open Standards Data Platform")
-System_Ext(EXT_AGENT, "[EXT-AGENT] AI Agents", "external_system", $tags="d4_ext")
-System_Ext(EXT_BI, "[EXT-BI] BI and Analytics Tools", "external_saas", $tags="d4_ext")
-System_Ext(EXT_CONTROL_PLANE, "[EXT-CONTROL-PLANE] Data Platform Control Plane", "external_system", $tags="d4_ext")
-System_Ext(EXT_DBCODE, "[EXT-DBCODE] DBCode Database Client", "external_system", $tags="d4_ext")
-System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
-System_Ext(EXT_TLC, "[EXT-TLC] NYC TLC Open Data", "external_system", $tags="d4_ext")
-Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
-Person(PER_DEV, "[PER-DEV] Application Developer", $tags="d4_person_internal")
-Person(PER_ENG, "[PER-ENG] Data Engineer", $tags="d4_person_internal")
+System(SYS_DATA_PLATFORM, "[SYS-DATA-PLATFORM] Alembic", $tags="d4_system")
+System_Ext(EXT_AGENT, "[EXT-AGENT]\n**AI Agents**\n//External System//", "", $tags="d4_ext")
+System_Ext(EXT_BI, "[EXT-BI]\n**BI and Analytics Tools**\n//External SaaS//", "", $tags="d4_ext")
+System_Ext(EXT_CONTROL_PLANE, "[EXT-CONTROL-PLANE]\n**Alembic Control Plane**\n//External System//\n🏷️ Standards: OIDC Core 1.0, OpenAPI 3.1, OpenTelemetry 1.x", "", $tags="d4_ext")
+System_Ext(EXT_DBCODE, "[EXT-DBCODE]\n**DBCode Database Client**\n//External System//", "", $tags="d4_ext")
+System_Ext(EXT_MODELGW, "[EXT-MODELGW]\n**Workbench Model Gateway**\n//External System//", "", $tags="d4_ext")
+System_Ext(EXT_TLC, "[EXT-TLC]\n**NYC TLC Open Data**\n//External System//", "", $tags="d4_ext")
+Person(PER_ANALYST, "[PER-ANALYST]\n**Data Analyst**\n//Person: internal_person//", $tags="d4_person_internal")
+Person(PER_DEV, "[PER-DEV]\n**Application Developer**\n//Person: internal_person//", $tags="d4_person_internal")
+Person(PER_ENG, "[PER-ENG]\n**Data Engineer**\n//Person: internal_person//", $tags="d4_person_internal")
 
-Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-DOCS-01, REL-AGENT-SEMANTIC-01] 🔒 Retrieve documentation context; Fetch AI-ready semantic context (MCP / Streamable HTTP; HTTPS / JSON)", "MCP / Streamable HTTP", $tags="cross_boundary")
-Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01, REL-BI-SEMANTIC-01, REL-BI-SPARK-01] 🔒 Query governed tables over JDBC/ODBC; Fetch Ossie semantic models; Query Spark SQL over JDBC (JDBC/ODBC / Kyuubi Thrift; HTTPS / JSON; JDBC / Spark Thrift)", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
-Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM, "[REL-CONTROL-PLANE-IDP-01, REL-CONTROL-PLANE-KEYVAULT-01, REL-CONTROL-PLANE-UC-01] 🔒 Authenticate users and product service principals and resolve OIDC security-group claims; Resolve secret:// credential references through the keyvault broker API; Plan and apply database assets through Unity Catalog and Iceberg REST as product service principals (OIDC / HTTPS; HTTPS / keyvault broker API; HTTPS / JSON)", "OIDC / HTTPS", $tags="cross_boundary")
-Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KYUUBI-01, REL-DBCODE-UC-01] 🔒 Query governed tables over HiveServer2/Thrift; Inspect catalog metadata (read-only) (HiveServer2 / Thrift (binary); PostgreSQL wire / SQL)", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
-Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KAFKA-01, REL-DBCODE-LAKEHOUSE-01] 🔒 Browse topics and inspect messages; Inspect downloaded Parquet exports (read-only) (Kafka wire protocol; S3 API download / local Parquet)", "Kafka wire protocol", $tags="async, cross_boundary")
-Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01] 🔒 Provide public trip datasets (HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
-Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-CUBE-01, REL-ANALYST-DOCS-01, REL-ANALYST-GRAFANA-01, REL-ANALYST-METABASE-01, REL-ANALYST-PORTAL-01, REL-ANALYST-SERVING-01, REL-ANALYST-SPARK-01] Explore cubes and metrics; Read getting-started and SQL connection guides; Monitor dashboards; Build dashboards and questions; Open the platform portal; Consume curated data products; Run ad-hoc SQL and analysis (HTTPS / JSON; HTTPS; Spark Connect / gRPC)", "HTTPS / JSON")
-Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-CUBE-01, REL-DEV-DOCS-01, REL-DEV-EVENTAPPS-01, REL-DEV-PORTAL-01, REL-DEV-SEMANTIC-01, REL-DEV-SUPABASE-01] Author Cube data models; Read API and platform guides; Build and deploy event-driven services; Open the platform portal; Author Ossie semantic models; Build applications against Supabase APIs (Git; HTTPS; CI/CD)", "Git")
-Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01, REL-ENG-DOCS-01, REL-ENG-LINEAGE-01, REL-ENG-NOTEBOOKS-01, REL-ENG-ONTOLOGY-01, REL-ENG-PORTAINER-01, REL-ENG-PORTAL-01, REL-ENG-SPARK-01, REL-ENG-SPARK-02] Trigger recovery drills; Read the user guide and architecture docs; Inspect Spark lineage; Author and run notebooks; Curate ontology relations; Manage the local container stack; Open the platform portal; Submit batch Spark jobs; Develop pipelines interactively (HTTPS; Git; Docker Engine API; Livy REST / HTTPS; Spark Connect / gRPC)", "HTTPS")
-Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01, REL-METABASE-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway; Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
+Rel(EXT_AGENT, SYS_DATA_PLATFORM, "[REL-AGENT-DOCS-01]\n[REL-AGENT-SEMANTIC-01]\n🔒 Retrieve documentation context;…", "MCP / Streamable HTTP", $tags="cross_boundary")
+Rel(EXT_BI, SYS_DATA_PLATFORM, "[REL-BI-KYUUBI-01]\n[REL-BI-SEMANTIC-01,REL-BI-SPARK-01]\n🔒 Query governed tables over…", "JDBC/ODBC / Kyuubi Thrift", $tags="cross_boundary")
+Rel(EXT_CONTROL_PLANE, SYS_DATA_PLATFORM, "[REL-CONTROL-PLANE-DEPLOYMENT-01]\n[REL-CONTROL-PLANE-IDP-01]\n[REL-CONTROL-PLANE-KEYVAULT-01]\n[REL-CONTROL-PLANE-SOURCECONTROL-01]\n[REL-CONTROL-PLANE-UC-01]\n🔒 Promote UI-managed versions…", "HTTPS / deployment API", $tags="cross_boundary")
+Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KYUUBI-01]\n[REL-DBCODE-UC-01]\n🔒 Query governed tables over…", "HiveServer2 / Thrift (binary)", $tags="cross_boundary")
+Rel(EXT_DBCODE, SYS_DATA_PLATFORM, "[REL-DBCODE-KAFKA-01]\n[REL-DBCODE-LAKEHOUSE-01]\n🔒 Browse topics and inspect…", "Kafka wire protocol", $tags="async, cross_boundary")
+Rel(EXT_TLC, SYS_DATA_PLATFORM, "[REL-TLC-INGEST-01]\n🔒 Provide public trip datasets\n(HTTPS / Parquet)", "HTTPS / Parquet", $tags="async, cross_boundary")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM, "[REL-ANALYST-CUBE-01]\n[REL-ANALYST-DOCS-01]\n[REL-ANALYST-GRAFANA-01]\n[REL-ANALYST-METABASE-01]\n[REL-ANALYST-PORTAL-01]\n[REL-ANALYST-SERVING-01]\n[REL-ANALYST-SPARK-01]\nExplore cubes and metrics; Read…", "HTTPS / JSON")
+Rel(PER_DEV, SYS_DATA_PLATFORM, "[REL-DEV-CUBE-01,REL-DEV-DOCS-01]\n[REL-DEV-EVENTAPPS-01]\n[REL-DEV-PORTAL-01]\n[REL-DEV-SEMANTIC-01]\n[REL-DEV-SUPABASE-01]\nAuthor Cube data models; Read API…", "Git")
+Rel(PER_ENG, SYS_DATA_PLATFORM, "[REL-ENG-CHAOS-01]\n[REL-ENG-DEPLOYMENT-01]\n[REL-ENG-DOCS-01,REL-ENG-LINEAGE-01]\n[REL-ENG-NOTEBOOKS-01]\n[REL-ENG-ONTOLOGY-01]\n[REL-ENG-PORTAINER-01]\n[REL-ENG-PORTAL-01,REL-ENG-SPARK-01]\n[REL-ENG-SPARK-02]\nTrigger recovery drills; Promote…", "HTTPS")
+Rel(SYS_DATA_PLATFORM, EXT_MODELGW, "[REL-AGENTS-MODELGW-01]\n[REL-METABASE-MODELGW-01]\n🔒 Generate completions via…", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
 @enduml

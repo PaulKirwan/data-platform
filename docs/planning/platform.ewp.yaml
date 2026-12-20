@@ -76,7 +76,7 @@ packages:
         - "data-platform"
       paths:
         allow:
-          - "apps/**"
+          - "src/**"
           - "tests/**"
           - "compose/**"
           - "docs/**"
@@ -97,7 +97,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/keyvault-broker.md"
+      - "docs/evidence/keyvault-broker.md"
       - "docs/decisions.md"
     transitions:
       - from: approved
@@ -182,7 +182,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/portainer.md"
+      - "docs/evidence/portainer.md"
     transitions:
       - from: approved
         to: in-progress
@@ -230,7 +230,7 @@ packages:
       - id: T-02
         title: "Provision product deploy/runtime Unity Catalog identities and grants"
         status: done
-        acceptance: "provision-uc-authz.sh creates UC users/grants for product principals and leaves existing platform identities intact."
+        acceptance: "compose/init/governance/provision-uc-authz.sh creates UC users/grants for product principals and leaves existing platform identities intact."
       - id: T-03
         title: "Support live control-plane end-to-end drill and rollback verification"
         status: done
@@ -288,7 +288,7 @@ packages:
     plan_refs:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
-      - "docs/spikes/control-plane-integration.md"
+      - "docs/evidence/control-plane-integration.md"
     transitions:
       - from: approved
         to: in-progress
@@ -298,3 +298,642 @@ packages:
         to: completed
         actor: AGENT-DP-BUILDER
         at: "2026-12-19T20:30:00Z"
+  - id: EWP-DP-D4V211-01
+    title: "D4 v2.11.0 adoption, Alembic display-name rename and anatomy theme"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-19"
+    updated: "2026-12-19"
+    intent: "Bring the data platform onto D4 v2.11.0 (budget-aware label placement,
+      page template, reader-profile consistency and the endpoint text-band gate),
+      rename the product to Alembic in display names only, adopt the v2.11 anatomy
+      candidate as the project theme and publish the generated pages with the
+      d4-docs.css recipe."
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+        - SYS-DATA-PLATFORM.CNT-WEBAPP
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-MCP
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-WEBAPP.CMP-SPA
+      relationships: []
+    constraints:
+      - "Display names only: traceability IDs, repository names and infrastructure identifiers are unchanged."
+      - "Vendored D4 tooling matches upstream v2.11.0; the project compile-all check mode keeps its relative-depth behaviour."
+      - "Theme tokens come from the upstream anatomy candidate plus node_width 340; semantic invariants are untouched."
+      - "All generated artifacts, SVG exports and renders are regenerated, deterministic and fresh; the linter reports no errors."
+    tasks:
+      - id: T-01
+        title: "Vendor D4 v2.11.0 compiler, linter, schema and skill"
+        status: done
+        acceptance: "tools/, d4_linter.py, schema/ and skills/d4 match upstream v2.11.0; docs/reference/versions.md and the config comment are updated."
+      - id: T-02
+        title: "Rename display names to Alembic"
+        status: done
+        acceptance: "Sidecar names, docs, site title, compose display names, docs MCP and web-app titles say Alembic; IDs and infrastructure identifiers are unchanged; compose/verify/docs/verify-docs.sh and compose/init/analytics/setup-metabase.sh use the new name."
+      - id: T-03
+        title: "Adopt the anatomy candidate theme"
+        status: done
+        acceptance: "themes/anatomy.yaml is the configured project theme and loads under the v2.11 theme schema."
+      - id: T-04
+        title: "Adopt the page template and CSS recipe"
+        status: done
+        acceptance: "docs/stylesheets/d4-docs.css is in extra_css, generated pages carry the d4-table hooks and legend, and the Structurizr tab caption no longer claims the D4 theme is absent."
+      - id: T-05
+        title: "Regenerate and validate"
+        status: done
+        acceptance: "106 targets and tickets fresh and deterministic, SVG exports and PlantUML/Structurizr renders regenerated, docs build clean, linter 0 errors, all D4 governance gates and host tests green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Vendored D4 tooling is v2.11.0 and the project compiles, lints and validates."
+        verification: ci
+      - id: AC-02
+        text: "No old product display names remain outside generated artifacts and traceability IDs are unchanged."
+        verification: manual
+      - id: AC-03
+        text: "Generated diagrams use the anatomy theme and the published pages use the v2.11 page template with its CSS recipe."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: ci
+        description: "D4 doctor, compile freshness, determinism, tickets, docs nav and build, policy, contracts, agents, EWP/evidence/execution, scan, runtime, drift, registry, assurance, conformance, portfolio and linter pass"
+        required: true
+      - id: EVR-02
+        type: test
+        description: "Host pytest suite passes (tests/docs/test_docs_mcp.py needs the mcp package, which CI installs)"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - data-platform
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "contracts/**"
+          - "docs/**"
+          - "iac/**"
+          - "compose/**"
+          - "scripts/**"
+          - "tools/**"
+          - "schema/**"
+          - "skills/**"
+          - "themes/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "d4.config.yaml"
+          - "d4_linter.py"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "**/.env"
+          - "**/*.pem"
+          - "**/*.key"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T17:31:18Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-19T18:51:18Z"
+  - id: EWP-DP-PROJECTGIT-01
+    title: "External project repositories, Git/CI testbed and platform Deployment API"
+    status: approved
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Record and stage the revised project-repository and deployment boundary:
+      project repos stay external to the core system repos, the control plane
+      becomes a Git proposal client and governance/promotion UI, and the data
+      platform provides an environment-aware Deployment API. The local testbed
+      uses existing OSS (Forgejo + Woodpecker CI) instead of a bespoke Git/CI
+      product. This package covers design documentation; implementation is
+      handed off.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+        - SYS-DATA-PLATFORM.CNT-CICD
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      components:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+      relationships:
+        - REL-CONTROL-PLANE-SOURCECONTROL-01
+        - REL-SOURCECONTROL-CICD-01
+        - REL-CICD-DEPLOYMENT-01
+        - REL-CONTROL-PLANE-DEPLOYMENT-01
+        - REL-DEPLOYMENT-UC-01
+        - REL-DEPLOYMENT-KAFKA-01
+        - REL-DEPLOYMENT-GRAFANA-01
+    constraints:
+      - "Project code and manifests never live in the data-platform or data-platform-control-plane repositories."
+      - "The control plane proposes/commits changes but never executes project deployment."
+      - "Deployment tokens are scoped to one project and one environment and fail closed; secrets stay in the broker."
+      - "The local Woodpecker Docker runner is root-equivalent and stays loopback-only; rootless/isolated runners are a hardening follow-up."
+      - "Use existing OSS for Git hosting and CI; do not build a bespoke Git/CI product."
+    tasks:
+      - id: T-01
+        title: "Add Forgejo and Woodpecker CI to the local testbed"
+        status: todo
+        acceptance: "Loopback-only compose profile with durable state, PostgreSQL, Dex OIDC and OpenBao secrets; a separate demo project repo runs a pipeline on merge."
+      - id: T-02
+        title: "Implement the environment-aware platform Deployment API"
+        status: todo
+        acceptance: "OpenAPI contract; scoped auth per project+environment; develop/uat/production routing; idempotent plan/apply/rollback with plan hashes, provenance and audit; shared adapters."
+      - id: T-03
+        title: "Hand off control-plane Git client and promotion UI"
+        status: todo
+        acceptance: "Control-plane repo binds projects to repos, creates branch/commit/PRs, tracks pipeline status, and promotes immutable versions for ui-managed projects."
+      - id: T-04
+        title: "Verify both Git workflows and UI promotion end to end"
+        status: todo
+        acceptance: "UI-authored PR and IDE-authored PR both deploy through a project pipeline into environments; UI-managed promotion develop->uat->production works with approval and rollback."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Project repositories and deployment systems remain external; no project code enters the core repos."
+        verification: manual
+      - id: AC-02
+        text: "The platform Deployment API authorizes, plans, applies and rolls back by environment with audit and provenance."
+        verification: test
+      - id: AC-03
+        text: "The control plane can commit design proposals to Git and promote UI-managed versions without owning project deployment."
+        verification: manual
+      - id: AC-04
+        text: "D4, planning, EWP/evidence/execution and docs gates remain green."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Deployment API authorization, idempotency, environment routing and rollback tests"
+        required: true
+      - id: EVR-02
+        type: manual
+        description: "Live Forgejo/Woodpecker pipeline drill into a local environment"
+        required: true
+      - id: EVR-03
+        type: ci
+        description: "D4 compile/lint, EWP/evidence/execution validation and strict docs build"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "compose/**"
+          - "docs/**"
+          - "tests/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/evidence/project-git-deployment.md"
+      - "docs/decisions.md"
+  - id: EWP-DP-PHASEE-01
+    title: "Implement platform Deployment API/shared engine, Forgejo/Woodpecker testbed and control-plane Git promotion"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Implement Phase E under DEC-DP-032: the platform hosts the shared
+      deployment engine and environment-aware Deployment API; Git pipelines
+      submit project contract/config; UI-managed projects promote immutable
+      platform-held versions through the same API; Forgejo/Woodpecker provide
+      the local Git/CI testbed; the control plane becomes a Git proposal client
+      and promotion UI and never executes project deployment for new flows.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+        - SYS-DATA-PLATFORM.CNT-CICD
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      components:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-RUNNER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-API
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ENVROUTER
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-ADAPTERS
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT.CMP-STORE
+      relationships:
+        - REL-CONTROL-PLANE-SOURCECONTROL-01
+        - REL-SOURCECONTROL-CICD-01
+        - REL-CICD-DEPLOYMENT-01
+        - REL-CONTROL-PLANE-DEPLOYMENT-01
+        - REL-DEPLOYMENT-IDP-01
+        - REL-DEPLOYMENT-KEYVAULT-01
+        - REL-DEPLOYMENT-API-01
+        - REL-DEPLOYMENT-UC-01
+        - REL-DEPLOYMENT-KAFKA-01
+        - REL-DEPLOYMENT-GRAFANA-01
+    constraints:
+      - "Project code and manifests never live in the core system repos; only testbed scripts/config live in data-platform."
+      - "Platform owns the shared deployment engine; control plane only proposes Git changes and promotes UI-managed immutable versions through the Deployment API."
+      - "Deployment tokens are scoped to project + environment + action and fail closed; manifests contain environment names only; credentials resolve via secret:// platform/deployment references through the KeyVault broker."
+      - "Local Woodpecker Docker runner is root-equivalent and loopback-only; no secrets in git/docs/audit/telemetry; no inline secrets in deployment requests."
+      - "Strict D4-first, red->green TDD, live dual-workflow drill and evidence closure."
+    contracts:
+      - CONTRACT-DP-DEPLOYMENT-API
+      - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+      - CONTRACT-DP-TRIP-EVENT-JSON
+    tasks:
+      - id: T-01
+        title: "Implement platform Deployment API and shared engine"
+        status: done
+        acceptance: "OpenAPI/env contracts; environment router with secret broker refs; scoped OIDC auth; idempotent plan/apply/rollback with plan-hash binding, provenance, audit; platform-hosted planner/policy/adapters; tests and live service."
+      - id: T-02
+        title: "Add Forgejo and Woodpecker gitci testbed with demo project pipeline"
+        status: done
+        acceptance: "gitci compose profile (Forgejo 12.0.0, Woodpecker v3.21.0 server+agent, PostgreSQL, loopback-only, durable state, Dex clients, OpenBao-seeded refs); demo project repo outside core repos; scripted pipeline on merge calls Deployment API."
+      - id: T-03
+        title: "Implement control-plane Git client, proposal flow and UI promotion"
+        status: done
+        acceptance: "Control-plane repo binding/modes (git-managed/ui-managed), Forgejo/Gitea branch/commit/PR with base-commit conflict checks, proposals API/UI with PR/pipeline/drift status, immutable versions and UI promotion calling platform Deployment API only."
+      - id: T-04
+        title: "Verify dual workflows end to end"
+        status: done
+        acceptance: "UI design -> PR -> pipeline -> Deployment API; IDE edit -> PR/merge -> pipeline -> Deployment API; UI-managed promotion develop->uat->production with approval and rollback; reusable deployment CLI and pipeline template."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Platform Deployment API hosts the shared engine and enforces scoped auth, environment routing, idempotency, plan-hash binding and rollback with audit/provenance."
+        verification: test
+      - id: AC-02
+        text: "Forgejo/Woodpecker gitci profile runs a separate demo project repository pipeline on merge."
+        verification: manual
+      - id: AC-03
+        text: "Control plane binds repositories, opens real branch/commit/PR proposals, displays status/drift and promotes UI-managed versions through the Deployment API only."
+        verification: test
+      - id: AC-04
+        text: "Dual-workflow live evidence and D4/contracts/EWP/docs gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Deployment API/shared engine, router/scope, control-plane Git proposal/promotion and contract tests pass"
+        required: true
+      - id: EVR-02
+        type: manual
+        description: "Live Forgejo/Woodpecker pipeline and UI-managed promotion dual-workflow drill"
+        required: true
+      - id: EVR-03
+        type: ci
+        description: "D4 compile/lint, contracts, EWP/evidence/execution and docs build green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "contracts/**"
+          - "config/**"
+          - "compose/**"
+          - "docs/**"
+          - "scripts/**"
+          - "tests/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/evidence/project-git-deployment.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T10:30:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T11:25:00Z"
+  - id: EWP-DP-REORG-01
+    title: "Domain-aligned platform repository, documentation IA and control-plane architecture publication"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Reorganize the data-platform application and documentation into logical platform
+      domains, update user/operator guides for Git/CI and deployment flows, and publish
+      the control-plane D4 architecture in the central documentation site with provenance
+      and drift checks while keeping D4-generated paths stable.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-INDEX
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-USERGUIDE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+    constraints:
+      - "Keep D4 sidecar/generated architecture paths stable; never hand-edit generated views."
+      - "No secrets or credentials in docs, site snapshot, manifests, git or logs; loopback placeholders only."
+      - "Clean cutover from apps/ with all templates, scripts, compose/Docker paths, tests and docs updated."
+      - "Control-plane snapshot is generated from its D4 source with provenance and drift checking; site build remains self-contained."
+    contracts:
+      - CONTRACT-DP-DEPLOYMENT-API
+      - CONTRACT-DP-DEPLOYMENT-ENVIRONMENT
+    tasks:
+      - id: T-01
+        title: "Reorganize data-platform code/tests/config/IaC/scripts into ten domains"
+        status: done
+        acceptance: "src/alembic_platform domains, tests/<domain>, domain config/contracts/IaC/scripts, updated compose/Docker/imports/D4 roots; full suite green."
+      - id: T-02
+        title: "Reorganize documentation and update user/operator guides"
+        status: done
+        acceptance: "Domain IA under docs/domains plus start/connecting/reference/evidence, updated Deployment API/Git/control-plane guides, links and nav valid."
+      - id: T-03
+        title: "Publish control-plane D4 architecture snapshot"
+        status: done
+        acceptance: "Sync script with provenance/--check; snapshot architecture + selected docs; six-format tabs, SVGs, nav and docs MCP indexing."
+      - id: T-04
+        title: "Verify, evidence and release"
+        status: done
+        acceptance: "Tests, docs build, MCP, compose config, D4 gates and evidence refreshed; both repos committed/tagged/pushed."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Repository code, tests, configs, IaC and docs follow the shared ten-domain taxonomy."
+        verification: test
+      - id: AC-02
+        text: "User and operator docs cover Deployment API, Forgejo/Woodpecker, Git-managed and UI-managed workflows."
+        verification: lint
+      - id: AC-03
+        text: "Control-plane D4 architecture is published in the site with tabbed diagrams, provenance and drift checks."
+        verification: test
+      - id: AC-04
+        text: "All tests, docs build, docs MCP and D4 gates pass with refreshed evidence."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Host tests, docs site prep/sync/MCP tests and control-plane publish checks"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 compile/determinism/contracts/EWP/evidence/execution/linter and strict docs build"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "config/**"
+          - "contracts/**"
+          - "compose/**"
+          - "iac/**"
+          - "docs/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "d4.contracts.yaml"
+          - "zensical.toml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+          - "**/*.token"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T12:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T12:50:00Z"
+  - id: EWP-DP-BRAND-01
+    title: "Alembic platform logo adoption and portal technology-specific icons"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Adopt the provided alembic-logo.png as the canonical platform logo for the
+      docs site, portal and control-plane brand, and fix portal gallery icon
+      resolution so each known platform container displays its technology-specific
+      vendored icon rather than a shared generic platform glyph.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-PORTAL
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+        - SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+    constraints:
+      - "Vendored assets only; no runtime CDN dependency."
+      - "Technology-specific icons for all known containers; platform logo only for branding and unknown-technology fallback."
+      - "No secrets or credentials in docs/assets/static files; loopback-only reference."
+      - "Strict D4-first, TDD red->green, docs/portal/control-plane verification and refreshed evidence."
+    tasks:
+      - id: T-01
+        title: "Adopt platform logo in docs, portal and control-plane brand"
+        status: done
+        acceptance: "alembic-logo.png copied/tracked from control-plane docs; docs Zensical logo/favicon configured; portal header/favicon/fallback and control-plane UI brand updated and served."
+      - id: T-02
+        title: "Fix and test portal technology icon resolution"
+        status: done
+        acceptance: "Explicit per-container mappings and vendored icons; focused tests assert distinct technology icons and existing assets; live portal container recreated and API/HTML verification shows technology-specific icons."
+      - id: T-03
+        title: "Update docs/evidence and gates"
+        status: done
+        acceptance: "Portal/icon README and evidence updated; host tests, docs build/verify, portal verification and D4 gates green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Alembic platform logo is shown in docs site, portal and control-plane header/favicon."
+        verification: test
+      - id: AC-02
+        text: "Portal component gallery resolves technology-specific icons for every known container and serves all assets."
+        verification: test
+      - id: AC-03
+        text: "Docs, tests, evidence and D4 gates pass."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Focused branding/portal icon tests and host test suite"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "Docs build/MCP, portal live verification, D4 gates and evidence"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "docs/**"
+          - "src/**"
+          - "tests/**"
+          - "compose/**"
+          - "scripts/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+          - "README.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:00:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:20:00Z"
+  - id: EWP-DP-D4V214-01
+    title: "D4 v2.14.0 tooling, theme and gate adoption"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-20"
+    updated: "2026-12-20"
+    intent: |
+      Adopt the latest upstream D4 release (v2.14.0) in data-platform: refresh
+      vendored tools/schema/skills/harness wrappers, adopt the v2.12+ anatomy
+      theme tokens and v2.13/v2.14 label metrics, regenerate artifacts and keep
+      CI/docs/test gates green with the domain script layout.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-ARCHVIEWS
+    tasks:
+      - id: T-01
+        title: "Vendor D4 v2.14.0 tooling, schema, skills and harnesses"
+        status: done
+        acceptance: "tools/schema/skills/harness wrappers refreshed; domain-mapped scripts preserved with correct roots."
+      - id: T-02
+        title: "Adopt v2.14 anatomy theme and regenerate artifacts"
+        status: done
+        acceptance: "theme tokens refreshed, all views/SVGs/tickets regenerated, docs nav/build preserved."
+      - id: T-03
+        title: "Verify gates, update docs and evidence"
+        status: done
+        acceptance: "host tests, docs verify, D4 doctor/compile/determinism/tickets/contracts/policy/EWP/evidence/execution/linter and assurance/conformance green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Vendored D4 version is v2.14.0 and sidecar schema remains 1.0."
+        verification: test
+      - id: AC-02
+        text: "Generated architecture artifacts and docs remain fresh and deterministic."
+        verification: ci
+      - id: AC-03
+        text: "All D4, docs and test gates pass with refreshed evidence."
+        verification: ci
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "Host tests and docs verification pass"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4 gates and assurance/conformance pass"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "tools/**"
+          - "schema/**"
+          - "skills/**"
+          - "scripts/**"
+          - "themes/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - ".github/workflows/d4.yml"
+          - "README.md"
+          - "AGENTS.md"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/reference/versions.md"
+    transitions:
+      - from: approved
+        to: in-progress
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:30:00Z"
+      - from: in-progress
+        to: completed
+        actor: AGENT-DP-BUILDER
+        at: "2026-12-20T13:45:00Z"

@@ -1,0 +1,14 @@
+"""Platform Deployment API and shared deployment engine (CNT-DEPLOYMENT).
+
+# ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
+# @arch-rel: REL-CICD-DEPLOYMENT-01
+# @arch-rel: REL-CONTROL-PLANE-DEPLOYMENT-01
+"""
+# @arch-rel: REL-CONTROL-PLANE-SOURCECONTROL-01
+# @arch-rel: REL-SOURCECONTROL-CICD-01
+# @arch-rel: REL-DEPLOYMENT-IDP-01
+# @arch-rel: REL-DEPLOYMENT-KEYVAULT-01
+# @arch-rel: REL-DEPLOYMENT-API-01
+# @arch-rel: REL-DEPLOYMENT-UC-01
+# @arch-rel: REL-DEPLOYMENT-KAFKA-01
+# @arch-rel: REL-DEPLOYMENT-GRAFANA-01

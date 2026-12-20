@@ -1,47 +1,50 @@
-' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/2.3.1
+' d4-generated: model-sha256=594df78854155a6df8a14cc2c60e8f42b2832a97fef98517916e9dc9c2f0b182 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-AGENTS target=plantuml generator=d4-compiler/2.14.0 display-width=688
 @startuml
 !include <C4/C4_Component>
 
-AddElementTag("d4_container", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_db", $bgColor="#EEF2FF", $borderColor="#818CF8", $fontColor="#3730A3", $shape=Cylinder())
-AddElementTag("d4_queue", $bgColor="#FFF1F2", $borderColor="#FB7185", $fontColor="#BE123C", $shape=Queue())
-AddElementTag("d4_cache", $bgColor="#F0FDFA", $borderColor="#2DD4BF", $fontColor="#0F766E", $shape=Cylinder())
-AddElementTag("d4_component", $bgColor="#F8FAFC", $borderColor="#38BDF8", $fontColor="#0369A1")
-AddElementTag("d4_ext", $bgColor="#E2E8F0", $borderColor="#94A3B8", $fontColor="#334155")
-AddElementTag("d4_person_internal", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_person_external", $bgColor="#FFFBEB", $borderColor="#FBBF24", $fontColor="#B45309")
-AddElementTag("d4_deprecated", $bgColor="#F8FAFC", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
+AddElementTag("d4_system", $bgColor="#FFFFFF", $borderColor="#64748B", $fontColor="#0F172A")
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#2563EB", $fontColor="#0F172A")
+AddElementTag("d4_db", $bgColor="#C7D2FE", $borderColor="#4F46E5", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FFE4E6", $borderColor="#DB2777", $fontColor="#0F172A", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#99F6E4", $borderColor="#0D9488", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#BAE6FD", $borderColor="#0284C7", $fontColor="#0F172A")
+AddElementTag("d4_ext", $bgColor="#CBD5E1", $borderColor="#64748B", $fontColor="#334155")
+AddElementTag("d4_person_internal", $bgColor="#EDE9FE", $borderColor="#60A5FA", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FDE68A", $borderColor="#F59E0B", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#E8EEF6", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
 AddRelTag("async", $lineStyle=DashedLine())
 AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626", $lineThickness=2)
 AddRelTag("deprecated", $lineColor="#CBD5E1", $textColor="#64748B", $lineStyle=DashedLine())
 skinparam defaultFontName Inter
+skinparam ArrowFontName Inter
 skinparam defaultFontSize 12
-skinparam backgroundColor #F8FAFC
+skinparam backgroundColor #F1F5F9
+hide stereotype
 
-Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime") {
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS] Data Interrogation Tools", "module; Python, HTTP APIs", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL] Agent Evaluation Harness", "job; Python", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT] Model Gateway Client", "library; Model Gateway OpenAPI contract", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR] Monitoring Agents", "service; Python, Kafka Client", $tags="d4_component")
+Container_Boundary(SYS_DATA_PLATFORM_CNT_AGENTS, "[SYS-DATA-PLATFORM.CNT-AGENTS] Agent Runtime", $tags="d4_system") {
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-DATA-TOOLS]\n**Data Interrogation Tools**\n//Component: module; Python, HTTP APIs//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-EVAL]\n**Agent Evaluation Harness**\n//Component: job; Python//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-LLMCLIENT]\n**Model Gateway Client**\n//Component: library; Model Gateway OpenAPI contract//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, "[SYS-DATA-PLATFORM.CNT-AGENTS.CMP-MONITOR]\n**Monitoring Agents**\n//Component: service; Python, Kafka Client//", "", $tags="d4_component")
 }
-System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
-Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS] Documentation Site", "ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP] Identity Provider", "service; Dex", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA] Event Streaming", "queue; Apache Kafka", $tags="d4_queue")
-Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY] Semantic Ontology Layer", "service; Python, SQLite", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC] Semantic Layer", "service; Apache Ossie (YAML spec), Python", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK] Spark Compute", "service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY] Telemetry Collection", "gateway; OpenTelemetry Collector", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC] Unity Catalog", "service; Unity Catalog OSS", $tags="d4_container")
+System_Ext(EXT_MODELGW, "[EXT-MODELGW]\n**Workbench Model Gateway**\n//External System//", "", $tags="d4_ext")
+Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS]\n**Documentation Site**\n//Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_IDP, "[SYS-DATA-PLATFORM.CNT-IDP]\n**Identity Provider**\n//Container: service; Dex//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_KAFKA, "[SYS-DATA-PLATFORM.CNT-KAFKA]\n**Event Streaming**\n//Container: queue; Apache Kafka//", "", $tags="d4_queue")
+Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY]\n**Semantic Ontology Layer**\n//Container: service; Python, SQLite//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC]\n**Semantic Layer**\n//Container: service; Apache Ossie (YAML spec), Python//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SPARK, "[SYS-DATA-PLATFORM.CNT-SPARK]\n**Spark Compute**\n//Container: service; Apache Spark 4.1, Apache Spark 3.5 (Livy path)//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY]\n**Telemetry Collection**\n//Container: gateway; OpenTelemetry Collector//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_UC, "[SYS-DATA-PLATFORM.CNT-UC]\n**Unity Catalog**\n//Container: service; Unity Catalog OSS//", "", $tags="d4_container")
 
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_IDP, "[REL-AGENTS-IDP-01] Obtain read-only service identity (OIDC / HTTPS)", "OIDC / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-TELEMETRY-01] Export OTLP logs, metrics, traces and agent action audit (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-AGENTS-DOCS-01] Ground tool use in platform documentation (MCP / Streamable HTTP)", "MCP / Streamable HTTP")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-AGENTS-ONTOLOGY-01] Resolve entities and ownership (HTTPS / JSON)", "HTTPS / JSON")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-AGENTS-SEMANTIC-01] Fetch metric definitions (HTTPS / JSON)", "HTTPS / JSON")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-AGENTS-SPARK-01] Interrogate tables via Spark SQL (Spark Connect / gRPC)", "Spark Connect / gRPC")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-02] Consume findings stream (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_UC, "[REL-AGENTS-UC-01] Read findings and telemetry for evaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, EXT_MODELGW, "[REL-AGENTS-MODELGW-01] 🔒 Generate completions via OpenAI-compatible gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
-Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-01] Watch telemetry, publish findings and alerts (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_IDP, "[REL-AGENTS-IDP-01]\nObtain read-only service identity\n(OIDC / HTTPS)", "OIDC / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-AGENTS-TELEMETRY-01]\nExport OTLP logs, metrics, traces\nand agent action audit (OTLP/gRPC)", "OTLP/gRPC", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-AGENTS-DOCS-01]\nGround tool use in platform\ndocumentation (MCP / Streamable…", "MCP / Streamable HTTP")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[REL-AGENTS-ONTOLOGY-01]\nResolve entities and ownership\n(HTTPS / JSON)", "HTTPS / JSON")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-AGENTS-SEMANTIC-01]\nFetch metric definitions (HTTPS /\nJSON)", "HTTPS / JSON")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_DATA_TOOLS, SYS_DATA_PLATFORM_CNT_SPARK, "[REL-AGENTS-SPARK-01]\nInterrogate tables via Spark SQL\n(Spark Connect / gRPC)", "Spark Connect / gRPC")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-02]\nConsume findings stream (Kafka wire\nprotocol)", "Kafka wire protocol", $tags="async")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_EVAL, SYS_DATA_PLATFORM_CNT_UC, "[REL-AGENTS-UC-01]\nRead findings and telemetry for\nevaluation (Iceberg REST / HTTPS)", "Iceberg REST / HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_LLMCLIENT, EXT_MODELGW, "[REL-AGENTS-MODELGW-01]\n🔒 Generate completions via\nOpenAI-compatible gateway (HTTPS /…", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
+Rel(SYS_DATA_PLATFORM_CNT_AGENTS_CMP_MONITOR, SYS_DATA_PLATFORM_CNT_KAFKA, "[REL-AGENTS-KAFKA-01]\nWatch telemetry, publish findings\nand alerts (Kafka wire protocol)", "Kafka wire protocol", $tags="async")
 @enduml

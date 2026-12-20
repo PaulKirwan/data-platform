@@ -17,15 +17,15 @@
 - **Depends on:** none
 - **Acceptance:**
   - [x] Broker API `POST /v1/secrets/resolve` + public `/health`; OIDC userinfo auth, client/group allowlists, path-prefix scoping, no-store response, fail-closed errors, audit/metrics without secret values
-  - [x] Swappable `SecretProvider` interface with OpenBao 2.7.4 KV v2 adapter (`apps/keyvault_broker/provider.py`)
+  - [x] Swappable `SecretProvider` interface with OpenBao 2.7.4 KV v2 adapter (`src/alembic_platform/governance/keyvault_broker/provider.py`)
   - [x] Compose OpenBao internal-only + loopback broker service; defaults/placeholders safe; DEC-DP-030, spike page/nav, version matrix, D4 model updated before implementation
-  - [x] Tests: `tests/test_keyvault_broker.py` (broker auth/prefix/error + OpenBao adapter) green
+  - [x] Tests: `tests/governance/test_keyvault_broker.py` (broker auth/prefix/error + OpenBao adapter) green
 - **Notes:** Production OpenBao hardening tracked as `DP-T-006`.
 
 ### [DP-T-002] Compose start/restart brings all platform containers online
 
 - **Status:** done
-- **Traceability:** `SYS-DATA-PLATFORM` / `compose/docker-compose.yml`, `docs/user/getting-started.md`
+- **Traceability:** `SYS-DATA-PLATFORM` / `compose/docker-compose.yml`, `docs/start/getting-started.md`
 - **Depends on:** DP-T-004 (D4-first docs)
 - **Acceptance:**
   - [x] `COMPOSE_PROFILES=apps,compute,keyvault` in `.env.example` so plain `docker compose up/start/restart` include all app/compute/keyvault services
@@ -37,13 +37,13 @@
 ### [DP-T-005] Dex OIDC security-group claims and per-product service principals
 
 - **Status:** done
-- **Traceability:** `REL-CONTROL-PLANE-IDP-01`, `DEC-DP-029`, `docs/spikes/control-plane-integration.md` §1
+- **Traceability:** `REL-CONTROL-PLANE-IDP-01`, `DEC-DP-029`, `docs/evidence/control-plane-integration.md` §1
 - **Depends on:** DP-T-001
 - **Acceptance:**
   - [x] Dex/OIDC emits `groups` security-group claims mapped to control-plane project profiles while preserving Portal/chaos RBAC (local static reference users/password + auth-code PKCE; existing platform clients unchanged)
   - [x] Per-product service principals (`product-orders-*`, `product-catalog-*`, `product-analytics-*`) with client-credentials tokens carrying `clientCredentialsClaims.groups` and distinct audiences; no shared-secret regressions
-  - [x] `compose/verify-idp.sh` (9 passed), `tests/test_control_plane_integration_config.py` and governance evidence updated; browser-style PKCE login through Dex to control-plane callback verified
-- **Notes:** Local static users/placeholders are loopback-only; production workstation IdP federation remains a follow-up under DP-T-006/hardening. Unit/AC tests: `tests/test_control_plane_integration_config.py`, `tests/test_authz.py`.
+  - [x] `compose/verify/governance/verify-idp.sh` (9 passed), `tests/governance/test_control_plane_integration_config.py` and governance evidence updated; browser-style PKCE login through Dex to control-plane callback verified
+- **Notes:** Local static users/placeholders are loopback-only; production workstation IdP federation remains a follow-up under DP-T-006/hardening. Unit/AC tests: `tests/governance/test_control_plane_integration_config.py`, `tests/core/test_authz.py`.
 
 ### [DP-T-006] OTLP collector control-plane ingestion, dashboards and OpenBao hardening
 
@@ -59,13 +59,13 @@
 ### [DP-T-007] Unity Catalog/Iceberg product-principal grants and trust observations
 
 - **Status:** in-progress
-- **Traceability:** `REL-CONTROL-PLANE-UC-01`, `DEC-DP-029`, `docs/spikes/control-plane-integration.md` §3-4
+- **Traceability:** `REL-CONTROL-PLANE-UC-01`, `DEC-DP-029`, `docs/evidence/control-plane-integration.md` §3-4
 - **Depends on:** DP-T-005
 - **Acceptance:**
-  - [x] Product deploy/runtime principals obtain UC/Iceberg grants through Dex token exchange (no shared `svc-platform` credentials for product deployments); `provision-uc-authz.sh` provisions identities/grants and live control-plane apply/rollback verified UC governance properties and runtime SELECT grants
+  - [x] Product deploy/runtime principals obtain UC/Iceberg grants through Dex token exchange (no shared `svc-platform` credentials for product deployments); `compose/init/governance/provision-uc-authz.sh` provisions identities/grants and live control-plane apply/rollback verified UC governance properties and runtime SELECT grants
   - [ ] Automated read-only catalog/lineage/freshness/quality/health observation feed exposes a stable contract for control-plane `POST /api/v1/trust/snapshots` (manual timestamped trust observation ingestion/card verified; automated platform feed remains)
-  - [x] Verification evidence recorded in `docs/spikes/control-plane-integration.md` §8 and updated tests
-- **Notes:** Base reference verifies product-principal UC integration; automated trust/lineage feed and finer per-schema UC scoping remain follow-ups. Unit/AC tests: `tests/test_control_plane_integration_config.py`; live drill evidence in `EVD-DP-CPINT-01`.
+  - [x] Verification evidence recorded in `docs/evidence/control-plane-integration.md` §8 and updated tests
+- **Notes:** Base reference verifies product-principal UC integration; automated trust/lineage feed and finer per-schema UC scoping remain follow-ups. Unit/AC tests: `tests/governance/test_control_plane_integration_config.py`; live drill evidence in `EVD-DP-CPINT-01`.
 
 ### [DP-T-009] Local control-plane reference end-to-end lifecycle
 
@@ -74,7 +74,7 @@
 - **Depends on:** DP-T-005, DP-T-007
 - **Acceptance:**
   - [x] Local Dex exposes OIDC discovery/JWKS/password+auth-code grants for reference users with project-profile `groups`, a public `control-plane` PKCE client and per-product client-credentials service principals with group claims
-  - [x] `compose/provision-uc-authz.sh` provisions product deploy/runtime UC identities/grants through Dex token exchange without shared `svc-platform` credentials for product deployment; `compose/verify-idp.sh` verifies claims/product token exchange
+  - [x] `compose/init/governance/provision-uc-authz.sh` provisions product deploy/runtime UC identities/grants through Dex token exchange without shared `svc-platform` credentials for product deployment; `compose/verify/governance/verify-idp.sh` verifies claims/product token exchange
   - [x] Live control-plane compose stack starts on the platform network; a new project/workspace/assets/service principals can be created, trust observation recorded, plan/apply approved through Flowable, UC tables/grants verified, rollback removes tables/empty namespace, and project metadata is deleted; stack tears down cleanly
   - [x] D4/planning/evidence/tests updated for both repositories
 - **Notes:** Base local reference uses placeholder dev credentials committed only as env examples; production IdP/OpenBao hardening remains DP-T-006.
@@ -91,20 +91,22 @@
   - [x] Update nav/docs build and CI to validate platform EWP/evidence/execution artifacts
 - **Notes:** Corrects the earlier gap where data-platform relied on `status.md`/spike pages without dedicated plan/tasks/progress tracking.
 
-### [DP-T-008] Adopt upstream D4 v2.9.0 tooling and page-template/CSS changes
+### [DP-T-008] Adopt upstream D4 v2.11.0 tooling, page template, Alembic naming and anatomy theme
 
-- **Status:** todo
-- **Traceability:** `SYS-DATA-PLATFORM` / `docs/versions.md`
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM` / `docs/reference/versions.md` / `EWP-DP-D4V211-01`
 - **Depends on:** DP-T-004
 - **Acceptance:**
-  - [ ] Vendor v2.9.0 tooling/schema/scripts preserving tabbed diagram site behavior; copy publishing CSS recipe; recompile pages and verify docs build/MCP
-  - [ ] Update plan/tasks/progress/evidence/versions docs and rerun all D4/test gates
-- **Notes:** Control-plane repo already upgraded to v2.9.0; data-platform remains on v2.3.1 pending this task.
+  - [x] Vendor v2.11.0 tooling/schema/skill preserving tabbed diagram site behavior; copy the publishing CSS recipe; recompile pages and verify the docs build
+  - [x] Rename display names to Alembic without touching traceability IDs or infrastructure identifiers
+  - [x] Adopt `themes/anatomy.yaml` (v2.11 anatomy candidate with `node_width: 340`) and regenerate all artifacts, SVG exports and PlantUML/Structurizr renders
+  - [x] Update plan/tasks/progress/status/evidence/versions docs and rerun all D4/test gates
+- **Notes:** Supersedes the earlier v2.9.0 target. The control-plane repository adopted the same standard in `EWP-CONTROL-PLANE-06`.
 
 ### [DP-T-010] Portainer container management UI
 
 - **Status:** done
-- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAINER`, `CNT-PORTAINER.CMP-CONSOLE`, `REL-ENG-PORTAINER-01` / `docs/spikes/portainer.md`
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAINER`, `CNT-PORTAINER.CMP-CONSOLE`, `REL-ENG-PORTAINER-01` / `docs/evidence/portainer.md`
 - **Depends on:** DP-T-004
 - **Acceptance:**
   - [x] D4 sidecar models `CNT-PORTAINER`/`CMP-CONSOLE` and `REL-ENG-PORTAINER-01` with `plan_refs`; views recompiled before the compose change
@@ -112,14 +114,95 @@
   - [x] Reference admin credential with a 12-character password (bcrypt hash in git-ignored `.env`; placeholder hash in `.env.example`), documented in the spike page and version matrix
   - [x] Verified compose config, Portainer API/UI reachability and admin API login with the 12-character reference password
 
+### [DP-T-011] Local Git forge and CI testbed (Forgejo + Woodpecker)
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL`, `CNT-CICD`, `REL-SOURCECONTROL-CICD-01` / `DEC-DP-031`, `docs/evidence/project-git-deployment.md`
+- **Depends on:** DP-T-012 (deployment contract) for the demo pipeline
+- **Acceptance:**
+  - [x] Forgejo and Woodpecker server + Docker runner added loopback-only in a dedicated compose profile with durable state, PostgreSQL, Dex OIDC clients and OpenBao secret references; versions pinned in `docs/reference/versions.md`
+  - [x] A separate demo project repository (never a core system repo) runs a pipeline on merge that calls the platform deployment client
+  - [x] Runner security documented (root-equivalent Docker access, loopback only) and verification scripted
+
+### [DP-T-012] Platform Deployment API (`CNT-DEPLOYMENT`)
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`, `CNT-DEPLOYMENT.CMP-API`, `CMP-ENVROUTER`, `CMP-ADAPTERS`, `REL-CICD-DEPLOYMENT-01`, `REL-CONTROL-PLANE-DEPLOYMENT-01`, `REL-DEPLOYMENT-UC-01`, `REL-DEPLOYMENT-KAFKA-01`, `REL-DEPLOYMENT-GRAFANA-01` / `DEC-DP-031`
+- **Depends on:** DP-T-004
+- **Acceptance:**
+  - [x] OpenAPI contract for environment-scoped plan/apply/rollback with idempotency keys, plan-hash binding and source provenance (provider, repo, commit, pipeline run)
+  - [x] Scoped OIDC/service-principal authentication and authorization per project + environment; cross-project/cross-environment access fails closed
+  - [x] Environment router resolves `develop`/`uat`/`production` targets, adapter endpoints and credentials through the secret broker; manifests contain environment names only
+  - [x] Planner, policy and Unity Catalog/Kafka/Grafana adapters shared/extracted from the existing deployer code (no second deployment engine)
+  - [x] Tests: wrong environment denied, stale plan rejected, replay/idempotency, secret redaction, rollback restores prior state
+
+### [DP-T-013] Control-plane Git client and UI promotion (handoff)
+
+- **Status:** done
+- **Traceability:** `EXT-CONTROL-PLANE`, `REL-CONTROL-PLANE-SOURCECONTROL-01`, `REL-CONTROL-PLANE-DEPLOYMENT-01` / `DEC-DP-031`
+- **Depends on:** DP-T-012
+- **Acceptance:**
+  - [x] Project repository binding plus Forgejo/Gitea provider support; real branch, commit and pull-request creation with base-commit concurrency checks
+  - [x] Proposal API/UI ("Save and propose change") with PR link, commit SHA, pipeline status and drift display
+  - [x] `git-managed` and `ui-managed` project modes; UI promotion (diff, approval, promote develop → uat → production) for non-Git projects
+  - [x] Control plane never executes project deployment; it records governance/approval state and calls the Deployment API only for UI-managed promotion
+- **Notes:** Work lives in the `data-platform-control-plane` repo; this platform task tracks the boundary and contract.
+
+### [DP-T-014] Dual-workflow end-to-end verification
+
+- **Status:** done
+- **Traceability:** `CNT-SOURCECONTROL`, `CNT-CICD`, `CNT-DEPLOYMENT` / `DEC-DP-031`
+- **Depends on:** DP-T-011, DP-T-012, DP-T-013
+- **Acceptance:**
+  - [x] Workflow 1: UI design → commit/PR in project repo → pipeline → Deployment API → `develop`/`uat`/`production`
+  - [x] Workflow 2: IDE edit → PR/merge → pipeline → Deployment API → environment
+  - [x] Workflow 3: UI-managed project without Git promotes an immutable version between environments with approvals and rollback
+  - [x] Reusable deployment CLI/pipeline template published for real project repos (GitHub Actions/GitLab CI/Woodpecker)
+
+### [DP-T-015] Domain-aligned repository and documentation reorganization
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS`, `CNT-DOCS.CMP-SITE`, `CNT-DOCS.CMP-INDEX`, `EXT-CONTROL-PLANE` / `DEC-DP-033`
+- **Depends on:** DP-T-004
+- **Acceptance:**
+  - [x] D4-first decisions/planning/EWP/execution artifacts updated before code; views/tickets/gates green
+  - [x] `apps/` moved to `src/alembic_platform/<domain>/`, tests grouped by domain, configs/contracts/IaC/scripts/Compose/Docker paths updated with clean cutover
+  - [x] Docs reorganized by domain, user/operator guides updated for Deployment API, Forgejo/Woodpecker, Git-managed and UI-managed flows, and source-path references refreshed
+  - [x] Control-plane D4 architecture and selected docs published via checked-in synced snapshot with six-format tabs, provenance/drift check and docs MCP indexing
+  - [x] Full tests, compose config, strict docs build, docs MCP and D4 gates/evidence updated
+- **Notes:** Shared domain model: storage, streaming/ingestion, compute/query, catalog/governance, semantics/analytics, serving/applications, observability/operations, agents/AI, delivery/deployment, documentation/DX.
+
+### [DP-T-016] Platform logo adoption and portal technology icon resolution
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL`, `CNT-PORTAL.CMP-GALLERY`, `CNT-DOCS.CMP-SITE` / `DEC-DP-034`
+- **Depends on:** DP-T-010, DP-T-015
+- **Acceptance:**
+  - [x] D4-first decision/sidecar/planning/EWP/execution updated and views/tickets gated before code
+  - [x] Copy `alembic-logo.png` from control-plane docs into platform docs assets and portal/control-plane static assets; configure docs site logo/favicon, portal header/favicon, control-plane brand
+  - [x] Fix/verify portal technology icon resolution: explicit mappings and vendored icons for every known container; Alembic logo only for branding/unknown fallback; recreate portal container on new src mount and verify distinct icons served
+  - [x] Add focused tests/docs/evidence and rerun host tests, docs build/verify, portal image/API smoke and D4 gates
+- **Notes:** Portal live page was still served by the pre-reorg container with an empty old `apps` mount, causing every gallery card to fall back to the generic platform glyph; new compose/code uses `src` and technology-specific icons.
+
+### [DP-T-017] Adopt D4 v2.14.0 tooling, theme tokens and gates
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM`, `SYS-DATA-PLATFORM.CNT-DOCS` / `docs/reference/versions.md`
+- **Depends on:** DP-T-015, DP-T-016
+- **Acceptance:**
+  - [x] Refresh vendored D4 tooling/schema/skills/harness wrappers to upstream v2.14.0 (preserving the domain script paths and root calculations)
+  - [x] Refresh `themes/anatomy.yaml` from the v2.14 anatomy candidate (tinted classes, `auto_node_height`, `display_width: 688`, `node_width: 340`) and regenerate all D4 artifacts/tickets
+  - [x] Update workflow/README/AGENTS/version references for the domain layout and v2.14.0; rerun D4 gates, docs build/verification, assurance/conformance and tests
+- **Notes:** Latest upstream release is v2.14.0 (monospace/padding-aware anatomy width estimate); sidecar schema remains 1.0.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 9 |
-| Done | 6 |
+| Total tasks | 16 |
+| Done | 10 |
 | In progress | 1 |
-| Todo | 2 |
+| Todo | 5 |
 | Blocked | 0 |
 
 ## Done definition

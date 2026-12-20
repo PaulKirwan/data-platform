@@ -23,12 +23,12 @@ bash iac/spike/verify-stage1.sh
 MinIO community images were removed from Docker Hub in September 2026
 (quay.io refuses anonymous pulls too). The lakehouse therefore runs
 `pgsty/silo` — a maintained MinIO fork with the same S3 API, environment
-contract, `mc` client and on-disk format. Recorded in `docs/versions.md`.
+contract, `mc` client and on-disk format. Recorded in `docs/reference/versions.md`.
 
 ## Fetched artifacts (gitignored — fetch before running stages 2/3)
 
 ```bash
-# Spark/Iceberg clients (stage 2; refs docs/versions.md)
+# Spark/Iceberg clients (stage 2; refs docs/reference/versions.md)
 cd iac/spike/jars
 curl -fsSLO https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-spark-runtime-4.1_2.13/1.11.0/iceberg-spark-runtime-4.1_2.13-1.11.0.jar
 curl -fsSLO https://repo1.maven.org/maven2/org/apache/iceberg/iceberg-aws-bundle/1.11.0/iceberg-aws-bundle-1.11.0.jar

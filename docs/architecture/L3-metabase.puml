@@ -1,37 +1,40 @@
-' d4-generated: model-sha256=337362838b2f625081cd81fcfffb68356e26079263132f66860948a8b5b45469 sidecar-sha256=bfc668fac7f5abf456cb60326976b30096332a862a889f523df9f805b9d37ef2 theme-name=default theme-sha256=3e1cef408f85c5c2d76c53c5cc7a4ec483b562fcb577280acf73c11969ecf720 schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/2.3.1
+' d4-generated: model-sha256=337362838b2f625081cd81fcfffb68356e26079263132f66860948a8b5b45469 sidecar-sha256=7442214afc232ce0f09d669432d8ebc7c7de1c4c9495e1a86642d6f0d0c273d8 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-METABASE target=plantuml generator=d4-compiler/2.14.0 display-width=688
 @startuml
 !include <C4/C4_Component>
 
-AddElementTag("d4_container", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_db", $bgColor="#EEF2FF", $borderColor="#818CF8", $fontColor="#3730A3", $shape=Cylinder())
-AddElementTag("d4_queue", $bgColor="#FFF1F2", $borderColor="#FB7185", $fontColor="#BE123C", $shape=Queue())
-AddElementTag("d4_cache", $bgColor="#F0FDFA", $borderColor="#2DD4BF", $fontColor="#0F766E", $shape=Cylinder())
-AddElementTag("d4_component", $bgColor="#F8FAFC", $borderColor="#38BDF8", $fontColor="#0369A1")
-AddElementTag("d4_ext", $bgColor="#E2E8F0", $borderColor="#94A3B8", $fontColor="#334155")
-AddElementTag("d4_person_internal", $bgColor="#EFF6FF", $borderColor="#60A5FA", $fontColor="#1D4ED8")
-AddElementTag("d4_person_external", $bgColor="#FFFBEB", $borderColor="#FBBF24", $fontColor="#B45309")
-AddElementTag("d4_deprecated", $bgColor="#F8FAFC", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
+AddElementTag("d4_system", $bgColor="#FFFFFF", $borderColor="#64748B", $fontColor="#0F172A")
+AddElementTag("d4_container", $bgColor="#DBEAFE", $borderColor="#2563EB", $fontColor="#0F172A")
+AddElementTag("d4_db", $bgColor="#C7D2FE", $borderColor="#4F46E5", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_queue", $bgColor="#FFE4E6", $borderColor="#DB2777", $fontColor="#0F172A", $shape=Queue())
+AddElementTag("d4_cache", $bgColor="#99F6E4", $borderColor="#0D9488", $fontColor="#0F172A", $shape=Cylinder())
+AddElementTag("d4_component", $bgColor="#BAE6FD", $borderColor="#0284C7", $fontColor="#0F172A")
+AddElementTag("d4_ext", $bgColor="#CBD5E1", $borderColor="#64748B", $fontColor="#334155")
+AddElementTag("d4_person_internal", $bgColor="#EDE9FE", $borderColor="#60A5FA", $fontColor="#1E3A8A")
+AddElementTag("d4_person_external", $bgColor="#FDE68A", $borderColor="#F59E0B", $fontColor="#78350F")
+AddElementTag("d4_deprecated", $bgColor="#E8EEF6", $borderColor="#CBD5E1", $fontColor="#64748B", $borderStyle=DashedLine())
 AddRelTag("async", $lineStyle=DashedLine())
 AddRelTag("cross_boundary", $lineColor="#DC2626", $textColor="#DC2626", $lineThickness=2)
 AddRelTag("deprecated", $lineColor="#CBD5E1", $textColor="#64748B", $lineStyle=DashedLine())
 skinparam defaultFontName Inter
+skinparam ArrowFontName Inter
 skinparam defaultFontSize 12
-skinparam backgroundColor #F8FAFC
+skinparam backgroundColor #F1F5F9
+hide stereotype
 
-Container_Boundary(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI") {
-  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP] Metabase Application", "service; Metabase, Java", $tags="d4_component")
-  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB] Metabase Application Database", "module; PostgreSQL", $tags="d4_component")
+Container_Boundary(SYS_DATA_PLATFORM_CNT_METABASE, "[SYS-DATA-PLATFORM.CNT-METABASE] Metabase BI", $tags="d4_system") {
+  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-APP]\n**Metabase Application**\n//Component: service; Metabase, Java//", "", $tags="d4_component")
+  Component(SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[SYS-DATA-PLATFORM.CNT-METABASE.CMP-DB]\n**Metabase Application Database**\n//Component: module; PostgreSQL//", "", $tags="d4_component")
 }
-System_Ext(EXT_MODELGW, "[EXT-MODELGW] Workbench Model Gateway", "external_system", $tags="d4_ext")
-Person(PER_ANALYST, "[PER-ANALYST] Data Analyst", $tags="d4_person_internal")
-Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS] Chaos Harness", "service; Docker Compose, Python, FastAPI", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE] Cube Core Semantic Layer", "service; Cube Core 1.8.39, Trino driver, Postgres SQL API", $tags="d4_container")
-Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL] Platform Portal", "ui; Python, FastAPI", $tags="d4_container")
+System_Ext(EXT_MODELGW, "[EXT-MODELGW]\n**Workbench Model Gateway**\n//External System//", "", $tags="d4_ext")
+Person(PER_ANALYST, "[PER-ANALYST]\n**Data Analyst**\n//Person: internal_person//", $tags="d4_person_internal")
+Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS]\n**Chaos Harness**\n//Container: service; Docker Compose, Python, FastAPI//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE]\n**Cube Core Semantic Layer**\n//Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_PORTAL, "[SYS-DATA-PLATFORM.CNT-PORTAL]\n**Platform Portal**\n//Container: ui; Python, FastAPI//", "", $tags="d4_container")
 
-Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-ANALYST-METABASE-01] Build dashboards and questions (HTTPS)", "HTTPS")
-Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-CHAOS-METABASE-01] Back up and restore the Metabase application database (pg_dump / pg_restore)", "pg_dump / pg_restore")
-Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, EXT_MODELGW, "[REL-METABASE-MODELGW-01] 🔒 Use AI features through the Workbench Model Gateway (HTTPS / OpenAI-compatible JSON)", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
-Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-METABASE-CUBE-01] Query semantic cubes over the Postgres protocol (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
-Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-METABASE-METABASE-01] Persist users, dashboards and questions (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
-Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-PORTAL-METABASE-01] Link to Metabase (HTTPS (navigation))", "HTTPS (navigation)")
+Rel(PER_ANALYST, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-ANALYST-METABASE-01]\nBuild dashboards and questions\n(HTTPS)", "HTTPS")
+Rel(SYS_DATA_PLATFORM_CNT_CHAOS, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-CHAOS-METABASE-01]\nBack up and restore the Metabase\napplication database (pg_dump /…", "pg_dump / pg_restore")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, EXT_MODELGW, "[REL-METABASE-MODELGW-01]\n🔒 Use AI features through the\nWorkbench Model Gateway (HTTPS /…", "HTTPS / OpenAI-compatible JSON", $tags="cross_boundary")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-METABASE-CUBE-01]\nQuery semantic cubes over the\nPostgres protocol (PostgreSQL wire…", "PostgreSQL wire / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, SYS_DATA_PLATFORM_CNT_METABASE_CMP_DB, "[REL-METABASE-METABASE-01]\nPersist users, dashboards and\nquestions (PostgreSQL wire / SQL)", "PostgreSQL wire / SQL")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_METABASE_CMP_APP, "[REL-PORTAL-METABASE-01]\nLink to Metabase (HTTPS\n(navigation))", "HTTPS (navigation)")
 @enduml

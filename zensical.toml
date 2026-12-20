@@ -1,46 +1,110 @@
 [project]
-site_name = "Open Standards Data Platform"
+site_name = "Alembic"
 site_url = "http://127.0.0.1:8086"
-site_description = "User guide, architecture documentation and agent knowledge for the Open Standards Data Platform."
+site_description = "User guide, architecture documentation and agent knowledge for Alembic."
 site_author = "data-platform-team"
-copyright = "Open Standards Data Platform — reference implementation"
+copyright = "Alembic — reference implementation"
 docs_dir = "docs"
 site_dir = "site"
 strict = true
 repo_url = "https://github.com/PaulKirwan/data-platform"
 repo_name = "PaulKirwan/data-platform"
-extra_css = ["stylesheets/extra.css"]
+extra_css = ["stylesheets/extra.css", "stylesheets/d4-docs.css"]
 nav = [
   { "Home" = "index.md" },
-  { "User guide" = [
-    "user/index.md",
-    "user/getting-started.md",
-    "user/oss-products.md",
-    { "Connecting" = [
-      "user/connecting/index.md",
-      "user/connecting/dbcode.md",
-      "user/connecting/kyuubi.md",
-      "user/connecting/uc-postgres.md",
-      "user/connecting/kafka.md",
-      "user/connecting/parquet.md",
+  { "Start here" = [
+    "start/getting-started.md",
+    "start/platform-overview.md",
+    "start/oss-products.md",
+    "start/building-products.md",
+    "start/troubleshooting.md",
+  ] },
+  { "Connecting" = [
+    "connecting/index.md",
+    "connecting/dbcode.md",
+  ] },
+  { "Domains" = [
+    "domains/index.md",
+    { "Storage & Lakehouse" = [
+      "domains/storage/index.md",
+      "domains/storage/guides/parquet.md",
     ] },
-    "user/cookbook.md",
-    "user/building-products.md",
-    { "Operations" = [
-      "user/operations/orchestration.md",
-      "user/operations/control-plane.md",
-      "user/operations/ingestion.md",
-      "user/operations/lineage-supabase.md",
-      "user/operations/supabase-frontend.md",
+    { "Streaming & Ingestion" = [
+      "domains/streaming/index.md",
+      "domains/streaming/guides/kafka.md",
+      "domains/streaming/operations/ingestion.md",
     ] },
-    { "Analytics" = [
-      "user/analytics/cube-metabase.md",
+    { "Compute & Query" = [
+      "domains/compute/index.md",
+      "domains/compute/guides/kyuubi.md",
+      "domains/compute/guides/cookbook.md",
+      "domains/compute/operations/orchestration.md",
     ] },
-    { "Agents" = [
-      "user/agents/index.md",
-      "user/agents/mcp.md",
+    { "Catalog & Governance" = [
+      "domains/catalog/index.md",
+      "domains/catalog/guides/uc-postgres.md",
+      "domains/catalog/guides/lineage.md",
     ] },
-    "user/troubleshooting.md",
+    { "Semantics & Analytics" = [
+      "domains/semantics/index.md",
+      "domains/semantics/guides/cube-metabase.md",
+    ] },
+    { "Serving & Applications" = [
+      "domains/serving/index.md",
+      "domains/serving/guides/lineage-supabase.md",
+      "domains/serving/guides/supabase-frontend.md",
+    ] },
+    { "Observability & Operations" = [
+      "domains/observability/index.md",
+      "domains/observability/guides/telemetry.md",
+    ] },
+    { "Agents & AI" = [
+      "domains/agents/index.md",
+      "domains/agents/guides/index.md",
+    ] },
+    { "Delivery & Deployment" = [
+      "domains/delivery/index.md",
+      "domains/delivery/deployment-api.md",
+      "domains/delivery/git-ci.md",
+      "domains/delivery/git-managed-projects.md",
+      "domains/delivery/ui-managed-projects.md",
+      "domains/delivery/guides/control-plane.md",
+      { "Control plane" = [
+        "domains/delivery/control-plane/index.md",
+        "domains/delivery/control-plane/decisions.md",
+        "domains/delivery/control-plane/architecture/README.md",
+        "domains/delivery/control-plane/architecture/overview.md",
+        "domains/delivery/control-plane/architecture/index.md",
+        "domains/delivery/control-plane/architecture/L1.md",
+        "domains/delivery/control-plane/architecture/L2.md",
+        "domains/delivery/control-plane/architecture/L3-api.md",
+        "domains/delivery/control-plane/architecture/L3-canvas.md",
+        "domains/delivery/control-plane/architecture/L3-deployer.md",
+        "domains/delivery/control-plane/architecture/L3-db.md",
+        "domains/delivery/control-plane/architecture/L3-workflow.md",
+        "domains/delivery/control-plane/security/threat-model.md",
+        "domains/delivery/control-plane/operations/observability-audit-contract.md",
+        "domains/delivery/control-plane/operations/release-checklist.md",
+        "domains/delivery/control-plane/operations/runbooks/README.md",
+        "domains/delivery/control-plane/operations/runbooks/api-availability.md",
+        "domains/delivery/control-plane/operations/runbooks/break-glass.md",
+        "domains/delivery/control-plane/operations/runbooks/deployer-worker.md",
+        "domains/delivery/control-plane/operations/runbooks/deployment-adapters.md",
+        "domains/delivery/control-plane/operations/runbooks/flowable-workflow.md",
+        "domains/delivery/control-plane/operations/runbooks/identity-provider.md",
+        "domains/delivery/control-plane/operations/runbooks/postgresql-backup-restore.md",
+        "domains/delivery/control-plane/operations/runbooks/secret-key-rotation.md",
+        "domains/delivery/control-plane/standards/agent-coding-standards.md",
+        "domains/delivery/control-plane/planning/control-plane-plan.md",
+        "domains/delivery/control-plane/planning/tasks-control-plane.md",
+        "domains/delivery/control-plane/planning/progress-control-plane.md",
+        "domains/delivery/control-plane/planning/tickets.md",
+      ] },
+    ] },
+    { "Documentation & Developer Experience" = [
+      "domains/docs/index.md",
+      "domains/docs/guides/mcp.md",
+    ] },
   ] },
   { "Architecture" = [
     "architecture/overview.md",
@@ -54,6 +118,7 @@ nav = [
     { "Component views" = [
       "architecture/L3-agents.md",
       "architecture/L3-cube.md",
+      "architecture/L3-deployment.md",
       "architecture/L3-docs.md",
       "architecture/L3-flink.md",
       "architecture/L3-kyuubi.md",
@@ -72,9 +137,9 @@ nav = [
   ] },
   { "Decisions" = "decisions.md" },
   { "Reference" = [
-    "telemetry-schema.md",
-    "versions.md",
-    "standards/agent-coding-standards.md",
+    "reference/telemetry-schema.md",
+    "reference/versions.md",
+    "reference/standards/agent-coding-standards.md",
   ] },
   { "Planning" = [
     "planning/plan.md",
@@ -84,42 +149,46 @@ nav = [
     "planning/tickets.md",
   ] },
   { "Evidence" = [
-    "spikes/foundation-verification.md",
-    "spikes/workload-verification.md",
-    "spikes/apps-verification.md",
-    "spikes/kyuubi-exports.md",
-    "spikes/flink.md",
-    "spikes/notebooks.md",
-    "spikes/portal.md",
-    "spikes/bitemporal.md",
-    "spikes/docs-site.md",
-    "spikes/docs-mcp.md",
-    "spikes/dbcode-connectivity.md",
-    "spikes/cube-metabase.md",
-    "spikes/registry.md",
-    "spikes/governance.md",
-    "spikes/orchestration.md",
-    "spikes/control-plane.md",
-    "spikes/control-plane-integration.md",
-    "spikes/keyvault-broker.md",
-    "spikes/portainer.md",
-    "spikes/tlc-ingestion.md",
-    "spikes/smaller-gaps.md",
-    "spikes/lineage-supabase.md",
-    "spikes/governance-policy.md",
-    "spikes/d4-v2.1-style.md",
-    "spikes/d4-v2.1.1-actor-glyphs.md",
-    "spikes/d4-v2.2-scoped-budgets.md",
-    "spikes/d4-v2.3-visual-print-polish.md",
-    "spikes/d4-v2.3.1-tabbed-diagrams.md",
-    "spikes/supabase-frontend.md",
-    "spikes/dec-dp-013-stage1.md",
-    "spikes/dec-dp-013-stage2.md",
-    "spikes/dec-dp-013-stage3.md",
+    "evidence/apps-verification.md",
+    "evidence/bitemporal.md",
+    "evidence/control-plane-integration.md",
+    "evidence/control-plane.md",
+    "evidence/cube-metabase.md",
+    "evidence/d4-v2.1-style.md",
+    "evidence/d4-v2.1.1-actor-glyphs.md",
+    "evidence/d4-v2.2-scoped-budgets.md",
+    "evidence/d4-v2.3-visual-print-polish.md",
+    "evidence/d4-v2.3.1-tabbed-diagrams.md",
+    "evidence/dbcode-connectivity.md",
+    "evidence/dec-dp-013-stage1.md",
+    "evidence/dec-dp-013-stage2.md",
+    "evidence/dec-dp-013-stage3.md",
+    "evidence/docs-mcp.md",
+    "evidence/docs-site.md",
+    "evidence/flink.md",
+    "evidence/foundation-verification.md",
+    "evidence/governance-policy.md",
+    "evidence/governance.md",
+    "evidence/keyvault-broker.md",
+    "evidence/kyuubi-exports.md",
+    "evidence/lineage-supabase.md",
+    "evidence/notebooks.md",
+    "evidence/orchestration.md",
+    "evidence/portainer.md",
+    "evidence/portal.md",
+    "evidence/project-git-deployment.md",
+    "evidence/registry.md",
+    "evidence/smaller-gaps.md",
+    "evidence/supabase-frontend.md",
+    "evidence/tlc-ingestion.md",
+    "evidence/workload-verification.md",
   ] },
 ]
 
+
 [project.theme]
+logo = "assets/alembic-logo.png"
+favicon = "assets/alembic-logo.png"
 features = [
   "navigation.tabs",
   "navigation.sections",

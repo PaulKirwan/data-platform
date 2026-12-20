@@ -36,12 +36,12 @@ jobs:
           done
       - name: Prepare and build the docs site
         run: |
-          python3 scripts/prepare-docs-site.py --source . --out build/docs-site
+          python3 scripts/docs/prepare-docs-site.py --source . --out build/docs-site
           cd build/docs-site
           zensical build --clean
       - name: Test the docs index and MCP tools
         run: |
-          pytest -q tests/test_docs_mcp.py
+          pytest -q tests/docs/test_docs_mcp.py
 
   compose-config:
     runs-on: ubuntu-latest
