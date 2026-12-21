@@ -279,7 +279,7 @@ records:
   - path: tasks.md
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
   - path: progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
   - path: status.md
     sha256: dd42441537a305a633cfb64f0a5df73a312b14651385ec52a4d93c1b7c1cf21f
   - path: platform.ewp.yaml
@@ -505,7 +505,7 @@ records:
     sha256: dd42441537a305a633cfb64f0a5df73a312b14651385ec52a4d93c1b7c1cf21f
     description: Phase E delivered status
   - path: ../../docs/planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Phase E progress evidence log
   - path: ../../docs/planning/platform.ewp.yaml
     sha256: 1febe3c19b98b6ee2dcd708a8ebf7b2aa49f3e5473ee4e59233996a5a699c3a3
@@ -638,7 +638,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-015 done
   - path: ../../docs/planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Reorg delivered progress log
   - path: ../../docs/planning/status.md
     sha256: dd42441537a305a633cfb64f0a5df73a312b14651385ec52a4d93c1b7c1cf21f
@@ -771,7 +771,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-016 done
   - path: ../../docs/planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Branding delivered progress log
   - path: ../../docs/planning/platform.ewp.yaml
     sha256: 1febe3c19b98b6ee2dcd708a8ebf7b2aa49f3e5473ee4e59233996a5a699c3a3
@@ -890,7 +890,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-017 done
   - path: ../../docs/planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: D4 v2.14.0 delivered progress log
   - path: ../../docs/planning/platform.ewp.yaml
     sha256: 1febe3c19b98b6ee2dcd708a8ebf7b2aa49f3e5473ee4e59233996a5a699c3a3
@@ -958,7 +958,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-018 done
   - path: ../planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Zava Bronze ingestion progress
   - path: ../planning/platform.ewp.yaml
     sha256: 1febe3c19b98b6ee2dcd708a8ebf7b2aa49f3e5473ee4e59233996a5a699c3a3
@@ -1061,7 +1061,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-019 done
   - path: ../planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Silver/Gold progress
   - path: ../evidence/zava-silver-gold-transformations.md
     sha256: 63675edb763cebdf6b5f68f0e2fd4c0796a9535e0913cd5274b779dbcc4654c0
@@ -1150,7 +1150,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-020 done
   - path: ../planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Zava reporting progress
   - path: ../evidence/zava-reporting.md
     sha256: 2acc40c38dc65bdaaab8967639e92670948c5d6374b48f1dae13b499e91c2fd6
@@ -1244,7 +1244,7 @@ records:
     sha256: e94c450b9c86ebd0d9609135587c02f9faf0d677f8a082f736fd743b1fc12e06
     description: DP-T-021 done
   - path: ../planning/progress.md
-    sha256: 77c524bb740705061b04566f6cd83cb5d49d232d014a29691cd5b2cb21eb4201
+    sha256: 7f22dca1517fd9bd8d4e6bf616fae752062f205d100a0e87d290185fead70b84
     description: Git provider secret seeding progress
   - path: ../evidence/zava-git-provider-secret.md
     sha256: 551ff9c41c8924434b8d641fddc912625e5e969e4affe8c7c209a46d7af4ccf7
