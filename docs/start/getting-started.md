@@ -50,7 +50,7 @@ is started explicitly for batch/stream runs. To limit a shell to a subset, set
 | BaaS web app | <http://127.0.0.1:13005> | Front end using Supabase Auth, PostgREST and Edge Functions; see [BaaS web application](../domains/serving/guides/supabase-frontend.md) |
 | Platform Deployment API | <http://127.0.0.1:8206> | Environment-scoped plan/apply/rollback API; see [Deployment API](../domains/delivery/deployment-api.md) |
 | KeyVault broker | <http://127.0.0.1:8205> | Resolves `secret://` references through OpenBao without exposing values |
-| Forgejo (local `gitci` profile) | <http://127.0.0.1:13030> | Local Git forge for project-repository workflows; SSH `127.0.0.1:13031` |
+| Forgejo (local `gitci` profile) | <http://forgejo.localhost:13030> | Local Git forge for project-repository workflows (bound on `127.0.0.1:13030`); SSH `127.0.0.1:13031` |
 | Woodpecker CI (local `gitci` profile) | <http://127.0.0.1:13032> | Pipeline server/agent testbed; see [Git/CI testbed](../domains/delivery/git-ci.md) |
 | Alembic Control Plane (separate repo compose) | API `127.0.0.1:8100`, UI `127.0.0.1:8101` | Governance/Git proposal/UI promotion app; see [Control plane architecture](../domains/delivery/control-plane/index.md) |
 | Grafana | <http://127.0.0.1:13000> | Provisioned dashboards |
@@ -74,7 +74,9 @@ The local credentials live in `compose/.env`, created from
 | `SUPABASE_DASHBOARD_USERNAME` / `SUPABASE_DASHBOARD_PASSWORD` | Supabase Studio basic auth | `supabase` / placeholder |
 
 The placeholders in `.env.example` are **not** usable production secrets.
-Change them locally if you expose the stack beyond loopback.
+Change them locally if you expose the stack beyond loopback. See
+[Local reference credentials](../reference/local-credentials.md) for the
+complete username/password list across UIs, databases and admin consoles.
 
 ## Install DBCode
 

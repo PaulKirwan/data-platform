@@ -411,3 +411,35 @@ section of `docs/evidence/portainer.md`).
 ### Evidence Added
 
 - `EVD-DP-ZAVAGITSECRET-01`: seeding/unit/compose tests and live Git proposal verification.
+
+
+## 2026-12-21 — Local credentials page and Portal Git/CI overview UI (delivered, DP-T-022 / EWP-DP-PORTALGIT-01)
+
+**Status after session:** delivered — centralized local logins page and Portal repos/pipelines UI
+
+### Completed
+
+- [x] Added docs `reference/local-credentials.md` (nav/home/getting-started links) with usernames/passwords and service credential placeholders for all stack systems.
+- [x] Added loopback Platform Portal `/git` and `/api/git` read-only Git/CI overview for Forgejo repos and Woodpecker repos/pipelines plus native UI links; tokens stay server-side/redacted.
+- [x] Persisted local Woodpecker API token in git-ignored `.cache/gitci/woodpecker.env`, wired Portal env/mount, added tests/evidence/docs and verified live UI/endpoint.
+- [x] D4 sidecar/docs/gates updated.
+
+### Evidence Added
+
+- `EVD-DP-PORTALGIT-01`: credentials page checks, Portal Git/CI tests, live `/git` endpoint and docs build.
+
+
+## 2026-12-21 — External Forgejo/Woodpecker OAuth sign-in (delivered, DP-T-023 / EWP-DP-GITOAUTH-01)
+
+**Status after session:** delivered — browser sign-in redirects to external loopback URL and pipelines still clone internally
+
+### Completed
+
+- [x] Set Forgejo `ROOT_URL` and Woodpecker `WOODPECKER_EXPERT_FORGE_OAUTH_HOST` to `FORGEJO_PUBLIC_URL` (`http://forgejo.localhost:13030`), with a compose network alias so server-side OAuth token exchange resolves inside the Woodpecker container while browsers use loopback.
+- [x] Kept Forgejo published only on `127.0.0.1:13030`; moved internal Forgejo/Woodpecker service URLs to port `13030`, registered external and internal OAuth redirect URIs, and kept webhook target internal.
+- [x] Added `WOODPECKER_ENVIRONMENT` `GIT_CONFIG_*` URL rewrites so pipeline clone steps rewrite `forgejo.localhost:13030` (and `127.0.0.1:13030`) to internal `forgejo:13030`; verified fresh repo activation clones external clone URL and pipeline succeeds.
+- [x] Updated Portal/Forgejo links, docs, verification scripts, tests and D4 planning/decision/evidence artifacts.
+
+### Evidence Added
+
+- `EVD-DP-GITOAUTH-01`: config/Portal/OAuth/browser and live fresh-clone pipeline checks.

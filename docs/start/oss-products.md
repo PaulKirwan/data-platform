@@ -184,7 +184,7 @@ Platform API services built on FastAPI and the Python libraries above:
 | Product | Version / pin | What it does and where it is used |
 | :--- | :--- | :--- |
 | **Platform Deployment API** | `1.0.0` (`src/alembic_platform/deployment`) | Environment-aware plan/apply/rollback service (`127.0.0.1:8206`) hosting the shared planner/policy/adapters, scoped OIDC authorization, immutable versions, idempotency, plan-hash binding and provenance. See [Deployment API](../domains/delivery/deployment-api.md). |
-| **Forgejo** | `12.0.0` (`codeberg.org/forgejo/forgejo`) | Loopback-only local Git forge (`127.0.0.1:13030`, SSH `13031`) for the `gitci` testbed and external demo project repository. |
+| **Forgejo** | `12.0.0` (`codeberg.org/forgejo/forgejo`) | Loopback-only local Git forge (`forgejo.localhost:13030`, bound on `127.0.0.1:13030`, SSH `13031`) for the `gitci` testbed and external demo project repository. |
 | **Woodpecker CI** | `v3.21.0` server + agent (`woodpeckerci/woodpecker-*`) | Loopback-only pipeline server/UI (`127.0.0.1:13032`) and Docker runner for the Git testbed. The runner is root-equivalent and local-only. |
 | **Alembic Control Plane** | separate repository `data-platform-control-plane` (`v1.1.0`) | SVG/React governance UI, Git proposal client and UI-managed promotion service; API `127.0.0.1:8100`, UI `127.0.0.1:8101`. Published architecture under [Delivery → Control plane](../domains/delivery/control-plane/index.md). |
 | **Deployment PostgreSQL / Forgejo DB** | PostgreSQL `16.9` | Durable state for deployment API/versions/audit (`data/deployment-db/`) and Forgejo/Woodpecker metadata (`data/forgejo-db/`). |

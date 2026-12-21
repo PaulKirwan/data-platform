@@ -8,6 +8,8 @@ Unified landing page and read-only configuration registry:
   * GET /api/config     per-container compose config (env KEYS only, values
                         redacted), sidecar metadata and the version matrix
   * GET /api/versions   parsed version matrix
+  * GET /git            read-only Forgejo repositories + Woodpecker pipelines UI
+  * GET /api/git        JSON Git/CI overview (tokens never returned)
   * GET /static/icons/  vendored technology icons used by the gallery
   * /api/control/*      Dex-authenticated control plane actions: trigger
                         allow-listed Dagster jobs, start/inspect chaos drills and
@@ -88,7 +90,32 @@ LINKS = {
     ),
     "Supabase Studio": os.environ.get("SUPABASE_URL", "http://127.0.0.1:54321"),
     "BaaS web app": os.environ.get("SUPABASE_APP_URL", "http://127.0.0.1:13005"),
+    "Forgejo repositories": os.environ.get(
+        "FORGEJO_PUBLIC_URL", "http://forgejo.localhost:13030"
+    ),
+    "Woodpecker pipelines": os.environ.get(
+        "WOODPECKER_PUBLIC_URL", "http://127.0.0.1:13032"
+    ),
 }
+
+FORGEJO_URL = os.environ.get("FORGEJO_URL", "http://forgejo:3000").rstrip("/")
+FORGEJO_PUBLIC_URL = os.environ.get(
+    "FORGEJO_PUBLIC_URL", "http://forgejo.localhost:13030"
+).rstrip("/")
+FORGEJO_TOKEN = os.environ.get("GIT_FORGEJO_TOKEN") or os.environ.get(
+    "FORGEJO_TOKEN", ""
+)
+FORGEJO_ADMIN_USER = os.environ.get("FORGEJO_ADMIN_USER", "gitci-admin")
+FORGEJO_ADMIN_PASSWORD = os.environ.get("FORGEJO_ADMIN_PASSWORD", "")
+WOODPECKER_URL = os.environ.get(
+    "WOODPECKER_URL", "http://woodpecker-server:8000"
+).rstrip("/")
+WOODPECKER_PUBLIC_URL = os.environ.get(
+    "WOODPECKER_PUBLIC_URL", "http://127.0.0.1:13032"
+).rstrip("/")
+WOODPECKER_TOKEN_FILE = Path(
+    os.environ.get("WOODPECKER_TOKEN_FILE", "/config/gitci/woodpecker.env")
+)
 
 # One icon per container. Unknown technologies fall through to keyword rules
 # and finally to the platform glyph, so a new container never renders broken.
@@ -321,6 +348,260 @@ def config_registry() -> dict:
             } or None,
         })
     return {"services": out, "versions": parse_versions()}
+
+
+def _gitci_get_json(
+    url: str, *, headers: dict[str, str], auth: tuple[str, str] | None = None
+) -> tuple[Any, str | None]:
+    try:
+        response = requests.get(
+            url, headers=headers, auth=auth, timeout=4
+        )
+    except requests.RequestException as exc:
+        return None, f"unavailable ({exc.__class__.__name__})"
+    if response.status_code != 200:
+        return None, f"HTTP {response.status_code}"
+    try:
+        return response.json(), None
+    except ValueError:
+        return None, "invalid JSON response"
+
+
+def _woodpecker_token() -> str:
+    token = os.environ.get("WOODPECKER_TOKEN", "").strip()
+    if token:
+        return token
+    try:
+        text = WOODPECKER_TOKEN_FILE.read_text(encoding="utf-8")
+    except OSError:
+        return ""
+    for line in text.splitlines():
+        if line.startswith("WOODPECKER_TOKEN="):
+            return line.split("=", 1)[1].strip()
+    return ""
+
+
+def _forgejo_status() -> dict:
+    base = {"url": FORGEJO_PUBLIC_URL, "reachable": False, "repositories": [], "error": None}
+    headers = {"Accept": "application/json"}
+    auth: tuple[str, str] | None = None
+    if FORGEJO_TOKEN:
+        headers["Authorization"] = f"Bearer {FORGEJO_TOKEN}"
+    elif FORGEJO_ADMIN_USER and FORGEJO_ADMIN_PASSWORD:
+        auth = (FORGEJO_ADMIN_USER, FORGEJO_ADMIN_PASSWORD)
+    else:
+        base["error"] = "Forgejo credentials not configured"
+        return base
+    payload, error = _gitci_get_json(
+        f"{FORGEJO_URL}/api/v1/repos/search?limit=50&sort=updated&order=desc",
+        headers=headers,
+        auth=auth,
+    )
+    if error:
+        base["error"] = f"Forgejo {error}"
+        return base
+    records = payload.get("data") if isinstance(payload, dict) else None
+    if not isinstance(records, list):
+        base["error"] = "Forgejo returned invalid repository data"
+        return base
+    repositories = []
+    for item in records:
+        if not isinstance(item, dict):
+            continue
+        full_name = str(item.get("full_name") or "")
+        if not full_name:
+            continue
+        repositories.append(
+            {
+                "fullName": full_name,
+                "defaultBranch": item.get("default_branch"),
+                "private": bool(item.get("private")),
+                "updatedAt": item.get("updated_at"),
+                "url": f"{FORGEJO_PUBLIC_URL}/{full_name}",
+            }
+        )
+    return {**base, "reachable": True, "repositories": repositories}
+
+
+def _woodpecker_status() -> dict:
+    base = {
+        "url": WOODPECKER_PUBLIC_URL,
+        "reachable": False,
+        "repositories": [],
+        "pipelines": [],
+        "error": None,
+    }
+    token = _woodpecker_token()
+    if not token:
+        base["error"] = "Woodpecker API token not configured"
+        return base
+    headers = {"Accept": "application/json", "Authorization": f"Bearer {token}"}
+    payload, error = _gitci_get_json(
+        f"{WOODPECKER_URL}/api/user/repos?all=true", headers=headers
+    )
+    if error:
+        base["error"] = f"Woodpecker {error}"
+        return base
+    if not isinstance(payload, list):
+        base["error"] = "Woodpecker returned invalid repository data"
+        return base
+    repositories = []
+    for item in payload:
+        if not isinstance(item, dict) or item.get("id") is None:
+            continue
+        repo_id = int(item["id"])
+        full_name = str(item.get("full_name") or item.get("name") or f"repo-{repo_id}")
+        repositories.append(
+            {
+                "id": repo_id,
+                "fullName": full_name,
+                "active": bool(item.get("active")),
+                "url": f"{WOODPECKER_PUBLIC_URL}/repos/{repo_id}",
+            }
+        )
+    pipelines = []
+    for repository in repositories[:20]:
+        repo_id = repository["id"]
+        runs, _ = _gitci_get_json(
+            f"{WOODPECKER_URL}/api/repos/{repo_id}/pipelines?perPage=5",
+            headers=headers,
+        )
+        if not isinstance(runs, list):
+            continue
+        for run in runs:
+            if not isinstance(run, dict):
+                continue
+            number = run.get("number")
+            if number is None:
+                continue
+            pipelines.append(
+                {
+                    "repo": repository["fullName"],
+                    "number": number,
+                    "status": str(run.get("status") or "unknown"),
+                    "branch": run.get("branch"),
+                    "commit": run.get("commit"),
+                    "event": run.get("event"),
+                    "created": run.get("created"),
+                    "url": f"{WOODPECKER_PUBLIC_URL}/repos/{repo_id}/pipeline/{number}",
+                }
+            )
+    pipelines.sort(
+        key=lambda item: (str(item.get("created") or ""), int(item["number"])),
+        reverse=True,
+    )
+    return {
+        **base,
+        "reachable": True,
+        "repositories": repositories,
+        "pipelines": pipelines[:50],
+    }
+
+
+def gitci_status() -> dict:
+    return {
+        "forgejo": _forgejo_status(),
+        "woodpecker": _woodpecker_status(),
+        "links": {
+            "forgejo": FORGEJO_PUBLIC_URL,
+            "woodpecker": WOODPECKER_PUBLIC_URL,
+        },
+    }
+
+
+def _repo_rows(repositories: list[dict], *, kind: str) -> str:
+    if not repositories:
+        return f'<tr><td colspan="4">No {escape(kind)} repositories found.</td></tr>'
+    rows = []
+    for repo in repositories:
+        name = escape(str(repo.get("fullName") or repo.get("name") or ""))
+        url = escape(str(repo.get("url") or ""))
+        meta = (
+            f"private={repo.get('private')} · branch={repo.get('defaultBranch')}"
+            if kind == "Forgejo"
+            else f"active={repo.get('active')}"
+        )
+        updated = str(repo.get("updatedAt") or "—")
+        rows.append(
+            f'<tr><td><a href="{url}" target="_blank" rel="noopener">{name}</a></td>'
+            f"<td>{escape(meta)}</td><td>{escape(updated)}</td>"
+            f'<td><a href="{url}" target="_blank" rel="noopener">Open</a></td></tr>'
+        )
+    return "\n".join(rows)
+
+
+def _pipeline_rows(pipelines: list[dict]) -> str:
+    if not pipelines:
+        return '<tr><td colspan="6">No CI pipelines found.</td></tr>'
+    rows = []
+    for item in pipelines:
+        url = escape(str(item.get("url") or ""))
+        commit = str(item.get("commit") or "")
+        number = escape(str(item.get("number")))
+        repo = escape(str(item.get("repo") or ""))
+        status = escape(str(item.get("status") or ""))
+        branch = escape(str(item.get("branch") or "—"))
+        event = escape(str(item.get("event") or "—"))
+        rows.append(
+            "<tr>"
+            f'<td><a href="{url}" target="_blank" rel="noopener">#{number}</a></td>'
+            f"<td>{repo}</td><td>{status}</td><td>{branch}</td>"
+            f"<td><code>{escape(commit[:12])}</code></td><td>{event}</td>"
+            "</tr>"
+        )
+    return "\n".join(rows)
+
+
+def git_page() -> str:
+    status = gitci_status()
+    try:
+        system_name = str(overview()["name"])
+    except Exception:  # noqa: BLE001 - page remains usable without sidecar file
+        system_name = "Alembic"
+    forgejo = status["forgejo"]
+    woodpecker = status["woodpecker"]
+    forgejo_note = (
+        f"<p class='tag'>Forgejo API: {escape(str(forgejo['error']))}</p>"
+        if forgejo.get("error")
+        else "<p class='tag'>Forgejo API reachable.</p>"
+    )
+    woodpecker_note = (
+        f"<p class='tag'>Woodpecker API: {escape(str(woodpecker['error']))}</p>"
+        if woodpecker.get("error")
+        else "<p class='tag'>Woodpecker API reachable.</p>"
+    )
+    return f"""<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Git and CI overview · {escape(system_name)}</title>
+<link rel="icon" type="image/png" href="{PLATFORM_LOGO_URL}">
+<style>{STYLE}
+table.data {{ width: 100%; border-collapse: collapse; margin: 8px 0 22px; font-size: 13px; }}
+table.data th, table.data td {{ text-align: left; border-bottom: 1px solid #334155; padding: 7px 8px; vertical-align: top; }}
+table.data a {{ color: #38bdf8; }}
+code {{ color: #7dd3fc; }}
+</style></head><body><main>
+<p class="tag"><a class="plain" href="/">← Platform Portal</a> · <a class="plain" href="/api/git">Git/CI JSON</a></p>
+<h1>Git and CI overview</h1>
+<p class="about">Read-only view of local Forgejo repositories and Woodpecker CI repositories and recent pipelines. Use the native UIs for editing, merges and pipeline logs.</p>
+<p class="tag">Native UIs: <a class="plain" href="{escape(FORGEJO_PUBLIC_URL)}" target="_blank" rel="noopener">Forgejo repositories</a> · <a class="plain" href="{escape(WOODPECKER_PUBLIC_URL)}" target="_blank" rel="noopener">Woodpecker CI pipelines</a></p>
+<h2>Forgejo repositories</h2>
+{forgejo_note}
+<table class="data" aria-label="Forgejo repositories">
+<thead><tr><th>Repository</th><th>Metadata</th><th>Updated</th><th>Open</th></tr></thead>
+<tbody>{_repo_rows(forgejo.get('repositories', []), kind='Forgejo')}</tbody>
+</table>
+<h2>Woodpecker repositories</h2>
+{woodpecker_note}
+<table class="data" aria-label="Woodpecker repositories">
+<thead><tr><th>Repository</th><th>Metadata</th><th>Updated</th><th>Open</th></tr></thead>
+<tbody>{_repo_rows(woodpecker.get('repositories', []), kind='Woodpecker')}</tbody>
+</table>
+<h2>Recent CI pipelines</h2>
+<table class="data" aria-label="Woodpecker pipelines">
+<thead><tr><th>Pipeline</th><th>Repository</th><th>Status</th><th>Branch</th><th>Commit</th><th>Event</th></tr></thead>
+<tbody>{_pipeline_rows(woodpecker.get('pipelines', []))}</tbody>
+</table>
+</main></body></html>"""
 
 
 DAGSTER_STATUS_QUERY = """
@@ -675,11 +956,21 @@ def api_control_service(service: str, action: str, request: Request) -> dict:
     )
 
 
+@app.get("/api/git")
+def api_git() -> dict:
+    return gitci_status()
+
+
+@app.get("/git", response_class=HTMLResponse)
+def git_ui() -> str:
+    return git_page()
+
+
 @app.get("/", response_class=HTMLResponse)
 def landing() -> str:
     o = overview()
     tiles = gallery()
-    cards = "\n".join(
+    cards = '<a class="card" href="/git">Git and CI overview<span>Forgejo repositories and Woodpecker pipelines (read-only)</span></a>\n' + "\n".join(
         f'<a class="card" href="{escape(url)}" target="_blank" rel="noopener">{escape(label)}<span>{escape(url)}</span></a>'
         for label, url in o["links"].items()
     )

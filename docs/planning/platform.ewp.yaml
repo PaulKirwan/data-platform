@@ -1238,3 +1238,153 @@ packages:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
       - "docs/decisions.md"
+  - id: EWP-DP-PORTALGIT-01
+    title: "Local credentials docs page and Portal Git/CI overview UI"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-21"
+    updated: "2026-12-21"
+    intent: |
+      Centralize local reference usernames/passwords on the docs site and add
+      a read-only Portal Git/CI overview of Forgejo repositories and
+      Woodpecker pipelines with native UI links.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-DOCS
+        - SYS-DATA-PLATFORM.CNT-PORTAL
+      components:
+        - SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE
+        - SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+    tasks:
+      - id: T-01
+        title: "Docs reference/local-credentials page and navigation"
+        status: done
+        acceptance: "Lists usernames/passwords and local credential placeholders for all systems with .env-source-of-truth warning."
+      - id: T-02
+        title: "Portal /git UI and /api/git read-only overview"
+        status: done
+        acceptance: "Shows Forgejo repos, Woodpecker repos/pipelines and native UI links without exposing tokens."
+      - id: T-03
+        title: "Tests, live verification, docs/evidence/D4 gates"
+        status: done
+        acceptance: "Unit/docs tests green; live /git and docs page verified."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Credentials page covers all local systems without committing runtime secrets."
+        verification: test
+      - id: AC-02
+        text: "Portal Git/CI UI lists repos/pipelines and fails gracefully without tokens or gitci services."
+        verification: test
+      - id: AC-03
+        text: "Docs build and live endpoints verified."
+        verification: manual
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "docs/portal tests and live checks"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/docs/compose gates green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "scripts/**"
+          - "compose/**"
+          - "docs/**"
+          - "zensical.toml"
+          - "system.arch.yaml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
+  - id: EWP-DP-GITOAUTH-01
+    title: "External Forgejo/Woodpecker OAuth sign-in URL and internal clone rewrite"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-21"
+    updated: "2026-12-21"
+    intent: |
+      Route Woodpecker/Forgejo OAuth browser sign-in through the external
+      loopback URL instead of the internal compose hostname while keeping
+      pipeline clones on the internal service network.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL
+        - SYS-DATA-PLATFORM.CNT-CICD
+      components:
+        - SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+        - SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+    tasks:
+      - id: T-01
+        title: "External OAuth URL and network alias"
+        status: done
+        acceptance: "Forgejo ROOT_URL and Woodpecker OAuth host use FORGEJO_PUBLIC_URL; browser redirect and server token exchange both resolve."
+      - id: T-02
+        title: "Internal pipeline clone URL rewrite"
+        status: done
+        acceptance: "Fresh Woodpecker repository activation clones external clone URL via internal forgejo:13030 rewrite and pipeline succeeds."
+      - id: T-03
+        title: "Tests, docs/evidence, live verification and D4 gates"
+        status: done
+        acceptance: "Compose config, focused tests, browser OAuth, Portal links, e2e pipeline and D4 gates green."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Woodpecker OAuth sign-in redirects to the external loopback Forgejo URL, not forgejo:3000."
+        verification: test
+      - id: AC-02
+        text: "Pipeline clone steps reach internally hosted Forgejo and the demo pipeline succeeds after fresh activation."
+        verification: manual
+      - id: AC-03
+        text: "Portal/docs links and compose configuration use the canonical external URL consistently."
+        verification: test
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "pytest/compose/browser/OAuth checks"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/docs gates green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "src/**"
+          - "tests/**"
+          - "scripts/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"

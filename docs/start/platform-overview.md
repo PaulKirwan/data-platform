@@ -34,4 +34,6 @@ and profiles you will use first.
 - [Architecture overview](../architecture/overview.md)
 - [Control-plane architecture](../domains/delivery/control-plane/index.md)
 - [Getting started](getting-started.md)
+- [Local reference credentials](../reference/local-credentials.md)
+- [Portal Git & CI overview](http://127.0.0.1:8005/git)
 - [Open source products](oss-products.md)

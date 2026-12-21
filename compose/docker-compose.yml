@@ -717,6 +717,7 @@ services:
       # only ARCH/COMPOSE/VERSIONS (+ static icons); see DEC-DP-020 mount scope.
       - ../:/repo:ro
       - /dev/null:/repo/compose/.env:ro
+      - ../.cache/gitci:/config/gitci:ro
     environment:
       PYTHONPATH: /app/src
       ARCH_FILE: /repo/system.arch.yaml
@@ -739,6 +740,14 @@ services:
       OPENLINEAGE_URL: http://127.0.0.1:13003
       SUPABASE_URL: http://127.0.0.1:54321
       SUPABASE_APP_URL: http://127.0.0.1:13005
+      FORGEJO_URL: http://forgejo:13030
+      FORGEJO_PUBLIC_URL: ${FORGEJO_PUBLIC_URL:-http://forgejo.localhost:13030}
+      FORGEJO_ADMIN_USER: ${FORGEJO_ADMIN_USER:-gitci-admin}
+      FORGEJO_ADMIN_PASSWORD: ${FORGEJO_ADMIN_PASSWORD:-change-me-forgejo-admin}
+      GIT_FORGEJO_TOKEN: ${GIT_FORGEJO_TOKEN:-}
+      WOODPECKER_URL: http://woodpecker-server:8000
+      WOODPECKER_PUBLIC_URL: http://127.0.0.1:13032
+      WOODPECKER_TOKEN_FILE: /config/gitci/woodpecker.env
       DEX_USERINFO_URL: http://dex:5556/userinfo
       DEX_ISSUER: http://dex:5556
       OTEL_EXPORTER_OTLP_ENDPOINT: http://otel-collector:4318
@@ -1724,8 +1733,8 @@ services:
       FORGEJO__database__NAME: ${FORGEJO_DB_NAME:-forgejo}
       FORGEJO__database__USER: ${FORGEJO_DB_USER:-forgejo}
       FORGEJO__database__PASSWD: ${FORGEJO_DB_PASSWORD:-change-me-forgejo-db}
-      FORGEJO__server__ROOT_URL: http://forgejo:3000/
-      FORGEJO__server__HTTP_PORT: "3000"
+      FORGEJO__server__ROOT_URL: ${FORGEJO_PUBLIC_URL:-http://forgejo.localhost:13030}/
+      FORGEJO__server__HTTP_PORT: "13030"
       FORGEJO__server__DOMAIN: 127.0.0.1
       FORGEJO__server__SSH_DOMAIN: 127.0.0.1
       FORGEJO__server__START_SSH_SERVER: "true"
@@ -1740,10 +1749,14 @@ services:
     volumes:
       - ../data/forgejo:/data
     ports:
-      - "127.0.0.1:13030:3000"
+      - "127.0.0.1:13030:13030"
       - "127.0.0.1:13031:2222"
+    networks:
+      default:
+        aliases:
+          - forgejo.localhost
     healthcheck:
-      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:3000/api/healthz || exit 1"]
+      test: ["CMD-SHELL", "wget -q -O /dev/null http://127.0.0.1:13030/api/healthz || exit 1"]
       interval: 10s
       timeout: 5s
       retries: 18
@@ -1762,7 +1775,7 @@ services:
       - path: ../.cache/gitci/woodpecker.env
         required: false
     environment:
-      WOODPECKER_HOST: http://woodpecker-server:8000
+      WOODPECKER_HOST: ${WOODPECKER_PUBLIC_URL:-http://127.0.0.1:13032}
       WOODPECKER_SERVER_ADDR: ":8000"
       WOODPECKER_GRPC_ADDR: ":9000"
       WOODPECKER_DATABASE_DRIVER: postgres
@@ -1770,8 +1783,13 @@ services:
       WOODPECKER_AGENT_SECRET: ${WOODPECKER_AGENT_SECRET:-change-me-woodpecker-agent-secret}
       WOODPECKER_GRPC_SECRET: ${WOODPECKER_AGENT_SECRET:-change-me-woodpecker-agent-secret}
       WOODPECKER_FORGEJO: "true"
-      WOODPECKER_FORGEJO_URL: http://forgejo:3000
-      WOODPECKER_EXPERT_FORGE_OAUTH_HOST: http://forgejo:3000
+      WOODPECKER_FORGEJO_URL: http://forgejo:13030
+      WOODPECKER_EXPERT_FORGE_OAUTH_HOST: ${FORGEJO_PUBLIC_URL:-http://forgejo.localhost:13030}
+      WOODPECKER_EXPERT_WEBHOOK_HOST: http://woodpecker-server:8000
+      # Browser/OAuth URLs use the external loopback alias; the runner reaches
+      # Forgejo by its compose service name. Rewrite the clone URL inside steps
+      # so OAuth/UI links stay external without breaking pipeline clones.
+      WOODPECKER_ENVIRONMENT: "GIT_CONFIG_COUNT:2,GIT_CONFIG_KEY_0:url.http://forgejo:13030/.insteadOf,GIT_CONFIG_VALUE_0:${FORGEJO_PUBLIC_URL:-http://forgejo.localhost:13030}/,GIT_CONFIG_KEY_1:url.http://forgejo:13030/.insteadOf,GIT_CONFIG_VALUE_1:http://127.0.0.1:13030/"
       WOODPECKER_OPEN: "true"
       WOODPECKER_ADMIN: ${FORGEJO_ADMIN_USER:-gitci-admin}
       WOODPECKER_DISABLE_VERSION_CHECK: "true"

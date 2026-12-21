@@ -557,6 +557,21 @@ WEBAPP_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3
   && ok "portal links to Supabase Studio" || bad "portal Supabase link ($SUPABASE_LINK)"
 [ "$WEBAPP_LINK" = "http://127.0.0.1:13005" ] \
   && ok "portal links to the BaaS web app" || bad "portal web app link ($WEBAPP_LINK)"
+FORGEJO_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Forgejo repositories",""))' 2>/dev/null)
+WOODPECKER_LINK=$(curl -fsS http://127.0.0.1:8005/api/overview 2>/dev/null | python3 -c 'import json,sys; print(json.load(sys.stdin)["links"].get("Woodpecker pipelines",""))' 2>/dev/null)
+[ "$FORGEJO_LINK" = "http://forgejo.localhost:13030" ] && ok "portal links to Forgejo repositories" || bad "portal Forgejo link ($FORGEJO_LINK)"
+[ "$WOODPECKER_LINK" = "http://127.0.0.1:13032" ] && ok "portal links to Woodpecker pipelines" || bad "portal Woodpecker link ($WOODPECKER_LINK)"
+GIT_CI_OVERVIEW=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/git 2>/dev/null)
+[ "$GIT_CI_OVERVIEW" = "200" ] && ok "portal Git/CI overview UI serves" || bad "portal Git/CI overview ($GIT_CI_OVERVIEW)"
+GIT_CI_JSON=$(curl -fsS http://127.0.0.1:8005/api/git 2>/dev/null)
+printf '%s' "$GIT_CI_JSON" | python3 -c '
+import json, sys
+d = json.load(sys.stdin)
+assert d["links"]["forgejo"] == "http://forgejo.localhost:13030"
+assert d["links"]["woodpecker"] == "http://127.0.0.1:13032"
+assert "forgejo" in d and "woodpecker" in d
+assert "change-me-forgejo-admin" not in json.dumps(d)
+' 2>/dev/null && ok "portal Git/CI JSON redacts credentials and exposes links" || bad "portal Git/CI JSON regression"
 LANDING=$(curl -sS -o /dev/null -w "%{http_code}" http://127.0.0.1:8005/ 2>/dev/null)
 [ "$LANDING" = "200" ] && ok "landing page renders" || bad "landing page ($LANDING)"
 LANDING_HTML=$(curl -fsS http://127.0.0.1:8005/ 2>/dev/null)

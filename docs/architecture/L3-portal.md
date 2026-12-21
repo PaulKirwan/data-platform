@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=a3fa5906ce08aea356e594b3cc679609fc58d11162d9f963ab6b5726ad36352e sidecar-sha256=23104c68094dcd470f2b2a68b64972bd48e126d2f85688eb178ce7a54de063bc theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
+<!-- d4-generated: model-sha256=b44a4c913a21d7454ea140176a9c8b9fae0450724c1079d6ca6858b778bcfa2b sidecar-sha256=de98249605700c3b811b93f635a033f431b193c4a38e6278b6c3e526c9e5546c theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=markdown generator=d4-compiler/2.14.0 display-width=688 -->
 # Platform Portal — L3 Component View
 
 **View:** L3 Component View · **Focus:** `SYS-DATA-PLATFORM.CNT-PORTAL` · **Traceability:** `SYS-DATA-PLATFORM.CNT-PORTAL`
@@ -13,8 +13,8 @@ This component view focuses on **Platform Portal**. It shows the container's com
 
 - **System:** Alembic
 - **View:** L3 — Component View
-- **Nodes:** 23 — 16 containers, 4 components, 3 persons
-- **Relationships:** 20; **boundary crossings:** 0
+- **Nodes:** 25 — 18 containers, 4 components, 3 persons
+- **Relationships:** 22; **boundary crossings:** 0
 
 ## Diagram
 
@@ -40,6 +40,7 @@ flowchart TD
   PER_DEV["<code>[PER-DEV]</code><br/><b>Application Developer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   PER_ENG["<code>[PER-ENG]</code><br/><b>Data Engineer</b><br/><i>[Person: internal_person]</i>"]:::personInternal
   SYS_DATA_PLATFORM_CNT_CHAOS["<code>[SYS-DATA-PLATFORM.CNT-CHAOS]</code><br/><b>Chaos Harness</b><br/><i>[Container: service; Docker Compose, Python, FastAPI]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_CICD["<code>[SYS-DATA-PLATFORM.CNT-CICD]</code><br/><b>Project CI Pipelines</b><br/><i>[Container: service; Woodpecker CI, Docker]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_CUBE["<code>[SYS-DATA-PLATFORM.CNT-CUBE]</code><br/><b>Cube Core Semantic Layer</b><br/><i>[Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_DOCS["<code>[SYS-DATA-PLATFORM.CNT-DOCS]</code><br/><b>Documentation Site</b><br/><i>[Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_GRAFANA["<code>[SYS-DATA-PLATFORM.CNT-GRAFANA]</code><br/><b>Grafana Dashboards</b><br/><i>[Container: ui; Grafana]</i>"]:::container
@@ -51,6 +52,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_ORCH["<code>[SYS-DATA-PLATFORM.CNT-ORCH]</code><br/><b>Orchestration</b><br/><i>[Container: service; Dagster]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SEMANTIC["<code>[SYS-DATA-PLATFORM.CNT-SEMANTIC]</code><br/><b>Semantic Layer</b><br/><i>[Container: service; Apache Ossie (YAML spec), Python]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SERVING["<code>[SYS-DATA-PLATFORM.CNT-SERVING]</code><br/><b>Query Serving App</b><br/><i>[Container: service; Python, FastAPI]</i>"]:::container
+  SYS_DATA_PLATFORM_CNT_SOURCECONTROL["<code>[SYS-DATA-PLATFORM.CNT-SOURCECONTROL]</code><br/><b>Project Git Forge</b><br/><i>[Container: service; Forgejo, Git]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_SUPABASE["<code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code><br/><b>Supabase Application Backend</b><br/><i>[Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_TELEMETRY["<code>[SYS-DATA-PLATFORM.CNT-TELEMETRY]</code><br/><b>Telemetry Collection</b><br/><i>[Container: gateway; OpenTelemetry Collector]</i>"]:::container
   SYS_DATA_PLATFORM_CNT_WEBAPP["<code>[SYS-DATA-PLATFORM.CNT-WEBAPP]</code><br/><b>BaaS Web Application</b><br/><i>[Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions]</i>"]:::container
@@ -62,6 +64,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL -.->|"[REL-PORTAL-TELEMETRY-01]<br/>Export OTLP logs, metrics, traces<br/>(OTLP/gRPC)"| SYS_DATA_PLATFORM_CNT_TELEMETRY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-CHAOS-01]<br/>Run recovery drills (HTTPS / chaos<br/>API)"| SYS_DATA_PLATFORM_CNT_CHAOS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL -->|"[REL-PORTAL-ORCH-01]<br/>Trigger scheduled jobs (HTTPS /<br/>orchestrator API)"| SYS_DATA_PLATFORM_CNT_ORCH
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-CICD-01]<br/>List repositories and pipelines<br/>(HTTP JSON / Woodpecker API)"| SYS_DATA_PLATFORM_CNT_CICD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-CUBE-01]<br/>Link to the Cube semantic API (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_CUBE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-DOCS-01]<br/>Link to the documentation site<br/>(HTTPS (navigation))"| SYS_DATA_PLATFORM_CNT_DOCS
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GRAFANA-01]<br/>Link to dashboards (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_GRAFANA
@@ -74,6 +77,7 @@ flowchart TD
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-GALLERY-01]<br/>Render component tiles (in-process<br/>(HTML/CSS))"| SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SEMANTIC-01]<br/>Link to semantic API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SEMANTIC
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SERVING-01]<br/>Link to curated-data API docs (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SERVING
+  SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SOURCECONTROL-01]<br/>List repositories (HTTP JSON /<br/>Forgejo REST API)"| SYS_DATA_PLATFORM_CNT_SOURCECONTROL
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-SUPABASE-01]<br/>Link to Supabase Studio (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_SUPABASE
   SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW -->|"[REL-PORTAL-WEBAPP-01]<br/>Link to the BaaS web app (HTTPS<br/>(navigation))"| SYS_DATA_PLATFORM_CNT_WEBAPP
 ```
@@ -118,6 +122,12 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Chaos Harness</td>
       <td>Container · service</td>
       <td>Docker Compose, Python, FastAPI</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CICD]</code></td>
+      <td>Project CI Pipelines</td>
+      <td>Container · service</td>
+      <td>Woodpecker CI, Docker</td>
     </tr>
     <tr>
       <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-CUBE]</code></td>
@@ -216,6 +226,12 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Python, FastAPI</td>
     </tr>
     <tr>
+      <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SOURCECONTROL]</code></td>
+      <td>Project Git Forge</td>
+      <td>Container · service</td>
+      <td>Forgejo, Git</td>
+    </tr>
+    <tr>
       <td class="d4-id"><code>[SYS-DATA-PLATFORM.CNT-SUPABASE]</code></td>
       <td>Supabase Application Backend</td>
       <td>Container · service</td>
@@ -243,8 +259,9 @@ Dashed connectors are asynchronous (open arrowhead).
 - **Application Developer** `[PER-DEV]` — Builds traditional applications on the platform: event-driven services and query serving.
 - **Data Engineer** `[PER-ENG]` — Builds and operates pipelines, submits batch jobs via Livy, develops via Spark Connect.
 - **Chaos Harness** `[SYS-DATA-PLATFORM.CNT-CHAOS]` · owner: data-platform-team — Reliability drill tooling: crashes and restarts platform components and runs disk-loss/backup-restore drills on every durable store (Kafka logs, MinIO data, UC metastore, Grafana state, checkpoints), recording recovery evidence. Includes the scripted scripts/operations/drill.sh harness and the IdP/RBAC-gated chaos-api service for control-plane-triggered recovery drills. Recovery claims per component are in DEC-DP-009.
+- **Project CI Pipelines** `[SYS-DATA-PLATFORM.CNT-CICD]` · owner: data-platform-team — Local pipeline execution for project repositories using Woodpecker CI server plus a loopback-only Docker runner in the dedicated gitci profile. Pipelines run on push/merge, call the platform Deployment API with a short-lived scoped token and never deploy through the control plane.
 - **Cube Core Semantic Layer** `[SYS-DATA-PLATFORM.CNT-CUBE]` · owner: data-platform-team — Cube Core semantic layer over the platform's governed Iceberg tables. Cube connects to Trino with its official Trino driver and exposes trip-level, vendor-revenue and Zava Gold report cubes (zava_sales, zava_inventory) over REST/GraphQL and a Postgres-compatible SQL API. The reference runs in production mode with the in-memory cache/queue (no Cube Store or pre-aggregations). Trino resolves the Unity Catalog Iceberg REST catalog and reads lakehouse data files directly; the earlier DuckDB/Parquet snapshot path and the incompatible Kyuubi Hive driver are retired (DEC-DP-025).
-- **Documentation Site** `[SYS-DATA-PLATFORM.CNT-DOCS]` · owner: data-platform-team — Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API.
+- **Documentation Site** `[SYS-DATA-PLATFORM.CNT-DOCS]` · owner: data-platform-team — Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site has no write API and contains no runtime secrets (only the local reference credentials page documents committed placeholders and where git-ignored .env overrides live).
 - **Grafana Dashboards** `[SYS-DATA-PLATFORM.CNT-GRAFANA]` · owner: data-platform-team — Visualization and alerting surface. Provisioned dashboards use the core Prometheus datasource (plugin-free, fed by the Metrics Store scraping the serving API) for the live curated trips view and the bi-temporal view, plus a file-provisioned Cube SQL PostgreSQL datasource (uid cube-sql) for control-plane report data panels over Zava Gold cubes. Infinity 3.4.1 remains installed but is not used by provisioned dashboards because its frontend failed to render in Grafana 11.3 (docs/evidence/apps-verification.md). Alerting fires webhooks at the alert bridge.
 - **Iceberg Lakehouse** `[SYS-DATA-PLATFORM.CNT-LAKEHOUSE]` · owner: data-platform-team — S3-compatible object store holding Apache Iceberg table data and metadata files. Data lives on a bind-mounted host directory tree (data/lakehouse/) so all durable state is plain laptop files. Run with health checks; the chaos harness drills recovery including disk-loss and restore drills.
 - **OpenLineage Lineage Service** `[SYS-DATA-PLATFORM.CNT-LINEAGE]` · owner: data-platform-team — OpenLineage lineage capture and exploration tier: Marquez stores dataset, job and run lineage events emitted by Spark over HTTP, with a web UI for inspecting lineage. Spark 4.1 paths (Spark Connect, Spark Thrift Server and annotated spark-submit jobs) load the OpenLineage Spark listener and emit RunEvents to Marquez; the metadata persists in its own PostgreSQL store on data/marquez-db/.
@@ -252,13 +269,14 @@ Dashed connectors are asynchronous (open arrowhead).
 - **Notebook Analytics** `[SYS-DATA-PLATFORM.CNT-NOTEBOOKS]` · owner: data-platform-team — Interactive analytics workspace: curated example notebooks (read-only) plus a writable persistent notebook tree, driving Spark through Spark Connect and the platform APIs over HTTP.
 - **Semantic Ontology Layer** `[SYS-DATA-PLATFORM.CNT-ONTOLOGY]` · owner: data-platform-team — Machine-readable platform ontology connecting agents to the platform: entities and relations for tables, pipelines, jobs, ownership and dependency, harvested from the Unity Catalog metadata, the Ossie models and this architecture sidecar itself. Spark lineage is captured separately by OpenLineage/Marquez (CNT-LINEAGE); importing lineage edges into the ontology graph remains the next step.
 - **Orchestration** `[SYS-DATA-PLATFORM.CNT-ORCH]` · owner: data-platform-team — Dagster 1.13.33 scheduler and dependency manager for batch, maintenance, export, ontology-rebuild and PostgreSQL-to-Bronze ingestion workloads. Jobs run the existing compose services through the Docker socket: the export publisher in serving, reconciliation/maintenance in Spark Connect, the ontology rebuild through the ontology API over HTTPS/JSON and the secret-broker-authenticated Zava Bronze ingestion container. Owns the daily schedule, retries and run history. Dagster metadata (SQLite) is a bind-mounted durable store (data/orch/) in the DEC-DP-009 inventory.
-- **Platform Portal** `[SYS-DATA-PLATFORM.CNT-PORTAL]` · owner: data-platform-team — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020/034).
+- **Platform Portal** `[SYS-DATA-PLATFORM.CNT-PORTAL]` · owner: data-platform-team — Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role. The Landing Page component exposes a read-only Git and CI overview at /git of Forgejo repositories and Woodpecker repositories/pipelines with links to both native UIs (DEC-DP-018/020/034/039/040).
 - **Configuration Registry** `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG]` — Read-only view of every container's compose configuration (images, profiles, ports, environment KEYS only - values redacted), sidecar metadata and the version matrix; exposes JSON for future tooling.
 - **Control Plane** `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONTROL]` — Dex-authenticated control plane: viewer/operator role mapping, allow-listed Dagster job launches through the orchestrator GraphQL API, and chaos recovery drill/service actions through the chaos API. Emits audit telemetry for every action; unauthenticated or viewer mutation attempts are rejected with 401/403.
 - **Component Gallery** `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY]` — Landing-page gallery of flip tiles, one per platform container: the front shows the component name and a technology-specific vendored icon (Trino, Forgejo, Portainer, KeyVault, Woodpecker, Deployment and existing technology marks mapped explicitly by container ID, with keyword fallback); clicking (or activating with the keyboard) spins the tile to reveal the technology overview and the component's role in the stack. The Alembic platform logo is used only for branding and unknown-technology fallback, never as the icon for every card. Content is generated from the D4 sidecar, so the gallery cannot drift from the architecture.
-- **Landing Page** `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]` — Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs.
+- **Landing Page** `[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]` — Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs; also serves the read-only /git Git and CI overview (Forgejo repositories and Woodpecker repositories/recent pipelines with native UI links) and /api/git JSON. Provider credentials stay server-side and redacted.
 - **Semantic Layer** `[SYS-DATA-PLATFORM.CNT-SEMANTIC]` · owner: data-platform-team — Apache Ossie semantic layer: declarative YAML models (datasets, metrics, dimensions) as the governed definition of business meaning, served over an API for BI tools and AI agents. Boundary with the ontology layer: Ossie owns metrics/dimensions/joins; the ontology layer owns platform metadata (tables, pipelines, ownership, dependency).
 - **Query Serving App** `[SYS-DATA-PLATFORM.CNT-SERVING]` · owner: data-platform-team — Traditional application exposing curated data products, observability queries and a bi-temporal query surface over REST to end users and Grafana.
+- **Project Git Forge** `[SYS-DATA-PLATFORM.CNT-SOURCECONTROL]` · owner: data-platform-team — Local Git hosting for project repositories in the testbed using Forgejo with persistent state and PostgreSQL. Each data-platform project is its own repository here, mirroring external GitHub/GitLab project repositories; the control plane commits design proposals to them but project code and manifests never live in the core system repos. Provides pull requests, webhooks, a REST API and optional Dex OIDC login in the dedicated gitci compose profile (loopback-only).
 - **Supabase Application Backend** `[SYS-DATA-PLATFORM.CNT-SUPABASE]` · owner: data-platform-team — Self-hosted Supabase stack for application-facing data and identity: PostgreSQL 17 with Supabase schemas/extensions, PostgREST REST API, GoTrue Auth, Storage API with imgproxy, Realtime websockets, Edge Runtime functions, postgres-meta plus Studio, Supavisor connection pooling and an Envoy API gateway on loopback 54321. The catalog mirror job syncs Unity Catalog table inventory into public.platform_tables through PostgREST; all durable state is bind-mounted under data/supabase/.
 - **Telemetry Collection** `[SYS-DATA-PLATFORM.CNT-TELEMETRY]` · owner: data-platform-team — OpenTelemetry collection tier: every instrumented container exports OTLP logs, metrics and traces here, and the collector forwards them onto the platform's own event streaming so observability data flows through the same pipes as business data. Edges marked planned are designed but not yet wired; the collector is instrumented today. Includes a redaction processor (credentials and secrets scrubbed before landing) and an egress policy per DEC-DP-012.
 - **BaaS Web Application** `[SYS-DATA-PLATFORM.CNT-WEBAPP]` · owner: data-platform-team — Single-page BaaS frontend served by nginx over the self-hosted Supabase APIs. Users can sign up and sign in through GoTrue (sessions persisted in browser localStorage), browse and filter the mirrored Unity Catalog inventory from public.platform_tables through PostgREST as anon or authenticated clients, and invoke the hello Edge Function. Runtime config.js is generated from SUPABASE_URL and SUPABASE_ANON_KEY at container start so no API keys are baked into the image; it is loopback-only at 127.0.0.1:13005 and linked from the Platform Portal.
@@ -317,6 +335,14 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Orchestration<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-ORCH]</code></span></td>
       <td>Trigger scheduled jobs</td>
       <td>HTTPS / orchestrator API</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-CICD-01]</code></td>
+      <td>Landing Page<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code></span></td>
+      <td>Project CI Pipelines<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-CICD]</code></span></td>
+      <td>List repositories and pipelines</td>
+      <td>HTTP JSON / Woodpecker API</td>
       <td>sync</td>
     </tr>
     <tr>
@@ -413,6 +439,14 @@ Dashed connectors are asynchronous (open arrowhead).
       <td>Query Serving App<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SERVING]</code></span></td>
       <td>Link to curated-data API docs</td>
       <td>HTTPS (navigation)</td>
+      <td>sync</td>
+    </tr>
+    <tr>
+      <td class="d4-id"><code>[REL-PORTAL-SOURCECONTROL-01]</code></td>
+      <td>Landing Page<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW]</code></span></td>
+      <td>Project Git Forge<br><span class="d4-muted"><code>[SYS-DATA-PLATFORM.CNT-SOURCECONTROL]</code></span></td>
+      <td>List repositories</td>
+      <td>HTTP JSON / Forgejo REST API</td>
       <td>sync</td>
     </tr>
     <tr>

@@ -29,7 +29,7 @@ external to the core repositories.
 | :--- | :--- | :--- | :--- |
 | Deployment API | `127.0.0.1:8206` | `apps` | Plan/apply/rollback desired state per logical environment |
 | Deployment PostgreSQL | internal (`deployment-db`) | `apps` | Idempotency, immutable versions, plans and audit state |
-| Forgejo | `127.0.0.1:13030`, SSH `13031` | `gitci` | Local Git forge for the demo/testbed |
+| Forgejo | `forgejo.localhost:13030` (bound on `127.0.0.1:13030`), SSH `13031` | `gitci` | Local Git forge for the demo/testbed |
 | Woodpecker server | `127.0.0.1:13032` | `gitci` | Pipeline UI/server |
 | Woodpecker agent | internal | `gitci` | Docker runner; **root-equivalent and loopback-only** |
 | Alembic Control Plane | `127.0.0.1:8100` API, `8101` UI | separate repo compose | Governance, Git proposals and UI promotion |

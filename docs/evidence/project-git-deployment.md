@@ -212,8 +212,9 @@ logical targets later without changing the project contract.
   `deployment-db`, `deployment-secret-init`, `deployment-api` (loopback
   `127.0.0.1:8206`).
 - **Local Git/CI testbed (`gitci` profile):** Forgejo 12.0.0 + PostgreSQL,
-  Woodpecker server/agent v3.21.0 loopback-only (`127.0.0.1:13030`,
-  `127.0.0.1:13032`), Dex clients (`svc-control-plane`, `woodpecker-demo`,
+  Woodpecker server/agent v3.21.0 loopback-only (`forgejo.localhost:13030` bound on
+  `127.0.0.1:13030`, `127.0.0.1:13032`), external OAuth redirect URL and internal
+  clone rewrite via `WOODPECKER_ENVIRONMENT`, Dex clients (`svc-control-plane`, `woodpecker-demo`,
   `forgejo`, `woodpecker`), OpenBao-seeded deployment credential references,
   and a separate `gitci-admin/demo-project` repository with a Woodpecker
   pipeline template (`templates/project/woodpecker.yaml`) calling the

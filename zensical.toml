@@ -138,6 +138,7 @@ nav = [
   { "Decisions" = "decisions.md" },
   { "Reference" = [
     "reference/telemetry-schema.md",
+    "reference/local-credentials.md",
     "reference/versions.md",
     "reference/standards/agent-coding-standards.md",
   ] },
