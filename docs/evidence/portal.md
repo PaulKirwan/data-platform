@@ -1,6 +1,6 @@
 # Platform Portal verification (DEC-DP-020)
 
-- date: 2026-12-20 (updated for DEC-DP-034 branding/icon fixes; original 2026-12-06)
+- date: 2026-12-21 (updated for DEC-DP-039 Git/CI overview; earlier DEC-DP-034 branding/icon fixes; original 2026-12-06)
 - service: `portal` (compose profile `apps`), `http://127.0.0.1:8005`
 
 ## Verified
@@ -19,6 +19,12 @@
 | `/api/versions`: 18 rows parsed from the pinned matrix | ✓ |
 | Sidecar metadata joined to compose via `ArchID` comments | ✓ |
 | `/api/overview` JSON for tooling | ✓ |
+| Portal links to Forgejo (`forgejo.localhost:13030`, bound on `127.0.0.1:13030`) and Woodpecker (`127.0.0.1:13032`) native UIs | ✓ |
+| `/git` read-only Git & CI overview lists Forgejo repositories and Woodpecker repositories + recent pipelines | ✓ |
+| `/api/git` returns provider reachability, repo/pipeline metadata and native links; no tokens/passwords exposed | ✓ |
+| `/git` and `/api/git` fail gracefully with direct native links when credentials or `gitci` services are unavailable | ✓ |
+| Woodpecker OAuth sign-in redirects to external `http://forgejo.localhost:13030`, not internal `forgejo:3000`; Forgejo OAuth token exchange reaches the compose service | ✓ |
+| Fresh Woodpecker repository activation stores external clone URL and pipeline clones via internal `forgejo:13030` rewrite | ✓ |
 
 ## Design notes
 
@@ -95,3 +101,24 @@ Proven by atomically replacing the sidecar (`mv`): the container's view
 changed with no recreate (94621 → 94622 → 94621 bytes restored), portal 200
 throughout. `compose/verify/serving/verify-apps.sh` now checks landing / API / redaction on every
 run so a stale or broken registry fails verification.
+
+## Git and CI overview UI (DEC-DP-039)
+
+- Added `GET /git` (HTML) and `GET /api/git` (JSON) to the Portal:
+  - Forgejo repositories are read server-side from the Forgejo REST API using
+    the admin credential or configured provider token; private repositories are
+    included and each row links to the native Forgejo repository page.
+  - Woodpecker repositories and recent pipeline runs are read server-side from
+    the Woodpecker API using the local API token persisted by
+    `scripts/delivery/gitci_e2e.py` in git-ignored
+    `.cache/gitci/woodpecker.env`; each repo/pipeline links to the native
+    Woodpecker UI.
+  - Tokens/passwords are never included in HTML or JSON responses and never
+    rendered; missing credentials/outages return `reachable: false` with a
+    short error and still show native links.
+- Landing page adds **Git and CI overview** plus **Forgejo repositories** and
+  **Woodpecker pipelines** navigation cards.
+- Live verification on 2026-12-21: `/api/git` returned Forgejo repo
+  `gitci-admin/demo-project`, Woodpecker repo `gitci-admin/demo-project`, and
+  5 pipelines (latest `#39 success`, branch `main`); `/git` returned HTTP 200
+  with repo/pipeline tables; secret-leak assertion clean.

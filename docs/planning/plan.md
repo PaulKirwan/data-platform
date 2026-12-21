@@ -217,3 +217,21 @@ platform provides the environment-aware deployment target.
   `control-plane/git/forgejo/token` into OpenBao from local `GIT_FORGEJO_TOKEN`
   via a platform one-shot bootstrap and compose wiring, document the reference
   path and verify Zava Git-integrated proposal flow without manual seeding.
+
+
+### Phase M — Local credentials page and Portal Git/CI overview (delivered)
+
+- Implement `DP-T-022` / `DEC-DP-039` / `EWP-DP-PORTALGIT-01`: document local
+  reference usernames/passwords for every system on the docs site (without
+  committing runtime secrets) and add a read-only Platform Portal Git & CI view
+  listing Forgejo repositories and Woodpecker pipelines with links to the
+  native UIs.
+
+
+### Phase N — External Forgejo/Woodpecker OAuth sign-in (delivered)
+
+- Implement `DP-T-023` / `DEC-DP-040` / `EWP-DP-GITOAUTH-01`: use the external
+  loopback URL for Forgejo/Woodpecker OAuth sign-in and Portal/native links,
+  keep Forgejo loopback-only on `127.0.0.1:13030`, and rewrite pipeline clone
+  URLs to the internal compose service so fresh repo activations still clone
+  and deploy successfully.

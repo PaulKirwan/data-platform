@@ -13,6 +13,7 @@
 | :--- | :--- |
 | Zensical strict build (pages and anchors) | PASS — no issues |
 | Home page | PASS |
+| Local reference credentials page (`/reference/local-credentials/`) | PASS |
 | User guide landing page | PASS |
 | Kyuubi connection recipe | PASS |
 | Compiled `L3-docs` architecture view | PASS |
@@ -43,6 +44,10 @@ all compiled representations:
 - **Structurizr render** — `structurizr-<stem>.svg` exported by Structurizr
   and rendered with PlantUML, with a link to the per-view notation key
   `structurizr-<stem>-key.svg`;
+- **Local reference credentials** — `reference/local-credentials.md` lists
+  loopback local usernames/passwords and service-credential placeholders for
+  every system, explicitly warning that git-ignored `.env` files are the
+  source of truth and never committing runtime secrets.
 - **Mermaid** — the committed `.mmd` source including its provenance header,
   rendered live by Zensical's Mermaid integration;
 - **PlantUML source** — the committed `.puml` source (closed with `@enduml`);

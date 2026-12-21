@@ -89,6 +89,8 @@ workload verification (docs/evidence/workload-verification.md) are listed here.
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-GALLERY
 # @arch-id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-CONFIG
+# @arch-rel: REL-PORTAL-SOURCECONTROL-01
+# @arch-rel: REL-PORTAL-CICD-01
 # @arch-rel: REL-ENG-PORTAL-01
 # @arch-rel: REL-ANALYST-PORTAL-01
 # @arch-rel: REL-DEV-PORTAL-01

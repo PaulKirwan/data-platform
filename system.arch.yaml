@@ -1077,7 +1077,7 @@ system:
 
     - id: SYS-DATA-PLATFORM.CNT-PORTAL
       name: "Platform Portal"
-      description: "Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role (DEC-DP-018/020/034)."
+      description: "Unified, loopback-only landing page, read-only configuration registry and IdP/RBAC-gated control plane. The landing page presents the system overview from the D4 sidecar, a component gallery of flip tiles (one per container, each with a technology-specific vendored icon and a click-to-spin view of the technology and its role in the stack), and navigation to every UI and API. The header and favicon use the Alembic platform logo (`alembic-logo.png`); the same logo is the fallback for unknown container technologies. The configuration registry shows per-container compose configuration (environment keys with values redacted), sidecar metadata and the pinned version matrix. The CONTROL component triggers allow-listed Dagster jobs, ontology rebuilds and chaos recovery drills, and starts/stops/restarts compose services through the chaos API, after authenticating a Dex bearer token with the operator role. The Landing Page component exposes a read-only Git and CI overview at /git of Forgejo repositories and Woodpecker repositories/pipelines with links to both native UIs (DEC-DP-018/020/034/039/040)."
       type: "ui"
       tech_stack: ["Python", "FastAPI"]
       owner: "data-platform-team"
@@ -1086,7 +1086,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
           name: "Landing Page"
-          description: "Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs."
+          description: "Serves the system overview (live counts and status from the architecture sidecar), the component gallery and navigation cards for Grafana, Jupyter, the object-store console and the platform API docs; also serves the read-only /git Git and CI overview (Forgejo repositories and Woodpecker repositories/recent pipelines with native UI links) and /api/git JSON. Provider credentials stay server-side and redacted."
           type: "service"
           tech_stack: ["Python", "FastAPI"]
           status: active
@@ -1112,10 +1112,9 @@ system:
           tech_stack: ["Python", "FastAPI"]
           status: active
           plan_refs: ["docs/evidence/control-plane.md"]
-
     - id: SYS-DATA-PLATFORM.CNT-DOCS
       name: "Documentation Site"
-      description: "Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site contains no credentials and has no write API."
+      description: "Zensical-generated static documentation site published as a loopback-only container, with the Alembic platform logo in the site header and favicon. It organizes the hand-written user and operator guides by logical platform domain (storage, streaming, compute, catalog, semantics, serving, observability, agents, delivery and documentation), combines them with compiled D4 architecture views for the platform and the published control-plane architecture snapshot, the decision log, the telemetry contract and the version matrix into one searchable site, and exposes the same content to agents through a read-only MCP server. The architecture documentation ships with the repository and the running platform; the site has no write API and contains no runtime secrets (only the local reference credentials page documents committed placeholders and where git-ignored .env overrides live)."
       type: "ui"
       tech_stack: ["Zensical 0.1.6", "draw.io desktop 32.8.0", "MCP Python SDK 2.3.0", "SQLite FTS5", "nginx", "Docker Compose"]
       owner: "data-platform-team"
@@ -1289,7 +1288,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
           name: "Forgejo Git Hosting"
-          description: "Git repositories, pull requests, webhooks and REST API with persistent bind-mounted state and PostgreSQL backing. Serves project repositories for the local testbed; the control plane uses its API to propose changes."
+          description: "Git repositories, pull requests, webhooks and REST API with persistent bind-mounted state and PostgreSQL backing. Serves project repositories for the local testbed; the control plane uses its API to propose changes. Browser OAuth/UI redirects use the external loopback URL FORGEJO_PUBLIC_URL (http://forgejo.localhost:13030), while Woodpecker steps rewrite clone URLs to the internal compose service (DEC-DP-040)."
           type: "service"
           tech_stack: ["Forgejo", "Git", "PostgreSQL"]
           status: active
@@ -1306,7 +1305,7 @@ system:
       components:
         - id: SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
           name: "Woodpecker Server"
-          description: "Receives repository webhooks, queues pipelines and exposes run status and logs. Backed by PostgreSQL; deployment client credentials are provisioned via Dex/OpenBao references for pipeline steps."
+          description: "Receives repository webhooks, queues pipelines and exposes run status and logs. Backed by PostgreSQL; deployment client credentials are provisioned via Dex/OpenBao references for pipeline steps. Forgejo OAuth sign-in redirects to the external loopback URL (not the internal service hostname), and WOODPECKER_ENVIRONMENT rewrites clone URLs for the runner network (DEC-DP-040)."
           type: "service"
           tech_stack: ["Woodpecker CI", "PostgreSQL"]
           status: active
@@ -2631,6 +2630,28 @@ system:
       protocol: "in-process (HTML/CSS)"
       sync: true
       data_classification: "public: architecture metadata"
+      status: active
+      plan_refs: ["docs/evidence/portal.md"]
+
+    - id: REL-PORTAL-SOURCECONTROL-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE
+      label: "List repositories"
+      description: "Portal Git/CI overview calls the server-side Forgejo repository API using the configured provider token and links users to the native Forgejo UI; token values are never exposed."
+      protocol: "HTTP JSON / Forgejo REST API"
+      sync: true
+      data_classification: "internal: repository metadata"
+      status: active
+      plan_refs: ["docs/evidence/portal.md"]
+
+    - id: REL-PORTAL-CICD-01
+      source: SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW
+      target: SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER
+      label: "List repositories and pipelines"
+      description: "Portal Git/CI overview calls the server-side Woodpecker API for repositories and recent pipelines and links users to the native Woodpecker UI; tokens stay server-side and are redacted from responses."
+      protocol: "HTTP JSON / Woodpecker API"
+      sync: true
+      data_classification: "internal: CI metadata"
       status: active
       plan_refs: ["docs/evidence/portal.md"]
 

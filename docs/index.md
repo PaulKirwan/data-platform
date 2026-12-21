@@ -18,6 +18,7 @@ logical platform domain.
 | See every open-source product in the stack | [Open source products](start/oss-products.md) |
 | Move from a governed table to a data product | [Building products](start/building-products.md) |
 | Wire an agent to the documentation MCP | [Documentation MCP](domains/docs/guides/mcp.md) |
+| Find local usernames/passwords and service logins | [Local reference credentials](reference/local-credentials.md) |
 
 ## Platform domains
 

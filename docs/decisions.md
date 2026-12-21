@@ -2202,3 +2202,88 @@ Fresh local Git/CI stacks seed the provider token reference automatically when
 the placeholder/local token is configured, unblocking UI proposals without
 manual OpenBao writes. Missing configuration still fails closed at proposal
 time; production uses secret-manager provisioning and rotation.
+
+
+## DEC-DP-039 — Local credentials documentation page and Portal Git/CI overview UI
+
+- **Date:** 2026-12-21
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE`, `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW`, `DP-T-022`
+
+### Context
+
+Operators and acceptance agents repeatedly had to inspect multiple `.env` files,
+evidence pages and native URLs to discover local logins for each system, and
+there was no single local UI listing Forgejo repositories and Woodpecker CI
+pipelines. The native Forgejo and Woodpecker UIs existed but were not linked or
+summarized from the Platform Portal.
+
+### Decision
+
+- Add a documentation-site page `reference/local-credentials.md` listing
+  usernames and passwords/local reference logins for every system in the
+  loopback reference stack, plus service/API credential names and explicit
+  guidance that git-ignored `.env` files are the source of truth. Only committed
+  local placeholders and documented local reference credentials appear in
+  docs; no runtime secrets, tokens or generated keys are copied into Git.
+- Add a read-only Platform Portal **Git & CI** overview UI (`/git` and
+  `/api/git`, served by the existing landing/overview component) showing Forgejo repositories and Woodpecker repositories/recent
+  pipelines, with links to the native Forgejo and Woodpecker UIs. Portal reads
+  provider URLs/tokens from environment/read-only mounted cache config, never
+  returns tokens, fails gracefully with direct UI links when the `gitci`
+  profile or tokens are unavailable, and never exposes secret values.
+- Add Forgejo and Woodpecker links to the Portal navigation cards and document
+  the new page/UI in the Portal evidence and delivery guides.
+
+### Consequences
+
+Operators get one loopback page with the local reference logins (subject to
+git-ignored local overrides) and one portal view over repositories and CI
+pipelines. The Portal remains read-only for Git/CI and secrets stay out of
+documentation commits and API responses.
+
+
+## DEC-DP-040 — External loopback URL for Forgejo/Woodpecker OAuth sign-in
+
+- **Date:** 2026-12-21
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE`, `SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER`, `DP-T-023`
+
+### Context
+
+Woodpecker OAuth sign-in redirected browsers to the internal compose address
+`http://forgejo:3000` (and the service port was not the published loopback
+port), so clicking Sign in outside the compose network failed. Setting the
+Forgejo public URL alone broke pipeline clones because repository clone URLs
+then pointed at the host loopback alias, which is unreachable from the
+Woodpecker runner network, while setting the internal URL alone broke browser
+sign-in and OAuth token exchange.
+
+### Decision
+
+- Treat `FORGEJO_PUBLIC_URL` (default `http://forgejo.localhost:13030`) as the
+  single external loopback URL for Forgejo: Forgejo `ROOT_URL`, Woodpecker
+  `WOODPECKER_EXPERT_FORGE_OAUTH_HOST`, Portal links and documentation use it.
+  `forgejo.localhost` maps to loopback in browsers and to the `forgejo` compose
+  service inside the Woodpecker server through a Docker network alias, so both
+  the browser redirect and server-side OAuth token exchange work without
+  exposing the internal service name or binding a non-loopback port.
+- Keep Forgejo and Woodpecker serving on port 13030 internally and published
+  only on `127.0.0.1:13030`; expose Woodpecker on `127.0.0.1:13032`.
+- Register both the external `http://127.0.0.1:13032/authorize` and internal
+  `http://woodpecker-server:8000/authorize` OAuth redirect URIs during local
+  setup, and keep the webhook target internal (`WOODPECKER_EXPERT_WEBHOOK_HOST`).
+- Inject `GIT_CONFIG_*` URL rewrites through `WOODPECKER_ENVIRONMENT` so
+  pipeline clone steps rewrite the external Forgejo origin to
+  `http://forgejo:13030/` without changing the visible browser URL. This keeps
+  fresh repository activations cloning successfully from the runner network.
+
+### Consequences
+
+Clicking Sign in on Woodpecker redirects to the external loopback address and
+completes OAuth without an internal-host error; the Portal and docs expose the
+same canonical Forgejo URL. Pipeline clones continue to use the internal compose
+service address, including for newly activated repositories. `FORGEJO_PUBLIC_URL`
+can override the origin consistently in compose and env example.

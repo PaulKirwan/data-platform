@@ -8,8 +8,8 @@ and manifests live in a separate demo repository, never in the core repos.
 
 | Service | Address | Notes |
 | :--- | :--- | :--- |
-| Forgejo | <http://127.0.0.1:13030> | Git hosting, PRs, REST API; SSH `127.0.0.1:13031` |
-| Woodpecker server | <http://127.0.0.1:13032> | Pipeline server/UI |
+| Forgejo | <http://forgejo.localhost:13030> (bound on `127.0.0.1:13030`) | Git hosting, PRs, REST API; SSH `127.0.0.1:13031` |
+| Woodpecker server | <http://127.0.0.1:13032> | Pipeline server/UI; Forgejo OAuth sign-in uses `forgejo.localhost:13030` |
 | Forgejo/Woodpecker DB | internal | PostgreSQL 16.9-backed durable state under `data/` |
 | Woodpecker agent | internal | Docker runner — **root-equivalent host access, local-only** |
 
@@ -32,6 +32,18 @@ The script provisions a Forgejo admin user, OAuth application and the separate
 repository secrets, pushes the project contract and pipeline template, waits for
 the merge pipeline to deploy `platform.dev_demo_orders.orders`, and verifies the
 table through Unity Catalog. No tokens are printed.
+
+## External OAuth URL and internal clone URL
+
+Forgejo and Woodpecker redirect browsers to the external loopback alias
+`http://forgejo.localhost:13030` for OAuth sign-in, never the internal compose
+hostname. `forgejo.localhost` resolves to loopback in browsers and to the
+`forgejo` service inside the Woodpecker server through a compose network alias.
+Forgejo still advertises repository clone URLs on that external URL; Woodpecker
+steps run `GIT_CONFIG_*` URL rewrites (`WOODPECKER_ENVIRONMENT`) so the
+git plugin clones over the internal `forgejo:13030` service address. Set
+`FORGEJO_PUBLIC_URL` to override the external origin consistently for Forgejo,
+Woodpecker, the Portal links and the clone rewrite.
 
 ## Demo project boundary
 

@@ -406,3 +406,65 @@ requests:
     started_at: "2026-12-21T19:45:00Z"
     completed_at: "2026-12-21T20:35:00Z"
     notes: "Local Git provider secret seeding under AGENT-DP-BUILDER."
+  - id: RUN-DP-PORTALGIT-01
+    ewp: EWP-DP-PORTALGIT-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "tests/**"
+          - "scripts/**"
+          - "compose/**"
+          - "docs/**"
+          - "zensical.toml"
+          - "system.arch.yaml"
+        status: done
+        result: "Added local credentials docs page and Portal Git/CI overview UI/API with Woodpecker token cache and compose wiring."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && bash scripts/docs/build-docs.sh"
+        status: done
+        result: "Tests/compose/docs green; live /git endpoint and docs credentials page verified."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/EWP/evidence/execution/linter/docs nav green."
+    approvals: []
+    evidence:
+      - EVD-DP-PORTALGIT-01
+      - EVD-DP-PORTALGIT-02
+    started_at: "2026-12-21T21:30:00Z"
+    completed_at: "2026-12-21T22:10:00Z"
+    notes: "Credentials docs and Portal Git/CI UI under AGENT-DP-BUILDER."
+  - id: RUN-DP-GITOAUTH-01
+    ewp: EWP-DP-GITOAUTH-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "src/**"
+          - "tests/**"
+          - "scripts/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        status: done
+        result: "Canonical external loopback URL for Forgejo/Woodpecker OAuth/Portal links plus internal clone URL rewrite in Woodpecker steps."
+      - type: run-tests
+        command: "python3 -m pytest -q tests/deployment/test_gitci_config.py tests/serving/test_portal_gitci.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && python3 scripts/delivery/gitci_e2e.py"
+        status: done
+        result: "Focused tests green; OAuth redirect external; fresh repo activation pipeline success; docs/build/D4 gates green."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/EWP/evidence/execution/linter/docs nav green."
+    approvals: []
+    evidence:
+      - EVD-DP-GITOAUTH-01
+      - EVD-DP-GITOAUTH-02
+    started_at: "2026-12-21T22:20:00Z"
+    completed_at: "2026-12-21T22:40:00Z"
+    notes: "External OAuth URL signed-in flow under AGENT-DP-BUILDER."

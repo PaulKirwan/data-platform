@@ -1,4 +1,4 @@
-' d4-generated: model-sha256=f43aabb758f53d00ea9b1d54994d4a4436ddc982c12ba6f718c9d2b366408d80 sidecar-sha256=23104c68094dcd470f2b2a68b64972bd48e126d2f85688eb178ce7a54de063bc theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/2.14.0 display-width=688
+' d4-generated: model-sha256=694f8d8ba0acd7f4c10102c709fb91da48d12573df994b7a074a500752c41a46 sidecar-sha256=de98249605700c3b811b93f635a033f431b193c4a38e6278b6c3e526c9e5546c theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=3 focus=SYS-DATA-PLATFORM.CNT-PORTAL target=plantuml generator=d4-compiler/2.14.0 display-width=688
 @startuml
 !include <C4/C4_Component>
 
@@ -31,6 +31,7 @@ Person(PER_ANALYST, "[PER-ANALYST]\n**Data Analyst**\n//Person: internal_person/
 Person(PER_DEV, "[PER-DEV]\n**Application Developer**\n//Person: internal_person//", $tags="d4_person_internal")
 Person(PER_ENG, "[PER-ENG]\n**Data Engineer**\n//Person: internal_person//", $tags="d4_person_internal")
 Container(SYS_DATA_PLATFORM_CNT_CHAOS, "[SYS-DATA-PLATFORM.CNT-CHAOS]\n**Chaos Harness**\n//Container: service; Docker Compose, Python, FastAPI//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_CICD, "[SYS-DATA-PLATFORM.CNT-CICD]\n**Project CI Pipelines**\n//Container: service; Woodpecker CI, Docker//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_CUBE, "[SYS-DATA-PLATFORM.CNT-CUBE]\n**Cube Core Semantic Layer**\n//Container: service; Cube Core 1.8.39, Trino driver, Postgres SQL API//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_DOCS, "[SYS-DATA-PLATFORM.CNT-DOCS]\n**Documentation Site**\n//Container: ui; Zensical 0.1.6, draw.io desktop 32.8.0, MCP Python SDK 2.3.0, SQLite FTS5, nginx, Docker Compose//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_GRAFANA, "[SYS-DATA-PLATFORM.CNT-GRAFANA]\n**Grafana Dashboards**\n//Container: ui; Grafana//", "", $tags="d4_container")
@@ -42,6 +43,7 @@ Container(SYS_DATA_PLATFORM_CNT_ONTOLOGY, "[SYS-DATA-PLATFORM.CNT-ONTOLOGY]\n**S
 Container(SYS_DATA_PLATFORM_CNT_ORCH, "[SYS-DATA-PLATFORM.CNT-ORCH]\n**Orchestration**\n//Container: service; Dagster//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SEMANTIC, "[SYS-DATA-PLATFORM.CNT-SEMANTIC]\n**Semantic Layer**\n//Container: service; Apache Ossie (YAML spec), Python//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SERVING, "[SYS-DATA-PLATFORM.CNT-SERVING]\n**Query Serving App**\n//Container: service; Python, FastAPI//", "", $tags="d4_container")
+Container(SYS_DATA_PLATFORM_CNT_SOURCECONTROL, "[SYS-DATA-PLATFORM.CNT-SOURCECONTROL]\n**Project Git Forge**\n//Container: service; Forgejo, Git//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_SUPABASE, "[SYS-DATA-PLATFORM.CNT-SUPABASE]\n**Supabase Application Backend**\n//Container: service; Supabase self-hosted, PostgreSQL 17.6.1.136, PostgREST 14.18, GoTrue 2.199.0, Realtime 2.177.1, Storage API 1.98.7, Edge Runtime 1.79.2, Studio 2026.11.30, Envoy 1.39.6, Supavisor 2.10.2//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_TELEMETRY, "[SYS-DATA-PLATFORM.CNT-TELEMETRY]\n**Telemetry Collection**\n//Container: gateway; OpenTelemetry Collector//", "", $tags="d4_container")
 Container(SYS_DATA_PLATFORM_CNT_WEBAPP, "[SYS-DATA-PLATFORM.CNT-WEBAPP]\n**BaaS Web Application**\n//Container: ui; HTML5, CSS, JavaScript (Fetch API), nginx 1.29.8-alpine, Supabase GoTrue, Supabase PostgREST, Supabase Edge Functions//", "", $tags="d4_container")
@@ -52,6 +54,7 @@ Rel(PER_ENG, SYS_DATA_PLATFORM_CNT_PORTAL, "[REL-ENG-PORTAL-01]\nOpen the platfo
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL, SYS_DATA_PLATFORM_CNT_TELEMETRY, "[REL-PORTAL-TELEMETRY-01]\nExport OTLP logs, metrics, traces\n(OTLP/gRPC)", "OTLP/gRPC", $tags="async")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_CHAOS, "[REL-PORTAL-CHAOS-01]\nRun recovery drills (HTTPS / chaos\nAPI)", "HTTPS / chaos API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_CONTROL, SYS_DATA_PLATFORM_CNT_ORCH, "[REL-PORTAL-ORCH-01]\nTrigger scheduled jobs (HTTPS /\norchestrator API)", "HTTPS / orchestrator API")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_CICD, "[REL-PORTAL-CICD-01]\nList repositories and pipelines\n(HTTP JSON / Woodpecker API)", "HTTP JSON / Woodpecker API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_CUBE, "[REL-PORTAL-CUBE-01]\nLink to the Cube semantic API (HTTPS\n(navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_DOCS, "[REL-PORTAL-DOCS-01]\nLink to the documentation site\n(HTTPS (navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_GRAFANA, "[REL-PORTAL-GRAFANA-01]\nLink to dashboards (HTTPS\n(navigation))", "HTTPS (navigation)")
@@ -64,6 +67,7 @@ Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_PORTAL_CMP_
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_PORTAL_CMP_GALLERY, "[REL-PORTAL-GALLERY-01]\nRender component tiles (in-process\n(HTML/CSS))", "in-process (HTML/CSS)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SEMANTIC, "[REL-PORTAL-SEMANTIC-01]\nLink to semantic API docs (HTTPS\n(navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SERVING, "[REL-PORTAL-SERVING-01]\nLink to curated-data API docs (HTTPS\n(navigation))", "HTTPS (navigation)")
+Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SOURCECONTROL, "[REL-PORTAL-SOURCECONTROL-01]\nList repositories (HTTP JSON /\nForgejo REST API)", "HTTP JSON / Forgejo REST API")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_SUPABASE, "[REL-PORTAL-SUPABASE-01]\nLink to Supabase Studio (HTTPS\n(navigation))", "HTTPS (navigation)")
 Rel(SYS_DATA_PLATFORM_CNT_PORTAL_CMP_OVERVIEW, SYS_DATA_PLATFORM_CNT_WEBAPP, "[REL-PORTAL-WEBAPP-01]\nLink to the BaaS web app (HTTPS\n(navigation))", "HTTPS (navigation)")
 @enduml

@@ -242,12 +242,34 @@
   - [x] Unit/compose tests, live OpenBao seeding verification, docs/evidence/D4 gates
 - **Notes:** Control-plane `CP-T-154` exposes/sends `credentialsRef` and resolves through broker; local control-plane-up also seeds from its `.env`.
 
+### [DP-T-022] Local credentials docs page and Portal Git/CI overview UI
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-DOCS.CMP-SITE`, `SYS-DATA-PLATFORM.CNT-PORTAL.CMP-OVERVIEW` / `DEC-DP-039` / `EWP-DP-PORTALGIT-01`
+- **Depends on:** DP-T-021
+- **Acceptance:**
+  - [x] Add `docs/reference/local-credentials.md` with usernames/passwords/local reference logins for all stack systems and service/API credential names, linked from docs home/getting-started and nav
+  - [x] Add Portal `/git` page and `/api/git` read-only summary of Forgejo repos and Woodpecker repos/pipelines, plus Forgejo/Woodpecker native links; tokens/secrets never exposed
+  - [x] Persist generated Woodpecker API token locally for Portal, wire compose env/mount, add tests, docs/evidence and live verification
+- **Notes:** Only committed local placeholders/reference logins documented; actual overrides stay in git-ignored `.env`.
+
+### [DP-T-023] External Forgejo/Woodpecker OAuth sign-in and internal clone rewrite
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-SOURCECONTROL.CMP-FORGE`, `SYS-DATA-PLATFORM.CNT-CICD.CMP-SERVER` / `DEC-DP-040` / `EWP-DP-GITOAUTH-01`
+- **Depends on:** DP-T-022
+- **Acceptance:**
+  - [x] Set Forgejo `ROOT_URL`, Woodpecker OAuth host, Portal links and docs to external loopback URL `FORGEJO_PUBLIC_URL` (`forgejo.localhost:13030`) with compose network alias for server-side token exchange
+  - [x] Keep Forgejo published loopback-only on `127.0.0.1:13030`; rewrite clone URLs in pipeline steps to internal `forgejo:13030` via `WOODPECKER_ENVIRONMENT` `GIT_CONFIG_*` while registering external and internal OAuth redirect URIs
+  - [x] Update tests, verification docs/scripts and evidence; verify browser OAuth redirect, fresh repository activation and full Git/CI pipeline end to end
+- **Notes:** Browser sign-in no longer redirects to `forgejo:3000`; fresh repositories retain internal clone reachability.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 20 |
-| Done | 18 |
+| Total tasks | 22 |
+| Done | 20 |
 | In progress | 1 |
 | Todo | 1 |
 | Blocked | 0 |

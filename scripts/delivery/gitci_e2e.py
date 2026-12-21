@@ -19,6 +19,7 @@ import re
 import subprocess
 import sys
 import time
+import urllib.parse
 from pathlib import Path
 from typing import Any
 
@@ -26,7 +27,9 @@ import requests
 
 ROOT = Path(__file__).resolve().parents[2]
 COMPOSE = ROOT / "compose" / "docker-compose.yml"
-FORGE_URL = "http://127.0.0.1:13030"
+FORGE_URL = os.environ.get(
+    "FORGEJO_PUBLIC_URL", "http://forgejo.localhost:13030"
+).rstrip("/")
 WP_URL = "http://127.0.0.1:13032"
 DEPLOYMENT_URL = "http://127.0.0.1:8206"
 UC_URL = "http://127.0.0.1:18080/api/2.1/unity-catalog"
@@ -162,13 +165,22 @@ def ensure_oauth_app(env: dict[str, str], admin: str, password: str) -> None:
     for app in existing if isinstance(existing, list) else []:
         if isinstance(app, dict) and app.get("name") == "woodpecker":
             forge_api(session, "DELETE", f"/user/applications/oauth2/{app['id']}")
+    public_wp = env.get(
+        "WOODPECKER_PUBLIC_URL", "http://127.0.0.1:13032"
+    ).rstrip("/")
+    redirect_uris = sorted(
+        {
+            f"{public_wp}/authorize",
+            "http://woodpecker-server:8000/authorize",
+        }
+    )
     created = forge_api(
         session,
         "POST",
         "/user/applications/oauth2",
         json={
             "name": "woodpecker",
-            "redirect_uris": ["http://woodpecker-server:8000/authorize"],
+            "redirect_uris": redirect_uris,
             "confidential_client": True,
         },
     ).json()
@@ -180,6 +192,22 @@ def ensure_oauth_app(env: dict[str, str], admin: str, password: str) -> None:
         f"WOODPECKER_FORGEJO_CLIENT={client_id}\n"
         f"WOODPECKER_FORGEJO_SECRET={client_secret}\n"
     )
+    target.chmod(0o600)
+
+
+def persist_woodpecker_token(token: str) -> None:
+    """Persist the local Woodpecker API token for read-only Portal discovery."""
+    target = ROOT / ".cache" / "gitci" / "woodpecker.env"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    lines = []
+    if target.exists():
+        lines = [
+            line
+            for line in target.read_text().splitlines()
+            if not line.startswith("WOODPECKER_TOKEN=")
+        ]
+    lines.append(f"WOODPECKER_TOKEN={token}")
+    target.write_text("\n".join(lines) + "\n")
     target.chmod(0o600)
 
 
@@ -356,17 +384,19 @@ def ensure_repo(session: requests.Session, admin: str, env: dict[str, str]) -> i
 def oauth_login_woodpecker(admin: str, password: str) -> str:
     forge = requests.Session()
     wp = requests.Session()
-    forge.post(
-        f"{FORGE_URL}/user/login",
-        data={"user_name": admin, "password": password},
-        timeout=15,
-    )
     # Ask Woodpecker where to sign in to Forgejo.
     response = wp.get(f"{WP_URL}/authorize", allow_redirects=False, timeout=15)
     if response.status_code != 303 or "location" not in response.headers:
         raise RuntimeError("Woodpecker OAuth authorize did not redirect")
     auth_url = response.headers["location"].replace(
-        "http://forgejo:3000", FORGE_URL
+        "http://forgejo:13030", FORGE_URL
+    )
+    # Log in on the same external OAuth origin the browser would use so the
+    # session cookie is present for the grant form.
+    forge.post(
+        f"{FORGE_URL}/user/login",
+        data={"user_name": admin, "password": password},
+        timeout=15,
     )
     response = forge.get(auth_url, allow_redirects=False, timeout=15)
     callback_url = ""
@@ -574,6 +604,7 @@ def main() -> int:
         forge.auth = (admin, password)
         remote_id = ensure_repo(forge, admin, env)
         token = oauth_login_woodpecker(admin, password)
+        persist_woodpecker_token(token)
         repo_id = activate_repo(token, remote_id, env)
         # Ensure the latest commit triggers a fresh pipeline after activation.
         stamp = str(int(time.time()))
