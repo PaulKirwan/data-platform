@@ -1,4 +1,4 @@
-<!-- d4-generated: model-sha256=e293fa71159b7b2836d9ea3e516b177c74c41a65a31c03b3061199b0cd1b47a3 sidecar-sha256=cdc42025d93c3d83636b5cf2fb9e2692cdc6849ef24427bea77b359adb101744 theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.14.0 display-width=688 -->
+<!-- d4-generated: model-sha256=e293fa71159b7b2836d9ea3e516b177c74c41a65a31c03b3061199b0cd1b47a3 sidecar-sha256=23104c68094dcd470f2b2a68b64972bd48e126d2f85688eb178ce7a54de063bc theme-name=anatomy theme-sha256=83cf27e0cdbe0914257c1d01b34717b728d395bf0d9da9314b069f7213da3aba schema_version=1.0 level=1 focus=- target=architecture-index generator=d4-compiler/2.14.0 display-width=688 -->
 # [SYS-DATA-PLATFORM] Alembic — Architecture
 
 **Sidecar:** [`system.arch.yaml`](../../system.arch.yaml)

@@ -395,3 +395,19 @@ section of `docs/evidence/portainer.md`).
 ### Evidence Added
 
 - `EVD-DP-ZAVAREPORT-01`: model/datasource tests, live Trino/Cube/Grafana and report validation checks, Zava Test 12.
+
+
+## 2026-12-21 — Local Git provider credential seeding (delivered, DP-T-021 / EWP-DP-ZAVAGITSECRET-01)
+
+**Status after session:** delivered — local Forgejo token seeded into OpenBao for control-plane proposals
+
+### Completed
+
+- [x] Added `scripts/delivery/seed_git_provider_secrets.py` and compose `git-provider-secret-init` service seeding `control-plane/git/forgejo/token` from `GIT_FORGEJO_TOKEN` (optional gitea token) with clean skip if unset and fail-closed retries.
+- [x] Documented `GIT_FORGEJO_TOKEN` and broker path in env example/delivery guides; wired deployment-api dependency when configured.
+- [x] Added unit/compose tests; verified live OpenBao seed and Zava Git-integrated proposal flow.
+- [x] Updated D4 sidecar/docs/evidence and gates.
+
+### Evidence Added
+
+- `EVD-DP-ZAVAGITSECRET-01`: seeding/unit/compose tests and live Git proposal verification.

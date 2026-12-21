@@ -376,3 +376,33 @@ requests:
     started_at: "2026-12-20T19:35:00Z"
     completed_at: "2026-12-20T20:25:00Z"
     notes: "Zava Gold reporting semantic model under AGENT-DP-BUILDER."
+  - id: RUN-DP-ZAVAGITSECRET-01
+    ewp: EWP-DP-ZAVAGITSECRET-01
+    agent: AGENT-DP-BUILDER
+    status: completed
+    actions:
+      - type: write
+        paths:
+          - "scripts/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        status: done
+        result: "Added seed_git_provider_secrets.py, git-provider-secret-init compose service, docs/env updates and tests."
+      - type: run-tests
+        command: "python3 -m pytest -q --ignore=tests/docs/test_docs_mcp.py && docker compose -p data-platform -f compose/docker-compose.yml config -q && bash scripts/docs/build-docs.sh && (cd ../zava-data && npm run test:e2e:15)"
+        status: done
+        result: "Host tests 76 passed/133 skipped; compose/docs green; live OpenBao seeding + Zava Test 15 passed."
+      - type: run-lint
+        command: "python3 tools/d4_doctor.py --arch system.arch.yaml --config d4.config.yaml && python3 scripts/d4/compile-all.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --check && python3 scripts/d4/check-determinism.py --arch system.arch.yaml && python3 d4_linter.py --arch system.arch.yaml --config d4.config.yaml --views d4.views.yaml --strict-tickets"
+        status: done
+        result: "D4 doctor/compile/determinism/EWP/evidence/execution/linter/docs nav green."
+    approvals: []
+    evidence:
+      - EVD-DP-ZAVAGITSECRET-01
+      - EVD-DP-ZAVAGITSECRET-02
+    started_at: "2026-12-21T19:45:00Z"
+    completed_at: "2026-12-21T20:35:00Z"
+    notes: "Local Git provider secret seeding under AGENT-DP-BUILDER."

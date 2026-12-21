@@ -1559,6 +1559,23 @@ services:
       openbao:
         condition: service_healthy
 
+  git-provider-secret-init:
+    restart: "no"
+    # ArchID = "SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER"
+    profiles: ["apps", "gitci"]
+    image: python:3.12-slim
+    command: ["python", "/scripts/delivery/seed_git_provider_secrets.py"]
+    volumes:
+      - ../scripts/delivery/seed_git_provider_secrets.py:/scripts/delivery/seed_git_provider_secrets.py:ro
+    environment:
+      OPENBAO_URL: http://openbao:8200
+      OPENBAO_DEV_ROOT_TOKEN: ${OPENBAO_DEV_ROOT_TOKEN:-change-me-openbao-dev-root-token}
+      GIT_FORGEJO_TOKEN: ${GIT_FORGEJO_TOKEN:-}
+      GIT_GITEA_TOKEN: ${GIT_GITEA_TOKEN:-}
+    depends_on:
+      openbao:
+        condition: service_healthy
+
   deployment-api:
     restart: unless-stopped
     # ArchID = "SYS-DATA-PLATFORM.CNT-DEPLOYMENT"
@@ -1601,6 +1618,8 @@ services:
       deployment-db:
         condition: service_healthy
       deployment-secret-init:
+        condition: service_completed_successfully
+      git-provider-secret-init:
         condition: service_completed_successfully
       keyvault-broker:
         condition: service_started
