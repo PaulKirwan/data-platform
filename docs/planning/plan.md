@@ -209,3 +209,11 @@ platform provides the environment-aware deployment target.
   Gold Cube models (`zava_sales`, `zava_inventory`) over Trino Gold tables and
   provision the Grafana `cube-sql` PostgreSQL datasource with compose credential
   wiring so control-plane report dashboards/questions execute real Gold queries.
+
+
+### Phase L — Local Git provider credential seeding for control-plane proposals (delivered)
+
+- Implement `DP-T-021` / `DEC-DP-038` / `EWP-DP-ZAVAGITSECRET-01`: seed
+  `control-plane/git/forgejo/token` into OpenBao from local `GIT_FORGEJO_TOKEN`
+  via a platform one-shot bootstrap and compose wiring, document the reference
+  path and verify Zava Git-integrated proposal flow without manual seeding.

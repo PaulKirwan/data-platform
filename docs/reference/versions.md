@@ -58,4 +58,4 @@ fork, DEC-DP-016) + Spark round-trip with vended credentials.
 4. ~~Spark Thrift Server serving JDBC with the UC catalog configured~~ — **verified** 2026-12-18: Spark 4.1 Thrift Server serves `unity.kappa.trips` over JDBC with the read-only serving token and backs semantic `engine=spark-thrift`.
 5. Structured Streaming checkpoint recovery from bind-mounted dirs after a container crash (chaos drill dependency).
 
-| Alembic Control Plane | **1.2.8** (`../data-platform-control-plane`, separate repository) | Governance, Git proposal client and UI-managed promotion API/UI; API `127.0.0.1:8100`, UI `127.0.0.1:8101`; deployment execution is delegated to the platform Deployment API. |
+| Alembic Control Plane | **1.2.9** (`../data-platform-control-plane`, separate repository) | Governance, Git proposal client and UI-managed promotion API/UI; API `127.0.0.1:8100`, UI `127.0.0.1:8101`; deployment execution is delegated to the platform Deployment API. |

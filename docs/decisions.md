@@ -2159,3 +2159,46 @@ Grafana report dashboards and Metabase question reports can execute against
 Zava Gold data through Cube/Trino. Cube credentials stay in environment
 references and file provisioning; the control plane never receives Cube
 credentials. Additional Gold models require platform-owned model changes.
+
+
+## DEC-DP-038 — Seed Git provider credentials for the local control-plane broker path
+
+- **Date:** 2026-12-21
+- **Status:** accepted
+- **Deciders:** data-platform-team
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER`, `SYS-DATA-PLATFORM.CNT-DEPLOYMENT`, `DP-T-021`
+
+### Context
+
+Zava feedback `from-zava/021` (ZAVA-DEF-014) found the local Git-integrated
+control-plane proposal flow returned HTTP 503 `secret_unavailable` until the
+Forgejo provider token was manually written to OpenBao at
+`secret/data/control-plane/git/forgejo/token`. Local setup seeded other
+references but omitted this Git provider reference; control-plane
+`control-plane-up.sh` also did not seed it from its configured
+`GIT_FORGEJO_TOKEN`.
+
+### Decision
+
+- Add a platform bootstrap script `scripts/delivery/seed_git_provider_secrets.py`
+  and compose one-shot `git-provider-secret-init` (apps/gitci profiles) that
+  write configured `GIT_FORGEJO_TOKEN` (and optional `GIT_GITEA_TOKEN`) values to
+  OpenBao paths `control-plane/git/forgejo/token` and
+  `control-plane/git/gitea/token` as KV v2 `value` fields. Empty configuration
+  skips cleanly with a clear message; failures retry and fail closed without
+  printing values.
+- Update `compose/.env.example` and local Git/CI/deployment guides to document
+  `GIT_FORGEJO_TOKEN` and the exact broker path, and ensure deployment-api waits
+  for provider secret seeding when configured.
+- Control-plane `scripts/control-plane-up.sh` also seeds
+  `control-plane/git/forgejo/token` from its local `GIT_FORGEJO_TOKEN` into the
+  running OpenBao container so existing control-plane `.env` setups work
+  without manual `kubectl`/`bao` style commands; explicit provider references
+  remain resolved only through the authenticated KeyVault broker.
+
+### Consequences
+
+Fresh local Git/CI stacks seed the provider token reference automatically when
+the placeholder/local token is configured, unblocking UI proposals without
+manual OpenBao writes. Missing configuration still fails closed at proposal
+time; production uses secret-manager provisioning and rotation.

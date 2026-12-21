@@ -231,12 +231,23 @@
   - [x] Add model/datasource tests, live Cube/Grafana and report validation verification, docs/evidence/D4 gates
 - **Notes:** Control-plane `CP-T-152`/`DEC-CP-033` defines report dataset/metrics/dimensions/panels/filters and generates Cube SQL against this semantic model.
 
+### [DP-T-021] Local Git provider credential seeding for KeyVault broker
+
+- **Status:** done
+- **Traceability:** `SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER`, `SYS-DATA-PLATFORM.CNT-DEPLOYMENT` / `DEC-DP-038` / `EWP-DP-ZAVAGITSECRET-01`
+- **Depends on:** DP-T-020
+- **Acceptance:**
+  - [x] Add `scripts/delivery/seed_git_provider_secrets.py` and compose `git-provider-secret-init` to seed `control-plane/git/forgejo/token` from `GIT_FORGEJO_TOKEN` into OpenBao
+  - [x] Document required reference path/token variable in compose env example and delivery guides; skip cleanly when unconfigured and fail closed without leaking values
+  - [x] Unit/compose tests, live OpenBao seeding verification, docs/evidence/D4 gates
+- **Notes:** Control-plane `CP-T-154` exposes/sends `credentialsRef` and resolves through broker; local control-plane-up also seeds from its `.env`.
+
 ## Summary
 
 | Metric | Count |
 | :--- | :--- |
-| Total tasks | 19 |
-| Done | 17 |
+| Total tasks | 20 |
+| Done | 18 |
 | In progress | 1 |
 | Todo | 1 |
 | Blocked | 0 |

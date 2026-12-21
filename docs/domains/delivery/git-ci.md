@@ -59,3 +59,15 @@ docker compose -f compose/docker-compose.yml --profile gitci down
 - [Git-managed projects](git-managed-projects.md)
 - [Platform Deployment API](deployment-api.md)
 - [Control plane architecture](control-plane/index.md)
+
+## Control-plane Git provider credentials
+
+Local Git integration requires the control-plane KeyVault broker to resolve a
+Forgejo token at `secret://control-plane/git/forgejo/token` (OpenBao KV v2 path
+`secret/data/control-plane/git/forgejo/token`). Set `GIT_FORGEJO_TOKEN` in the
+git-ignored local env before starting the stack; `git-provider-secret-init`
+seeds that reference from the environment without printing the value and
+skips cleanly when unset. The control-plane Bind repository form also accepts
+an explicit `credentialsRef` (default
+`secret://control-plane/git/forgejo/token`); proposals fail closed with
+`secret_unavailable` until the referenced secret exists.

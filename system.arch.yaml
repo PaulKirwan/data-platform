@@ -1244,7 +1244,7 @@ system:
       tech_stack: ["FastAPI", "OpenBao 2.7.4", "OIDC / Dex", "Python"]
       owner: "data-platform-team"
       status: active
-      plan_refs: ["docs/evidence/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/zava-git-provider-secret.md"]
       components:
         - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
           name: "KeyVault Broker API"
@@ -1252,14 +1252,14 @@ system:
           type: "gateway"
           tech_stack: ["FastAPI", "Python", "OIDC / Dex"]
           status: active
-          plan_refs: ["docs/evidence/keyvault-broker.md"]
+          plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/zava-git-provider-secret.md"]
         - id: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-OPENBAO
           name: "OpenBao Secret Provider"
           description: "OpenBao 2.7.4 KV v2 backend behind the provider adapter; bound only to the internal compose network and accessed exclusively by the broker using its own broker credential. The local reference runs dev mode; production hardens with raft/file storage, auto-unseal/AppRole and rotation (DEC-DP-030)."
           type: "service"
           tech_stack: ["OpenBao 2.7.4", "KV v2", "HTTP API"]
           status: active
-          plan_refs: ["docs/evidence/keyvault-broker.md"]
+          plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/zava-git-provider-secret.md"]
 
     - id: SYS-DATA-PLATFORM.CNT-IDP
       name: "Identity Provider"
@@ -3606,7 +3606,7 @@ system:
       data_classification: "confidential: secret values"
       resilience: "Fail closed on provider/auth errors; values never logged or exported as telemetry/audit attributes"
       status: active
-      plan_refs: ["docs/evidence/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/zava-git-provider-secret.md"]
 
     - id: REL-KEYVAULT-IDP-01
       source: SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
@@ -3618,7 +3618,7 @@ system:
       data_classification: "confidential: identity claims"
       resilience: "Fail closed on missing/invalid token or disallowed caller/prefix"
       status: active
-      plan_refs: ["docs/evidence/keyvault-broker.md"]
+      plan_refs: ["docs/evidence/keyvault-broker.md", "docs/evidence/zava-git-provider-secret.md"]
 
     - id: REL-CONTROL-PLANE-KEYVAULT-01
       source: EXT-CONTROL-PLANE

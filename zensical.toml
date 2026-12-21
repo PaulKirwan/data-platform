@@ -183,6 +183,7 @@ nav = [
     "evidence/tlc-ingestion.md",
     "evidence/workload-verification.md",
     "evidence/zava-reporting.md",
+    "evidence/zava-git-provider-secret.md",
   ] },
 ]
 

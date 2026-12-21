@@ -57,3 +57,12 @@ Use [Forgejo + Woodpecker](git-ci.md) and the reusable
 [`templates/project/woodpecker.yaml`](https://github.com/PaulKirwan/data-platform/blob/main/templates/project/woodpecker.yaml).
 See the [Platform Deployment API](deployment-api.md) for scope and retry
 semantics.
+
+## Provider credential references
+
+Repository bindings accept an optional `credentialsRef` (UI label **Credentials
+reference**; default `secret://control-plane/git/forgejo/token`). The control
+plane resolves that reference through the authenticated KeyVault broker and
+never stores or returns the token itself. For local Git/CI stacks,
+`git-provider-secret-init` seeds `control-plane/git/forgejo/token` from
+`GIT_FORGEJO_TOKEN` (see [Git/CI testbed](git-ci.md)).

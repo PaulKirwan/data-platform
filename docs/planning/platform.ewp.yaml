@@ -1165,3 +1165,76 @@ packages:
       - "docs/planning/plan.md"
       - "docs/planning/tasks.md"
       - "docs/decisions.md"
+  - id: EWP-DP-ZAVAGITSECRET-01
+    title: "Local Git provider credential seeding for control-plane proposals"
+    status: completed
+    owner: "data-platform-team"
+    created: "2026-12-21"
+    updated: "2026-12-21"
+    intent: |
+      Seed local Forgejo/Git provider credential references into OpenBao from
+      environment configuration so control-plane Git proposals resolve through
+      the broker without manual secret writes.
+    architecture:
+      systems:
+        - SYS-DATA-PLATFORM
+      containers:
+        - SYS-DATA-PLATFORM.CNT-KEYVAULT
+        - SYS-DATA-PLATFORM.CNT-DEPLOYMENT
+      components:
+        - SYS-DATA-PLATFORM.CNT-KEYVAULT.CMP-BROKER
+    tasks:
+      - id: T-01
+        title: "Git provider secret seeding script and compose init service"
+        status: done
+        acceptance: "Configured tokens write to control-plane/git/<provider>/token without printing; unset skips cleanly."
+      - id: T-02
+        title: "Env/guide documentation and deployment-api dependency"
+        status: done
+        acceptance: "GIT_FORGEJO_TOKEN/path documented; deployment-api waits for seed init."
+      - id: T-03
+        title: "Tests and live verification with Zava Test 15"
+        status: done
+        acceptance: "Unit/compose/D4 green; live seeded broker proposal flow passes."
+    acceptance_criteria:
+      - id: AC-01
+        text: "Seed script writes only configured references and never leaks values."
+        verification: test
+      - id: AC-02
+        text: "Compose git-provider-secret-init is wired and documented."
+        verification: test
+      - id: AC-03
+        text: "Live Git proposal succeeds after bootstrap seeding without manual OpenBao commands."
+        verification: manual
+    evidence_requirements:
+      - id: EVR-01
+        type: test
+        description: "pytest/compose and Zava Test 15"
+        required: true
+      - id: EVR-02
+        type: ci
+        description: "D4/docs gates green"
+        required: true
+    permissions:
+      enforcement: declarative
+      repositories:
+        - "data-platform"
+      paths:
+        allow:
+          - "scripts/**"
+          - "tests/**"
+          - "compose/**"
+          - "docs/**"
+          - "system.arch.yaml"
+          - "zensical.toml"
+        deny:
+          - "**/secrets/**"
+          - "compose/.env"
+          - "**/.env"
+      actions:
+        allow: [read, write, run-tests, run-lint]
+        deny: [deploy, delete, network]
+    plan_refs:
+      - "docs/planning/plan.md"
+      - "docs/planning/tasks.md"
+      - "docs/decisions.md"
